@@ -260,9 +260,25 @@ export default {
       this.isSubmitting = true;
       this.mention = null;
 
+      // Emptied as it is sent, not once it is answered: what was written is
+      // gone from the field the moment it leaves, as anywhere one chats.
+      const draft = this.draft;
+      const attachments = this.attachments;
+      const previews = this.attachmentPreviews;
+      this.draft = '';
+      this.attachments = [];
+      this.attachmentPreviews = [];
+
       try {
-        await this.submit(this.draft.trim(), [...this.attachments], { mentions: mentionFound(this.draft, this.mentions) });
-        this.clear();
+        await this.submit(draft.trim(), [...attachments], { mentions: mentionFound(draft, this.mentions) });
+        previews.forEach((url) => url && URL.revokeObjectURL(url));
+      } catch (error) {
+        // Not sent: what was written comes back, to be sent again.
+        this.draft = draft;
+        this.attachments = attachments;
+        this.attachmentPreviews = previews;
+
+        throw error;
       } finally {
         this.isSubmitting = false;
         // The field was disabled while the message travelled, which took the
