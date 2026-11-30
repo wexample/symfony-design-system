@@ -9,7 +9,8 @@ const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.composer.composer::
 
 const translated = buildTranslatedBindings({
   resolvedPlaceholder: ['placeholder', `${DOMAIN}placeholder`],
-  resolvedSubmitLabel: ['submitLabel', `${DOMAIN}submit`]
+  resolvedSubmitLabel: ['submitLabel', `${DOMAIN}submit`],
+  resolvedStopLabel: ['stopLabel', `${DOMAIN}stop`]
 });
 
 // What writes a message: a field growing with its lines, the files going with
@@ -34,6 +35,14 @@ export default {
     submit: {
       type: Function,
       required: true
+    },
+
+    // () => void: what the other side is doing, stopped — given while it
+    // works (an agent answering), the send button gives way to a square one
+    // calling it. What is written stays, to be sent once it is done.
+    stop: {
+      type: Function,
+      default: null
     },
 
     // Held still from outside, besides while it sends.
@@ -121,6 +130,10 @@ export default {
 
     submitIconHtml() {
       return this.renderIcon('ph:bold/paper-plane-right');
+    },
+
+    stopIconHtml() {
+      return this.renderIcon('ph:bold/stop');
     },
 
     attachIconHtml() {

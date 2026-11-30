@@ -91,6 +91,13 @@
     cursor: default;
     opacity: var(--opacity-5);
   }
+
+  // In the send button's place while the other side works: the square that
+  // stops it, in the application's colour, seen at once.
+  button.composer--stop {
+    color: var(--color-selected);
+    opacity: 1;
+  }
 }
 
 .composer--field:focus-within {

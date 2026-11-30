@@ -2,6 +2,7 @@ en:
   mentions: "People to mention"
   placeholder: Write a message...
   submit: Send
+  stop: "Stop"
   attach: Attach files
   attach_remove: Remove
 
@@ -9,6 +10,7 @@ ar:
   mentions: "أشخاص للإشارة إليهم"
   placeholder: اكتب رسالة...
   submit: إرسال
+  stop: "إيقاف"
   attach: إرفاق ملفات
   attach_remove: إزالة
 
@@ -16,6 +18,7 @@ bn:
   mentions: "উল্লেখ করার মানুষ"
   placeholder: একটি বার্তা লিখুন...
   submit: পাঠান
+  stop: "থামান"
   attach: ফাইল সংযুক্ত করুন
   attach_remove: সরান
 
@@ -23,6 +26,7 @@ de:
   mentions: "Personen zum Erwähnen"
   placeholder: Nachricht schreiben...
   submit: Senden
+  stop: "Stoppen"
   attach: Dateien anhängen
   attach_remove: Entfernen
 
@@ -30,6 +34,7 @@ es:
   mentions: "Personas para mencionar"
   placeholder: Escribe un mensaje...
   submit: Enviar
+  stop: "Detener"
   attach: Adjuntar archivos
   attach_remove: Quitar
 
@@ -37,6 +42,7 @@ fa:
   mentions: "افراد برای اشاره"
   placeholder: پیامی بنویسید...
   submit: ارسال
+  stop: "توقف"
   attach: پیوست فایل‌ها
   attach_remove: حذف
 
@@ -44,6 +50,7 @@ fi:
   mentions: "Mainittavat henkilöt"
   placeholder: Kirjoita viesti...
   submit: Lähetä
+  stop: "Pysäytä"
   attach: Liitä tiedostoja
   attach_remove: Poista
 
@@ -51,6 +58,7 @@ fr:
   mentions: "Personnes à mentionner"
   placeholder: Écrivez un message...
   submit: Envoyer
+  stop: "Arrêter"
   attach: Joindre des fichiers
   attach_remove: Retirer
 
@@ -58,6 +66,7 @@ he:
   mentions: "אנשים לאזכור"
   placeholder: כתוב הודעה...
   submit: שלח
+  stop: "עצור"
   attach: צירוף קבצים
   attach_remove: הסרה
 
@@ -65,6 +74,7 @@ hi:
   mentions: "उल्लेख करने के लिए लोग"
   placeholder: संदेश लिखें...
   submit: भेजें
+  stop: "रोकें"
   attach: फ़ाइलें जोड़ें
   attach_remove: हटाएँ
 
@@ -72,6 +82,7 @@ id:
   mentions: "Orang untuk disebut"
   placeholder: Tulis pesan...
   submit: Kirim
+  stop: "Hentikan"
   attach: Lampirkan berkas
   attach_remove: Hapus
 
@@ -79,6 +90,7 @@ it:
   mentions: "Persone da menzionare"
   placeholder: Scrivi un messaggio...
   submit: Invia
+  stop: "Ferma"
   attach: Allega file
   attach_remove: Rimuovi
 
@@ -86,6 +98,7 @@ ja:
   mentions: "メンションする人"
   placeholder: メッセージを入力...
   submit: 送信
+  stop: "停止"
   attach: ファイルを添付
   attach_remove: 削除
 
@@ -93,6 +106,7 @@ ko:
   mentions: "언급할 사람"
   placeholder: 메시지를 작성하세요...
   submit: 전송
+  stop: "중지"
   attach: 파일 첨부
   attach_remove: 제거
 
@@ -100,6 +114,7 @@ nl:
   mentions: "Personen om te noemen"
   placeholder: Schrijf een bericht...
   submit: Verstuur
+  stop: "Stoppen"
   attach: Bestanden bijvoegen
   attach_remove: Verwijderen
 
@@ -107,6 +122,7 @@ pl:
   mentions: "Osoby do wspomnienia"
   placeholder: Napisz wiadomość...
   submit: Wyślij
+  stop: "Zatrzymaj"
   attach: Załącz pliki
   attach_remove: Usuń
 
@@ -114,6 +130,7 @@ pt_BR:
   mentions: "Pessoas para mencionar"
   placeholder: Escreva uma mensagem...
   submit: Enviar
+  stop: "Parar"
   attach: Anexar arquivos
   attach_remove: Remover
 
@@ -121,6 +138,7 @@ ru:
   mentions: "Кого упомянуть"
   placeholder: Напишите сообщение...
   submit: Отправить
+  stop: "Остановить"
   attach: Прикрепить файлы
   attach_remove: Убрать
 
@@ -128,6 +146,7 @@ th:
   mentions: "คนที่จะกล่าวถึง"
   placeholder: เขียนข้อความ...
   submit: ส่ง
+  stop: "หยุด"
   attach: แนบไฟล์
   attach_remove: นำออก
 
@@ -135,6 +154,7 @@ tr:
   mentions: "Bahsedilecek kişiler"
   placeholder: Mesaj yazın...
   submit: Gönder
+  stop: "Durdur"
   attach: Dosya ekle
   attach_remove: Kaldır
 
@@ -142,6 +162,7 @@ ur:
   mentions: "ذکر کرنے کے لیے لوگ"
   placeholder: پیغام لکھیں...
   submit: بھیجیں
+  stop: "روکیں"
   attach: فائلیں منسلک کریں
   attach_remove: ہٹائیں
 
@@ -149,6 +170,7 @@ vi:
   mentions: "Người để nhắc đến"
   placeholder: Viết tin nhắn...
   submit: Gửi
+  stop: "Dừng"
   attach: Đính kèm tệp
   attach_remove: Gỡ
 
@@ -156,5 +178,6 @@ zh:
   mentions: "可提及的人"
   placeholder: 写消息...
   submit: 发送
+  stop: "停止"
   attach: 附加文件
   attach_remove: 移除

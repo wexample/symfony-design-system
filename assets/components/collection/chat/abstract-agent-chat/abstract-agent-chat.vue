@@ -1,6 +1,6 @@
 <script>
 import AbstractEntityChat from "../abstract-entity-chat/abstract-entity-chat.vue";
-import AgentToolsService from "@wexample/symfony-loader/js/Services/AgentToolsService";
+import AgentToolsService, { EVENT_AGENT_STOP } from "@wexample/symfony-loader/js/Services/AgentToolsService";
 
 // How long what an action shows — a toast once a request is answered — is
 // waited for before the agent is told what came of it.
@@ -41,12 +41,40 @@ export default {
 
   beforeUnmount() {
     this.app.services.agentTools?.presence.release(this.presenceKey());
+    document.removeEventListener(EVENT_AGENT_STOP, this.onAgentStop);
+  },
+
+  created() {
+    // Stopped from anywhere — this chat, the presence's pill —: told alike.
+    document.addEventListener(EVENT_AGENT_STOP, this.onAgentStop);
   },
 
   methods: {
     // An agent answers what is written to it.
     expectsReply() {
       return true;
+    },
+
+    // An agent at work is stopped by the user (AgentToolsService.stop()):
+    // its calls refused from then on, and `agent:stop` said.
+    canStop() {
+      return Boolean(this.app.services.agentTools);
+    },
+
+    stopActivity() {
+      this.app.services.agentTools?.stop();
+    },
+
+    // The agent stopped: its answer no longer awaited, and whatever drives
+    // it told (onAgentStopped).
+    onAgentStop() {
+      this.awaitingReply = false;
+      this.onAgentStopped();
+    },
+
+    // What a chat driving an engine does once the agent is stopped — cut its
+    // turn short where it runs. Nothing by default.
+    onAgentStopped() {
     },
 
     // Spoken: a turn of the conversation, not a call, its answer, or what

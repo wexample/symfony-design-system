@@ -171,6 +171,10 @@ export default {
       return this.trans(`${DOMAIN}activity.thinking`);
     },
 
+    activityStopLabel() {
+      return this.trans(`${DOMAIN}activity.stop`);
+    },
+
     // 45s, 13m5s, 2h4m: how long the other side has been at it.
     activityElapsed() {
       if (this.awaitingSince === null) {
@@ -455,6 +459,16 @@ export default {
     // whose messages wait for nobody leaves it off.
     expectsReply() {
       return false;
+    },
+
+    // Whether the other side at work may be stopped from here: a Stop by
+    // what it is doing, and in the composer. Nobody to stop by default.
+    canStop() {
+      return false;
+    },
+
+    // The other side stopped: what a thread that can stop it does.
+    stopActivity() {
     },
 
     // A thread opened — a page reached, a reload — whose last line still waits

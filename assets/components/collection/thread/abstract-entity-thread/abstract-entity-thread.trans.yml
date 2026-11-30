@@ -5,6 +5,7 @@ en:
     unread: "New messages"
   activity:
     thinking: Thinking…
+    stop: "Stop"
   group: '%count% messages'
   load_older: Load earlier messages
 
@@ -15,6 +16,7 @@ ar:
     unread: "رسائل جديدة"
   activity:
     thinking: يفكّر…
+    stop: "إيقاف"
   group: '%count% رسائل'
   load_older: تحميل الرسائل السابقة
 
@@ -25,6 +27,7 @@ bn:
     unread: "নতুন বার্তা"
   activity:
     thinking: ভাবছে…
+    stop: "থামান"
   group: '%count% বার্তা'
   load_older: পুরানো বার্তা লোড করুন
 
@@ -35,6 +38,7 @@ de:
     unread: "Neue Nachrichten"
   activity:
     thinking: Denkt nach…
+    stop: "Stoppen"
   group: '%count% Nachrichten'
   load_older: Ältere Nachrichten laden
 
@@ -45,6 +49,7 @@ es:
     unread: "Mensajes nuevos"
   activity:
     thinking: Pensando…
+    stop: "Detener"
   group: '%count% mensajes'
   load_older: Cargar mensajes anteriores
 
@@ -55,6 +60,7 @@ fa:
     unread: "پیام‌های جدید"
   activity:
     thinking: در حال فکر…
+    stop: "توقف"
   group: '%count% پیام'
   load_older: بارگذاری پیام‌های قدیمی‌تر
 
@@ -65,6 +71,7 @@ fi:
     unread: "Uudet viestit"
   activity:
     thinking: Miettii…
+    stop: "Pysäytä"
   group: '%count% viestiä'
   load_older: Lataa aikaisempia viestejä
 
@@ -75,6 +82,7 @@ fr:
     unread: "Nouveaux messages"
   activity:
     thinking: Réflexion…
+    stop: "Arrêter"
   group: '%count% messages'
   load_older: Charger les messages plus anciens
 
@@ -85,6 +93,7 @@ he:
     unread: "הודעות חדשות"
   activity:
     thinking: חושב…
+    stop: "עצור"
   group: '%count% הודעות'
   load_older: טעון הודעות קודמות
 
@@ -95,6 +104,7 @@ hi:
     unread: "नए संदेश"
   activity:
     thinking: सोच रहा है…
+    stop: "रोकें"
   group: '%count% संदेश'
   load_older: पुराने संदेश लोड करें
 
@@ -105,6 +115,7 @@ id:
     unread: "Pesan baru"
   activity:
     thinking: Berpikir…
+    stop: "Hentikan"
   group: '%count% pesan'
   load_older: Muat pesan sebelumnya
 
@@ -115,6 +126,7 @@ it:
     unread: "Nuovi messaggi"
   activity:
     thinking: Sta pensando…
+    stop: "Ferma"
   group: '%count% messaggi'
   load_older: Carica messaggi precedenti
 
@@ -125,6 +137,7 @@ ja:
     unread: "新着メッセージ"
   activity:
     thinking: 考え中…
+    stop: "停止"
   group: '%count% 件のメッセージ'
   load_older: 以前のメッセージを読み込む
 
@@ -135,6 +148,7 @@ ko:
     unread: "새 메시지"
   activity:
     thinking: 생각하는 중…
+    stop: "중지"
   group: 메시지 %count%개
   load_older: 이전 메시지 불러오기
 
@@ -145,6 +159,7 @@ nl:
     unread: "Nieuwe berichten"
   activity:
     thinking: Denkt na…
+    stop: "Stoppen"
   group: '%count% berichten'
   load_older: Laad eerdere berichten
 
@@ -155,6 +170,7 @@ pl:
     unread: "Nowe wiadomości"
   activity:
     thinking: Myśli…
+    stop: "Zatrzymaj"
   group: '%count% wiadomości'
   load_older: Załaduj wcześniejsze wiadomości
 
@@ -165,6 +181,7 @@ pt_BR:
     unread: "Novas mensagens"
   activity:
     thinking: Pensando…
+    stop: "Parar"
   group: '%count% mensagens'
   load_older: Carregar mensagens anteriores
 
@@ -175,6 +192,7 @@ ru:
     unread: "Новые сообщения"
   activity:
     thinking: Думает…
+    stop: "Остановить"
   group: '%count% сообщений'
   load_older: Загрузить более ранние сообщения
 
@@ -185,6 +203,7 @@ th:
     unread: "ข้อความใหม่"
   activity:
     thinking: กำลังคิด…
+    stop: "หยุด"
   group: '%count% ข้อความ'
   load_older: โหลดข้อความก่อนหน้า
 
@@ -195,6 +214,7 @@ tr:
     unread: "Yeni mesajlar"
   activity:
     thinking: Düşünüyor…
+    stop: "Durdur"
   group: '%count% mesaj'
   load_older: Daha eski mesajları yükle
 
@@ -205,6 +225,7 @@ ur:
     unread: "نئے پیغامات"
   activity:
     thinking: سوچ رہا ہے…
+    stop: "روکیں"
   group: '%count% پیغامات'
   load_older: پرانے پیغامات لوڈ کریں
 
@@ -215,6 +236,7 @@ vi:
     unread: "Tin nhắn mới"
   activity:
     thinking: Đang suy nghĩ…
+    stop: "Dừng"
   group: '%count% tin nhắn'
   load_older: Tải tin nhắn cũ hơn
 
@@ -225,5 +247,6 @@ zh:
     unread: "新消息"
   activity:
     thinking: 思考中…
+    stop: "停止"
   group: '%count% 条消息'
   load_older: 加载更早的消息

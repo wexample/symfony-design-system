@@ -90,7 +90,19 @@
                         @click="$refs.attachInput.click()"
                 ></button>
             </template>
+            {#- While the other side works and may be stopped (`stop`): a
+                square in place of the send button, stopping it. -#}
             <button
+                    v-if="stop"
+                    class="composer--submit composer--stop"
+                    type="button"
+                    :aria-label="resolvedStopLabel"
+                    :title="resolvedStopLabel"
+                    v-html="stopIconHtml"
+                    @click="stop()"
+            ></button>
+            <button
+                    v-else
                     class="composer--submit"
                     type="button"
                     :disabled="!canSubmit"
