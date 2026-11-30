@@ -385,12 +385,18 @@ export default {
       }
     },
 
+    // The user speaks again: an agent they stopped may act on what they say
+    // — before it is sent, whatever chat sends it (a chat's own postMessage
+    // included).
+    async submitMessage(content, files = [], options = {}) {
+      this.app.services.agentTools?.resume();
+      await AbstractEntityChat.methods.submitMessage.call(this, content, files, options);
+    },
+
     // Sends what the reader wrote, with what they did in the page since the
     // agent last heard from it: a chat whose engine reads it passes it on
     // (postAgentMessage); by default the message is written alone.
     async postMessage(content) {
-      // The user speaks again: an agent they stopped may act on what they say.
-      this.app.services.agentTools?.resume();
       await this.postAgentMessage(content, this.takeUserEvents());
     },
 
