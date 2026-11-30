@@ -9,6 +9,15 @@ const NOTIFICATIONS_SETTLE_MS = 600;
 // How long a press said to leave the page is given to do it.
 const NAVIGATION_GRACE_MS = 2000;
 
+// What ends the run of the calls an agent made together, in this page: one
+// of them taken by another page the conversation is open in — the rest is
+// its own —, or one that left the page — the rest answered without running.
+const TURN_ELSEWHERE = 'elsewhere';
+const TURN_LEFT = 'left';
+
+// What a call not run for that is answered.
+const NOT_RUN = 'Not run: a call made before this one left the page. Read the page reached, then call again.';
+
 // Where this layer's own words are.
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.collection.chat.abstract-agent-chat.abstract-agent-chat::';
 
@@ -47,6 +56,8 @@ export default {
   created() {
     // Stopped from anywhere — this chat, the presence's pill —: told alike.
     document.addEventListener(EVENT_AGENT_STOP, this.onAgentStop);
+    // The calls made together, by the first of them (queueToolCall).
+    this.toolTurns = new Map();
   },
 
   methods: {
@@ -159,13 +170,96 @@ export default {
     // A call arriving on the live topic is run; anyone else speaking is heard.
     onLiveEntity(entity, payload) {
       if (this.readToolCall(entity)) {
-        this.runToolCall(entity);
+        this.queueToolCall(entity);
       } else {
         AbstractEntityChat.methods.onLiveEntity.call(this, entity, payload);
       }
     },
 
-    async runToolCall(entity) {
+    // The calls an agent made together say so (`turn`: this one's place,
+    // what names each of them): run here in the order it wrote them, one
+    // after the other — open the menu, then press what it shows —, whatever
+    // the order their lines arrive in. Their answers go back as one turn,
+    // gathered by whatever drives the agent. A call made alone runs at once.
+    queueToolCall(entity) {
+      const turn = this.readToolCall(entity).turn;
+
+      if (!Array.isArray(turn?.calls) || turn.calls.length < 2) {
+        this.runToolCall(entity);
+
+        return;
+      }
+
+      const key = turn.calls[0];
+
+      if (!this.toolTurns.has(key)) {
+        this.toolTurns.set(key, {next: 0, waiting: new Map(), running: false, ended: null});
+      }
+
+      const state = this.toolTurns.get(key);
+      state.waiting.set(turn.index, entity);
+      this.runToolTurn(state);
+    },
+
+    // Each call of a turn once the one before it is done; none while one is
+    // missing.
+    async runToolTurn(state) {
+      if (state.running) {
+        return;
+      }
+
+      state.running = true;
+
+      try {
+        while (state.waiting.has(state.next)) {
+          const entity = state.waiting.get(state.next);
+          state.waiting.delete(state.next);
+          state.next += 1;
+
+          if (state.ended === TURN_LEFT) {
+            await this.answerToolCallNotRun(entity);
+          } else if (state.ended === null) {
+            // Before the page is left: what was asked after it is answered
+            // with it, from the page reached.
+            state.ended = await this.runToolCall(entity, async () => {
+              for (const index of [...state.waiting.keys()].sort((a, b) => a - b)) {
+                await this.answerToolCallNotRun(state.waiting.get(index));
+                state.waiting.delete(index);
+              }
+            }) ?? null;
+          }
+        }
+      } finally {
+        state.running = false;
+      }
+    },
+
+    // A call made after one that left the page: taken, so that no other
+    // page runs it, and answered as not run — from the page reached, with
+    // the answer of the call that left.
+    async answerToolCallNotRun(entity) {
+      const call = this.readToolCall(entity);
+      const callId = this.getToolCallId(entity);
+      const agentTools = this.app.getServiceOrFail(AgentToolsService);
+
+      if (!call || !callId || call.runBy === 'back' || !(await agentTools.take(callId))) {
+        return;
+      }
+
+      const conversation = this.getConversationKey();
+      const results = [{error: NOT_RUN}];
+
+      if (conversation) {
+        agentTools.held.hold(conversation, {callId, call, results});
+      } else {
+        await this.postToolResult(call, callId, results, []);
+      }
+    },
+
+    // Runs a call and answers it. Says what ends the turn it is of, if it
+    // does (TURN_ELSEWHERE, TURN_LEFT); `beforeLeaving` is awaited before a
+    // call leaves the page.
+    async runToolCall(entity, beforeLeaving = null) {
       const call = this.readToolCall(entity);
       const callId = this.getToolCallId(entity);
 
@@ -175,14 +269,15 @@ export default {
         return;
       }
 
-      // Null when the call already ran here, and the agent has its answer.
+      // Null when the call already ran here, and the agent has its answer,
+      // or when another page the conversation is open in has it.
       // Made for this conversation: what it leaves in the page is its own.
       const agentTools = this.app.getServiceOrFail(AgentToolsService);
       const conversation = this.getConversationKey();
       const startedAt = Date.now();
       const outcome = await agentTools.run(callId, call.name, call.arguments ?? {}, {caller: conversation ?? undefined});
       if (outcome === null) {
-        return;
+        return TURN_ELSEWHERE;
       }
 
       // The agent works in the page: the whole window says so
@@ -201,6 +296,7 @@ export default {
       // answered from here after all.
       if (outcome.navigation && conversation) {
         agentTools.held.hold(conversation, {callId, call, results});
+        await beforeLeaving?.();
 
         let leaving = false;
         const onLeave = () => {
@@ -217,7 +313,7 @@ export default {
           }
         }, NAVIGATION_GRACE_MS);
 
-        return;
+        return TURN_LEFT;
       }
 
       // A call that only read has nothing to wait for.
@@ -227,7 +323,13 @@ export default {
         this.withNotifications(results, outcome.readOnly ? [] : await this.collectNotifications(startedAt)),
         this.takeUserEvents()
       );
-      outcome.navigation?.go();
+
+      if (outcome.navigation) {
+        await beforeLeaving?.();
+        outcome.navigation.go();
+
+        return TURN_LEFT;
+      }
     },
 
     // What the page told the reader in toasts from that moment on — what an
