@@ -463,8 +463,9 @@ export default {
       return false;
     },
 
-    // The other side stopped: what a thread that can stop it does.
-    stopActivity() {
+    // The awaited answer stopped at its source: what a thread that can stop
+    // the other side does (not stopActivity, the activity row's timer).
+    stopReply() {
     },
 
     // A thread opened — a page reached, a reload — whose last line still waits

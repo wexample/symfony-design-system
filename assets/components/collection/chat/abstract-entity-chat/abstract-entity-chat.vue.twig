@@ -35,7 +35,7 @@
         <composer
                 ref="composer"
                 :submit="submitMessage"
-                :stop="awaitingReply && canStop() ? stopActivity : null"
+                :stop="awaitingReply && canStop() ? stopReply : null"
                 :placeholder="placeholder"
                 :submit-label="submitLabel"
                 :accepts-attachments="acceptsAttachments()"

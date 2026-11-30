@@ -72,7 +72,7 @@ export default {
       return Boolean(this.app.services.agentTools);
     },
 
-    stopActivity() {
+    stopReply() {
       this.app.services.agentTools?.stop();
     },
 
