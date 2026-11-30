@@ -171,10 +171,6 @@ export default {
       return this.trans(`${DOMAIN}activity.thinking`);
     },
 
-    activityStopLabel() {
-      return this.trans(`${DOMAIN}activity.stop`);
-    },
-
     // 45s, 13m5s, 2h4m: how long the other side has been at it.
     activityElapsed() {
       if (this.awaitingSince === null) {
@@ -461,8 +457,8 @@ export default {
       return false;
     },
 
-    // Whether the other side at work may be stopped from here: a Stop by
-    // what it is doing, and in the composer. Nobody to stop by default.
+    // Whether the other side at work may be stopped from here — the
+    // composer's square, in place of its send button. Nobody by default.
     canStop() {
       return false;
     },

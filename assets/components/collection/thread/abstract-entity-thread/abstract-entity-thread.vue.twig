@@ -84,8 +84,6 @@
             <span class="thread--activity-glyph" aria-hidden="true">[[ activityGlyph ]]</span>
             <span class="thread--activity-label">[[ activityLabel ]]</span>
             <span class="thread--activity-elapsed" aria-hidden="true">[[ activityElapsed ]]</span>
-            {#- Stopped from where it is seen working, when it can be. -#}
-            <button v-if="canStop()" type="button" class="button button--flat button--compact thread--activity-stop" @click="stopActivity()">[[ activityStopLabel ]]</button>
         </div>
     </div>
     {%- endblock -%}
