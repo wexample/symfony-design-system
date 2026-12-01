@@ -1,6 +1,6 @@
 # symfony_design_system
 
-Version: 54.0.10
+Version: 54.0.11
 
 Design system assets for Symfony
 
