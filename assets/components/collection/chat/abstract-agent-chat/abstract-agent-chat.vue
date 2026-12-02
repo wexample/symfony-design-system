@@ -296,7 +296,7 @@ export default {
       const callId = this.getToolCallId(entity);
       const agentTools = this.app.getServiceOrFail(AgentToolsService);
 
-      if (!call || !callId || call.runBy === 'back' || !(await agentTools.take(callId))) {
+      if (!call || !callId || call.runBy === 'back' || !(await agentTools.take(callId, call.tab ?? null))) {
         return;
       }
 
@@ -324,12 +324,13 @@ export default {
       }
 
       // Null when the call already ran here, and the agent has its answer,
-      // or when another page the conversation is open in has it.
+      // or when it is another tab's — the one the conversation acts in
+      // (`tab`): shown here, run there.
       // Made for this conversation: what it leaves in the page is its own.
       const agentTools = this.app.getServiceOrFail(AgentToolsService);
       const conversation = this.getConversationKey();
       const startedAt = Date.now();
-      const outcome = await agentTools.run(callId, call.name, call.arguments ?? {}, {caller: conversation ?? undefined});
+      const outcome = await agentTools.run(callId, call.name, call.arguments ?? {}, {caller: conversation ?? undefined, tab: call.tab ?? null});
       if (outcome === null) {
         return TURN_ELSEWHERE;
       }
