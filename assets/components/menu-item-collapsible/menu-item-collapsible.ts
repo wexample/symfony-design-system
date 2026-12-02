@@ -60,4 +60,11 @@ export default class extends AbstractCollapsibleComponent {
   public getAgentFrameElement(): HTMLElement | null {
     return this.el.querySelector('.menu-item-collapsible--header');
   }
+
+  // The hand goes to the chevron to fold or unfold, to the link to open.
+  public getAgentActionElement(action: string): HTMLElement | null {
+    const handles: Record<string, HTMLElement | null> = { expand: this.toggleButtonEl, collapse: this.toggleButtonEl, open: this.linkEl };
+
+    return handles[action] ?? null;
+  }
 }

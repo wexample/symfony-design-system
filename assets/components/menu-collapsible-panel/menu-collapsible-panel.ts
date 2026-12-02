@@ -240,6 +240,14 @@ export default class extends Component {
     return { expanded: this.isOpen() };
   }
 
+  // The agent's hand goes to the buttons the user presses — the one opening
+  // it stands outside it, tied by the menu's id.
+  public getAgentActionElement(action: string): HTMLElement | null {
+    const handles: Record<string, HTMLElement | null | undefined> = { expand: this.openEl, collapse: this.closeEl };
+
+    return handles[action] ?? null;
+  }
+
   // Folded away, its entries are not shown.
   public isAgentChildShown(child: AgentComponentProviderInterface): boolean {
     return this.isOpen();

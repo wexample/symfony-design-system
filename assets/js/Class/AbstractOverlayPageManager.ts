@@ -123,6 +123,11 @@ export default abstract class AbstractOverlayPageManager extends PageManagerComp
     return this.getDialogEl();
   }
 
+  // Closed by the agent's hand where the user closes it: its own button.
+  public getAgentActionElement(action: string): HTMLElement | null {
+    return action === 'close' ? this.el.querySelector<HTMLElement>(this.getCloseLinkSelector()) : null;
+  }
+
   public getAgentActions(): AgentActionsImplementation {
     return {
       close: () => {
