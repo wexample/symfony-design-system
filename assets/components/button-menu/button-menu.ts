@@ -299,6 +299,11 @@ export default class ButtonMenu extends Component {
     return this.buttonEl ?? this.el;
   }
 
+  // Closed, what its menu holds is not shown.
+  public isAgentChildShown(child: AgentNodeProviderInterface): boolean {
+    return (this as any).overlayIsOpen();
+  }
+
   public async revealAgentChild(child: AgentNodeProviderInterface): Promise<void> {
     (this as any).overlayOpen();
   }

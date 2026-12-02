@@ -240,6 +240,11 @@ export default class extends Component {
     return { expanded: this.isOpen() };
   }
 
+  // Folded away, its entries are not shown.
+  public isAgentChildShown(child: AgentNodeProviderInterface): boolean {
+    return this.isOpen();
+  }
+
   public async revealAgentChild(child: AgentNodeProviderInterface): Promise<void> {
     this.open();
   }

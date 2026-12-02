@@ -31,6 +31,11 @@ export default abstract class AbstractCollapsibleComponent extends Component {
     this.toggleEl?.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
+  // Folded, what it holds is not shown.
+  public isAgentChildShown(child: AgentNodeProviderInterface): boolean {
+    return this.isOpen();
+  }
+
   public async revealAgentChild(child: AgentNodeProviderInterface): Promise<void> {
     this.setOpen(true);
   }
