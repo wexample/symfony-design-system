@@ -1,91 +1,137 @@
 en:
   thread:
     tool: 'Tool'
+    tool_call: "Tool call"
+    tool_calls: "%count%× Tool call"
 
 ar:
   thread:
     tool: 'أداة'
+    tool_call: "استدعاء أداة"
+    tool_calls: "%count%× استدعاء أداة"
 
 bn:
   thread:
     tool: 'টুল'
+    tool_call: "টুল কল"
+    tool_calls: "%count%× টুল কল"
 
 de:
   thread:
     tool: 'Werkzeug'
+    tool_call: "Tool-Aufruf"
+    tool_calls: "%count%× Tool-Aufruf"
 
 es:
   thread:
     tool: 'Herramienta'
+    tool_call: "Llamada a herramienta"
+    tool_calls: "%count%× Llamada a herramienta"
 
 fa:
   thread:
     tool: 'ابزار'
+    tool_call: "فراخوانی ابزار"
+    tool_calls: "%count%× فراخوانی ابزار"
 
 fi:
   thread:
     tool: 'Työkalu'
+    tool_call: "Työkalukutsu"
+    tool_calls: "%count%× Työkalukutsu"
 
 fr:
   thread:
     tool: 'Outil'
+    tool_call: "Appel d'outil"
+    tool_calls: "%count%× Appel d'outil"
 
 he:
   thread:
     tool: 'כלי'
+    tool_call: "קריאה לכלי"
+    tool_calls: "%count%× קריאה לכלי"
 
 hi:
   thread:
     tool: 'टूल'
+    tool_call: "टूल कॉल"
+    tool_calls: "%count%× टूल कॉल"
 
 id:
   thread:
     tool: 'Alat'
+    tool_call: "Panggilan alat"
+    tool_calls: "%count%× Panggilan alat"
 
 it:
   thread:
     tool: 'Strumento'
+    tool_call: "Chiamata strumento"
+    tool_calls: "%count%× Chiamata strumento"
 
 ja:
   thread:
     tool: 'ツール'
+    tool_call: "ツール呼び出し"
+    tool_calls: "%count%× ツール呼び出し"
 
 ko:
   thread:
     tool: '도구'
+    tool_call: "도구 호출"
+    tool_calls: "%count%× 도구 호출"
 
 nl:
   thread:
     tool: 'Hulpmiddel'
+    tool_call: "Toolaanroep"
+    tool_calls: "%count%× Toolaanroep"
 
 pl:
   thread:
     tool: 'Narzędzie'
+    tool_call: "Wywołanie narzędzia"
+    tool_calls: "%count%× Wywołanie narzędzia"
 
 pt_BR:
   thread:
     tool: 'Ferramenta'
+    tool_call: "Chamada de ferramenta"
+    tool_calls: "%count%× Chamada de ferramenta"
 
 ru:
   thread:
     tool: 'Инструмент'
+    tool_call: "Вызов инструмента"
+    tool_calls: "%count%× Вызов инструмента"
 
 th:
   thread:
     tool: 'เครื่องมือ'
+    tool_call: "การเรียกเครื่องมือ"
+    tool_calls: "%count%× การเรียกเครื่องมือ"
 
 tr:
   thread:
     tool: 'Araç'
+    tool_call: "Araç çağrısı"
+    tool_calls: "%count%× Araç çağrısı"
 
 ur:
   thread:
     tool: 'ٹول'
+    tool_call: "ٹول کال"
+    tool_calls: "%count%× ٹول کال"
 
 vi:
   thread:
     tool: 'Công cụ'
+    tool_call: "Gọi công cụ"
+    tool_calls: "%count%× Gọi công cụ"
 
 zh:
   thread:
     tool: '工具'
+    tool_call: "工具调用"
+    tool_calls: "%count%× 工具调用"

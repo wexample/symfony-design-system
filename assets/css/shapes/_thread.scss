@@ -67,6 +67,26 @@
   border-inline-start: 2px solid var(--border-color-default);
 }
 
+// A group that does not unfold, and a line of one that does said in a few
+// words: small and quiet, what happened rather than what was said.
+.thread--group-summary,
+.thread--group-line {
+  font-size: var(--font-size-2);
+  color: var(--text-color-muted);
+}
+
+// Its lines said in a few words sit close, one under the other.
+.thread--group-lines:has(> .thread--group-line) {
+  gap: var(--space-1);
+}
+
+.thread--group-line {
+  font-family: var(--font-family-mono, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 // The thread's room taken whole, the words centred in it; a long text — what
 // the conversation is about — at a reading width, its own line breaks kept.
 .thread--empty {

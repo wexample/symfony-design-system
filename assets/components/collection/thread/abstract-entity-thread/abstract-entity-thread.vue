@@ -331,6 +331,18 @@ export default {
       return false;
     },
 
+    // Whether a group unfolds to show its lines; one that does not is its
+    // folded line alone, saying how many it holds.
+    isMessageGroupFoldable() {
+      return true;
+    },
+
+    // A line of an unfolded group said in a few words — what it is, not the
+    // whole of it —; null draws the line itself, as anywhere in the thread.
+    getMessageGroupLineText() {
+      return null;
+    },
+
     // What draws a line of the thread: a line of conversation by default. A
     // thread whose lines are something else — an inspector's block, a card —
     // returns its own component, imported and named in its template's

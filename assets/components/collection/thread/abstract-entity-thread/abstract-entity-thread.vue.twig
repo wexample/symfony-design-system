@@ -39,6 +39,8 @@
                 <div v-if="item.divider" class="thread--divider" :class="'thread--divider--' + item.divider" role="separator">
                     <span class="thread--divider-label">[[ item.label ]]</span>
                 </div>
+                {#- A group that does not unfold is its folded line alone. -#}
+                <div v-else-if="item.group && !isMessageGroupFoldable(item)" class="thread--group thread--group-summary">[[ getMessageGroupLabel(item) ]]</div>
                 <div v-else-if="item.group" class="thread--group">
                     <disclosure
                             :label="getMessageGroupLabel(item)"
@@ -46,17 +48,20 @@
                             quiet
                     >
                         <div class="thread--group-lines">
-                            <div
-                                    v-for="line in item.lines"
-                                    :key="line.key"
-                                    class="thread--item"
-                                    :class="{ 'thread--item--own': line.own }"
-                            >
-                                <component
-                                        :is="getMessageComponent(line.entity)"
-                                        v-bind="getMessageProps(line.entity)"
-                                ></component>
-                            </div>
+                            <template v-for="line in item.lines" :key="line.key">
+                                {#- Said in a few words, when the thread has them. -#}
+                                <div v-if="getMessageGroupLineText(line.entity) !== null" class="thread--group-line">[[ getMessageGroupLineText(line.entity) ]]</div>
+                                <div
+                                        v-else
+                                        class="thread--item"
+                                        :class="{ 'thread--item--own': line.own }"
+                                >
+                                    <component
+                                            :is="getMessageComponent(line.entity)"
+                                            v-bind="getMessageProps(line.entity)"
+                                    ></component>
+                                </div>
+                            </template>
                         </div>
                     </disclosure>
                 </div>

@@ -1,5 +1,6 @@
 <script>
 import AbstractEntityChat from "../abstract-entity-chat/abstract-entity-chat.vue";
+import AbstractEntityThread from "../../thread/abstract-entity-thread/abstract-entity-thread.vue";
 import AgentToolsService, { EVENT_AGENT_STOP } from "@wexample/symfony-loader/js/Services/AgentToolsService";
 
 // How long what an action shows — a toast once a request is answered — is
@@ -18,6 +19,9 @@ const TURN_LEFT = 'left';
 // What a call not run for that is answered.
 const NOT_RUN = 'Not run: a call made before this one left the page. Read the page reached, then call again.';
 
+// What gathers the calls an agent made one after the other.
+const TOOL_CALLS_GROUP = 'tool-calls';
+
 // Where this layer's own words are.
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.collection.chat.abstract-agent-chat.abstract-agent-chat::';
 
@@ -33,6 +37,16 @@ export default {
   extends: AbstractEntityChat,
 
   template: "#vue-template-wexample-symfony-design-system-bundle-vue-collection-chat-abstract-agent-chat",
+
+  props: {
+    // The calls the agent made, a line saying how many: unfolded, which
+    // tools and with what — for who wants to see the agent work, not for
+    // everyone.
+    toolCallDetails: {
+      type: Boolean,
+      default: false
+    }
+  },
 
   watch: {
     // The agent's turn over, it no longer works in the page: the presence
@@ -165,6 +179,46 @@ export default {
       const render = this.getToolRenderers()[call.name];
 
       return render ? render(call) : `${this.trans(`${DOMAIN}thread.tool`)} · ${call.name}`;
+    },
+
+    // The calls one after the other, one line: how many.
+    getMessageGroupKey(entity) {
+      return this.readToolCall(entity) ? TOOL_CALLS_GROUP : null;
+    },
+
+    getMessageGroupLabel(group) {
+      if (group.groupKey !== TOOL_CALLS_GROUP) {
+        return AbstractEntityThread.methods.getMessageGroupLabel.call(this, group);
+      }
+
+      const count = group.lines.length;
+
+      return count > 1
+        ? this.trans(`${DOMAIN}thread.tool_calls`, {'%count%': count})
+        : this.trans(`${DOMAIN}thread.tool_call`);
+    },
+
+    isMessageGroupFoldable(group) {
+      return group.groupKey !== TOOL_CALLS_GROUP || this.toolCallDetails;
+    },
+
+    // A call said in a few words: the tool it runs — the one call_tool
+    // reaches, not call_tool — and what it was given, short.
+    getMessageGroupLineText(entity) {
+      const call = this.readToolCall(entity);
+
+      if (!call) {
+        return null;
+      }
+
+      const reached = call.name === 'call_tool' && call.arguments?.name ? call.arguments : call;
+      const given = reached === call ? call.arguments : (reached.arguments ?? {});
+      const said = Object.entries(given ?? {})
+        .filter(([key]) => key !== 'label')
+        .map(([key, value]) => `${key}: ${typeof value === 'string' ? value : JSON.stringify(value)}`)
+        .join(' · ');
+
+      return said ? `${reached.name} — ${said}` : reached.name;
     },
 
     // A call arriving on the live topic is run; anyone else speaking is heard.
