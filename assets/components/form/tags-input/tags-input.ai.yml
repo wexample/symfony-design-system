@@ -1,0 +1,53 @@
+# What an agent is told about a field of a form holding words — tags —, typed
+# or taken among suggestions; the field's script, server's or vue's, runs the
+# actions. In english, never translated.
+type: tags-field
+description: "A field of a form holding several words, its tags: its state says them (`value`), and the suggestions it offers when it has some (`searchable`: a source holds more). `add` and `remove` change some, `set` all of them; writing saves nothing until the form is sent."
+actions:
+  get:
+    description: Tells the tags held.
+    annotations:
+      readOnlyHint: true
+  suggestions:
+    description: "The words the field suggests holding one of the texts — its own and its source's, as typing finds them —, the first 40; all of its own with no text."
+    input_schema:
+      properties:
+        queries:
+          type: array
+          items:
+            type: string
+    annotations:
+      readOnlyHint: true
+  add:
+    description: Adds tags, after those held, as typing them does; one already held stays once.
+    input_schema:
+      properties:
+        tags:
+          type: array
+          items:
+            type: string
+      required: [tags]
+  remove:
+    description: Takes tags away, as their cross does.
+    input_schema:
+      properties:
+        tags:
+          type: array
+          items:
+            type: string
+      required: [tags]
+  set:
+    description: Holds these tags and no others.
+    input_schema:
+      properties:
+        value:
+          type: array
+          items:
+            type: string
+      required: [value]
+    annotations:
+      idempotentHint: true
+  clear:
+    description: Takes every tag away.
+    annotations:
+      idempotentHint: true

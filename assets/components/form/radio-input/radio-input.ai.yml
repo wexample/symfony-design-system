@@ -1,0 +1,5 @@
+# What an agent is told about a choice of a form among a few shown at once,
+# a radio each; the field's script, server's or vue's, runs the actions. In
+# english, never translated.
+extends: '@WexampleSymfonyDesignSystemBundle/components/form/select-input/select-input'
+description: "A field of a form choosing one among a few, all shown at once: its state says the choice made and the choices, as `value (label)`."

@@ -1,5 +1,6 @@
 <script>
 import FormField from '../../_abstract/form-field/form-field.vue';
+import { agentFieldTagsActions, agentFieldTagsState } from '../../../js/Helper/AgentFieldHelper';
 import {
   TAGS_SUGGESTIONS_DELAY_MS,
   tagsFetchSuggestions,
@@ -160,6 +161,25 @@ export default {
     remove(tag) {
       this.write(this.tags.filter((candidate) => candidate !== tag));
       this.$refs.entry?.focus();
+    },
+
+    // What an agent reads and does (`tags-input.ai.yml`): its tags, its
+    // suggestions and its source's, as the server's are (AgentFieldHelper).
+    getAgentState() {
+      return agentFieldTagsState({ ...this.agentFieldFacts(), value: this.tags }, tagsNormalizeSuggestions(this.suggestions), Boolean(this.getSuggestionsUrl()));
+    },
+
+    getAgentActions() {
+      return agentFieldTagsActions({
+        read: () => this.tags,
+        write: async (tags) => {
+          this.write(tags);
+          await this.$nextTick();
+        },
+        source: () => ({ own: tagsNormalizeSuggestions(this.suggestions), url: this.getSuggestionsUrl() }),
+        written: () => ({ ...this.agentValueState(), value: this.tags }),
+        separator: this.separator
+      });
     },
 
     onFocus() {

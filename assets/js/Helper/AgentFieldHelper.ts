@@ -1,6 +1,8 @@
+import { optionsFetch, optionsFilter, optionsMerge, type Option } from './OptionsHelper';
+
 // What an agent reads and does of a field of a form, written once for both
-// of its drawings — the server's (js/Class/Field, select/select.ts) and the
-// vue's (form-field.vue, select-input.vue) —: one contract (`.ai.yml`), one
+// of its drawings — the server's (js/Class/Field, select/select.ts…) and the
+// vue's (form-field.vue, select-input.vue…) —: one contract (`.ai.yml`), one
 // answer, whichever draws it.
 
 export type AgentFieldFacts = {
@@ -51,7 +53,7 @@ export function agentFieldWritten(value: unknown, inForm: boolean, secret: boole
 export function agentFieldSelectState(facts: AgentFieldFacts, choices: AgentFieldChoice[]): Record<string, any> {
   const value = String(facts.value ?? '');
   const offered = choices.filter((choice) => choice.value !== '');
-  const said = offered.map((choice) => (choice.label === choice.value ? choice.value : `${choice.value} (${choice.label})`));
+  const said = offered.map(agentFieldChoiceSaid);
 
   return {
     ...agentFieldState(facts),
@@ -74,4 +76,114 @@ export function agentFieldChoiceFind(choices: AgentFieldChoice[], wanted: unknow
   }
 
   return choice;
+}
+
+// A choice as an agent reads it: `value (label)`, the value alone when it is
+// its label.
+export function agentFieldChoiceSaid(choice: AgentFieldChoice): string {
+  return choice.label === choice.value ? choice.value : `${choice.value} (${choice.label})`;
+}
+
+// The texts asked, trimmed: `queries`, and `query` alone.
+export function agentFieldQueries(args: Record<string, any>): string[] {
+  const asked = [...(Array.isArray(args?.queries) ? args.queries : []), args?.query];
+
+  return asked.map((text) => String(text ?? '').trim()).filter(Boolean);
+}
+
+// Where a field finds its choices: those it holds, and the source it asks
+// as the reader types (`url`), when it has one.
+export type AgentFieldChoicesSource = { own: Option[]; url?: string | null };
+
+// The choices holding one of the texts — by value or label, those starting
+// with it first, as typing in the field finds them —, each once; asked of
+// the source too, for each text, as typing it would. All of the field's own
+// when nothing is asked.
+export async function agentFieldChoicesSearch(source: AgentFieldChoicesSource, queries: string[]): Promise<Option[]> {
+  if (!queries.length) {
+    return optionsMerge(source.own);
+  }
+
+  const fetched = source.url ? (await Promise.all(queries.map((query) => optionsFetch(source.url as string, query)))).flat() : [];
+  const offered = optionsMerge(source.own, fetched);
+
+  return optionsMerge(...queries.map((query) => optionsFilter(offered, query)));
+}
+
+// What the action `choices` answers: the choices found, the first ones,
+// how many more.
+export function agentFieldChoicesAnswer(found: Option[]): Record<string, any> {
+  const offered = found.filter((choice) => choice.value !== '');
+
+  return {
+    count: offered.length,
+    choices: offered.slice(0, AGENT_FIELD_CHOICES_SHOWN).map(agentFieldChoiceSaid),
+    ...(offered.length > AGENT_FIELD_CHOICES_SHOWN ? { more: offered.length - AGENT_FIELD_CHOICES_SHOWN } : {}),
+  };
+}
+
+// The choice named, among the field's own or — asked by its words — the
+// source's: as `agentFieldChoiceFind`, the source asked when the field's
+// own do not hold it.
+export async function agentFieldChoiceFindIn(source: AgentFieldChoicesSource, wanted: unknown): Promise<AgentFieldChoice> {
+  const own = optionsMerge(source.own);
+
+  try {
+    return agentFieldChoiceFind(own, wanted);
+  } catch (error) {
+    if (!source.url) {
+      throw error;
+    }
+
+    return agentFieldChoiceFind(optionsMerge(own, await optionsFetch(source.url, String(wanted ?? ''))), wanted);
+  }
+}
+
+// Tags as an agent gives them: a list, or words parted by the separator.
+export function agentFieldTagsOf(given: unknown, separator: string = ','): string[] {
+  const list = Array.isArray(given) ? given : String(given ?? '').split(separator);
+
+  return [...new Set(list.map((tag) => String(tag ?? '').trim()).filter(Boolean))];
+}
+
+// A tags field's state: the field's, its tags its value, its own suggestions
+// — the first ones —, and whether a source holds more.
+export function agentFieldTagsState(facts: AgentFieldFacts, suggestions: Option[], searchable: boolean): Record<string, any> {
+  const offered = suggestions.filter((suggestion) => suggestion.value !== '').map(agentFieldChoiceSaid);
+
+  return {
+    ...agentFieldState(facts),
+    ...(offered.length ? { suggestions: offered.slice(0, AGENT_FIELD_CHOICES_SHOWN) } : {}),
+    ...(offered.length > AGENT_FIELD_CHOICES_SHOWN ? { moreSuggestions: offered.length - AGENT_FIELD_CHOICES_SHOWN } : {}),
+    ...(searchable ? { searchable: true } : {}),
+  };
+}
+
+// What a tags field does for an agent, given how it reads and writes its
+// tags: the same actions whichever draws it.
+export function agentFieldTagsActions(field: {
+  read: () => string[];
+  write: (tags: string[]) => void | Promise<void>;
+  source: () => AgentFieldChoicesSource;
+  written: () => Record<string, any>;
+  separator: string;
+}): Record<string, (args: Record<string, any>) => any> {
+  const write = async (tags: string[]) => {
+    await field.write(tags);
+
+    return field.written();
+  };
+
+  return {
+    get: () => ({ value: field.read() }),
+    suggestions: async (args) => agentFieldChoicesAnswer(await agentFieldChoicesSearch(field.source(), agentFieldQueries(args))),
+    add: ({ tags }) => write([...field.read(), ...agentFieldTagsOf(tags, field.separator)]),
+    remove: ({ tags }) => {
+      const removed = agentFieldTagsOf(tags, field.separator).map((tag) => tag.toLowerCase());
+
+      return write(field.read().filter((tag) => !removed.includes(tag.toLowerCase())));
+    },
+    set: ({ value }) => write(agentFieldTagsOf(value, field.separator)),
+    clear: () => write([]),
+  };
 }

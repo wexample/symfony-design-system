@@ -1,5 +1,12 @@
 <script>
 import FormField from '../../_abstract/form-field/form-field.vue';
+import {
+  agentFieldChoiceFind,
+  agentFieldChoicesAnswer,
+  agentFieldChoicesSearch,
+  agentFieldQueries,
+  agentFieldSelectState
+} from '../../../js/Helper/AgentFieldHelper';
 
 export default {
   extends: FormField,
@@ -47,6 +54,34 @@ export default {
 
     resolveOptionId(index) {
       return (this.resolvedId || 'radio') + '_' + index;
+    },
+
+    // What an agent reads and does (`radio-input.ai.yml`): a select's, the
+    // choices all shown — as the server's radios say them (AgentFieldHelper).
+    agentFieldChoices() {
+      return this.options.map((option) => ({ value: this.resolveOptionValue(option), label: String(this.resolveOptionLabel(option)) }));
+    },
+
+    getAgentState() {
+      return agentFieldSelectState(this.agentFieldFacts(), this.agentFieldChoices());
+    },
+
+    getAgentActions() {
+      const choose = async ({ value, option }) => {
+        const choice = agentFieldChoiceFind(this.agentFieldChoices(), option ?? value);
+
+        this.$emit('update:modelValue', choice.value);
+
+        return { ...this.agentValueState(), value: choice.value, label: choice.label };
+      };
+
+      return {
+        ...FormField.methods.getAgentActions.call(this),
+        get: () => ({ value: this.modelValue ?? '', label: this.frozenText }),
+        choices: async (args) => agentFieldChoicesAnswer(await agentFieldChoicesSearch({ own: this.agentFieldChoices() }, agentFieldQueries(args))),
+        set: choose,
+        choose
+      };
     }
   }
 };

@@ -1,5 +1,5 @@
 <script>
-import { agentFieldChoiceFind, agentFieldSelectState } from '../../../js/Helper/AgentFieldHelper';
+import { agentFieldChoiceFind, agentFieldChoicesAnswer, agentFieldChoicesSearch, agentFieldQueries, agentFieldSelectState } from '../../../js/Helper/AgentFieldHelper';
 import FormField from '../../_abstract/form-field/form-field.vue';
 import { optionsFetch } from '../../../js/Helper/OptionsHelper';
 
@@ -121,6 +121,7 @@ export default {
       return {
         ...FormField.methods.getAgentActions.call(this),
         get: () => ({ value: this.resolvedValue, label: this.frozenText }),
+        choices: async (args) => agentFieldChoicesAnswer(await agentFieldChoicesSearch({ own: this.agentFieldChoices() }, agentFieldQueries(args))),
         set: choose,
         choose
       };

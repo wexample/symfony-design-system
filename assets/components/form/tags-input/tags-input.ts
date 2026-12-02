@@ -1,4 +1,6 @@
 import Field from '../../../js/Class/Field';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
+import { agentFieldTagsActions, agentFieldTagsState } from '../../../js/Helper/AgentFieldHelper';
 import {
   TAGS_SUGGESTIONS_DELAY_MS,
   TagsSuggestion,
@@ -323,4 +325,20 @@ export default class extends Field {
   private onSourceInput = (): void => {
     this.drawTags();
   };
+
+  // What an agent reads and does (`tags-input.ai.yml`): its tags, its
+  // suggestions and its source's, as the vue's are (AgentFieldHelper).
+  public getAgentState(): Record<string, any> {
+    return agentFieldTagsState({ ...this.agentFieldFacts(), value: this.readTags() }, this.suggestions, Boolean(this.el.dataset.suggestionsUrl));
+  }
+
+  public getAgentActions(): AgentActionsImplementation {
+    return agentFieldTagsActions({
+      read: () => this.readTags(),
+      write: (tags) => this.writeTags(tags),
+      source: () => ({ own: this.suggestions, url: this.el.dataset.suggestionsUrl || null }),
+      written: () => ({ ...this.agentValueState(), value: this.readTags() }),
+      separator: this.separator,
+    });
+  }
 }

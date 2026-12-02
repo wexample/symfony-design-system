@@ -1,0 +1,5 @@
+# What an agent is told about a choice of a form searched as it is typed —
+# its choices the field's own and those a source answers —; the field's
+# script, server's or vue's, runs the actions. In english, never translated.
+extends: '@WexampleSymfonyDesignSystemBundle/components/form/select-input/select-input'
+description: "A field of a form choosing one among a list searched as it is typed: its state says the choice made and the choices known so far (`searchable`: a source holds more). `choices` asks the source as typing does; `choose` takes one by its value or its label, asking the source when the field does not know it yet."

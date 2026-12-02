@@ -1,4 +1,13 @@
 import Field from '../../../js/Class/Field';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
+import {
+  agentFieldChoiceFindIn,
+  agentFieldChoicesAnswer,
+  agentFieldChoicesSearch,
+  agentFieldQueries,
+  agentFieldSelectState,
+  type AgentFieldChoicesSource,
+} from '../../../js/Helper/AgentFieldHelper';
 import { floatingFollow } from '../../../js/Helper/FloatingHelper';
 import { formElementResolveUrl } from '../../../js/Helper/FormDefinitionHelper';
 import {
@@ -360,8 +369,43 @@ export default class extends Field {
     }
   };
 
-  // What an agent reads and sets: the value and its label.
+  // What an agent reads and does (`search-select-input.ai.yml`): the value
+  // and its label, the choices known — the field's own and those a source
+  // answered —, searched and chosen as the vue's are (AgentFieldHelper).
+  private agentChoicesSource(): AgentFieldChoicesSource {
+    return { own: optionsMerge(this.options, this.fetched), url: this.sourceUrl() };
+  }
+
   public getAgentState(): Record<string, any> {
-    return { ...super.getAgentState(), value: this.value, label: this.rootEl?.dataset.valueLabel ?? this.value };
+    const source = this.agentChoicesSource();
+
+    return {
+      ...agentFieldSelectState({ ...this.agentFieldFacts(), value: this.value }, source.own),
+      label: this.rootEl?.dataset.valueLabel || this.value,
+      ...(source.url ? { searchable: true } : {}),
+    };
+  }
+
+  public getAgentActions(): AgentActionsImplementation {
+    const choose = async ({ value, option }: Record<string, any>) => {
+      const choice = await agentFieldChoiceFindIn(this.agentChoicesSource(), option ?? value);
+
+      this.choose(choice, false);
+
+      return { ...this.agentValueState(), value: choice.value, label: choice.label };
+    };
+
+    return {
+      ...super.getAgentActions(),
+      get: () => ({ value: this.value, label: this.rootEl?.dataset.valueLabel || this.value }),
+      choices: async (args) => agentFieldChoicesAnswer(await agentFieldChoicesSearch(this.agentChoicesSource(), agentFieldQueries(args))),
+      set: choose,
+      choose,
+      clear: async () => {
+        this.choose({ value: '', label: '', none: true }, false);
+
+        return this.agentValueState();
+      },
+    };
   }
 }

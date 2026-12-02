@@ -1,0 +1,4 @@
+# What an agent is told about a form of the server drawn by the design
+# system's vue: a form as any other (the loader's contract), its fields the
+# components standing in it. In english, never translated.
+extends: '@WexampleSymfonyLoaderBundle/components/form'

@@ -1,5 +1,12 @@
 <script>
 import FormField from '../../_abstract/form-field/form-field.vue';
+import {
+  agentFieldChoiceFindIn,
+  agentFieldChoicesAnswer,
+  agentFieldChoicesSearch,
+  agentFieldQueries,
+  agentFieldSelectState
+} from '../../../js/Helper/AgentFieldHelper';
 import { floatingFollow } from '../../../js/Helper/FloatingHelper';
 import {
   OPTIONS_SOURCE_DELAY_MS,
@@ -304,6 +311,42 @@ export default {
     // A choice is taken, not spelled out.
     async writeValueAssisted(value) {
       this.$emit('update:modelValue', String(value ?? ''));
+    },
+
+    // What an agent reads and does (`search-select-input.ai.yml`): the value
+    // and its label, the choices known — the field's own and those a source
+    // answered —, searched and chosen as the server's are (AgentFieldHelper).
+    agentChoicesSource() {
+      return { own: this.known, url: this.getOptionsUrl() };
+    },
+
+    getAgentState() {
+      const source = this.agentChoicesSource();
+
+      return {
+        ...agentFieldSelectState({ ...this.agentFieldFacts(), value: this.value }, source.own),
+        label: this.chosenLabel,
+        ...(source.url ? { searchable: true } : {})
+      };
+    },
+
+    getAgentActions() {
+      const choose = async ({ value, option }) => {
+        const choice = await agentFieldChoiceFindIn(this.agentChoicesSource(), option ?? value);
+
+        this.learn([choice]);
+        this.$emit('update:modelValue', choice.value);
+
+        return { ...this.agentValueState(), value: choice.value, label: choice.label };
+      };
+
+      return {
+        ...FormField.methods.getAgentActions.call(this),
+        get: () => ({ value: this.value, label: this.chosenLabel }),
+        choices: async (args) => agentFieldChoicesAnswer(await agentFieldChoicesSearch(this.agentChoicesSource(), agentFieldQueries(args))),
+        set: choose,
+        choose
+      };
     }
   }
 };

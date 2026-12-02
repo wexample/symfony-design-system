@@ -3,6 +3,10 @@ import AbstractFormMixin from "@wexample/js-api/Vue/AbstractFormMixin";
 import LocaleService from '@wexample/symfony-loader/js/Services/LocaleService';
 import { formDefinitionAction, formDefinitionData, notifyFormDefinition } from '../../../js/Helper/FormDefinitionHelper';
 import AdaptiveService from '@wexample/symfony-loader/js/Services/AdaptiveService';
+import { agentFormErrors, agentFormFill, agentFormOutcome, agentFormState } from '@wexample/symfony-loader/js/Helper/AgentFormHelper';
+
+// The kinds of components a form fills: its fields, whatever draws them.
+const AGENT_FIELD_TYPE = /-field$|^choice-list$/;
 
 // A form of the design system: the mixin's fields, errors and submit, and
 // where it is sent —
@@ -25,8 +29,24 @@ export default {
       formDefinition: null,
       // The entity a form of the server is sent for, put where its address
       // holds the placeholder (`form_definition(form, { id_placeholder })`).
-      formDefinitionId: null
+      formDefinitionId: null,
+      // Changed and not sent, as an agent is told: nothing written is saved
+      // until the form is.
+      agentUnsaved: false
     };
+  },
+
+  mounted() {
+    this.onAgentWritten = () => {
+      this.agentUnsaved = true;
+    };
+    this.$el?.addEventListener?.('input', this.onAgentWritten);
+    this.$el?.addEventListener?.('change', this.onAgentWritten);
+  },
+
+  beforeUnmount() {
+    this.$el?.removeEventListener?.('input', this.onAgentWritten);
+    this.$el?.removeEventListener?.('change', this.onAgentWritten);
   },
 
   methods: {
@@ -84,9 +104,108 @@ export default {
 
     // What a form of the server said once taken, told.
     onApiSubmitSuccess(response) {
+      this.agentUnsaved = false;
+
       if (this.formDefinition) {
         notifyFormDefinition(this.app, response);
       }
+    },
+
+    // What an agent reads and does (`components/form.ai.yml`, the loader's):
+    // the form as the server's form says it (AgentFormHelper) — its fields
+    // the components standing in it, each written by its own contract.
+    agentFormName() {
+      return this.formDefinition?.name ?? this.form?.name ?? this.id ?? '';
+    },
+
+    agentFields() {
+      const page = this.app.services.agentTools?.page();
+      const me = page?.all().find((component) => component.el === this.$el && page.statusOf(component)?.type === 'form');
+
+      if (!page || !me) {
+        return [];
+      }
+
+      return page.all()
+        .filter((component) => component !== me
+          && AGENT_FIELD_TYPE.test(page.statusOf(component)?.type ?? '')
+          && page.ancestors(component).find((ancestor) => page.statusOf(ancestor)?.type === 'form') === me)
+        .map((component) => ({
+          name: String(component.getAgentState()?.name ?? ''),
+          label: component.getAgentLabel() ?? null,
+          set: (value) => component.getAgentActions().set({ value })
+        }))
+        .filter((field) => field.name);
+    },
+
+    agentFormFacts() {
+      return {
+        name: this.agentFormName(),
+        fields: this.agentFields().map((field) => field.name),
+        unsaved: this.agentUnsaved,
+        submitting: Boolean(this.formIsSubmitting),
+        readonly: Boolean(this.readonly),
+        formErrors: this.formErrors ?? [],
+        fieldErrors: this.fieldErrors ?? {}
+      };
+    },
+
+    getAgentLabel() {
+      return this.$el?.getAttribute?.('aria-label')
+        || this.$el?.querySelector?.('legend, .form--title')?.textContent?.trim()
+        || this.agentFormName()
+        || undefined;
+    },
+
+    getAgentState() {
+      return agentFormState(this.agentFormFacts());
+    },
+
+    // The hand goes to its button to send it.
+    getAgentActionElement(action) {
+      return action === 'submit' ? this.$el?.querySelector?.('[type="submit"]') ?? null : null;
+    },
+
+    getAgentActions() {
+      const writable = () => {
+        if (this.readonly) {
+          throw new Error('This form is read only: nothing in it can be changed.');
+        }
+      };
+
+      return {
+        fill: async ({ values }) => {
+          writable();
+
+          return agentFormFill(values ?? {}, this.agentFields());
+        },
+        // Sent as its button sends it; what the server answered told as the
+        // server's form tells it.
+        submit: async () => {
+          writable();
+
+          let response = null;
+
+          try {
+            response = await this.onSubmit();
+          } catch (error) {
+            return { ...agentFormOutcome(this.agentFormName(), { ok: false }, this.agentFormFacts()), error: error?.message ?? String(error) };
+          }
+
+          await this.$nextTick();
+          const locale = this.app.getServiceOrFail(LocaleService);
+          const notification = response?.notification?.message
+            ? { type: response.notification.type, message: locale.trans(response.notification.message, {}, response.translations ?? {}) }
+            : null;
+
+          return agentFormOutcome(this.agentFormName(), {
+            ok: response?.ok,
+            notification,
+            redirect: /redirect/i.test(String(response?.action?.type ?? '')) ? response?.action?.url ?? null : null
+          }, this.agentFormFacts());
+        },
+        errors: () => agentFormErrors(this.agentFormFacts())
+      };
     }
   }
 };

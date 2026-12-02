@@ -10,7 +10,7 @@ import {
   assistanceWait,
   type AssistanceWriteOptions,
 } from '@wexample/js-api/Helper/Assistance';
-import { agentFieldChoiceFind, agentFieldSelectState } from '../../js/Helper/AgentFieldHelper';
+import { agentFieldChoiceFind, agentFieldChoicesAnswer, agentFieldChoicesSearch, agentFieldQueries, agentFieldSelectState } from '../../js/Helper/AgentFieldHelper';
 
 export default class extends Field {
   public overlayUseBackdrop = false;
@@ -253,7 +253,11 @@ export default class extends Field {
       return { value, label: this.readChoices().find((choice) => choice.value === value)?.label ?? '' };
     };
 
-    return { ...super.getAgentActions(), get, set: choose, choose };
+    const choices = async (args: Record<string, any>) => agentFieldChoicesAnswer(
+      await agentFieldChoicesSearch({ own: this.readChoices() }, agentFieldQueries(args)),
+    );
+
+    return { ...super.getAgentActions(), get, choices, set: choose, choose };
   }
 
   private applySelection(value: string): void {

@@ -1,0 +1,4 @@
+# What an agent is told about a colour of a form; the field's script runs the
+# actions. In english, never translated.
+extends: '@WexampleSymfonyDesignSystemBundle/components/form/text-input/text-input'
+description: "A field of a form holding a colour, written `#rrggbb`."

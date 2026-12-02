@@ -1,10 +1,20 @@
 # What an agent is told about a choice of a form, one among a list; the
 # select's script runs the actions. In english, never translated.
 type: select-field
-description: "A field of a form choosing one among a list: the choices are in its state, as `value (label)`."
+description: "A field of a form choosing one among a list: its state says the choice made and the first choices, as `value (label)` — `moreChoices` when there are others: find them with `choices`."
 actions:
   get:
     description: Tells the choice made, by its value and its label.
+    annotations:
+      readOnlyHint: true
+  choices:
+    description: "The choices holding one of the texts, by value or label — as typing in the list finds them —, the first 40 and how many more; all of them with no text. Ask in several words at once: the user's, and the choices' own (often english, or codes)."
+    input_schema:
+      properties:
+        queries:
+          type: array
+          items:
+            type: string
     annotations:
       readOnlyHint: true
   choose:
