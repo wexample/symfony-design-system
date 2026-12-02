@@ -10,6 +10,7 @@ import {
   FORM_FIELD_REGISTER,
   FORM_FIELD_UNREGISTER,
 } from '@wexample/symfony-loader/js/Constants/FormEvents';
+import { agentFieldState, agentFieldValue, agentFieldWritten, type AgentFieldFacts } from '../Helper/AgentFieldHelper';
 
 // Controls a person writes into character by character, and which therefore get
 // their assisted value spelled out rather than dropped in.
@@ -76,7 +77,7 @@ export default abstract class Field extends Component implements FieldController
   // What the field holds once written — and, in a form, that nothing is
   // saved until the form is sent.
   protected agentValueState(): Record<string, any> {
-    return { value: this.fieldValue, ...(this.formEl ? { saved: false } : {}) };
+    return agentFieldWritten(this.fieldValue, Boolean(this.formEl), this.isAgentSecret());
   }
 
   // What the field is called, as the reader sees it: its label, or what
@@ -94,25 +95,36 @@ export default abstract class Field extends Component implements FieldController
   // is wanted, and what the form said of its last value. A kind of field
   // adds its own — the choices of a select.
   public getAgentState(): Record<string, any> {
+    return agentFieldState(this.agentFieldFacts());
+  }
+
+  // What the field is, as an agent reads it — the same facts the vue's
+  // drawing gives (AgentFieldHelper).
+  protected agentFieldFacts(): AgentFieldFacts {
     const control = this.assistedControl;
-    const errors = Array.from(this.el.querySelectorAll('.form--field-errors li'))
-      .map((item) => item.textContent?.trim() ?? '')
-      .filter(Boolean);
 
     return {
       name: this.fieldName,
       value: this.fieldValue,
       required: Boolean(control?.required),
       disabled: Boolean(control?.disabled),
-      ...(errors.length ? { errors } : {}),
+      errors: Array.from(this.el.querySelectorAll('.form--field-errors li')).map((item) => item.textContent?.trim() ?? ''),
+      secret: this.isAgentSecret(),
     };
+  }
+
+  // A password: never told to an agent.
+  protected isAgentSecret(): boolean {
+    const control = this.assistedControl;
+
+    return control instanceof HTMLInputElement && control.type === 'password';
   }
 
   // What an agent does to the field (the `.ai.yml` beside each kind): set
   // as a person would — spelled out, picked —, the field framed meanwhile.
   public getAgentActions(): AgentActionsImplementation {
     return {
-      get: () => ({ value: this.fieldValue }),
+      get: () => agentFieldValue(this.fieldValue, this.isAgentSecret()),
       set: async ({ value }) => {
         if (value === undefined) {
           throw new Error('set needs a value.');

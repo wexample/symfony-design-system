@@ -1,4 +1,5 @@
 <script>
+import { agentFieldState, agentFieldValue, agentFieldWritten } from '../../../js/Helper/AgentFieldHelper';
 import {
   assistanceWriteText,
 } from '@wexample/js-api/Helper/Assistance';
@@ -235,22 +236,38 @@ export default {
     // is wanted, and what the form said of its last value — as the twig
     // field says it. A kind of field adds its own: the choices of a select.
     getAgentState() {
-      const errors = (this.errors ?? []).map((error) => String(error?.message ?? error)).filter(Boolean);
+      return agentFieldState(this.agentFieldFacts());
+    },
 
+    // What the field is, as an agent reads it — the same facts the server's
+    // drawing gives (AgentFieldHelper).
+    agentFieldFacts() {
       return {
         name: this.name,
         value: this.modelValue ?? '',
         required: Boolean(this.required),
         disabled: Boolean(this.disabled || this.readonly),
-        ...(errors.length ? { errors } : {})
+        errors: (this.errors ?? []).map((error) => String(error?.message ?? error)),
+        secret: this.isAgentSecret()
       };
+    },
+
+    // A password: never told to an agent.
+    isAgentSecret() {
+      return this.$el instanceof Element && Boolean(this.$el.querySelector('input[type="password"]'));
+    },
+
+    // What the field holds once written — and, in a form, that nothing is
+    // saved until the form is sent.
+    agentValueState() {
+      return agentFieldWritten(this.modelValue ?? '', this.$el instanceof Element && Boolean(this.$el.closest('form')), this.isAgentSecret());
     },
 
     // What an agent does to the field (its `.ai.yml`), as the twig field's
     // script does it (js/Class/Field): read, set as a person would, emptied.
     getAgentActions() {
       return {
-        get: () => ({ value: this.modelValue ?? '' }),
+        get: () => agentFieldValue(this.modelValue ?? '', this.isAgentSecret()),
         set: async ({ value }) => {
           if (value === undefined) {
             throw new Error('set needs a value.');
@@ -258,12 +275,12 @@ export default {
 
           await this.setValueAssisted(value);
 
-          return { value: this.modelValue ?? value };
+          return this.agentValueState();
         },
         clear: async () => {
           await this.setValueAssisted('');
 
-          return { value: '' };
+          return this.agentValueState();
         }
       };
     }

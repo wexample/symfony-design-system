@@ -10,6 +10,7 @@ import {
   assistanceWait,
   type AssistanceWriteOptions,
 } from '@wexample/js-api/Helper/Assistance';
+import { agentFieldChoiceFind, agentFieldSelectState } from '../../js/Helper/AgentFieldHelper';
 
 export default class extends Field {
   public overlayUseBackdrop = false;
@@ -233,34 +234,26 @@ export default class extends Field {
   }
 
   public getAgentState(): Record<string, any> {
-    const choices = this.readChoices();
-    const value = String(this.fieldValue);
-
-    return {
-      ...super.getAgentState(),
-      label: choices.find((choice) => choice.value === value)?.label ?? '',
-      choices: choices.filter((choice) => choice.value !== '').map((choice) => choice.label === choice.value ? choice.value : `${choice.value} (${choice.label})`),
-    };
+    return agentFieldSelectState(this.agentFieldFacts(), this.readChoices());
   }
 
   // `set` takes a choice's value or its label; `choose` is the same, said
   // as the contract says it.
   public getAgentActions(): AgentActionsImplementation {
     const choose = async ({ value, option }: Record<string, any>) => {
-      const wanted = String(option ?? value ?? '').toLowerCase();
-      const choice = this.readChoices().find((candidate) => candidate.value.toLowerCase() === wanted
-        || candidate.label.toLowerCase() === wanted);
-
-      if (!choice) {
-        throw new Error(`No choice "${option ?? value}": ${this.readChoices().map((candidate) => candidate.label).join(', ')}.`);
-      }
+      const choice = agentFieldChoiceFind(this.readChoices(), option ?? value);
 
       await this.setValueAssisted(choice.value);
 
-      return { value: choice.value, label: choice.label };
+      return { ...this.agentValueState(), label: choice.label };
+    };
+    const get = () => {
+      const value = String(this.fieldValue);
+
+      return { value, label: this.readChoices().find((choice) => choice.value === value)?.label ?? '' };
     };
 
-    return { ...super.getAgentActions(), set: choose, choose };
+    return { ...super.getAgentActions(), get, set: choose, choose };
   }
 
   private applySelection(value: string): void {

@@ -1,10 +1,7 @@
 <script>
+import { agentFieldChoiceFind, agentFieldSelectState } from '../../../js/Helper/AgentFieldHelper';
 import FormField from '../../_abstract/form-field/form-field.vue';
 import { optionsFetch } from '../../../js/Helper/OptionsHelper';
-
-// How many of its choices an agent is told at once: a list of models runs
-// long, and the rest are found by naming one.
-const SELECT_AGENT_CHOICES = 40;
 
 export default {
   extends: FormField,
@@ -99,35 +96,26 @@ export default {
       this.$emit('update:modelValue', String(value ?? ''));
     },
 
-    // What it holds by its label, and the choices it offers — the first ones,
-    // when they are many: `choose` names one by its label or its value.
-    getAgentState() {
-      const choices = this.shownOptions.map((option) => String(this.resolveOptionLabel(option)));
+    // Its choices as an agent names them, by value and label.
+    agentFieldChoices() {
+      return this.shownOptions.map((option) => ({ value: this.resolveOptionValue(option), label: String(this.resolveOptionLabel(option)) }));
+    },
 
-      return {
-        ...FormField.methods.getAgentState.call(this),
-        value: this.resolvedValue,
-        ...(this.frozenText ? { valueLabel: this.frozenText } : {}),
-        choices: choices.slice(0, SELECT_AGENT_CHOICES),
-        ...(choices.length > SELECT_AGENT_CHOICES ? { moreChoices: choices.length - SELECT_AGENT_CHOICES } : {})
-      };
+    // What it holds, its choice's label, and the choices it offers — as the
+    // server's select says them (AgentFieldHelper).
+    getAgentState() {
+      return agentFieldSelectState({ ...this.agentFieldFacts(), value: this.resolvedValue }, this.agentFieldChoices());
     },
 
     // `set` takes a choice's value or its label; `choose` is the same, said
     // as the contract says it — as the twig select does (select/select.ts).
     getAgentActions() {
       const choose = async ({ value, option }) => {
-        const wanted = String(option ?? value ?? '').toLowerCase();
-        const choice = this.shownOptions.find((candidate) => this.resolveOptionValue(candidate).toLowerCase() === wanted
-          || String(this.resolveOptionLabel(candidate)).toLowerCase() === wanted);
+        const choice = agentFieldChoiceFind(this.agentFieldChoices(), option ?? value);
 
-        if (!choice) {
-          throw new Error(`No choice "${option ?? value}": ${this.shownOptions.map((candidate) => this.resolveOptionLabel(candidate)).join(', ')}.`);
-        }
+        await this.setValueAssisted(choice.value);
 
-        await this.setValueAssisted(this.resolveOptionValue(choice));
-
-        return { value: this.resolveOptionValue(choice), label: this.resolveOptionLabel(choice) };
+        return { ...this.agentValueState(), value: choice.value, label: choice.label };
       };
 
       return {
