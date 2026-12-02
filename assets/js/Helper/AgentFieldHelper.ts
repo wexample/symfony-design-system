@@ -215,3 +215,154 @@ export function agentFieldTagsActions(field: {
     clear: () => write([]),
   };
 }
+
+export type AgentFieldPair = { key: string; value: string };
+
+// Pairs as an agent gives them: a list of `{key, value}`, or an object
+// mapping keys to values.
+export function agentFieldPairsOf(given: unknown): AgentFieldPair[] {
+  const list = Array.isArray(given)
+    ? given
+    : Object.entries(given && typeof given === 'object' ? given as Record<string, unknown> : {}).map(([key, value]) => ({ key, value }));
+
+  return list
+    .map((pair: any) => ({ key: String(pair?.key ?? '').trim(), value: String(pair?.value ?? '') }))
+    .filter((pair) => pair.key !== '' || pair.value !== '');
+}
+
+// A pairs field's state: the field's, its pairs its value, and the keys it
+// holds more than once.
+export function agentFieldPairsState(facts: AgentFieldFacts): Record<string, any> {
+  const pairs = agentFieldPairsOf(facts.value);
+  const seen = new Set<string>();
+  const twice = new Set<string>();
+
+  pairs.forEach(({ key }) => (seen.has(key) ? twice.add(key) : seen.add(key)));
+
+  return { ...agentFieldState({ ...facts, value: pairs }), ...(twice.size ? { duplicates: [...twice] } : {}) };
+}
+
+// What a pairs field does for an agent, given how it reads and writes its
+// pairs: the same actions whichever draws it.
+export function agentFieldPairsActions(field: {
+  read: () => AgentFieldPair[];
+  write: (pairs: AgentFieldPair[]) => void | Promise<void>;
+  written: () => Record<string, any>;
+}): Record<string, (args: Record<string, any>) => any> {
+  const write = async (pairs: AgentFieldPair[]) => {
+    await field.write(pairs);
+
+    return field.written();
+  };
+
+  return {
+    get: () => ({ value: field.read() }),
+    put: ({ key, value }) => {
+      const wanted = String(key ?? '').trim();
+
+      if (!wanted) {
+        throw new Error('put needs a key.');
+      }
+
+      const pairs = field.read();
+      const held = pairs.findIndex((pair) => pair.key === wanted);
+
+      return write(held >= 0
+        ? pairs.map((pair, index) => (index === held ? { key: wanted, value: String(value ?? '') } : pair))
+        : [...pairs, { key: wanted, value: String(value ?? '') }]);
+    },
+    remove: ({ keys }) => {
+      const removed = (Array.isArray(keys) ? keys : [keys]).map((key) => String(key ?? '').trim());
+
+      return write(field.read().filter((pair) => !removed.includes(pair.key)));
+    },
+    set: ({ value }) => write(agentFieldPairsOf(value)),
+    clear: () => write([]),
+  };
+}
+
+// What a list field does for an agent — the collection's items, added, taken
+// off, moved —, given how it reads and changes them: the same actions
+// whichever draws it. Adding or taking off refused where the field does.
+export function agentFieldCollectionActions(field: {
+  read: () => unknown[];
+  add: (value?: unknown) => void | Promise<void>;
+  remove: (index: number) => void | Promise<void>;
+  move: (index: number, to: number) => void | Promise<void>;
+  canAdd: () => boolean;
+  canRemove: () => boolean;
+  written: () => Record<string, any>;
+}): Record<string, (args: Record<string, any>) => any> {
+  const at = (index: unknown): number => {
+    const position = Number(index);
+
+    if (!Number.isInteger(position) || position < 0 || position >= field.read().length) {
+      throw new Error(`No item at ${index}: the items are 0 to ${field.read().length - 1}.`);
+    }
+
+    return position;
+  };
+  const adding = () => {
+    if (!field.canAdd()) {
+      throw new Error('This list takes no more item.');
+    }
+  };
+  const removing = () => {
+    if (!field.canRemove()) {
+      throw new Error('No item of this list may be taken off.');
+    }
+  };
+
+  return {
+    get: () => ({ value: field.read() }),
+    add: async (args) => {
+      adding();
+      await field.add('value' in (args ?? {}) ? args.value : undefined);
+
+      return { ...field.written(), index: field.read().length - 1 };
+    },
+    remove: async ({ index }) => {
+      removing();
+      await field.remove(at(index));
+
+      return field.written();
+    },
+    move: async ({ index, to }) => {
+      const from = at(index);
+      const target = Math.max(0, Math.min(field.read().length - 1, Number(to)));
+
+      await field.move(from, target);
+
+      return field.written();
+    },
+    set: async ({ value }) => {
+      const items = Array.isArray(value) ? value : [];
+
+      if (field.read().length) {
+        removing();
+      }
+
+      if (items.length) {
+        adding();
+      }
+
+      for (let index = field.read().length - 1; index >= 0; index--) {
+        await field.remove(index);
+      }
+
+      for (const item of items) {
+        await field.add(item);
+      }
+
+      return field.written();
+    },
+  };
+}
+
+// A list field's state: the field's, its items its value, how many, and
+// what it lets do.
+export function agentFieldCollectionState(facts: AgentFieldFacts, can: { add: boolean; remove: boolean }): Record<string, any> {
+  const items = Array.isArray(facts.value) ? facts.value : [];
+
+  return { ...agentFieldState(facts), count: items.length, canAdd: can.add, canRemove: can.remove };
+}

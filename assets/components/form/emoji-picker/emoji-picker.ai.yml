@@ -1,0 +1,5 @@
+# What an agent is told about an emoji of a form, picked in a panel; the
+# field's script, server's or vue's, runs the actions. In english, never
+# translated.
+extends: '@WexampleSymfonyDesignSystemBundle/components/form/text-input/text-input'
+description: "A field of a form holding one emoji, written as the emoji itself (🚀)."

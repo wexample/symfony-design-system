@@ -1,4 +1,6 @@
 import Field from '../../../js/Class/Field';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
+import { agentFieldPairsActions, agentFieldPairsOf, agentFieldPairsState, type AgentFieldPair } from '../../../js/Helper/AgentFieldHelper';
 
 // The server field: the lines are posted as they are written, each under its
 // index. The script keeps a blank line last — the one before written in, a new
@@ -129,6 +131,58 @@ export default class extends Field {
 
       line.querySelector<HTMLInputElement>('.key-value-input--key')?.setAttribute('name', `${name}[${index}][key]`);
       line.querySelector<HTMLInputElement>('.key-value-input--value')?.setAttribute('name', `${name}[${index}][value]`);
+    });
+  }
+
+  // The pairs written, the last line — the next pair — left out.
+  private readPairs(): AgentFieldPair[] {
+    return agentFieldPairsOf(this.lines
+      .filter((line) => !line.classList.contains('key-value-input--new'))
+      .map((line) => ({
+        key: line.querySelector<HTMLInputElement>('.key-value-input--key')?.value ?? '',
+        value: line.querySelector<HTMLInputElement>('.key-value-input--value')?.value ?? '',
+      })));
+  }
+
+  // These pairs and no others, written as a person writes them: the lines
+  // taken off, each pair typed in the last line, which opens the next.
+  private writePairs(pairs: AgentFieldPair[]): void {
+    this.lines.filter((line) => !line.classList.contains('key-value-input--new')).forEach((line) => line.remove());
+    this.renumber();
+
+    for (const pair of pairs) {
+      const line = this.lines.find((candidate) => candidate.classList.contains('key-value-input--new'));
+      const key = line?.querySelector<HTMLInputElement>('.key-value-input--key');
+      const value = line?.querySelector<HTMLInputElement>('.key-value-input--value');
+
+      if (!key || !value) {
+        break;
+      }
+
+      key.value = pair.key;
+      key.dispatchEvent(new Event('input', { bubbles: true }));
+      value.value = pair.value;
+      value.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    const first = this.frameEl?.querySelector<HTMLInputElement>('.key-value-input--key');
+
+    if (first) {
+      this.notifyChanged(first);
+    }
+  }
+
+  // What an agent reads and does (`key-value-input.ai.yml`): its pairs, as
+  // the vue's field says them (AgentFieldHelper).
+  public getAgentState(): Record<string, any> {
+    return agentFieldPairsState({ ...this.agentFieldFacts(), value: this.readPairs() });
+  }
+
+  public getAgentActions(): AgentActionsImplementation {
+    return agentFieldPairsActions({
+      read: () => this.readPairs(),
+      write: (pairs) => this.writePairs(pairs),
+      written: () => ({ ...this.agentValueState(), value: this.readPairs() }),
     });
   }
 }

@@ -1,0 +1,52 @@
+# What an agent is told about a field of a form holding pairs — a key and
+# its value: metadata, headers, parameters —; the field's script, server's
+# or vue's, runs the actions. In english, never translated.
+type: key-value-field
+description: "A field of a form holding pairs, a key and its value each, in the order written: its state says them (`value`, `[{key, value}]`) and the keys written twice (`duplicates`). `put` writes one pair, `remove` takes some off by their keys, `set` holds these pairs and no others; writing saves nothing until the form is sent."
+actions:
+  get:
+    description: Tells the pairs held, in their order.
+    annotations:
+      readOnlyHint: true
+  put:
+    description: Writes a pair — its value changed when the key is held, added last otherwise —, as typing it does.
+    input_schema:
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+      required: [key, value]
+  remove:
+    description: Takes the pairs of these keys off, as their cross does.
+    input_schema:
+      properties:
+        keys:
+          type: array
+          items:
+            type: string
+      required: [keys]
+  set:
+    description: "Holds these pairs and no others, in this order: a list of `{key, value}`, or an object mapping keys to values."
+    input_schema:
+      properties:
+        value:
+          oneOf:
+            - type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                  value:
+                    type: string
+            - type: object
+              additionalProperties:
+                type: string
+      required: [value]
+    annotations:
+      idempotentHint: true
+  clear:
+    description: Takes every pair off.
+    annotations:
+      idempotentHint: true

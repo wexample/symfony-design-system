@@ -1,4 +1,5 @@
 <script>
+import { agentFieldCollectionActions, agentFieldCollectionState } from '../../../js/Helper/AgentFieldHelper';
 import FormField from '../../_abstract/form-field/form-field.vue';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.collection.';
@@ -108,6 +109,47 @@ export default {
       [items[index], items[to]] = [items[to], items[index]];
       [keys[index], keys[to]] = [keys[to], keys[index]];
       this.emitItems(items, keys);
+    },
+
+    // What an agent reads and does (`collection-input.ai.yml`): its items, as
+    // the server's field says them (AgentFieldHelper).
+    getAgentState() {
+      return agentFieldCollectionState(this.agentFieldFacts(), { add: this.editable && this.allowAdd, remove: this.editable && this.allowDelete });
+    },
+
+    agentFieldFacts() {
+      return { ...FormField.methods.agentFieldFacts.call(this), value: this.items };
+    },
+
+    getAgentActions() {
+      const settle = () => this.$nextTick();
+
+      return agentFieldCollectionActions({
+        read: () => this.items,
+        add: async (value) => {
+          this.add();
+          await settle();
+
+          if (value !== undefined) {
+            this.update(this.items.length - 1, value);
+            await settle();
+          }
+        },
+        remove: async (index) => {
+          this.remove(index);
+          await settle();
+        },
+        // One place at a time, as its arrows move it.
+        move: async (index, to) => {
+          for (let at = index; at !== to; at += to > at ? 1 : -1) {
+            this.move(at, to > at ? 'down' : 'up');
+            await settle();
+          }
+        },
+        canAdd: () => this.editable && this.allowAdd,
+        canRemove: () => this.editable && this.allowDelete,
+        written: () => ({ ...this.agentValueState(), value: this.items })
+      });
     }
   }
 };

@@ -1,0 +1,39 @@
+# What an agent is told about a field of a form holding a list of values of
+# one kind, an item each — each item drawn by fields of its own —; the
+# field's script, server's or vue's, runs the actions. In english, never
+# translated.
+type: collection-field
+description: "A field of a form holding a list of items of one kind, in their order: its state says them (`value`, an item each — a value, or the values of its fields by name), how many, and whether items may be added or taken off. Each item's fields are components of their own, inside it, named `field[index][…]`: fill them through their own actions, or give the item's value to `add`. Writing saves nothing until the form is sent."
+actions:
+  get:
+    description: Tells the items, in their order.
+    annotations:
+      readOnlyHint: true
+  add:
+    description: "Adds an item last, as its + does, starting from `value` when given — a value, or the values of its fields by name —, from the field's example otherwise. Says the new item's index."
+    input_schema:
+      properties:
+        value: {}
+  remove:
+    description: Takes the item at `index` off, as its cross does.
+    input_schema:
+      properties:
+        index:
+          type: integer
+      required: [index]
+  move:
+    description: Moves the item at `index` to the place `to`, as its arrows do one place at a time.
+    input_schema:
+      properties:
+        index:
+          type: integer
+        to:
+          type: integer
+      required: [index, to]
+  set:
+    description: Holds these items and no others, in this order — each a value, or the values of its fields by name.
+    input_schema:
+      properties:
+        value:
+          type: array
+      required: [value]

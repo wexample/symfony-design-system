@@ -1,0 +1,17 @@
+# What an agent is told about one field of the application edited in place —
+# a title in a header, a value in a frame —, saved by itself, without a form
+# around it; the vue runs the actions. In english, never translated.
+type: inline-edit
+description: "One value of the application shown in place and changed there, saved at once — no form to send. Its state says the value, whether it may be changed (`editable`), and the errors of its last saving."
+actions:
+  get:
+    description: Tells the value shown.
+    annotations:
+      readOnlyHint: true
+  set:
+    description: "Changes the value and saves it, as its pencil, typing and its ✓ do: says whether it was saved (`saved`), and why not when it was not (`errors`) — the value is then left open, to write again."
+    input_schema:
+      properties:
+        value:
+          type: string
+      required: [value]

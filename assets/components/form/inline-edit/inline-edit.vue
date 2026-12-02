@@ -169,6 +169,59 @@ export default {
       }
     },
 
+    // What an agent reads and does (`inline-edit.ai.yml`): the value shown,
+    // changed and saved as the reader changes it.
+    getAgentLabel() {
+      return this.label ?? this.fieldProps?.label ?? this.field;
+    },
+
+    getAgentState() {
+      return {
+        field: this.field,
+        value: String(this.startValue ?? ''),
+        editable: Boolean(this.form),
+        ...(this.editing ? { editing: true } : {}),
+        ...(this.isSaving ? { saving: true } : {}),
+        ...(this.errors.length ? { errors: this.errors } : {})
+      };
+    },
+
+    // The hand goes to its pencil, or to the frame it writes in.
+    getAgentActionElement(action) {
+      return action === 'set' ? this.$el?.querySelector?.('.inline-edit--pencil, .inline-edit--frame') ?? null : null;
+    },
+
+    getAgentActions() {
+      return {
+        get: () => ({ value: String(this.startValue ?? '') }),
+        set: async ({ value }) => {
+          if (!this.form) {
+            throw new Error('This value may not be changed here.');
+          }
+
+          if (!this.editing) {
+            this.edit();
+            await this.$nextTick();
+          }
+
+          this.draft = String(value ?? '');
+
+          if (!this.canSave) {
+            return { field: this.field, saved: false, errors: [this.trans(`${DOMAIN}failed`)] };
+          }
+
+          await this.save();
+
+          return {
+            field: this.field,
+            saved: !this.editing && !this.errors.length,
+            value: String(this.startValue ?? ''),
+            ...(this.errors.length ? { errors: this.errors } : {})
+          };
+        }
+      };
+    },
+
     renderIcon(name) {
       return this.app.getServiceOrFail('icon').icon(name);
     }

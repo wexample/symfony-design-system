@@ -1,4 +1,5 @@
 <script>
+import { agentFieldPairsActions, agentFieldPairsOf, agentFieldPairsState } from '../../../js/Helper/AgentFieldHelper';
 import FormField from '../../_abstract/form-field/form-field.vue';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.key_value.';
@@ -117,6 +118,23 @@ export default {
 
     focusLine(index, field) {
       this.$el.querySelector(`[data-pair="${index}"] .key-value-input--${field}`)?.focus();
+    },
+
+    // What an agent reads and does (`key-value-input.ai.yml`): its pairs,
+    // as the server's field says them (AgentFieldHelper).
+    getAgentState() {
+      return agentFieldPairsState({ ...this.agentFieldFacts(), value: this.pairs });
+    },
+
+    getAgentActions() {
+      return agentFieldPairsActions({
+        read: () => agentFieldPairsOf(this.pairs),
+        write: async (pairs) => {
+          this.$emit('update:modelValue', pairs);
+          await this.$nextTick();
+        },
+        written: () => ({ ...this.agentValueState(), value: agentFieldPairsOf(this.pairs) })
+      });
     }
   }
 };
