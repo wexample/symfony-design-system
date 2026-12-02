@@ -1,4 +1,4 @@
-import { optionsFetch, optionsFilter, optionsMerge, type Option } from './OptionsHelper';
+import { optionsFetch, optionsMerge, type Option } from './OptionsHelper';
 
 // What an agent reads and does of a field of a form, written once for both
 // of its drawings — the server's (js/Class/Field, select/select.ts…) and the
@@ -96,9 +96,11 @@ export function agentFieldQueries(args: Record<string, any>): string[] {
 // as the reader types (`url`), when it has one.
 export type AgentFieldChoicesSource = { own: Option[]; url?: string | null };
 
-// The choices holding one of the texts — by value or label, those starting
-// with it first, as typing in the field finds them —, each once; asked of
-// the source too, for each text, as typing it would. All of the field's own
+// The choices answering the texts asked, the best first: one holding every
+// word of a text before one holding some, a word standing whole — between
+// `/`, `-`, spaces — before one inside another (`mini` finds `gpt-5-mini`
+// before `ministral`), the very value or label first of all. Asked of the
+// source too, for each text, as typing it would. All of the field's own
 // when nothing is asked.
 export async function agentFieldChoicesSearch(source: AgentFieldChoicesSource, queries: string[]): Promise<Option[]> {
   if (!queries.length) {
@@ -106,9 +108,34 @@ export async function agentFieldChoicesSearch(source: AgentFieldChoicesSource, q
   }
 
   const fetched = source.url ? (await Promise.all(queries.map((query) => optionsFetch(source.url as string, query)))).flat() : [];
-  const offered = optionsMerge(source.own, fetched);
 
-  return optionsMerge(...queries.map((query) => optionsFilter(offered, query)));
+  return optionsMerge(source.own, fetched)
+    .map((option, index) => ({ option, index, score: Math.max(...queries.map((query) => agentFieldChoiceScore(option, query))) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map(({ option }) => option);
+}
+
+// How well a choice answers a text: nothing when it holds none of its words.
+function agentFieldChoiceScore(option: Option, query: string): number {
+  const haystack = `${option.value} ${option.label}`.toLowerCase();
+  const needle = query.trim().toLowerCase();
+  const words = needle.split(/\s+/).filter(Boolean);
+
+  if (option.value.toLowerCase() === needle || option.label.toLowerCase() === needle) {
+    return 1000;
+  }
+
+  const found = words.filter((word) => haystack.includes(word));
+
+  if (!found.length) {
+    return 0;
+  }
+
+  const boundary = '[\\s/\\-_.:()]';
+  const whole = found.filter((word) => new RegExp(`(^|${boundary})${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|${boundary})`).test(haystack)).length;
+
+  return (found.length === words.length ? 100 : 0) + found.length * 10 + whole * 5 + (haystack.includes(needle) ? 3 : 0);
 }
 
 // What the action `choices` answers: the choices found, the first ones,
