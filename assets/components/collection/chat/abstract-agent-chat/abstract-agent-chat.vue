@@ -202,8 +202,8 @@ export default {
       return group.groupKey !== TOOL_CALLS_GROUP || this.toolCallDetails;
     },
 
-    // A call said in a few words: the tool it runs — the one call_tool
-    // reaches, not call_tool — and what it was given, short.
+    // A call said in a few words: the tool it runs, by its own name, and
+    // what it was given, short.
     getMessageGroupLineText(entity) {
       const call = this.readToolCall(entity);
 
@@ -211,14 +211,13 @@ export default {
         return null;
       }
 
-      const reached = call.name === 'call_tool' && call.arguments?.name ? call.arguments : call;
-      const given = reached === call ? call.arguments : (reached.arguments ?? {});
-      const said = Object.entries(given ?? {})
+      const name = this.app.services.agentTools?.toolName(call.name) ?? call.name;
+      const said = Object.entries(call.arguments ?? {})
         .filter(([key]) => key !== 'label')
         .map(([key, value]) => `${key}: ${typeof value === 'string' ? value : JSON.stringify(value)}`)
         .join(' · ');
 
-      return said ? `${reached.name} — ${said}` : reached.name;
+      return said ? `${name} — ${said}` : name;
     },
 
     // A call arriving on the live topic is run; anyone else speaking is heard.
