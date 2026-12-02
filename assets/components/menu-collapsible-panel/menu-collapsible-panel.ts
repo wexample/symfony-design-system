@@ -1,5 +1,5 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
-import type { AgentActionsImplementation, AgentNodeProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation, AgentComponentProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import KeyboardService from '@wexample/symfony-loader/js/Services/KeyboardService';
 import { focusTrapCanReturn, focusTrapFocusables, focusTrapNext } from '../../js/Helper/FocusTrapHelper';
 
@@ -12,7 +12,7 @@ import { focusTrapCanReturn, focusTrapFocusables, focusTrapNext } from '../../js
 // press outside or a link followed close it.
 //
 // To an agent it is the side menu, folded or not (`menu-collapsible-panel.ai.yml`);
-// its entries are pieces of their own, and pointing at one unfolds it.
+// its entries are components of their own, and pointing at one unfolds it.
 export default class extends Component {
   private menuId?: string;
   private closeEl?: HTMLElement;
@@ -241,11 +241,11 @@ export default class extends Component {
   }
 
   // Folded away, its entries are not shown.
-  public isAgentChildShown(child: AgentNodeProviderInterface): boolean {
+  public isAgentChildShown(child: AgentComponentProviderInterface): boolean {
     return this.isOpen();
   }
 
-  public async revealAgentChild(child: AgentNodeProviderInterface): Promise<void> {
+  public async revealAgentChild(child: AgentComponentProviderInterface): Promise<void> {
     this.open();
   }
 }

@@ -1,6 +1,6 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
 import { locationHashParamGet, locationHashParamSet } from '@wexample/js-helpers/Helper/Location';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { rippleAgentPress, rippleOnPress } from '../../js/Helper/RippleHelper';
 import { loadIntoTarget, targetEmbeddedOf, TARGET_HASH_KEYS } from '../../js/Helper/TargetHelper';
 

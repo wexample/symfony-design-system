@@ -1,6 +1,6 @@
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import Component from '@wexample/symfony-loader/js/Class/Component';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';

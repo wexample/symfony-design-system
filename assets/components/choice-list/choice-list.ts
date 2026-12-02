@@ -1,5 +1,5 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 
 // Takes the option pressed and says so: `choice-list:change`, with its value,

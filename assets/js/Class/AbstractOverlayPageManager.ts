@@ -1,6 +1,6 @@
 import Page from '@wexample/symfony-loader/js/Class/Page';
 import PageManagerComponent from '@wexample/symfony-loader/js/Class/PageManagerComponent';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import RenderNode from '@wexample/symfony-loader/js/Class/RenderNode';
 import FocusableComponentMixin from '@wexample/symfony-loader/js/Class/Mixins/FocusableComponentMixin';
 import OverlayMixin from '@wexample/symfony-loader/js/Class/Mixins/OverlayMixin';
@@ -110,7 +110,7 @@ export default abstract class AbstractOverlayPageManager extends PageManagerComp
 
   // What an agent reads and does (`modal.ai.yml`, `panel.ai.yml`): the
   // overlay, named by the heading of the page it holds, closed as its own
-  // button closes it. What it holds are nodes of their own, inside it.
+  // button closes it. What it holds are components of their own, inside it.
   public getAgentLabel(): string | undefined {
     return this.getDialogEl().querySelector<HTMLElement>('h1, h2, h3, [data-dialog-title]')?.textContent?.trim() || undefined;
   }

@@ -1,5 +1,5 @@
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import AbstractCollapsibleComponent from '../../js/Class/AbstractCollapsibleComponent';
 import { rippleAgentPress, rippleOnPress } from '../../js/Helper/RippleHelper';
 

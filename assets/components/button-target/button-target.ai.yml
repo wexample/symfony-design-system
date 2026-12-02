@@ -4,4 +4,4 @@ type: button
 description: "A button opening what it leads to beside the page — a panel, a modal — rather than in its place (state `opens`)."
 actions:
   click:
-    description: Presses the button, as the user would. The page stays; what opens is a piece of it, to read again.
+    description: Presses the button, as the user would. The page stays; what opens is a component of it, to read again.

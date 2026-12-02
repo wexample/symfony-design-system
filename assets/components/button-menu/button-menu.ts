@@ -5,7 +5,7 @@ import { filterTextMatches } from '../../js/Helper/FilterHelper';
 import { floatingBounds, FloatingBounds } from '../../js/Helper/FloatingHelper';
 import { loadIntoTarget } from '../../js/Helper/TargetHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
-import type { AgentActionsImplementation, AgentNodeProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation, AgentComponentProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 
 export default class ButtonMenu extends Component {
@@ -300,11 +300,11 @@ export default class ButtonMenu extends Component {
   }
 
   // Closed, what its menu holds is not shown.
-  public isAgentChildShown(child: AgentNodeProviderInterface): boolean {
+  public isAgentChildShown(child: AgentComponentProviderInterface): boolean {
     return (this as any).overlayIsOpen();
   }
 
-  public async revealAgentChild(child: AgentNodeProviderInterface): Promise<void> {
+  public async revealAgentChild(child: AgentComponentProviderInterface): Promise<void> {
     (this as any).overlayOpen();
   }
 

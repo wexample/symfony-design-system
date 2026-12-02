@@ -1,5 +1,5 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { FieldControllerInterface } from '@wexample/js-api/Vue/FieldControllerInterface';
 import {
   assistanceWriteText,

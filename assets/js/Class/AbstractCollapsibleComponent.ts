@@ -1,5 +1,5 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
-import type { AgentNodeProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentComponentProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 
 // What folds what it holds under a toggle: open while `is-open`. An agent
 // pointing at something folded inside has it unfolded first.
@@ -32,11 +32,11 @@ export default abstract class AbstractCollapsibleComponent extends Component {
   }
 
   // Folded, what it holds is not shown.
-  public isAgentChildShown(child: AgentNodeProviderInterface): boolean {
+  public isAgentChildShown(child: AgentComponentProviderInterface): boolean {
     return this.isOpen();
   }
 
-  public async revealAgentChild(child: AgentNodeProviderInterface): Promise<void> {
+  public async revealAgentChild(child: AgentComponentProviderInterface): Promise<void> {
     this.setOpen(true);
   }
 }

@@ -1,7 +1,7 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
 import { locationHashParamGet, locationHashParamSet } from '@wexample/js-helpers/Helper/Location';
 import { tabsScrollBy, tabsWatch } from '../../js/Helper/TabsHelper';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { agentTabFind, agentTabName, agentTabOpen, agentTabRead } from '../../js/Helper/AgentTabsHelper';
 

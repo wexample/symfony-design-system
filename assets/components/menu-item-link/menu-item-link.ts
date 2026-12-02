@@ -1,6 +1,6 @@
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import Component from '@wexample/symfony-loader/js/Class/Component';
-import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentNodeInterface';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { rippleAgentPress, rippleOnPress } from '../../js/Helper/RippleHelper';
 
 // An entry of a menu. It does nothing a link does not already do but answer
