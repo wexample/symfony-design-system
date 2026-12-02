@@ -103,7 +103,11 @@
   margin: 0.75rem 0 0 0.75rem;
   padding: 0.125rem var(--space-2);
   overflow: hidden;
+  // Its height, which its rounding reads: one line, with the room round it.
+  --agent-cursor-label-height: calc(1.5em + 0.25rem);
   border-radius: var(--radius-pill);
+  // The corner pointing at the dot half as round: the tag hangs from it.
+  border-start-start-radius: calc(var(--agent-cursor-label-height) / 4);
   background: var(--accent-9);
   color: var(--accent-contrast);
   font-size: var(--font-size-1);
@@ -123,6 +127,9 @@
 
 .agent-cursor-label--before {
   margin-inline-start: 0;
+  // Before the dot: the corner pointing at it is the other one.
+  border-start-start-radius: var(--radius-pill);
+  border-start-end-radius: calc(var(--agent-cursor-label-height) / 4);
   // Before it in the reading direction: to the left, or to the right read right to left.
   transform: translateX(calc((-100% - 0.75rem) * var(--direction-sign, 1)));
 }
