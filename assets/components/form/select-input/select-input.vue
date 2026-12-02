@@ -2,6 +2,10 @@
 import FormField from '../../_abstract/form-field/form-field.vue';
 import { optionsFetch } from '../../../js/Helper/OptionsHelper';
 
+// How many of its choices an agent is told at once: a list of models runs
+// long, and the rest are found by naming one.
+const SELECT_AGENT_CHOICES = 40;
+
 export default {
   extends: FormField,
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-select-input-select-input',
@@ -93,6 +97,20 @@ export default {
     // A choice is taken, not spelled out.
     async writeValueAssisted(value) {
       this.$emit('update:modelValue', String(value ?? ''));
+    },
+
+    // What it holds by its label, and the choices it offers — the first ones,
+    // when they are many: `choose` names one by its label or its value.
+    getAgentState() {
+      const choices = this.shownOptions.map((option) => String(this.resolveOptionLabel(option)));
+
+      return {
+        ...FormField.methods.getAgentState.call(this),
+        value: this.resolvedValue,
+        ...(this.frozenText ? { valueLabel: this.frozenText } : {}),
+        choices: choices.slice(0, SELECT_AGENT_CHOICES),
+        ...(choices.length > SELECT_AGENT_CHOICES ? { moreChoices: choices.length - SELECT_AGENT_CHOICES } : {})
+      };
     },
 
     // `set` takes a choice's value or its label; `choose` is the same, said

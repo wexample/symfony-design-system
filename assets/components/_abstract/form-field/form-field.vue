@@ -220,6 +220,32 @@ export default {
       return this.translate ? this.trans(label) : label;
     },
 
+    // What the field is called, as the reader sees it — its label, or what
+    // its control says of itself —, as the twig field says it (js/Class/Field).
+    getAgentLabel() {
+      const control = this.$el instanceof Element ? this.$el.querySelector('input, select, textarea') : null;
+
+      return this.resolveLabel(this.label)
+        || control?.getAttribute('aria-label')
+        || control?.getAttribute('placeholder')
+        || undefined;
+    },
+
+    // What an agent reads of the field: its name, what it holds, whether it
+    // is wanted, and what the form said of its last value — as the twig
+    // field says it. A kind of field adds its own: the choices of a select.
+    getAgentState() {
+      const errors = (this.errors ?? []).map((error) => String(error?.message ?? error)).filter(Boolean);
+
+      return {
+        name: this.name,
+        value: this.modelValue ?? '',
+        required: Boolean(this.required),
+        disabled: Boolean(this.disabled || this.readonly),
+        ...(errors.length ? { errors } : {})
+      };
+    },
+
     // What an agent does to the field (its `.ai.yml`), as the twig field's
     // script does it (js/Class/Field): read, set as a person would, emptied.
     getAgentActions() {
