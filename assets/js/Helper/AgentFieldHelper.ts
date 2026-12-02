@@ -47,19 +47,20 @@ export function agentFieldWritten(value: unknown, inForm: boolean, secret: boole
   return { ...agentFieldValue(value, secret), ...(inForm ? { saved: false } : {}) };
 }
 
-// A select's state: the field's, the label of its choice, its choices —
-// `value (label)`, the value alone when it is its label —, the first ones
-// when they are many, how many more.
+// A select's state: the field's, the label of its choice, and its choices
+// — `value (label)`, the value alone when it is its label — when they are
+// few. Many, only how many: the first ones of a long list are no better
+// than the others, and the agent finds the one it wants with `choices`.
 export function agentFieldSelectState(facts: AgentFieldFacts, choices: AgentFieldChoice[]): Record<string, any> {
   const value = String(facts.value ?? '');
   const offered = choices.filter((choice) => choice.value !== '');
-  const said = offered.map(agentFieldChoiceSaid);
 
   return {
     ...agentFieldState(facts),
     label: choices.find((choice) => choice.value === value)?.label ?? '',
-    choices: said.slice(0, AGENT_FIELD_CHOICES_SHOWN),
-    ...(said.length > AGENT_FIELD_CHOICES_SHOWN ? { moreChoices: said.length - AGENT_FIELD_CHOICES_SHOWN } : {}),
+    ...(offered.length > AGENT_FIELD_CHOICES_SHOWN
+      ? { choiceCount: offered.length }
+      : { choices: offered.map(agentFieldChoiceSaid) }),
   };
 }
 

@@ -1,7 +1,7 @@
 # What an agent is told about a choice of a form, one among a list; the
 # select's script runs the actions. In english, never translated.
 type: select-field
-description: "A field of a form choosing one among a list: its state says the choice made and the first choices, as `value (label)` — `moreChoices` when there are others: find them with `choices`."
+description: "A field of a form choosing one among a list: its state says the choice made, and its choices as `value (label)` when they are few; many, only how many (`choiceCount`) — find the one wanted with `choices`, in several words at once, before choosing."
 actions:
   get:
     description: Tells the choice made, by its value and its label.
