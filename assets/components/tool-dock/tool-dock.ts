@@ -114,8 +114,12 @@ export default class extends Component {
     }
   }
 
+  // Its tools by name, and which are open: what a closed one holds is not
+  // read, so its name is what says it is there.
   public getAgentState(): Record<string, any> {
-    return { open: this.zones().filter((zone) => this.isZoneOpen(zone)).map((zone) => this.labelOf(zone)) };
+    const zones = this.zones();
+
+    return { tools: zones.map((zone) => this.labelOf(zone)), open: zones.filter((zone) => this.isZoneOpen(zone)).map((zone) => this.labelOf(zone)) };
   }
 
   public getAgentActions(): AgentActionsImplementation {
