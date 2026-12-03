@@ -52,7 +52,7 @@ export default class extends Component {
     return TARGET_HASH_KEYS[this.getTarget()];
   }
 
-  private load(href: string, options: Record<string, any>): void {
+  private load(href: string, options: Record<string, any>): Promise<any> {
     const hashKeys = this.getHashKeys();
 
     if (hashKeys && options.persistent) {
@@ -66,16 +66,29 @@ export default class extends Component {
       }
     }
 
-    loadIntoTarget(this.app, this.getTarget(), href, {
+    return loadIntoTarget(this.app, this.getTarget(), href, {
       ...options,
       targetEmbedded: targetEmbeddedOf(this.linkEl ?? null),
     });
   }
 
-  private onClick = (event: MouseEvent) => {
+  // Its address and the options it opens with, when it opens anything.
+  private request(): [string, Record<string, any>] | null {
     const href = this.linkEl?.getAttribute('href');
 
     if (!href || href === '#') {
+      return null;
+    }
+
+    const optionsRaw = this.linkEl?.getAttribute('data-target-options');
+
+    return [href, optionsRaw ? JSON.parse(optionsRaw) : {}];
+  }
+
+  private onClick = (event: MouseEvent) => {
+    const request = this.request();
+
+    if (!request) {
       return;
     }
 
@@ -86,10 +99,7 @@ export default class extends Component {
     }
 
     event.preventDefault();
-
-    const optionsRaw = this.linkEl?.getAttribute('data-target-options');
-
-    this.load(href, optionsRaw ? JSON.parse(optionsRaw) : {});
+    this.load(...request);
   };
 
   public getAgentLabel(): string | undefined {
@@ -105,10 +115,17 @@ export default class extends Component {
 
   public getAgentActions(): AgentActionsImplementation {
     return {
-      // Pressed where the reader sees it, then opened as a click opens it.
+      // Pressed where the reader sees it, then opened as a click opens it —
+      // answered once what it opens is there, read with the page.
       click: async () => {
         await rippleAgentPress(this.app, this.linkEl);
-        this.linkEl?.click();
+        const request = this.getTarget() ? this.request() : null;
+
+        if (request) {
+          await this.load(...request);
+        } else {
+          this.linkEl?.click();
+        }
 
         return { clicked: this.getAgentLabel(), opened: this.getTarget() || null };
       },

@@ -64,9 +64,15 @@ export default {
 
     getAgentActions() {
       return {
+        // Answered once what it opens is there, read with the page.
         click: async () => {
           await rippleAgentPress(this.app, this.$el);
-          this.$el.click();
+
+          if (this.target && this.href) {
+            await this.open();
+          } else {
+            this.$el.click();
+          }
 
           return { clicked: this.getAgentLabel(), opened: this.target || null };
         }
@@ -85,8 +91,12 @@ export default {
       }
 
       event.preventDefault();
+      this.open();
+    },
 
-      loadIntoTarget(this.app, this.target, this.href, {
+    // Opened in its target, the promise kept until it is loaded.
+    open() {
+      return loadIntoTarget(this.app, this.target, this.href, {
         ...this.targetOptions,
         targetEmbedded: targetEmbeddedOf(this.$el, this.targetEmbedded),
       });
