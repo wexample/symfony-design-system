@@ -32,7 +32,7 @@ A row, a cell, an action of a row, an item of a menu are parts of their node, re
 - `layout_agent = true` in the application's layout shows the whole application; a component holds back with `agent: false`.
 - `menu_left_agent` shows the side menu alone, with every entry in it.
 - `agent: true` on one component, or `agent: ['get']` for some of its actions, where it is drawn.
-- `agent_description` gives a component a purpose its label does not say — in english, as the contracts are. A vue takes it as `agentDescription` — `workspace_board(key, { agentDescription })`, what this screen is for.
+- `agent_contract` gives a component a purpose its label does not say: the view of a contract extending its own (`extends`), a `.ai.yml` of the application's — in english, as the contracts are. A vue takes it as `agentContract` — `workspace_board(key, { agentContract: '@front/pages/…/board' })`, what this screen is for. Always a file: no text an agent is told is written where a component is drawn, since the page would have to send it back.
 
 ## What the user sees of it
 
