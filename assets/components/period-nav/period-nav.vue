@@ -1,5 +1,7 @@
 <script>
 import { PERIOD_CHANGE_EVENT, PERIOD_REQUEST_EVENT } from '../../js/Helper/PeriodHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 const T = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.period.';
 
 const pad = (value) => String(value).padStart(2, '0');
@@ -79,6 +81,13 @@ export default {
     rolling: {
       type: Array,
       default: () => []
+    },
+    // A period picked leaves the page — the caller asks it again with the
+    // period in its address —: to an agent, each move is a navigation,
+    // answered before the page goes.
+    agentNavigates: {
+      type: Boolean,
+      default: false
     }
   },
 
@@ -205,6 +214,67 @@ export default {
       this.go(this.shifted(delta));
     },
 
+    // To an agent (`period-nav.ai.yml`): the period shown, by its key and as
+    // the reader reads it; moved as its buttons move it, or set to a kind or
+    // a period written as an address writes it.
+    getAgentState() {
+      return { period: periodKey(this.current), shown: this.label, kinds: this.options };
+    },
+
+    agentAnswer() {
+      const { from, to } = this.bounds();
+      const iso = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
+      return { period: periodKey(this.current), shown: this.label, from: iso(from), to: iso(to) };
+    },
+
+    // A period gone to: at once, or — the page leaving for it — once the
+    // agent is answered.
+    agentMove(period) {
+      if (!this.agentNavigates) {
+        this.go(period);
+
+        return this.agentAnswer();
+      }
+
+      return new AgentNavigation(() => this.go(period), { period: periodKey(period) });
+    },
+
+    getAgentActions() {
+      return {
+        previous: () => {
+          if (!this.hasPrevious) {
+            throw new AgentToolError('no_period_before', { period: periodKey(this.current) });
+          }
+
+          return this.agentMove(this.shifted(-1));
+        },
+        next: () => {
+          if (!this.hasNext) {
+            throw new AgentToolError('no_period_after', { period: periodKey(this.current) });
+          }
+
+          return this.agentMove(this.shifted(1));
+        },
+        today: () => this.agentMove(this.now(this.current.unit)),
+        set: ({ period }) => {
+          const wanted = String(period ?? '').trim();
+
+          if (this.options.includes(wanted)) {
+            return this.agentMove(this.unitPeriod(wanted));
+          }
+
+          const parsed = periodParse(wanted);
+
+          if (!parsed || !this.options.includes(periodOption(parsed)) || (parsed.unit !== 'days' && !this.allowed(parsed))) {
+            throw new AgentToolError('unknown_period', { period: wanted, kinds: this.options });
+          }
+
+          return this.agentMove(parsed);
+        }
+      };
+    },
+
     today() {
       this.go(this.now(this.current.unit));
     },
@@ -213,12 +283,14 @@ export default {
     // shown, or its first month — the current one in the current year. The
     // last days end today, wherever the period stood.
     setUnit(option) {
+      this.go(this.unitPeriod(option));
+    },
+
+    unitPeriod(option) {
       const rolling = periodParse(option);
 
       if (rolling) {
-        this.go(rolling);
-
-        return;
+        return rolling;
       }
 
       const unit = option;
@@ -226,7 +298,7 @@ export default {
       const year = this.current.year ?? now.year;
       const month = year === now.year ? now.month : 1;
 
-      this.go({ unit, year, month: unit === 'month' ? month : null });
+      return { unit, year, month: unit === 'month' ? month : null };
     },
 
     go(period) {

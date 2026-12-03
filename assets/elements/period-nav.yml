@@ -11,6 +11,6 @@ formats:
   template: "it drives what a vue shows, and has nothing to show on its own"
   script: "its behaviour is the vue component's"
   schema: todo
-  ai: todo
+  ai: true
   react: todo
   flutter: todo

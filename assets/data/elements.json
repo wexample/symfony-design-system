@@ -3489,6 +3489,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/period-nav/period-nav.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/period-nav/period-nav.vue"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/period-nav/period-nav.ai.yml"
                 ]
             },
             "stances": {
@@ -3497,7 +3500,7 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
