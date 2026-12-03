@@ -98,6 +98,31 @@
     color: var(--color-selected);
     opacity: 1;
   }
+
+  // The microphone while it records: in the application's colour, breathing,
+  // the time recorded beside it.
+  button.composer--record--on {
+    color: var(--color-selected);
+    opacity: 1;
+    animation: composer-recording 1.6s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .composer--recorded {
+    flex: none;
+    align-self: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-selected);
+  }
+}
+
+@keyframes composer-recording {
+  50% {
+    opacity: var(--opacity-6);
+  }
 }
 
 .composer--field:focus-within {

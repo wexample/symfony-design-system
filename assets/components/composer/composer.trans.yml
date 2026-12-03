@@ -5,6 +5,8 @@ en:
   stop: "Stop"
   attach: Attach files
   attach_remove: Remove
+  record: "Record a voice message"
+  record_stop: "Stop and send"
 
 ar:
   mentions: "أشخاص للإشارة إليهم"
@@ -13,6 +15,8 @@ ar:
   stop: "إيقاف"
   attach: إرفاق ملفات
   attach_remove: إزالة
+  record: "تسجيل رسالة صوتية"
+  record_stop: "إيقاف وإرسال"
 
 bn:
   mentions: "উল্লেখ করার মানুষ"
@@ -21,6 +25,8 @@ bn:
   stop: "থামান"
   attach: ফাইল সংযুক্ত করুন
   attach_remove: সরান
+  record: "ভয়েস বার্তা রেকর্ড করুন"
+  record_stop: "থামান ও পাঠান"
 
 de:
   mentions: "Personen zum Erwähnen"
@@ -29,6 +35,8 @@ de:
   stop: "Stoppen"
   attach: Dateien anhängen
   attach_remove: Entfernen
+  record: "Sprachnachricht aufnehmen"
+  record_stop: "Stoppen und senden"
 
 es:
   mentions: "Personas para mencionar"
@@ -37,6 +45,8 @@ es:
   stop: "Detener"
   attach: Adjuntar archivos
   attach_remove: Quitar
+  record: "Grabar un mensaje de voz"
+  record_stop: "Detener y enviar"
 
 fa:
   mentions: "افراد برای اشاره"
@@ -45,6 +55,8 @@ fa:
   stop: "توقف"
   attach: پیوست فایل‌ها
   attach_remove: حذف
+  record: "ضبط پیام صوتی"
+  record_stop: "توقف و ارسال"
 
 fi:
   mentions: "Mainittavat henkilöt"
@@ -53,6 +65,8 @@ fi:
   stop: "Pysäytä"
   attach: Liitä tiedostoja
   attach_remove: Poista
+  record: "Nauhoita ääniviesti"
+  record_stop: "Pysäytä ja lähetä"
 
 fr:
   mentions: "Personnes à mentionner"
@@ -61,6 +75,8 @@ fr:
   stop: "Arrêter"
   attach: Joindre des fichiers
   attach_remove: Retirer
+  record: "Enregistrer un message vocal"
+  record_stop: "Arrêter et envoyer"
 
 he:
   mentions: "אנשים לאזכור"
@@ -69,6 +85,8 @@ he:
   stop: "עצור"
   attach: צירוף קבצים
   attach_remove: הסרה
+  record: "הקלטת הודעה קולית"
+  record_stop: "עצור ושלח"
 
 hi:
   mentions: "उल्लेख करने के लिए लोग"
@@ -77,6 +95,8 @@ hi:
   stop: "रोकें"
   attach: फ़ाइलें जोड़ें
   attach_remove: हटाएँ
+  record: "वॉइस संदेश रिकॉर्ड करें"
+  record_stop: "रोकें और भेजें"
 
 id:
   mentions: "Orang untuk disebut"
@@ -85,6 +105,8 @@ id:
   stop: "Hentikan"
   attach: Lampirkan berkas
   attach_remove: Hapus
+  record: "Rekam pesan suara"
+  record_stop: "Hentikan dan kirim"
 
 it:
   mentions: "Persone da menzionare"
@@ -93,6 +115,8 @@ it:
   stop: "Ferma"
   attach: Allega file
   attach_remove: Rimuovi
+  record: "Registra un messaggio vocale"
+  record_stop: "Ferma e invia"
 
 ja:
   mentions: "メンションする人"
@@ -101,6 +125,8 @@ ja:
   stop: "停止"
   attach: ファイルを添付
   attach_remove: 削除
+  record: "音声メッセージを録音"
+  record_stop: "停止して送信"
 
 ko:
   mentions: "언급할 사람"
@@ -109,6 +135,8 @@ ko:
   stop: "중지"
   attach: 파일 첨부
   attach_remove: 제거
+  record: "음성 메시지 녹음"
+  record_stop: "중지하고 전송"
 
 nl:
   mentions: "Personen om te noemen"
@@ -117,6 +145,8 @@ nl:
   stop: "Stoppen"
   attach: Bestanden bijvoegen
   attach_remove: Verwijderen
+  record: "Spraakbericht opnemen"
+  record_stop: "Stoppen en versturen"
 
 pl:
   mentions: "Osoby do wspomnienia"
@@ -125,6 +155,8 @@ pl:
   stop: "Zatrzymaj"
   attach: Załącz pliki
   attach_remove: Usuń
+  record: "Nagraj wiadomość głosową"
+  record_stop: "Zatrzymaj i wyślij"
 
 pt_BR:
   mentions: "Pessoas para mencionar"
@@ -133,6 +165,8 @@ pt_BR:
   stop: "Parar"
   attach: Anexar arquivos
   attach_remove: Remover
+  record: "Gravar uma mensagem de voz"
+  record_stop: "Parar e enviar"
 
 ru:
   mentions: "Кого упомянуть"
@@ -141,6 +175,8 @@ ru:
   stop: "Остановить"
   attach: Прикрепить файлы
   attach_remove: Убрать
+  record: "Записать голосовое сообщение"
+  record_stop: "Остановить и отправить"
 
 th:
   mentions: "คนที่จะกล่าวถึง"
@@ -149,6 +185,8 @@ th:
   stop: "หยุด"
   attach: แนบไฟล์
   attach_remove: นำออก
+  record: "บันทึกข้อความเสียง"
+  record_stop: "หยุดและส่ง"
 
 tr:
   mentions: "Bahsedilecek kişiler"
@@ -157,6 +195,8 @@ tr:
   stop: "Durdur"
   attach: Dosya ekle
   attach_remove: Kaldır
+  record: "Sesli mesaj kaydet"
+  record_stop: "Durdur ve gönder"
 
 ur:
   mentions: "ذکر کرنے کے لیے لوگ"
@@ -165,6 +205,8 @@ ur:
   stop: "روکیں"
   attach: فائلیں منسلک کریں
   attach_remove: ہٹائیں
+  record: "صوتی پیغام ریکارڈ کریں"
+  record_stop: "روکیں اور بھیجیں"
 
 vi:
   mentions: "Người để nhắc đến"
@@ -173,6 +215,8 @@ vi:
   stop: "Dừng"
   attach: Đính kèm tệp
   attach_remove: Gỡ
+  record: "Ghi âm tin nhắn thoại"
+  record_stop: "Dừng và gửi"
 
 zh:
   mentions: "可提及的人"
@@ -181,3 +225,5 @@ zh:
   stop: "停止"
   attach: 附加文件
   attach_remove: 移除
+  record: "录制语音消息"
+  record_stop: "停止并发送"

@@ -71,6 +71,21 @@
                 before attaching and sending — a way to more options —: its
                 buttons drawn as theirs. -#}
             <slot name="field-end"></slot>
+            {#- A voice recorded as a file of the message: the time recorded
+                beside it while it records, sent as it stops. -#}
+            <span v-if="recording" class="composer--recorded" role="status">[[ recordedLabel ]]</span>
+            <button
+                    v-if="canRecord"
+                    class="composer--record"
+                    :class="{ 'composer--record--on': recording }"
+                    type="button"
+                    :disabled="isBusy"
+                    :aria-pressed="recording ? 'true' : 'false'"
+                    :aria-label="recordLabel"
+                    :title="recordLabel"
+                    v-html="recordIconHtml"
+                    @click="toggleRecording"
+            ></button>
             <template v-if="acceptsAttachments">
                 <input
                         ref="attachInput"

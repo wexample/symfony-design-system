@@ -3,6 +3,7 @@ import buildTranslatedBindings from '../../js/Helper/TranslationHelper';
 import { fileIcon } from '../../js/Helper/FileIconHelper';
 import { mentionFound, mentionHandle, mentionInsert, mentionMatches, mentionQuery } from '../../js/Helper/MentionHelper';
 import Avatar from '../avatar/avatar.vue';
+import VoiceNoteRecorder from '../../js/Class/VoiceNoteRecorder';
 
 // Where the composer's own words are.
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.composer.composer::';
@@ -70,6 +71,20 @@ export default {
       default: null
     },
 
+    // A voice recorded as a file of the message (a microphone by the
+    // paperclip), wherever files are taken and the browser records; sent
+    // as it stops, at the latest after so long (seconds): one forgotten
+    // does not record for ever.
+    voice: {
+      type: Boolean,
+      default: true
+    },
+
+    voiceMaxSeconds: {
+      type: Number,
+      default: 600
+    },
+
     // What can be done besides writing, under the field: [{ key, icon,
     // label, onClick | href, confirm: { title, message }, flat, iconOnly,
     // end, pressed }]. Flat by default; `flat: false` keeps a button's
@@ -99,6 +114,9 @@ export default {
       attachments: [],
       attachmentPreviews: [],
       attachDragDepth: 0,
+      // A voice being recorded, and for how long so far (ms).
+      recording: false,
+      recordedMs: 0,
       // The action under way, by its key: the others wait for it.
       runningAction: null,
       // The mention being typed — where its `@` is, what follows it — and
@@ -159,11 +177,31 @@ export default {
 
     attachmentsFull() {
       return this.attachmentLimit !== null && this.attachments.length >= this.attachmentLimit;
+    },
+
+    canRecord() {
+      return this.voice && this.acceptsAttachments && VoiceNoteRecorder.isSupported();
+    },
+
+    recordIconHtml() {
+      return this.renderIcon(this.recording ? 'ph:bold/stop-circle' : 'ph:bold/microphone');
+    },
+
+    recordLabel() {
+      return this.trans(`${DOMAIN}${this.recording ? 'record_stop' : 'record'}`);
+    },
+
+    // 0:42, 9:59: how long the voice has been recorded.
+    recordedLabel() {
+      const seconds = Math.floor(this.recordedMs / 1000);
+
+      return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     }
   },
 
   beforeUnmount() {
     this.clearAttachments();
+    this.recorder?.cancel();
   },
 
   methods: {
@@ -250,6 +288,40 @@ export default {
 
     mentionHandleOf(person) {
       return mentionHandle(person);
+    },
+
+    // The microphone: recording, or stopped — the voice joined to the
+    // message, sent at once with what was written.
+    async toggleRecording() {
+      if (this.recording) {
+        await this.sendVoice(await this.recorder.stop());
+
+        return;
+      }
+
+      this.recorder = new VoiceNoteRecorder({
+        maxMs: this.voiceMaxSeconds * 1000,
+        onTick: (elapsed) => {
+          this.recordedMs = elapsed;
+        },
+        onLimit: (file) => this.sendVoice(file)
+      });
+      this.recordedMs = 0;
+
+      try {
+        await this.recorder.start();
+        this.recording = true;
+      } catch (error) {
+        // The microphone refused, or none: nothing recorded.
+        this.recorder = null;
+      }
+    },
+
+    async sendVoice(file) {
+      this.recording = false;
+      this.recorder = null;
+      this.addAttachments([file]);
+      await this.submitMessage();
     },
 
     async submitMessage() {
