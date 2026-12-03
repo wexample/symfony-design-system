@@ -1,0 +1,40 @@
+# What an agent is told about a list of named things; bar-list.vue runs the
+# actions. A list with gestures of its own extends this contract and adds
+# them. In english, never translated: see AgentContractService.
+type: list
+description: "A list of things, a row each, by their names. Read it with `items`; an item is then named by its name as given there. Only the gestures this list has are offered."
+actions:
+  items:
+    description: "The items, each by its name (`item`), what qualifies it (`subtitle`), and whether it is the one selected."
+    annotations:
+      readOnlyHint: true
+  select:
+    description: "Selects an item, as a click on its row: the one the rest of the page then follows."
+    input_schema:
+      properties:
+        item:
+          type: string
+          description: "The item, by its name as `items` gives it."
+      required: [item]
+    annotations:
+      idempotentHint: true
+  open:
+    description: "Opens an item beside the page — a panel, most often: what it holds is among the components that appeared."
+    input_schema:
+      properties:
+        item:
+          type: string
+          description: "The item, by its name as `items` gives it."
+      required: [item]
+    annotations:
+      exclusiveHint: true
+  remove:
+    description: "Takes an item off. When the list asks first, the user is asked; `refused` when they say no. `removed: null` otherwise: it was kept, the page saying why."
+    input_schema:
+      properties:
+        item:
+          type: string
+          description: "The item, by its name as `items` gives it."
+      required: [item]
+    annotations:
+      destructiveHint: true

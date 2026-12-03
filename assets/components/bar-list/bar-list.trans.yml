@@ -1,0 +1,114 @@
+en:
+  open: "Open"
+  remove: "Remove"
+  empty: "Nothing yet"
+
+ar:
+  open: "فتح"
+  remove: "إزالة"
+  empty: "لا شيء بعد"
+
+bn:
+  open: "খুলুন"
+  remove: "সরিয়ে দিন"
+  empty: "এখনও কিছু নেই"
+
+de:
+  open: "Öffnen"
+  remove: "Entfernen"
+  empty: "Noch nichts"
+
+es:
+  open: "Abrir"
+  remove: "Quitar"
+  empty: "Nada todavía"
+
+fa:
+  open: "باز کردن"
+  remove: "حذف"
+  empty: "هنوز چیزی نیست"
+
+fi:
+  open: "Avaa"
+  remove: "Poista"
+  empty: "Ei vielä mitään"
+
+fr:
+  open: "Ouvrir"
+  remove: "Supprimer"
+  empty: "Rien pour l’instant"
+
+he:
+  open: "פתיחה"
+  remove: "הסרה"
+  empty: "עדיין אין כלום"
+
+hi:
+  open: "खोलें"
+  remove: "हटाएँ"
+  empty: "अभी कुछ नहीं"
+
+id:
+  open: "Buka"
+  remove: "Hapus"
+  empty: "Belum ada apa-apa"
+
+it:
+  open: "Apri"
+  remove: "Rimuovi"
+  empty: "Ancora niente"
+
+ja:
+  open: "開く"
+  remove: "削除"
+  empty: "まだ何もありません"
+
+ko:
+  open: "열기"
+  remove: "제거"
+  empty: "아직 없음"
+
+nl:
+  open: "Openen"
+  remove: "Verwijderen"
+  empty: "Nog niets"
+
+pl:
+  open: "Otwórz"
+  remove: "Usuń"
+  empty: "Jeszcze nic"
+
+pt_BR:
+  open: "Abrir"
+  remove: "Remover"
+  empty: "Nada ainda"
+
+ru:
+  open: "Открыть"
+  remove: "Удалить"
+  empty: "Пока ничего"
+
+th:
+  open: "เปิด"
+  remove: "ลบ"
+  empty: "ยังไม่มีอะไร"
+
+tr:
+  open: "Aç"
+  remove: "Kaldır"
+  empty: "Henüz bir şey yok"
+
+ur:
+  open: "کھولیں"
+  remove: "ہٹائیں"
+  empty: "ابھی کچھ نہیں"
+
+vi:
+  open: "Mở"
+  remove: "Xóa"
+  empty: "Chưa có gì"
+
+zh:
+  open: "打开"
+  remove: "移除"
+  empty: "暂无内容"

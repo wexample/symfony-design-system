@@ -155,6 +155,37 @@
             "notes": []
         },
         {
+            "key": "bar-list",
+            "source": "WexampleSymfonyDesignSystemBundle",
+            "description": "A short list of named things, a row each in one block \u2014 its name, what qualifies it, what is done to it at its end \u2014: one selected, opened beside the page, taken off, asked first; the caller's api answering each.",
+            "formats": {
+                "style": [
+                    "@WexampleSymfonyDesignSystemBundle/components/bar-list/bar-list.scss"
+                ],
+                "vue": [
+                    "@WexampleSymfonyDesignSystemBundle/components/bar-list/bar-list.vue.twig",
+                    "@WexampleSymfonyDesignSystemBundle/components/bar-list/bar-list.vue"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/bar-list/bar-list.ai.yml"
+                ]
+            },
+            "stances": {
+                "style": "expected",
+                "template": "waived",
+                "vue": "expected",
+                "script": "waived",
+                "schema": "todo",
+                "ai": "expected",
+                "react": "todo",
+                "flutter": "todo"
+            },
+            "notes": {
+                "template": "its gestures are the client's: a page drawn on the server writes its bars in a `block--rows`",
+                "script": "its vue is the whole of it"
+            }
+        },
+        {
             "key": "block-list",
             "source": "WexampleSymfonyDesignSystemBundle",
             "description": "An ordered list of things edited one by one: each a line folded on its body, moved up and down, taken off, more added under it \u2014 the caller's api answering each.",

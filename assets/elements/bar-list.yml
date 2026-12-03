@@ -1,0 +1,17 @@
+# Declares `bar-list` to the design system registry.
+# Kept by hand.
+# formats, per format — whose move it is next:
+#   true            it is there, nothing is owed
+#   todo — a note   it is wanted and missing, someone should build it
+#   a sentence      it does without on purpose, and this is why
+#   left out        nobody has ruled yet, and the check will name it
+description: "A short list of named things, a row each in one block — its name, what qualifies it, what is done to it at its end —: one selected, opened beside the page, taken off, asked first; the caller's api answering each."
+formats:
+  vue: true
+  ai: true
+  style: true
+  template: "its gestures are the client's: a page drawn on the server writes its bars in a `block--rows`"
+  script: "its vue is the whole of it"
+  schema: todo
+  react: todo
+  flutter: todo

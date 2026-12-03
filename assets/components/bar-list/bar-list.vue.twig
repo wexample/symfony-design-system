@@ -1,0 +1,81 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
+
+{%- block vue_config -%}
+    {{ parent() }}
+    {{ trans_js(render_pass, 'WexampleSymfonyDesignSystemBundle.components.bar-list.bar-list::*') }}
+{%- endblock -%}
+
+{%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/bar') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-target') -}}
+{%- endblock -%}
+
+{%- block vue_body -%}
+    {#- A row each, in one block: its name — the caller's `title` slot, or the
+        name itself, leading where the item opens —, what qualifies it under
+        it; at its end, under the pointer, the caller's `actions`, then what
+        opens it and its bin. A row clicked is selected, when the list is
+        `selectable`: marked as the current one (`aria-current`, shapes/block). -#}
+    {#- To an agent (`bar-list.ai.yml`), the list as a whole: what its rows
+        hold is not read one by one. -#}
+    <div class="bar-list" :aria-label="label || null">
+        <template v-if="!loading">
+            <div v-if="items.length" class="block block--rows">
+                <bar
+                        v-for="item in items"
+                        :key="keyOf(item)"
+                        :icon="item.icon || icon"
+                        :class="{ 'is-selectable': selectable }"
+                        :aria-current="selectable && isSelected(item) ? 'true' : null"
+                        :tabindex="selectable ? 0 : null"
+                        @click="onRowClick(item, $event)"
+                        @keydown.enter.self="select(item)"
+                >
+                    <template #body>
+                        <slot name="title" :item="item">
+                            <button-target
+                                    v-if="hrefFor(item)"
+                                    :agent="false"
+                                    :app="app"
+                                    :href="hrefFor(item)"
+                                    :target="target"
+                                    class-name="text-strong text-ellipsis bar--title-link"
+                            >[[ item.title ]]</button-target>
+                            <div v-else class="text-strong text-ellipsis">[[ item.title ]]</div>
+                        </slot>
+                        <div v-if="item.subtitle" class="text-secondary bar--subtitle">[[ item.subtitle ]]</div>
+                    </template>
+                    <template v-if="hasEnd" #trailing>
+                        <span class="bar--actions">
+                            <slot name="actions" :item="item"></slot>
+                            <button-target
+                                    v-if="hrefFor(item)"
+                                    :agent="false"
+                                    :app="app"
+                                    :href="hrefFor(item)"
+                                    :target="target"
+                                    :icon="openIcon"
+                                    :title="resolvedOpenLabel"
+                                    :aria-label="resolvedOpenLabel"
+                                    class-name="action-icon"
+                            ></button-target>
+                            <ds-button
+                                    v-if="canRemove(item)"
+                                    :ref="(bin) => setBin(keyOf(item), bin)"
+                                    :agent="false"
+                                    icon-only
+                                    shape="action"
+                                    icon="ph:bold/trash"
+                                    :label="resolvedRemoveLabel"
+                                    :confirm="removeConfirm ? removeConfirm(item) : null"
+                                    @click="remove(item)"
+                            ></ds-button>
+                        </span>
+                    </template>
+                </bar>
+            </div>
+            <div v-else class="empty"><slot name="empty">[[ resolvedEmptyLabel ]]</slot></div>
+        </template>
+    </div>
+{%- endblock -%}

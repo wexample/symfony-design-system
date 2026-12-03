@@ -263,10 +263,10 @@
   border-top: var(--border-separator);
 }
 
-// A row a click picks (`is-pickable`) — the one the rest of the page follows —,
-// the one picked marked along its start edge, its text left as it is
-// (`aria-current`).
-.block--rows > .is-pickable {
+// A row a click selects (`is-selectable`, components/bar-list) — the one the
+// rest of the page follows —, the one selected marked along its start edge,
+// its text left as it is (`aria-current`).
+.block--rows > .is-selectable {
   cursor: pointer;
 }
 
