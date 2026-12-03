@@ -4,6 +4,7 @@ import {
   assistanceWriteText,
 } from '@wexample/js-api/Helper/Assistance';
 import { fieldExtensionsList } from '../../../js/Helper/FieldExtensionsHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 export default {
   inject: {
@@ -270,7 +271,7 @@ export default {
         get: () => agentFieldValue(this.modelValue ?? '', this.isAgentSecret()),
         set: async ({ value }) => {
           if (value === undefined) {
-            throw new Error('set needs a value.');
+            throw new AgentToolError('value_required');
           }
 
           await this.setValueAssisted(value);

@@ -4,6 +4,7 @@ import LocaleService from '@wexample/symfony-loader/js/Services/LocaleService';
 import { formDefinitionAction, formDefinitionData, notifyFormDefinition } from '../../../js/Helper/FormDefinitionHelper';
 import AdaptiveService from '@wexample/symfony-loader/js/Services/AdaptiveService';
 import { agentFormErrors, agentFormFill, agentFormOutcome, agentFormState } from '@wexample/symfony-loader/js/Helper/AgentFormHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // The kinds of components a form fills: its fields, whatever draws them.
 const AGENT_FIELD_TYPE = /-field$|^choice-list$/;
@@ -169,7 +170,7 @@ export default {
     getAgentActions() {
       const writable = () => {
         if (this.readonly) {
-          throw new Error('This form is read only: nothing in it can be changed.');
+          throw new AgentToolError('not_editable');
         }
       };
 

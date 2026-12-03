@@ -19,6 +19,7 @@ import { sortActionsByRel, relOfActionName } from '../../js/Helper/TableRowActio
 import { numberFormat } from '../../js/Helper/NumberHelper';
 import { changedLight, changedWay } from '../../js/Helper/ChangedHelper';
 import buildTranslatedBindings from "../../js/Helper/TranslationHelper";
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 const translated = buildTranslatedBindings({
   resolvedEmptyFilteredLabel: [
@@ -930,7 +931,7 @@ export default {
           const target = this.findAgentColumn(column);
 
           if (!this.isColumnSortable(target)) {
-            throw new Error(`Column "${column}" cannot be sorted.`);
+            throw new AgentToolError('column_not_sortable', { column });
           }
 
           await rippleAgentPress(this.app, this.findColumnHeader(target)?.querySelector('.table--sort'));
@@ -994,7 +995,7 @@ export default {
       const row = this.visibleRows.find((entry) => !this.isGroupRow(entry) && String(this.getRowKey(entry)) === wanted);
 
       if (!row) {
-        throw new Error(`No row "${key}" shown in the table.`);
+        throw new AgentToolError('row_not_shown', { row: key });
       }
 
       return row;
@@ -1044,7 +1045,7 @@ export default {
       const found = this.readRowActions(row).find((entry) => entry.name.toLowerCase() === wanted);
 
       if (!found || !found.el) {
-        throw new Error(`No action "${name}" on this row.`);
+        throw new AgentToolError('unknown_row_action', { action: name });
       }
 
       const { action, kind, el } = found;
@@ -1052,7 +1053,7 @@ export default {
       const result = { row: String(this.getRowKey(row)), action: found.name };
 
       if (kind === 'none') {
-        throw new Error(`"${found.name}" does nothing here.`);
+        throw new AgentToolError('row_action_inert', { action: found.name });
       }
 
       await rippleAgentPress(this.app, pressed);
@@ -1085,7 +1086,7 @@ export default {
         || String(this.getColumnLabel(entry)).toLowerCase() === wanted);
 
       if (!column) {
-        throw new Error(`No column "${name}" in the table.`);
+        throw new AgentToolError('unknown_column', { column: name });
       }
 
       return column;
@@ -1099,7 +1100,7 @@ export default {
       const el = this.$el.querySelector(`tr[data-row-key="${CSS.escape(String(key ?? ''))}"]`);
 
       if (!el) {
-        throw new Error(`No row "${key}" shown in the table.`);
+        throw new AgentToolError('row_not_shown', { row: key });
       }
 
       return el;

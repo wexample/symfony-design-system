@@ -5,6 +5,7 @@ import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/Ag
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // What the server table needs of the browser once its rows can be ticked: the
 // box in the header ticks them all, the count says how many, and an action
@@ -163,7 +164,7 @@ export default class extends Component {
         const link = th.querySelector<HTMLAnchorElement>('a.table--sort');
 
         if (!link) {
-          throw new Error(`Column "${column}" cannot be sorted.`);
+          throw new AgentToolError('column_not_sortable', { column });
         }
 
         const current = th.getAttribute('aria-sort') === 'ascending' ? 'asc' : (th.getAttribute('aria-sort') === 'descending' ? 'desc' : null);
@@ -177,7 +178,7 @@ export default class extends Component {
         return new AgentNavigation(link.href, { column: th.dataset.columnKey, direction: direction ?? 'next' });
       },
       reset_sort: () => {
-        throw new Error('This table is ordered by its page: sort a column until it is back to its default order.');
+        throw new AgentToolError('order_is_the_pages');
       },
       point_row: (args: Record<string, any>, context?: AgentCallContext) => this.pointAt([this.findRow(args.row)], context),
       point_cell: (args: Record<string, any>, context?: AgentCallContext) => this.pointAt(
@@ -189,7 +190,7 @@ export default class extends Component {
         context
       ),
       clear_filters: () => {
-        throw new Error('This table has no filters of its own: the page narrows its rows.');
+        throw new AgentToolError('no_filters');
       },
       row_actions: ({ row }: Record<string, any>) => this.readRowActions(this.findRow(row)).map(({ name, kind, el }) => ({
         action: name,
@@ -221,7 +222,7 @@ export default class extends Component {
     const found = this.readRowActions(tr).find((entry) => entry.name.toLowerCase() === wanted);
 
     if (!found || found.kind === 'none') {
-      throw new Error(`No action "${name}" on this row.`);
+      throw new AgentToolError('unknown_row_action', { action: name });
     }
 
     const { kind, el } = found;
@@ -273,7 +274,7 @@ export default class extends Component {
       || this.headerLabel(candidate).toLowerCase() === wanted);
 
     if (!th) {
-      throw new Error(`No column "${name}" in the table.`);
+      throw new AgentToolError('unknown_column', { column: name });
     }
 
     return th;
@@ -283,7 +284,7 @@ export default class extends Component {
     const tr = this.el.querySelector<HTMLElement>(`tbody tr[data-row-key="${CSS.escape(String(key ?? ''))}"]`);
 
     if (!tr) {
-      throw new Error(`No row "${key}" shown in the table.`);
+      throw new AgentToolError('row_not_shown', { row: key });
     }
 
     return tr;

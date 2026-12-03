@@ -11,6 +11,7 @@ import {
   FORM_FIELD_UNREGISTER,
 } from '@wexample/symfony-loader/js/Constants/FormEvents';
 import { agentFieldState, agentFieldValue, agentFieldWritten, type AgentFieldFacts } from '../Helper/AgentFieldHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // Controls a person writes into character by character, and which therefore get
 // their assisted value spelled out rather than dropped in.
@@ -127,7 +128,7 @@ export default abstract class Field extends Component implements FieldController
       get: () => agentFieldValue(this.fieldValue, this.isAgentSecret()),
       set: async ({ value }) => {
         if (value === undefined) {
-          throw new Error('set needs a value.');
+          throw new AgentToolError('value_required');
         }
 
         await this.setValueAssisted(value);

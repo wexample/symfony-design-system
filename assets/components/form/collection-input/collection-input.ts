@@ -1,6 +1,7 @@
 import Field from '../../../js/Class/Field';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { agentFieldCollectionActions, agentFieldCollectionState, type AgentFieldFacts } from '../../../js/Helper/AgentFieldHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // The server field: each item posted under its index, as drawn. The script
 // adds one from the prototype — its index put where the prototype holds
@@ -163,7 +164,7 @@ export default class extends Field {
       const control = controls.get(name);
 
       if (!control) {
-        throw new Error(`No field "${name}" in the item: ${[...controls.keys()].join(', ')}.`);
+        throw new AgentToolError('unknown_field', { field: name, fields: [...controls.keys()] });
       }
 
       const page = this.app.services.agentTools?.page();

@@ -1,5 +1,6 @@
 <script>
 import { assistanceWriteText } from '@wexample/js-api/Helper/Assistance';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // A field narrowing a list to what matches its text, as a table's search:
 // what is typed goes out through v-model, nothing is kept here. An agent
@@ -59,7 +60,7 @@ export default {
         get: () => ({ value: this.modelValue }),
         set: async ({ value }) => {
           if (value === undefined || value === null) {
-            throw new Error('set needs a value: the text to search for.');
+            throw new AgentToolError('value_required');
           }
 
           await this.writeAssisted(String(value));

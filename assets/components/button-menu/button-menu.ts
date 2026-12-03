@@ -7,6 +7,7 @@ import { loadIntoTarget } from '../../js/Helper/TargetHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import type { AgentActionsImplementation, AgentComponentProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 export default class ButtonMenu extends Component {
   // How close to its bar's end a button stands to be at the end of it: the
@@ -376,7 +377,7 @@ export default class ButtonMenu extends Component {
       || (candidate.dataset.value ?? '').toLowerCase() === wanted);
 
     if (!link) {
-      throw new Error(`No item "${name}" in the menu.`);
+      throw new AgentToolError('unknown_item', { item: name, items: this.itemLinks.map((candidate) => this.agentItemName(candidate)) });
     }
 
     return link;

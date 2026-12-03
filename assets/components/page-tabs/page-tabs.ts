@@ -4,6 +4,7 @@ import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Int
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { agentTabFind, agentTabName, agentTabOpen, agentTabRead } from '../../js/Helper/AgentTabsHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 /**
  * Folds the bar, step by step, until it holds on its line: 0 shows everything,
@@ -106,7 +107,7 @@ export default class extends Component {
         const link = this.el.querySelector<HTMLAnchorElement>('.page-tabs--back a');
 
         if (!link) {
-          throw new Error('This page has no way back.');
+          throw new AgentToolError('no_way_back');
         }
 
         await rippleAgentPress(this.app, link);

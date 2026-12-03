@@ -1,6 +1,7 @@
 import type App from '@wexample/symfony-loader/js/Class/App';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { rippleAgentPress } from './RippleHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // What an agent reads and does of a bar of tabs drawn by the server — a bar of
 // views (tab), a page's bar (page-tabs), the faces of the conversations
@@ -43,7 +44,7 @@ export function agentTabFind(tabs: HTMLElement[], name: string): HTMLElement {
     || (el.getAttribute('data-tab') ?? '').toLowerCase() === wanted);
 
   if (!found) {
-    throw new Error(`No tab "${name}": ${tabs.map(agentTabName).join(', ')}.`);
+    throw new AgentToolError('unknown_tab', { tab: name, tabs: tabs.map(agentTabName) });
   }
 
   return found;

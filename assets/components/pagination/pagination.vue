@@ -1,6 +1,7 @@
 <script>
 import buildTranslatedBindings from '../../js/Helper/TranslationHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 const translated = buildTranslatedBindings({
   resolvedLabel: [
@@ -168,7 +169,7 @@ export default {
     // Pressed where the reader sees it, when the page is drawn, then selected.
     async selectAssisted(page, button) {
       if (page < 0 || (this.pagesCount && page > this.pagesCount - 1)) {
-        throw new Error(`No page ${page + 1}.`);
+        throw new AgentToolError('unknown_page', { page: page + 1, ...(this.pagesCount ? { pages: this.pagesCount } : {}) });
       }
 
       await rippleAgentPress(this.app, button ?? null);

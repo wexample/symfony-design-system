@@ -1,4 +1,5 @@
 import { optionsFetch, optionsMerge, type Option } from './OptionsHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // What an agent reads and does of a field of a form, written once for both
 // of its drawings — the server's (js/Class/Field, select/select.ts…) and the
@@ -73,7 +74,7 @@ export function agentFieldChoiceFind(choices: AgentFieldChoice[], wanted: unknow
   if (!choice) {
     const named = choices.filter((candidate) => candidate.value !== '').slice(0, AGENT_FIELD_CHOICES_SHOWN).map((candidate) => candidate.label);
 
-    throw new Error(`No choice "${wanted}": ${named.join(', ')}${choices.length > AGENT_FIELD_CHOICES_SHOWN ? '…' : ''}.`);
+    throw new AgentToolError('unknown_choice', { choice: wanted, choices: named, ...(choices.length > AGENT_FIELD_CHOICES_SHOWN ? { more: choices.length - named.length } : {}) });
   }
 
   return choice;
@@ -261,7 +262,7 @@ export function agentFieldPairsActions(field: {
       const wanted = String(key ?? '').trim();
 
       if (!wanted) {
-        throw new Error('put needs a key.');
+        throw new AgentToolError('key_required');
       }
 
       const pairs = field.read();
@@ -297,19 +298,19 @@ export function agentFieldCollectionActions(field: {
     const position = Number(index);
 
     if (!Number.isInteger(position) || position < 0 || position >= field.read().length) {
-      throw new Error(`No item at ${index}: the items are 0 to ${field.read().length - 1}.`);
+      throw new AgentToolError('unknown_item', { index, items: field.read().length });
     }
 
     return position;
   };
   const adding = () => {
     if (!field.canAdd()) {
-      throw new Error('This list takes no more item.');
+      throw new AgentToolError('list_full');
     }
   };
   const removing = () => {
     if (!field.canRemove()) {
-      throw new Error('No item of this list may be taken off.');
+      throw new AgentToolError('not_removable');
     }
   };
 

@@ -1,5 +1,6 @@
 <script>
 import { formDefinitionField, formDefinitionFullName, submitFormDefinition } from '../../../js/Helper/FormDefinitionHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // Where its own words are.
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.inline_edit.';
@@ -196,7 +197,7 @@ export default {
         get: () => ({ value: String(this.startValue ?? '') }),
         set: async ({ value }) => {
           if (!this.form) {
-            throw new Error('This value may not be changed here.');
+            throw new AgentToolError('not_editable');
           }
 
           if (!this.editing) {

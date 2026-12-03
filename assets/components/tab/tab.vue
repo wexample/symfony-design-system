@@ -1,6 +1,7 @@
 <script>
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { tabsFit, tabsRevealActive, tabsScrollBy, tabsWatch } from '../../js/Helper/TabsHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // A bar of tabs fits the width it is given: its words while they fit, its
 // icons alone where every tab has one, past that the bar scrolled between two
@@ -139,7 +140,7 @@ export default {
           const { item, el } = this.findAgentTab(tab);
 
           if (item.disabled) {
-            throw new Error(`The tab "${tab}" is disabled.`);
+            throw new AgentToolError('tab_disabled', { tab });
           }
 
           await rippleAgentPress(this.app, el);
@@ -164,7 +165,7 @@ export default {
       const el = index >= 0 ? this.$el.querySelectorAll(':scope > .tabs--item')[index] : null;
 
       if (!el) {
-        throw new Error(`No tab "${name}": ${this.resolvedItems.map((item) => item.label ?? item.key).join(', ')}.`);
+        throw new AgentToolError('unknown_tab', { tab: name, tabs: this.resolvedItems.map((item) => item.label ?? item.key) });
       }
 
       return { item: this.resolvedItems[index], el };

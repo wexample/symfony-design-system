@@ -9,13 +9,16 @@
         and its tooltip, its state when it is a toggle. -#}
     <button
             v-if="iconOnly"
-            :class="['toolbar--action', extraClass]"
+            :class="[shape === 'action' ? 'action-icon' : 'toolbar--action', extraClass]"
             :type="type"
             :disabled="disabled || isLoading ? true : null"
             :aria-label="label"
             :data-tooltip="label"
             :aria-pressed="pressed === null ? null : String(pressed)"
-            @click="$emit('click', $event)"
+            :data-confirm-title="confirmation?.title || null"
+            :data-confirm-message="confirmation?.message || null"
+            :data-confirm-accept="confirmation?.accept || null"
+            @click="press($event)"
             v-html="iconHtml"
     ></button>
     <button
@@ -24,9 +27,12 @@
             :type="type"
             :disabled="disabled || isLoading ? true : null"
             :aria-pressed="pressed === null ? null : String(pressed)"
-            @click="$emit('click', $event)"
+            :data-confirm-title="confirmation?.title || null"
+            :data-confirm-message="confirmation?.message || null"
+            :data-confirm-accept="confirmation?.accept || null"
+            @click="press($event)"
     >
-        <span class="button--icon" v-html="iconHtml"></span>
+        <span v-if="iconHtml" class="button--icon" v-html="iconHtml"></span>
         <span class="button--spinner" aria-hidden="true">
             <spinner align="inline"></spinner>
         </span>

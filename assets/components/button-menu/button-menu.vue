@@ -5,6 +5,7 @@ import { loadIntoTarget } from '../../js/Helper/TargetHelper';
 import IconService from '@wexample/symfony-loader/js/Services/IconService';
 import { filterTextMatches } from '../../js/Helper/FilterHelper';
 import { floatingBounds } from '../../js/Helper/FloatingHelper';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // The twin of components/button-menu: same classes, same panel, and above all
 // the same item shape — { type, icon, label, trailingIcon, count, href,
@@ -328,7 +329,7 @@ export default {
       const el = index >= 0 ? this.$el.querySelector(`[data-item-index="${index}"]`) : null;
 
       if (!el) {
-        throw new Error(`No item "${name}" in the menu.`);
+        throw new AgentToolError('unknown_item', { item: name, items: this.items.filter((item) => this.itemType(item) !== 'separator').map((item) => this.agentItemName(item)) });
       }
 
       return { entry: this.items[index], el };
