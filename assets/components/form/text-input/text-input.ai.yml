@@ -16,6 +16,7 @@ actions:
       required: [value]
     annotations:
       idempotentHint: true
+      exclusiveHint: true
   clear:
     description: Empties the field.
     annotations:

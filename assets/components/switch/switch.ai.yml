@@ -16,5 +16,6 @@ actions:
       required: [checked]
     annotations:
       idempotentHint: true
+      exclusiveHint: true
   toggle:
     description: Turns the switch to the other state, as a click does.

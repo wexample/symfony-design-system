@@ -46,6 +46,7 @@ actions:
       required: [value]
     annotations:
       idempotentHint: true
+      exclusiveHint: true
   clear:
     description: Takes every pair off.
     annotations:

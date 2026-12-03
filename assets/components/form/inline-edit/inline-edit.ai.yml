@@ -15,3 +15,5 @@ actions:
         value:
           type: string
       required: [value]
+    annotations:
+      exclusiveHint: true

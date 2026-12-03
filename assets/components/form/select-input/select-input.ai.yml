@@ -35,6 +35,7 @@ actions:
       required: [value]
     annotations:
       idempotentHint: true
+      exclusiveHint: true
   clear:
     description: Takes the choice back, leaving none.
     annotations:
