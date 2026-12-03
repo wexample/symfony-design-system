@@ -11,6 +11,18 @@
 {% endmacro %}
 {% import _self as breadcrumb %}
 
+{#- `structured_data`: the trail the layout draws for the page, told to the
+    engines as well — whole, even where only the way back is drawn. Written
+    before the trail: the component is the element the template ends on
+    (breadcrumb.ts). -#}
+{% if options.structured_data|default(false) %}
+    {{ breadcrumb_structured_data(items|map((item, index) => {
+        name: breadcrumb.label(item, item.current|default(false) or index == items|length - 1, options),
+        url: item.route is defined and item.route ? url(item.route, item.params|default({})) : null,
+    })|filter(item => item.url or item.name|trim)) }}
+{% endif %}
+
+
 {#- `back`: the page above alone, as the way back to it — for a page whose
     title already says where the reader is. Nothing above, nothing drawn. -#}
 {% if options.back|default(false) %}
@@ -44,13 +56,4 @@
         {% endif %}
     {% endfor %}
 </nav>
-{% endif %}
-
-{#- `structured_data`: the trail the layout draws for the page, told to the
-    engines as well — whole, even where only the way back is drawn. -#}
-{% if options.structured_data|default(false) %}
-    {{ breadcrumb_structured_data(items|map((item, index) => {
-        name: breadcrumb.label(item, item.current|default(false) or index == items|length - 1, options),
-        url: item.route is defined and item.route ? url(item.route, item.params|default({})) : null,
-    })|filter(item => item.url or item.name|trim)) }}
 {% endif %}

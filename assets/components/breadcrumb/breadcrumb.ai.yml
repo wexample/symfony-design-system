@@ -1,0 +1,18 @@
+# What an agent is told about the trail of pages above the one read;
+# breadcrumb.ts runs the actions. In english, never translated: see
+# AgentContractService.
+type: breadcrumb
+description: "The pages above the one read, from the top, the one read last: the way back up."
+actions:
+  pages:
+    description: "The pages of the trail, each by its name and its address, the one read marked (`current`)."
+    annotations:
+      readOnlyHint: true
+  open:
+    description: "Goes to a page of the trail, as a click on it does. The page is replaced: the answer comes from the page reached."
+    input_schema:
+      properties:
+        page:
+          type: string
+          description: "The page, by its name as `pages` gives it."
+      required: [page]

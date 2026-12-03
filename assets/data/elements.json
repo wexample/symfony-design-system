@@ -230,21 +230,25 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.vue",
                     "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.vue.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "expected",
-                "script": "waived",
+                "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "script": "it shows and does nothing"
-            }
+            "notes": []
         },
         {
             "key": "button",
