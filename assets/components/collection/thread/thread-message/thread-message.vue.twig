@@ -25,7 +25,15 @@
                 ></date-display>
             </div>
             <div v-if="message.html" class="thread-message--content content" v-html="message.html"></div>
-            <div v-else class="thread-message--content">[[ message.content ]]</div>
+            <div v-else-if="message.content" class="thread-message--content">[[ message.content ]]</div>
+            {#- The files sent with it, each its icon, its name and its size. -#}
+            <ul v-if="message.attachments && message.attachments.length" class="file-chips thread-message--files">
+                <li v-for="(file, index) in message.attachments" :key="file.name + index" class="file-chip">
+                    <span class="file-chip--icon" v-html="file.iconHtml"></span>
+                    <span class="file-chip--name" :title="file.name">[[ file.name ]]</span>
+                    <span v-if="file.size" class="file-chip--size text-secondary">[[ file.size ]]</span>
+                </li>
+            </ul>
         </div>
     </div>
 {%- endblock -%}

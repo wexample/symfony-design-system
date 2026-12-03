@@ -7,6 +7,8 @@ import LoadMore from "../../../load-more/load-more.vue";
 import Disclosure from "../../../disclosure/disclosure.vue";
 import {threadContinued, threadDayKey, threadDayLabel} from "../../../../js/Helper/ThreadHelper";
 import {mentionMark} from "../../../../js/Helper/MentionHelper";
+import {fileIcon} from "../../../../js/Helper/FileIconHelper";
+import {bytesFormatBytes} from "@wexample/js-helpers/Helper/Bytes";
 
 // How recent the last line waiting for an answer has to be, the thread opened
 // again, for the thread to show the answer is still coming. While the thread
@@ -273,6 +275,12 @@ export default {
       return null;
     },
 
+    // The files sent with a line, each `{ name, mimeType, size }`; none by
+    // default.
+    getMessageAttachments() {
+      return [];
+    },
+
     // What tells the author apart beside its name; none by default.
     getMessageAuthorMarker() {
       return null;
@@ -378,7 +386,13 @@ export default {
         // people: { label, tone }.
         authorMarker: this.getMessageAuthorMarker(entity),
         variant: this.getMessageVariant(entity),
-        own: this.isOwnMessage(entity)
+        own: this.isOwnMessage(entity),
+        // The files sent with it, each its name, its icon and its size said.
+        attachments: this.getMessageAttachments(entity).map((file) => ({
+          name: file.name,
+          iconHtml: this.renderIcon(fileIcon(file.name)),
+          size: file.size > 0 ? bytesFormatBytes(file.size, 1) : ''
+        }))
       };
     },
 

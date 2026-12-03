@@ -1,4 +1,10 @@
 @use '../../../../css/shapes/thread';
 @use '../../../../css/shapes/avatar';
+@use '../../../../css/shapes/file-chip';
 @use '../../../avatar/avatar' as avatar-component;
 @use '../../../marker/marker';
+
+// The files sent with a line, under its words.
+.thread-message--files {
+  margin-top: var(--space-1);
+}

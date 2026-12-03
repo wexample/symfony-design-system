@@ -18,7 +18,7 @@ export default {
   },
 
   props: {
-    // { author, authorMarker, content, html, date, iconHtml, avatar, variant, own }.
+    // { author, authorMarker, content, html, date, iconHtml, avatar, variant, own, attachments }.
     message: {
       type: Object,
       required: true
