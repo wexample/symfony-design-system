@@ -387,8 +387,9 @@ export default {
         authorMarker: this.getMessageAuthorMarker(entity),
         variant: this.getMessageVariant(entity),
         own: this.isOwnMessage(entity),
-        // The files sent with it, each its name, its icon and its size said.
-        attachments: this.getMessageAttachments(entity).map((file) => ({
+        // The files sent with it, each its name, its icon and its size said;
+        // a voice note not, once its words are written — the line says them.
+        attachments: this.getMessageAttachments(entity).filter((file) => !(file.voice && this.getMessageText(entity))).map((file) => ({
           name: file.name,
           iconHtml: this.renderIcon(fileIcon(file.name)),
           size: file.size > 0 ? bytesFormatBytes(file.size, 1) : ''

@@ -6,7 +6,9 @@
 //
 // `start()` begins it — asking for the microphone —, `stop()` ends it and
 // gives the file; reached its longest, it stops on its own and hands the
-// file to `onLimit`. `onTick` is told the time recorded, every second.
+// file to `onLimit`. `onTick` is told the time recorded, every second. The
+// file says it is a voice note (`VoiceNoteRecorder.isVoiceNote()`): what
+// sends it may say so, and what shows it show its words instead.
 export default class VoiceNoteRecorder {
   private recorder: MediaRecorder | null = null;
 
@@ -27,6 +29,14 @@ export default class VoiceNoteRecorder {
       onLimit?: (file: File) => void;
     }
   ) {
+  }
+
+  // The files recorded here, as long as they live.
+  private static readonly voiceNotes: WeakSet<File> = new WeakSet();
+
+  // Whether a file is a voice recorded here, not one picked.
+  public static isVoiceNote(file: File): boolean {
+    return VoiceNoteRecorder.voiceNotes.has(file);
   }
 
   // Whether this browser records at all, and lets this page do it.
@@ -75,7 +85,9 @@ export default class VoiceNoteRecorder {
         const extension = type.includes('ogg') ? 'ogg' : type.includes('mp4') ? 'm4a' : 'webm';
         const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
 
-        resolve(new File(this.chunks, `voice-${stamp}.${extension}`, { type: type.split(';')[0] }));
+        const file = new File(this.chunks, `voice-${stamp}.${extension}`, { type: type.split(';')[0] });
+        VoiceNoteRecorder.voiceNotes.add(file);
+        resolve(file);
         this.release();
       };
     });
