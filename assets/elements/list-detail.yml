@@ -9,9 +9,9 @@ description: "A list read one at a time, as a mail client reads its mails: the l
 formats:
   style: true
   template: true
-  script: "its links lead, nothing else is done in the browser"
+  script: true
   vue: todo
   schema: todo
-  ai: todo
+  ai: true
   react: todo
   flutter: todo

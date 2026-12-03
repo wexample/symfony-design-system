@@ -2914,21 +2914,25 @@
                 ],
                 "template": [
                     "@WexampleSymfonyDesignSystemBundle/components/list-detail/list-detail.html.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/list-detail/list-detail.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/list-detail/list-detail.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "todo",
-                "script": "waived",
+                "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "script": "its links lead, nothing else is done in the browser"
-            }
+            "notes": []
         },
         {
             "key": "list-expanded",

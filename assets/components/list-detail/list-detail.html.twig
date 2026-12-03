@@ -15,6 +15,10 @@
     size: its width at first, a step of the zones' scale (7).
     label: what the list is, for whoever reads the page aloud.
 
+    To an agent (list-detail.ts, list-detail.ai.yml), the rows it draws
+    itself are a list as any: read, one opened as its link opens it. Rows a
+    vue draws (`body`) are that vue's to say.
+
     The page's region reads the one chosen, or says nothing is (`empty`).
     On a narrow screen there is room for one region: the list while nothing
     is read, the one read else, with the way back to the list above it
@@ -34,7 +38,7 @@
                 {%- elseif items is empty -%}
                     <div class="empty">{{ empty|default('') }}</div>
                 {%- else -%}
-                    <div class="block block--rows list-detail--rows">
+                    <div class="block block--rows list-detail--rows" data-list-detail-rows>
                         {%- for item in items -%}
                             {{ bar(item.title, {
                                 icon: item.icon|default(null),
