@@ -1,4 +1,5 @@
 <script>
+import { domReadText } from '@wexample/js-helpers/Helper/Dom';
 import IconService from '@wexample/symfony-loader/js/Services/IconService';
 
 // The twin of disclosure.html.twig. What it hides is mounted only once open:
@@ -63,8 +64,12 @@ export default {
   methods: {
     // What an agent reads and does (`disclosure.ai.yml`): its line as the
     // user reads it, open or not; opened and closed as a click does.
+    // Its line as the reader reads it: the words of its parts apart, not
+    // run together as their text is.
     getAgentLabel() {
-      return this.label || this.$el?.querySelector?.(':scope > .disclosure--head > .disclosure--label')?.textContent?.trim() || undefined;
+      const line = this.$el?.querySelector?.(':scope > .disclosure--head > .disclosure--label');
+
+      return this.label || domReadText(line) || undefined;
     },
 
     getAgentState() {
