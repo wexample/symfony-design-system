@@ -64,9 +64,28 @@ export function attachZoneResize(handle: HTMLElement, app: App): () => void {
   handle.classList.toggle('zone-resizer--y', axis === 'y');
   handle.setAttribute('aria-orientation', axis === 'y' ? 'horizontal' : 'vertical');
 
+  // The room the size is taken from: the split's — or, a split as wide as
+  // what it holds (`zone--narrow`, the dock's root holding its column and its
+  // bar), the room of the split holding it, which would never grow otherwise.
+  const room = (): HTMLElement => {
+    let el: HTMLElement = split!;
+
+    while (el.classList.contains('zone--narrow')) {
+      const outer = el.parentElement?.closest<HTMLElement>('.zone--split');
+
+      if (!outer) {
+        break;
+      }
+
+      el = outer;
+    }
+
+    return el;
+  };
+
   const currentSize = (): number => (axis === 'x' ? zone.offsetWidth : zone.offsetHeight);
   const maxSize = (): number =>
-    (axis === 'x' ? split!.clientWidth : split!.clientHeight) - NEIGHBOUR_ROOM;
+    (axis === 'x' ? room().clientWidth : room().clientHeight) - NEIGHBOUR_ROOM;
 
   // A zone reads its size from `--zone-size`; another region names the
   // property it reads (`data-resize-property`).
