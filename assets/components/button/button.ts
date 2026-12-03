@@ -1,4 +1,5 @@
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 import Component from '@wexample/symfony-loader/js/Class/Component';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { buttonSetLoading } from '../../js/Helper/ButtonHelper';
@@ -118,10 +119,14 @@ export default class extends Component {
   public getAgentState(): Record<string, any> {
     const button = this.el as HTMLButtonElement;
 
+    const pressed = this.el.getAttribute('aria-pressed');
+
     return {
       disabled: button.disabled,
       submits: this.submits(),
       confirms: Boolean(this.el.dataset.confirmMessage),
+      // A toggle of a bar of icons, on or off (`pressed`).
+      ...(pressed === null ? {} : { pressed: pressed === 'true' }),
     };
   }
 
@@ -132,7 +137,7 @@ export default class extends Component {
         const clicked = this.getAgentLabel();
 
         if (button.disabled) {
-          throw new Error(`"${clicked}" is disabled.`);
+          throw new AgentToolError('disabled', { button: clicked ?? null });
         }
 
         await rippleAgentPress(this.app, button);

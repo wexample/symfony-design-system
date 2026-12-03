@@ -5,10 +5,25 @@
 {%- endblock -%}
 
 {%- block vue_body -%}
+    {#- An action of a bar of icons: its icon alone, its label its name
+        and its tooltip, its state when it is a toggle. -#}
     <button
+            v-if="iconOnly"
+            :class="['toolbar--action', extraClass]"
+            :type="type"
+            :disabled="disabled || isLoading ? true : null"
+            :aria-label="label"
+            :data-tooltip="label"
+            :aria-pressed="pressed === null ? null : String(pressed)"
+            @click="$emit('click', $event)"
+            v-html="iconHtml"
+    ></button>
+    <button
+            v-else
             :class="['button', extraClass, { 'is-loading': isLoading }]"
             :type="type"
             :disabled="disabled || isLoading ? true : null"
+            :aria-pressed="pressed === null ? null : String(pressed)"
             @click="$emit('click', $event)"
     >
         <span class="button--icon" v-html="iconHtml"></span>
