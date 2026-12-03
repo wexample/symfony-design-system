@@ -17,7 +17,9 @@ const TURN_ELSEWHERE = 'elsewhere';
 const TURN_LEFT = 'left';
 
 // What a call not run for that is answered.
-const NOT_RUN = 'Not run: a call made before this one left the page. Read the page reached, then call again.';
+// A code, as every error a tool answers (the loader's AgentToolError): what
+// it means to an agent, its scenario says.
+const NOT_RUN = 'not_run_page_left';
 
 // What gathers the calls an agent made one after the other.
 const TOOL_CALLS_GROUP = 'tool-calls';
@@ -342,7 +344,8 @@ export default {
         this.app.services.agentTools?.presence.hold(this.presenceKey());
       }
 
-      const results = [outcome.error !== undefined ? {error: outcome.error} : outcome.value];
+      // An error by its code, with the facts the tool gave beside it.
+      const results = [outcome.error !== undefined ? {...(outcome.facts ?? {}), error: outcome.error} : outcome.value];
 
       // A call leaving the page is answered from the page reached, once the
       // conversation is open there again to hear what comes next. A press

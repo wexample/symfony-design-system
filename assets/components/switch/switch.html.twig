@@ -5,8 +5,9 @@
     accepted; switching off is never questioned. `aria_label` names a switch
     that shows no label — an icon in its pill — and is its tooltip too.
     `agent` shows the switch to an agent reading the page (true, or the actions
-    it may run: `['get', 'toggle']`), `agent_description`, in english, tells it
-    what the switch is for when its label does not; see `switch.ai.yml`.
+    it may run: `['get', 'toggle']`), `agent_contract` names a contract
+    extending the switch's that tells it what this one is for when its label
+    does not (color-scheme-switch.ai.yml); see `switch.ai.yml`.
     `action_on`, `action_off`: a choice the server keeps — a preference —,
     the address posted once switched on, or off; the page then follows the
     answer, as a form's button does. -#}
