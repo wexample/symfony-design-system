@@ -120,13 +120,16 @@ export default class extends Component {
     const button = this.el as HTMLButtonElement;
 
     const pressed = this.el.getAttribute('aria-pressed');
+    const expanded = this.el.getAttribute('aria-expanded');
 
     return {
       disabled: button.disabled,
       submits: this.submits(),
       confirms: Boolean(this.el.dataset.confirmMessage),
-      // A toggle of a bar of icons, on or off (`pressed`).
+      // A toggle of a bar of icons, on or off (`pressed`); a button folding
+      // what it controls, unfolded or not (`expanded`).
       ...(pressed === null ? {} : { pressed: pressed === 'true' }),
+      ...(expanded === null ? {} : { expanded: expanded === 'true' }),
     };
   }
 

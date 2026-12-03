@@ -14,10 +14,13 @@
         on its body — the default slot —; what can be done about it at the
         line's end: the caller's `actions`, then up, down, the bin. Under the
         list, the caller's `add`. -#}
-    <div class="block-list">
+    {#- To an agent (`block-list.ai.yml`), the list reads, moves and takes
+        off its items; each item's line is a disclosure of its own, opened as
+        any is (`disclosure.ai.yml`), what it holds then on the page. -#}
+    <div class="block-list" :aria-label="label || null">
         <ol v-if="items.length" class="block-list--items">
             <li v-for="(item, index) in items" :key="keyOf(item)" class="block-list--item">
-                <disclosure :open="isOpen(item)">
+                <disclosure :ref="(disclosure) => setDisclosure(index, disclosure)" :open="isOpen(item)">
                     <template #label><slot name="label" :item="item" :index="index">#[[ index + 1 ]]</slot></template>
                     <template v-if="!readonly || $slots.actions" #actions>
                         <slot name="actions" :item="item" :index="index"></slot>
@@ -27,7 +30,7 @@
                                 <button type="button" class="action-icon" :disabled="index === 0" :aria-label="resolvedUpLabel" :data-tooltip="resolvedUpLabel" @click.stop.prevent="move(item, index, 'up')" v-html="renderIcon('ph:bold/arrow-up')"></button>
                                 <button type="button" class="action-icon" :disabled="index === items.length - 1" :aria-label="resolvedDownLabel" :data-tooltip="resolvedDownLabel" @click.stop.prevent="move(item, index, 'down')" v-html="renderIcon('ph:bold/arrow-down')"></button>
                             </template>
-                            <button type="button" class="action-icon" :aria-label="resolvedRemoveLabel" :data-tooltip="resolvedRemoveLabel" :data-confirm-message="removeConfirm || null" @click.stop.prevent="remove(item, $event)" v-html="renderIcon('ph:bold/trash')"></button>
+                            <button type="button" class="action-icon block-list--remove" :aria-label="resolvedRemoveLabel" :data-tooltip="resolvedRemoveLabel" :data-confirm-message="removeConfirm || null" @click.stop.prevent="remove(item, $event)" v-html="renderIcon('ph:bold/trash')"></button>
                         </template>
                     </template>
                     <slot :item="item" :index="index"></slot>

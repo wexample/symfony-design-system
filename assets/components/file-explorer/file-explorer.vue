@@ -1,4 +1,5 @@
 <script>
+import DsButton from '../button/button.vue';
 import Tree from '../tree/tree.vue';
 import TreeRowDirectory from '../tree-row-directory/tree-row-directory.vue';
 import DateDisplay from '../date-display/date-display.vue';
@@ -30,6 +31,7 @@ export default {
 
   components: {
     DateDisplay,
+    DsButton,
     Spinner,
     Tree,
     TreeRowDirectory,

@@ -72,11 +72,15 @@ export default {
     },
 
     getAgentState() {
+      // Unfolding what it controls, when the caller says so on it.
+      const expanded = this.$el?.getAttribute?.('aria-expanded') ?? null;
+
       return {
         disabled: this.disabled || this.isLoading,
         submits: this.type === 'submit',
         confirms: false,
-        ...(this.pressed !== null ? { pressed: this.pressed } : {})
+        ...(this.pressed !== null ? { pressed: this.pressed } : {}),
+        ...(expanded !== null ? { expanded: expanded === 'true' } : {})
       };
     },
 

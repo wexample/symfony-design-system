@@ -3,6 +3,12 @@ import IconService from '@wexample/symfony-loader/js/Services/IconService';
 import buildTranslatedBindings from '../../js/Helper/TranslationHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import Disclosure from '../disclosure/disclosure.vue';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import { promiseAllSettledWithin } from '@wexample/js-helpers/Helper/Promise';
+
+// How long an agent's move or removal waits for the caller to hand the list
+// back as it now stands, before answering all the same.
+const AGENT_LISTED_MS = 8000;
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.block-list.block-list::';
 
@@ -51,6 +57,12 @@ export default {
       type: String,
       default: null
     },
+    // What the list is, said to assistive readers and to an agent: the
+    // part of a form it edits, the rules of a contract.
+    label: {
+      type: String,
+      default: null
+    },
     ...translated.props
   },
 
@@ -58,7 +70,125 @@ export default {
     ...translated.computed
   },
 
+  created() {
+    // Not reactive: what an agent reads at the time it asks.
+    this.disclosures = {};
+  },
+
   methods: {
+    // What an agent reads and does (`block-list.ai.yml`): its items by their
+    // place and the line the user reads, each moved, taken off as their
+    // line's controls do — the caller asked the same, the answer once it has
+    // handed the list back. Each item's line is a disclosure of its own,
+    // opened as any is; its fields, once open, are on the page.
+    getAgentLabel() {
+      return this.label || undefined;
+    },
+
+    getAgentState() {
+      return { items: this.items.length, ...(this.readonly ? { readonly: true } : {}) };
+    },
+
+    getAgentActions() {
+      return {
+        items: () => ({
+          items: this.items.map((item, index) => ({
+            item: index + 1,
+            label: this.agentLineOf(index),
+            ...(this.agentDisclosure(index)?.isOpen ? { open: true } : {})
+          }))
+        }),
+        move: async ({ item, direction }) => {
+          this.agentWritable();
+          const index = this.agentIndex(item);
+          const to = direction === 'up' ? index - 1 : index + 1;
+
+          if (!['up', 'down'].includes(direction) || to < 0 || to >= this.items.length) {
+            throw new AgentToolError('cannot_move', { item: index + 1, direction, items: this.items.length });
+          }
+
+          await this.agentAfterChange(() => this.move(this.items[index], index, direction));
+
+          return { moved: index + 1, to: to + 1 };
+        },
+        // Pressed as its bin is: the question asked first, of the user.
+        remove: async ({ item }) => {
+          this.agentWritable();
+          const index = this.agentIndex(item);
+          const bin = this.$el.querySelectorAll(':scope > .block-list--items > .block-list--item')[index]?.querySelector('.block-list--remove');
+          let asked = false;
+
+          await this.agentAfterChange(async () => {
+            asked = await confirmAskFor(this.app, bin ?? this.$el);
+
+            if (asked) {
+              this.$emit('remove', this.items[index]);
+            }
+          });
+
+          return asked ? { removed: index + 1 } : { removed: null, refused: true };
+        }
+      };
+    },
+
+    // An item by its place, from 1, or by its line as the user reads it.
+    agentIndex(item) {
+      const place = Number(item);
+
+      if (Number.isInteger(place) && place >= 1 && place <= this.items.length) {
+        return place - 1;
+      }
+
+      const wanted = String(item ?? '').trim().toLowerCase();
+      const index = this.items.findIndex((_, candidate) => (this.agentLineOf(candidate) ?? '').toLowerCase() === wanted);
+
+      if (index === -1) {
+        throw new AgentToolError('unknown_item', { item, items: this.items.map((_, candidate) => this.agentLineOf(candidate)) });
+      }
+
+      return index;
+    },
+
+    agentLineOf(index) {
+      return this.agentDisclosure(index)?.getAgentLabel() ?? `#${index + 1}`;
+    },
+
+    // Each item's line, by its place: a list of refs in a `v-for` keeps no
+    // order, a ref per place does.
+    agentDisclosure(index) {
+      return this.disclosures[index] ?? null;
+    },
+
+    setDisclosure(index, disclosure) {
+      if (disclosure) {
+        this.disclosures[index] = disclosure;
+      } else {
+        delete this.disclosures[index];
+      }
+    },
+
+    agentWritable() {
+      if (this.readonly) {
+        throw new AgentToolError('not_editable');
+      }
+    },
+
+    // The caller asked, the answer once it has handed the list back — or
+    // after a while all the same.
+    async agentAfterChange(ask) {
+      let stop = () => {};
+      const listed = new Promise((resolve) => {
+        stop = this.$watch('items', () => resolve(), { deep: true });
+      });
+
+      try {
+        await ask();
+        await promiseAllSettledWithin([listed], AGENT_LISTED_MS);
+      } finally {
+        stop();
+      }
+    },
+
     keyOf(item) {
       return String(item?.[this.itemKey] ?? '');
     },

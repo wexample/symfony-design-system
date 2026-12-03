@@ -1,0 +1,30 @@
+# What an agent is told about a list of things edited one by one — the
+# blocks of a prompt, the rules of a contract. The vue runs the actions,
+# asking its caller as its line's controls do. In english, never
+# translated: see AgentContractService.
+type: block-list
+description: "An ordered list of things edited one by one, each a line folding its own fields under it — a disclosure inside the list, opened to reach them. An item is named by its place, from 1 (`item`), or by its line as the user reads it."
+actions:
+  items:
+    description: "The items, in their order: each by its place (`item`), its line (`label`), and whether it is open."
+    annotations:
+      readOnlyHint: true
+  move:
+    description: "Moves an item one place up or down, as its arrows do. Not where it cannot go (`cannot_move`)."
+    input_schema:
+      properties:
+        item:
+          type: [integer, string]
+        direction:
+          type: string
+          enum: [up, down]
+      required: [item, direction]
+  remove:
+    description: "Takes an item off, as its bin does: a list that asks first asks the user (`refused` when they decline)."
+    input_schema:
+      properties:
+        item:
+          type: [integer, string]
+      required: [item]
+    annotations:
+      destructiveHint: true

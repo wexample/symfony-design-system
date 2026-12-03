@@ -1,10 +1,12 @@
 <script>
+import DsButton from '../button/button.vue';
 import ZoneResizer from '../zone-resizer/zone-resizer.vue';
 
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-zone-collapsible-zone-collapsible',
 
   components: {
+    DsButton,
     ZoneResizer
   },
 
@@ -61,12 +63,9 @@ export default {
   },
 
   computed: {
-    caret() {
-      return this.app.getServiceOrFail('icon').icon('ph:bold/caret-left');
-    },
-
+    // One name whatever its state, folded or not said by `aria-expanded`.
     toggleLabel() {
-      return this.trans(this.isCollapsed ? '@vue::zone.expand' : '@vue::zone.collapse');
+      return this.trans('@vue::zone.collapse');
     }
   },
 

@@ -1,6 +1,7 @@
 {%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
 
 {%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer') -}}
 {%- endblock -%}
 
@@ -17,14 +18,14 @@
             :data-zone-id="id"
     >
         <div class="zone zone--narrow toolbar toolbar--shaded toolbar--compact zone-collapsible--bar">
-            <button
-                    class="toolbar--action zone-collapsible--toggle"
-                    type="button"
+            <ds-button
+                    icon-only
+                    icon="ph:bold/caret-left"
+                    extra-class="zone-collapsible--toggle"
+                    :label="toggleLabel"
                     :aria-expanded="isCollapsed ? 'false' : 'true'"
-                    :title="toggleLabel"
                     @click="onToggle"
-                    v-html="caret"
-            ></button>
+            ></ds-button>
             <span class="toolbar--title zone-collapsible--title">[[ title ]]</span>
             <div v-if="$slots.actions" class="toolbar--group zone-collapsible--actions">
                 <slot name="actions"></slot>

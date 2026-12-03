@@ -2,6 +2,7 @@
 import AbstractEntityThread from "../../thread/abstract-entity-thread/abstract-entity-thread.vue";
 import AbstractEntityCollectionVueMixin from "../../../../js/Vue/AbstractEntityCollectionVueMixin";
 import {uiStateGet, uiStateSet} from "../../../../js/Helper/UiStateHelper";
+import DsButton from "../../../button/button.vue";
 import Composer from "../../../composer/composer.vue";
 import ZoneHeadActions from "../../../zone-head-actions/zone-head-actions.vue";
 
@@ -40,6 +41,7 @@ export default {
 
   components: {
     Composer,
+    DsButton,
     ZoneHeadActions
   },
 
@@ -94,12 +96,9 @@ export default {
       return this.hasSound();
     },
 
-    soundIconHtml() {
-      return this.renderIcon(this.soundEnabled ? 'ph:bold/speaker-high' : 'ph:bold/speaker-slash');
-    },
-
+    // A toggle: one name whatever its state, the state said by `pressed`.
     soundLabel() {
-      return this.trans(`${DOMAIN}toolbar.${this.soundEnabled ? 'sound_off' : 'sound_on'}`);
+      return this.trans(`${DOMAIN}toolbar.sound_on`);
     }
   },
 

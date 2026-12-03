@@ -61,6 +61,40 @@ export default {
   },
 
   methods: {
+    // What an agent reads and does (`disclosure.ai.yml`): its line as the
+    // user reads it, open or not; opened and closed as a click does.
+    getAgentLabel() {
+      return this.label || this.$el?.querySelector?.(':scope > .disclosure--head > .disclosure--label')?.textContent?.trim() || undefined;
+    },
+
+    getAgentState() {
+      return { open: this.isOpen, ...(this.hasCount ? { count: this.count } : {}) };
+    },
+
+    getAgentActions() {
+      return {
+        open: async () => this.setOpen(true),
+        close: async () => this.setOpen(false)
+      };
+    },
+
+    // Opened or closed from here, as the browser would: the state said, what
+    // it hides mounted before the answer.
+    async setOpen(open) {
+      if (open !== this.isOpen) {
+        this.isOpen = open;
+        this.$emit('update:open', open);
+
+        if (open) {
+          this.$emit('open');
+        }
+
+        await this.$nextTick();
+      }
+
+      return { open };
+    },
+
     // The browser opened or closed it — a click, Enter, Space —: the state
     // follows, and is said.
     onToggle(event) {

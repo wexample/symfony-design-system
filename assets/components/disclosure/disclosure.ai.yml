@@ -1,0 +1,14 @@
+# What an agent is told about a disclosure: a line opening what it hides.
+# The vue runs the actions (the twig twin is drawn by the browser alone). In
+# english, never translated: see AgentContractService.
+type: disclosure
+description: "A line folding what it holds under it: its fields, its details, shown once it is open (`open`)."
+actions:
+  open:
+    description: "Opens it, as a click on its line does: what it holds is then on the page."
+    annotations:
+      idempotentHint: true
+  close:
+    description: "Closes it."
+    annotations:
+      idempotentHint: true

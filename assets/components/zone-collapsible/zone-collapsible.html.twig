@@ -11,14 +11,13 @@
 <div class="zone zone--panel zone-collapsible{{ expanded ? '' : ' zone-collapsible--collapsed' }}{{ class|default(null) ? ' ' ~ class : '' }}"
      {%- if id|default(null) %} {{ zone_state(id) }}{% endif %}>
     <div class="zone zone--narrow toolbar toolbar--shaded toolbar--compact zone-collapsible--bar">
-        <button class="toolbar--action zone-collapsible--toggle"
-                type="button"
-                aria-expanded="{{ expanded ? 'true' : 'false' }}"
-                title="{{ expanded
-                    ? 'WexampleSymfonyDesignSystemBundle.common.system::frontend.zone.collapse'|trans
-                    : 'WexampleSymfonyDesignSystemBundle.common.system::frontend.zone.expand'|trans }}">
-            {{ icon('ph:bold/caret-left') }}
-        </button>
+        {#- One name whatever its state, folded or not said by
+            `aria-expanded`. -#}
+        {{ button('ph:bold/caret-left', 'WexampleSymfonyDesignSystemBundle.common.system::frontend.zone.collapse'|trans, {
+            icon_only: true,
+            class: 'zone-collapsible--toggle',
+            'aria-expanded': expanded ? 'true' : 'false'
+        }) }}
         <span class="toolbar--title zone-collapsible--title">{{ title|default('') }}</span>
         {%- if actions %}<div class="toolbar--group zone-collapsible--actions">{{ actions|raw }}</div>{% endif -%}
     </div>

@@ -7,6 +7,7 @@
 
 {%- block vue_require -%}
     {{ parent() }}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/composer') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-head-actions') -}}
 {%- endblock -%}
@@ -17,15 +18,13 @@
             of the zone the chat stands in (a panel of the dock), or above the
             thread and out of its way. -#}
         <zone-head-actions v-if="hasToolbar" fallback-class="toolbar chat--toolbar">
-            <button
-                    type="button"
-                    class="toolbar--action"
-                    :aria-pressed="soundEnabled ? 'true' : 'false'"
-                    :aria-label="soundLabel"
-                    :data-tooltip="soundLabel"
+            <ds-button
+                    icon-only
+                    :icon="soundEnabled ? 'ph:bold/speaker-high' : 'ph:bold/speaker-slash'"
+                    :label="soundLabel"
+                    :pressed="soundEnabled"
                     @click="toggleSound"
-                    v-html="soundIconHtml"
-            ></button>
+            ></ds-button>
         </zone-head-actions>
 
         {{ block('thread') }}

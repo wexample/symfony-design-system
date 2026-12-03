@@ -15,7 +15,12 @@
     opened, under it.
 
     Either way the zone of the first group is the one sized against the other
-    (`tool-dock--lead`), and alone it takes the room whole. -#}
+    (`tool-dock--lead`), and alone it takes the room whole.
+
+    To an agent (zone-toolbar.ts, zone-toolbar.ai.yml), the zones are the
+    bar's tools: read, opened and closed through their icons; what a closed
+    one holds is not shown — the bar holds its zones beside it
+    (`getAgentHeldElements`). -#}
 {%- set horizontal = orientation == 'horizontal' -%}
 
 {%- set zones -%}
