@@ -42,3 +42,27 @@ The buttons are the bar's own (`toolbar--action`, `aria-pressed` for a toggle). 
 The dock holds what the page is worked with — what is picked, named or dropped in it while the page is open. What is only read, or opened elsewhere, is a page of its own in the menu: a list of sessions, of versions, of tests leads away from the page and has no reason to stand beside it.
 
 Its lists are one block holding them (`block block--rows`), a row each — a `bar`: a name, what qualifies it, what is done to it at its end, under the pointer (`bar--actions`) —, parted by the block's separator, inset closer than a body. The same shape serves any short list of named things, on a page as in a panel; a list of entities read from the api asks it with `variant: 'rows'` (`abstract-entity-bar-list`).
+
+## A list of named things: bar-list
+
+That shape is a component, `components/bar-list`: it draws the rows and runs the gestures every such list has, for the reader and for an agent alike (`bar-list.ai.yml`) — a row selected, an item opened beside the page, an item taken off, asked first. The caller hands the items and what each gesture does, and nothing else:
+
+```twig
+<bar-list
+        :items="rows"
+        icon="ph:bold/file-code"
+        :href-of="(item) => editUrlOf(item)"
+        :remove="(item) => remove(item)"
+        :remove-confirm="(item) => trans('@vue::delete_confirm', { '%name%': item.title })"
+>
+    <template #actions="{ item }">…</template>
+</bar-list>
+```
+
+- `items`: `{ id, title, subtitle, icon }` each, with whatever the slots read.
+- `selectable`, `selected`, `@select`: a row clicked is the one the rest of the page follows, marked along its start edge (`aria-current`).
+- `href-of`, `target`: where an item opens — its name and the icon at its end lead there.
+- `remove`, `removable`, `remove-confirm`: the caller's api, awaited; which items; the question asked first.
+- slots `title` (a name edited in place) and `actions` (what else is done to a row).
+
+A list with gestures of its own — a step made the entry, a message moved — is a vue holding a `bar-list` drawn with `:agent="false"`: its `.ai.yml` extends the list's (`extends`) and declares only what it adds, its `getAgentActions()` spreading the list's. A gesture a list was not given is not offered to the agent (`null`). Written by hand, such a list is the same code a third time: use the component.
