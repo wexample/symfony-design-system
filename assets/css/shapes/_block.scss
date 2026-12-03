@@ -263,6 +263,17 @@
   border-top: var(--border-separator);
 }
 
+// A row a click picks (`is-pickable`) — the one the rest of the page follows —,
+// the one picked marked along its start edge, its text left as it is
+// (`aria-current`).
+.block--rows > .is-pickable {
+  cursor: pointer;
+}
+
+.block--rows > [aria-current='true'] {
+  box-shadow: inset 3px 0 0 var(--color-selected);
+}
+
 // A block read by the dozen — a message under inspection, a line of a log —:
 // each of its zones closer to its edges, so the list shows more of them.
 .block--compact {
