@@ -19,7 +19,7 @@ actions:
     annotations:
       idempotentHint: true
   open:
-    description: "Opens an item beside the page — a panel, most often: what it holds is among the components that appeared."
+    description: "Opens an item: beside the page — a panel, most often: what it holds is among the components that appeared —, or a page of its own, left for (`opened`, then the page changes)."
     input_schema:
       properties:
         item:

@@ -7,6 +7,7 @@ import Bar from '../bar/bar.vue';
 import DsButton from '../button/button.vue';
 import ButtonTarget from '../button-target/button-target.vue';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.bar-list.bar-list::';
 
@@ -68,6 +69,12 @@ export default {
       type: String,
       default: null
     },
+    // What the block of rows is besides, in what holds it: the rows of a
+    // list beside its detail (`list-detail--rows`).
+    rowsClass: {
+      type: String,
+      default: null
+    },
     // Nothing drawn while its items are read: not said empty meanwhile.
     loading: {
       type: Boolean,
@@ -84,7 +91,9 @@ export default {
       default: null
     },
     // Where an item opens, by `(item) => address`: its name and the icon at
-    // its end lead there, in `target`. None, or no address, it opens nothing.
+    // its end lead there, in `target` — a panel, a modal —; with `page`, the
+    // row itself is the link, the page left for it. None, or no address, it
+    // opens nothing.
     hrefOf: {
       type: Function,
       default: null
@@ -119,8 +128,13 @@ export default {
   computed: {
     ...translated.computed,
 
+    // Each row a link to its page, over its whole width.
+    rowLinks() {
+      return this.target === 'page';
+    },
+
     hasEnd() {
-      return Boolean(this.$slots.actions || this.hrefOf || this.remove);
+      return Boolean(this.$slots.actions || (this.hrefOf && !this.rowLinks) || this.remove);
     }
   },
 
@@ -158,6 +172,11 @@ export default {
       }
     },
 
+    // What the row leads to, when it is a link itself.
+    rowHref(item) {
+      return this.rowLinks ? this.hrefFor(item) : null;
+    },
+
     onRowClick(item, event) {
       if (this.selectable && !event.target.closest(ROW_CONTROLS)) {
         this.select(item);
@@ -186,7 +205,7 @@ export default {
 
       return {
         items: this.items.length > AGENT_TITLES_SHOWN ? this.items.length : this.items.map(this.titleOf),
-        ...(this.selectable ? { selected: selected ? this.titleOf(selected) : null } : {})
+        ...(this.selectable || selected ? { selected: selected ? this.titleOf(selected) : null } : {})
       };
     },
 
@@ -201,7 +220,7 @@ export default {
       return {
         item: this.titleOf(item),
         ...(item.subtitle ? { subtitle: String(item.subtitle) } : {}),
-        ...(this.selectable && this.isSelected(item) ? { selected: true } : {})
+        ...(this.isSelected(item) ? { selected: true } : {})
       };
     },
 
@@ -219,6 +238,11 @@ export default {
 
           if (!this.hrefFor(found)) {
             throw new AgentToolError('not_openable', { item: this.titleOf(found) });
+          }
+
+          // A page of its own: left for it, the agent told before it goes.
+          if (this.rowLinks) {
+            return new AgentNavigation(this.hrefFor(found), { opened: this.titleOf(found) });
           }
 
           await this.open(found);

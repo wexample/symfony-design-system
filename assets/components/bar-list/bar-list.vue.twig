@@ -15,19 +15,22 @@
     {#- A row each, in one block: its name — the caller's `title` slot, or the
         name itself, leading where the item opens —, what qualifies it under
         it; at its end, under the pointer, the caller's `actions`, then what
-        opens it and its bin. A row clicked is selected, when the list is
-        `selectable`: marked as the current one (`aria-current`, shapes/block). -#}
+        opens it and its bin; with `target: 'page'`, the row itself is the
+        link. A row clicked is selected, when the list is `selectable`; the
+        one `selected` is marked as the current one (`aria-current`,
+        shapes/block). -#}
     {#- To an agent (`bar-list.ai.yml`), the list as a whole: what its rows
         hold is not read one by one. -#}
     <div class="bar-list" :aria-label="label || null">
         <template v-if="!loading">
-            <div v-if="items.length" class="block block--rows">
+            <div v-if="items.length" :class="['block', 'block--rows', rowsClass]">
                 <bar
                         v-for="item in items"
                         :key="keyOf(item)"
                         :icon="item.icon || icon"
                         :class="{ 'is-selectable': selectable }"
-                        :aria-current="selectable && isSelected(item) ? 'true' : null"
+                        :aria-current="isSelected(item) ? 'true' : null"
+                        :href="rowHref(item)"
                         :tabindex="selectable ? 0 : null"
                         @click="onRowClick(item, $event)"
                         @keydown.enter.self="select(item)"
@@ -35,7 +38,7 @@
                     <template #body>
                         <slot name="title" :item="item">
                             <button-target
-                                    v-if="hrefFor(item)"
+                                    v-if="hrefFor(item) && !rowLinks"
                                     :agent="false"
                                     :app="app"
                                     :href="hrefFor(item)"
@@ -50,7 +53,7 @@
                         <span class="bar--actions">
                             <slot name="actions" :item="item"></slot>
                             <button-target
-                                    v-if="hrefFor(item)"
+                                    v-if="hrefFor(item) && !rowLinks"
                                     :agent="false"
                                     :app="app"
                                     :href="hrefFor(item)"
