@@ -24,14 +24,14 @@ body.has-overlay-backdrop:is([data-overlay-kind='modal'], [data-overlay-kind='pa
 
 // What a tool opens stands on the shell as the layout's dock does, against
 // its bar.
-.overlay-tools > .tool-dock--overlay {
+.overlay-tools > .tool-dock--root > .tool-dock--overlay {
   padding-block: var(--zone-gap, var(--space-2));
   padding-inline-start: var(--zone-gap, var(--space-2));
   background: var(--surface-shell);
   border-inline-start: var(--border-shell);
 }
 
-.overlay-tools > .zone--toolbar {
+.overlay-tools > .tool-dock--root > .zone--toolbar {
   border-inline-start: var(--border-shell);
 }
 
@@ -40,7 +40,7 @@ body.has-overlay-backdrop:is([data-overlay-kind='modal'], [data-overlay-kind='pa
 // dock of the application but the one thing that follows the reader over
 // the veil. Beside a panel, which is a shell of its own, the bar keeps the
 // shell's dress.
-body[data-overlay-kind='modal'] .overlay-tools > :is(.zone--toolbar, .tool-dock--overlay) {
+body[data-overlay-kind='modal'] .overlay-tools > .tool-dock--root > :is(.zone--toolbar, .tool-dock--overlay) {
   background: transparent;
   border: 0;
 }

@@ -12,6 +12,6 @@ formats:
   vue: true
   script: true
   schema: true
-  ai: "todo — add, set and take off a pair"
+  ai: true
   react: todo
   flutter: todo

@@ -10,8 +10,8 @@ formats:
   template: true
   style: true
   vue: "drawn by the server: its tools are what a page describes, and a vue tree has none to describe"
-  script: "its bar is zone-toolbar's, its handles zone-resizer's"
+  script: true
   schema: todo
-  ai: todo
+  ai: true
   react: todo
   flutter: todo

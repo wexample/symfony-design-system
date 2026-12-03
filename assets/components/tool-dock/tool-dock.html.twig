@@ -17,10 +17,12 @@
     Either way the zone of the first group is the one sized against the other
     (`tool-dock--lead`), and alone it takes the room whole.
 
-    To an agent (zone-toolbar.ts, zone-toolbar.ai.yml), the zones are the
-    bar's tools: read, opened and closed through their icons; what a closed
-    one holds is not shown — the bar holds its zones beside it
-    (`getAgentHeldElements`). -#}
+    Either way it is one element, the component (tool-dock.ts): lying, the
+    body itself; standing, a joined split holding the column and the bar, one
+    narrow region of the row it closes — which is what lets it run its icons
+    and answer an agent (tool-dock.ai.yml): its zones are its tools, read,
+    opened and closed through their icons; what a closed one holds is not
+    shown. The page's own class (`class`) stays on what holds the zones. -#}
 {%- set horizontal = orientation == 'horizontal' -%}
 
 {%- set zones -%}
@@ -68,7 +70,7 @@
 {%- endset -%}
 
 {%- set toolbar -%}
-    <div class="{{ component_init_class(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-toolbar') }} zone zone--narrow zone--toolbar{{ compact|default(false) ? ' zone--toolbar--compact' }}{{ horizontal ? ' zone--toolbar--horizontal' : ' zone--joined-start' }}" data-tooltip-placement="{{ horizontal ? 'bottom' : 'left' }}">
+    <div class="zone zone--narrow zone--toolbar{{ compact|default(false) ? ' zone--toolbar--compact' }}{{ horizontal ? ' zone--toolbar--horizontal' }}" data-tooltip-placement="{{ horizontal ? 'bottom' : 'left' }}">
         {%- for group in ['start', 'end'] -%}
             {%- set group_tools = tools|filter(tool => tool.group == group) -%}
             {%- if group_tools is not empty -%}
@@ -134,11 +136,13 @@
         {%- endif %}
     </div>
 {%- else -%}
-    {%- if has_zones -%}
-    <div class="zone zone--narrow zone--split zone--split--vertical tool-dock tool-dock--vertical{{ class ? ' ' ~ class }}" {{ zone_state(id) }}>
-        {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer', {}, { edge: 'start' }) }}
-        {{ zones }}
+    <div class="zone zone--narrow zone--split zone--split--joined zone--joined-start tool-dock--root">
+        {%- if has_zones -%}
+        <div class="zone zone--narrow zone--split zone--split--vertical tool-dock tool-dock--vertical{{ class ? ' ' ~ class }}" {{ zone_state(id) }}>
+            {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer', {}, { edge: 'start' }) }}
+            {{ zones }}
+        </div>
+        {%- endif -%}
+        {{ toolbar }}
     </div>
-    {%- endif -%}
-    {{ toolbar }}
 {%- endif -%}

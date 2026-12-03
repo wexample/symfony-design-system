@@ -11,6 +11,6 @@ formats:
   vue: true
   script: true
   schema: true
-  ai: "todo — search and choose an option, read the choice"
+  ai: true
   react: todo
   flutter: todo

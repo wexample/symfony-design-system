@@ -18,6 +18,14 @@
   --zone-min: 18rem;
 }
 
+// Standing, the dock is one region of the row it closes (`tool-dock--root`):
+// its column and its bar joined in it, the bar against what stands before it
+// when nothing is open — the root is joined to its neighbour — and the column,
+// when open, apart from it by the row's own room, where its handle hangs.
+.zone--split:where(:not(.zone--split--joined)) > .tool-dock--root > .tool-dock--vertical {
+  margin-inline-start: var(--zone-gap, var(--space-2));
+}
+
 // The zones one over the other in it: their own height, the column's floor
 // being a width only.
 .tool-dock--vertical > .zone {
@@ -87,7 +95,7 @@
 // footer —, so the bar runs the window's height and what it opens stands
 // against it, from top to bottom.
 
-.layout--horizontal:has(> .tool-dock--layout) {
+.layout--horizontal:has(> .tool-dock--root > .tool-dock--layout) {
   // The bar's width — a toolbar's thickness at this density (shapes/zone,
   // shapes/toolbar) —, named here because both the bar and what it opens read
   // it: on a narrow window what it opens slides over the page and stops at
@@ -103,7 +111,7 @@
 // the skin gives a region (`--zone-radius`); and against the bar, which is
 // what opened it. The column is the shell's, a side menu's: the line a skin
 // draws between the page and a menu (`--border-shell`) is drawn at its edge.
-.layout--horizontal > .tool-dock--layout {
+.layout--horizontal > .tool-dock--root > .tool-dock--layout {
   padding-block: var(--zone-gap, var(--space-2));
   padding-inline-start: var(--zone-gap, var(--space-2));
   background: var(--surface-shell);
@@ -113,7 +121,7 @@
 // The room before what it opened is the column's own padding and not a gap
 // between two regions: the handle covers that room and the line, reaching a
 // little over the page, rather than standing beside it over the page alone.
-.layout--horizontal > .tool-dock--layout > .zone-resizer {
+.layout--horizontal > .tool-dock--root > .tool-dock--layout > .zone-resizer {
   inset-inline-start: calc(-1 * var(--space-1));
   width: calc(var(--zone-gap, var(--space-2)) + var(--space-1));
 }
@@ -131,7 +139,7 @@
 // opened. Added to the bar's width and not taken from it: its tools stay as
 // large as its thickness says (shapes/zone), and what slides over the page on
 // a narrow window covers the line rather than stopping short of the bar.
-.layout--horizontal > .zone--toolbar {
+.layout--horizontal > .tool-dock--root > .zone--toolbar {
   border-inline-start: var(--border-shell);
 }
 
@@ -140,7 +148,7 @@
   // stands over it, against the bar, as the side menus become drawers at that
   // width (components/menu-collapsible-panel). The bar itself stays — it is an
   // icon wide, and it is the only way to the tools.
-  .layout--horizontal > .tool-dock--layout {
+  .layout--horizontal > .tool-dock--root > .tool-dock--layout {
     position: absolute;
     inset-block: 0;
     inset-inline-end: var(--tool-dock-bar-size);
@@ -150,7 +158,7 @@
   }
 
   // A width taken over the page is the width it is: nothing to drag.
-  .layout--horizontal > .tool-dock--layout > .zone-resizer {
+  .layout--horizontal > .tool-dock--root > .tool-dock--layout > .zone-resizer {
     display: none;
   }
 }

@@ -12,6 +12,6 @@ formats:
   template: "it is edited, and editing is the client's: a page drawn on the server folds its items in disclosures"
   script: "its vue is the whole of it"
   schema: todo
-  ai: "todo — add, move, remove an item"
+  ai: true
   react: todo
   flutter: todo

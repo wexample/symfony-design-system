@@ -2,18 +2,18 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 import type { AgentActionsImplementation, AgentComponentProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 
-// A bar of tools on end (`zone--toolbar`), as an IDE has one: each icon opens
-// or closes a zone of the row — `data-zone-toggle`, the zone's id —, and of the
-// icons of one group (`zone--toolbar-group`) one only is open at a time: opening
-// one closes the other. Pressing the open one closes it. An icon naming a
-// `data-ui-state` key has its state kept there, the page drawing it as it was
-// left; the page draws the first state itself (`aria-pressed`, `zone--closed`).
-// A control of the bar a zone owns (`data-zone-control-for`) is shown with it.
+// Tools as an IDE has them (tool-dock.html.twig): a bar of icons
+// (`zone--toolbar`), each opening or closing a zone of the dock —
+// `data-zone-toggle`, the zone's id —, and of the icons of one group
+// (`zone--toolbar-group`) one only is open at a time: opening one closes the
+// other. Pressing the open one closes it. An icon naming a `data-ui-state` key
+// has its state kept there, the page drawing it as it was left; the page draws
+// the first state itself (`aria-pressed`, `zone--closed`). A control of the bar
+// a zone owns (`data-zone-control-for`) is shown with it.
 //
-// To an agent (`zone-toolbar.ai.yml`), the bar is its dock: its zones are its
-// tools, read, opened and closed through their icons, as the user does; what
-// a closed one holds is not shown. They stand beside the bar, not in it: it
-// holds them (`getAgentHeldElements`).
+// To an agent (`tool-dock.ai.yml`), its zones are its tools, read, opened and
+// closed through their icons, as the user does; what a closed one holds is not
+// shown.
 export default class extends Component {
   protected async activateListeners(): Promise<void> {
     await super.activateListeners();
@@ -58,7 +58,7 @@ export default class extends Component {
 
   private toggle(button: HTMLElement, open: boolean, states: Record<string, boolean>): void {
     button.setAttribute('aria-pressed', String(open));
-    document.getElementById(button.dataset.zoneToggle ?? '')?.classList.toggle('zone--closed', !open);
+    this.zoneOf(button.dataset.zoneToggle)?.classList.toggle('zone--closed', !open);
 
     // The controls of the bar the zone owns come and go with it.
     this.el.querySelectorAll<HTMLElement>(`[data-zone-control-for="${button.dataset.zoneToggle}"]`).forEach((control) => {
@@ -73,12 +73,16 @@ export default class extends Component {
   // The zones it opens, each a tool, as its icons name them.
   private zones(): HTMLElement[] {
     return Array.from(this.el.querySelectorAll<HTMLElement>('[data-zone-toggle]'))
-      .map((toggle) => document.getElementById(toggle.dataset.zoneToggle ?? ''))
+      .map((toggle) => this.zoneOf(toggle.dataset.zoneToggle))
       .filter((zone): zone is HTMLElement => Boolean(zone));
   }
 
+  private zoneOf(id: string | undefined): HTMLElement | null {
+    return id ? this.el.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+  }
+
   private toggleOf(zone: HTMLElement): HTMLElement | null {
-    return document.querySelector<HTMLElement>(`[data-zone-toggle="${CSS.escape(zone.id)}"]`);
+    return this.el.querySelector<HTMLElement>(`[data-zone-toggle="${CSS.escape(zone.id)}"]`);
   }
 
   private labelOf(zone: HTMLElement): string {
@@ -147,25 +151,20 @@ export default class extends Component {
     }
   }
 
-  // Its zones, beside its bar: what stands in them is the dock's.
-  public getAgentHeldElements(): HTMLElement[] {
-    return this.zones();
-  }
-
-  private zoneOf(child: AgentComponentProviderInterface): HTMLElement | null {
+  private zoneHolding(child: AgentComponentProviderInterface): HTMLElement | null {
     return this.zones().find((zone) => child.el && zone.contains(child.el)) ?? null;
   }
 
   // What stands in a closed zone is not shown.
   public isAgentChildShown(child: AgentComponentProviderInterface): boolean {
-    const zone = this.zoneOf(child);
+    const zone = this.zoneHolding(child);
 
     return !zone || this.isZoneOpen(zone);
   }
 
   // Pointed at in a closed zone: the zone opened first.
   public async revealAgentChild(child: AgentComponentProviderInterface): Promise<void> {
-    const zone = this.zoneOf(child);
+    const zone = this.zoneHolding(child);
 
     if (zone) {
       await this.setZoneOpen(zone, true);

@@ -12,6 +12,6 @@ formats:
   vue: true
   script: "the native details element folds it; nothing to run"
   schema: todo
-  ai: "todo — open and close, say what it holds"
+  ai: true
   react: todo
   flutter: todo

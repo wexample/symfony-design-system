@@ -11,6 +11,6 @@ formats:
   vue: true
   script: true
   schema: true
-  ai: "todo — add, set, move and take off an item"
+  ai: true
   react: todo
   flutter: todo

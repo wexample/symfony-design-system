@@ -1,5 +1,5 @@
 # What an agent is told about a dock of tools: panels beside the page, each
-# opened by an icon of its bar (zone-toolbar.ts runs the actions, pressing the
+# opened by an icon of its bar (tool-dock.ts runs the actions, pressing the
 # icons). In english, never translated: see AgentContractService.
 type: tool-dock
 description: "Panels beside the page — the dock —, each a tool opened by an icon of its bar, one open at a time in each group of the bar. What a closed tool holds is not on the page: open it first."

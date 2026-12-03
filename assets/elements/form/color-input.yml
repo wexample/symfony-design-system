@@ -11,6 +11,6 @@ formats:
   vue: true
   script: true
   schema: true
-  ai: "todo — read the colour, set it by its hex or a colour offered"
+  ai: true
   react: todo
   flutter: todo

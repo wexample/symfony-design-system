@@ -12,6 +12,6 @@ formats:
   vue: true
   script: true
   schema: true
-  ai: "todo — add and take off a tag"
+  ai: true
   react: todo
   flutter: todo

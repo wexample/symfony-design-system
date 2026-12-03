@@ -12,6 +12,6 @@ formats:
   vue: true
   script: "its behaviour is the vue component's"
   schema: "todo — the field it edits is one of the norm's; the frame round it is still to describe"
-  ai: "todo — edit, write, save, let go"
+  ai: true
   react: todo
   flutter: todo

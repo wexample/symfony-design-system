@@ -165,6 +165,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/block-list/block-list.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/block-list/block-list.vue"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/block-list/block-list.ai.yml"
                 ]
             },
             "stances": {
@@ -173,14 +176,13 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
             "notes": {
                 "template": "it is edited, and editing is the client's: a page drawn on the server folds its items in disclosures",
-                "script": "its vue is the whole of it",
-                "ai": "add, move, remove an item"
+                "script": "its vue is the whole of it"
             }
         },
         {
@@ -1123,6 +1125,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/disclosure/disclosure.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/disclosure/disclosure.vue"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/disclosure/disclosure.ai.yml"
                 ]
             },
             "stances": {
@@ -1131,13 +1136,12 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
             "notes": {
-                "script": "the native details element folds it; nothing to run",
-                "ai": "open and close, say what it holds"
+                "script": "the native details element folds it; nothing to run"
             }
         },
         {
@@ -1521,6 +1525,9 @@
                 ],
                 "schema": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/collection-input/collection-input.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/collection-input/collection-input.ai.yml"
                 ]
             },
             "stances": {
@@ -1529,13 +1536,11 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "expected",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "ai": "add, set, move and take off an item"
-            }
+            "notes": []
         },
         {
             "key": "form/color-input",
@@ -1557,6 +1562,9 @@
                 ],
                 "schema": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/color-input/color-input.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/color-input/color-input.ai.yml"
                 ]
             },
             "stances": {
@@ -1565,13 +1573,11 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "expected",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "ai": "read the colour, set it by its hex or a colour offered"
-            }
+            "notes": []
         },
         {
             "key": "form/date-input",
@@ -1679,6 +1685,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/dynamic-form/dynamic-form.vue",
                     "@WexampleSymfonyDesignSystemBundle/components/form/dynamic-form/dynamic-form.vue.twig"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/dynamic-form/dynamic-form.ai.yml"
                 ]
             },
             "stances": {
@@ -1687,7 +1696,7 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
@@ -1750,6 +1759,9 @@
                 ],
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/emoji-picker/emoji-picker.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/emoji-picker/emoji-picker.ai.yml"
                 ]
             },
             "stances": {
@@ -1758,7 +1770,7 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
@@ -1970,6 +1982,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/inline-edit/inline-edit.vue",
                     "@WexampleSymfonyDesignSystemBundle/components/form/inline-edit/inline-edit.vue.twig"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/inline-edit/inline-edit.ai.yml"
                 ]
             },
             "stances": {
@@ -1978,15 +1993,14 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
             "notes": {
                 "template": "client-side by nature: it only makes sense inside a vue tree",
                 "script": "its behaviour is the vue component's",
-                "schema": "the field it edits is one of the norm's; the frame round it is still to describe",
-                "ai": "edit, write, save, let go"
+                "schema": "the field it edits is one of the norm's; the frame round it is still to describe"
             }
         },
         {
@@ -2009,6 +2023,9 @@
                 ],
                 "schema": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/key-value-input/key-value-input.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/key-value-input/key-value-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2017,13 +2034,11 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "expected",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "ai": "add, set and take off a pair"
-            }
+            "notes": []
         },
         {
             "key": "form/number-input",
@@ -2175,6 +2190,9 @@
                 ],
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/radio-input/radio-input.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/radio-input/radio-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2183,7 +2201,7 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
@@ -2206,6 +2224,9 @@
                 ],
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/range-input/range-input.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/range-input/range-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2214,7 +2235,7 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
@@ -2240,6 +2261,9 @@
                 ],
                 "schema": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/search-select-input/search-select-input.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/search-select-input/search-select-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2248,13 +2272,11 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "expected",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "ai": "search and choose an option, read the choice"
-            }
+            "notes": []
         },
         {
             "key": "form/select-input",
@@ -2384,6 +2406,9 @@
                 ],
                 "schema": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/tags-input/tags-input.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/tags-input/tags-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2392,13 +2417,11 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "expected",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "ai": "add and take off a tag"
-            }
+            "notes": []
         },
         {
             "key": "form/tel-input",
@@ -2599,6 +2622,9 @@
                 ],
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/week-input/week-input.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/week-input/week-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2607,7 +2633,7 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
@@ -3964,21 +3990,26 @@
                 ],
                 "template": [
                     "@WexampleSymfonyDesignSystemBundle/components/tool-dock/tool-dock.html.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/tool-dock/tool-dock.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/tool-dock/tool-dock.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "waived",
-                "script": "waived",
+                "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
             "notes": {
-                "vue": "drawn by the server: its tools are what a page describes, and a vue tree has none to describe",
-                "script": "its bar is zone-toolbar's, its handles zone-resizer's"
+                "vue": "drawn by the server: its tools are what a page describes, and a vue tree has none to describe"
             }
         },
         {
@@ -4384,32 +4415,6 @@
                 "template": "client-side by nature: it only makes sense inside a vue tree",
                 "script": "its behaviour is the vue component's",
                 "ai": "its actions are the tiling's"
-            }
-        },
-        {
-            "key": "zone-toolbar",
-            "source": "WexampleSymfonyDesignSystemBundle",
-            "description": "A bar of tools on the end of a row of zones, as an IDE has one: each icon opens or closes a zone of the row, one open at a time in a group, its state kept.",
-            "formats": {
-                "template": [
-                    "@WexampleSymfonyDesignSystemBundle/components/zone-toolbar/zone-toolbar.html.twig"
-                ],
-                "script": [
-                    "@WexampleSymfonyDesignSystemBundle/components/zone-toolbar/zone-toolbar.ts"
-                ]
-            },
-            "stances": {
-                "style": "waived",
-                "template": "expected",
-                "vue": "todo",
-                "script": "expected",
-                "schema": "todo",
-                "ai": "todo",
-                "react": "todo",
-                "flutter": "todo"
-            },
-            "notes": {
-                "style": "it is drawn by the toolbar and zone shapes it attaches to"
             }
         }
     ],

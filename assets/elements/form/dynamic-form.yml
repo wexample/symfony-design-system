@@ -11,6 +11,6 @@ formats:
   template: "the twig side draws the form itself, through its theme"
   script: "its behaviour is the vue component's"
   schema: todo
-  ai: todo
+  ai: true
   react: todo
   flutter: todo
