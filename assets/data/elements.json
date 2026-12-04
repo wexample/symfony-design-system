@@ -955,6 +955,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/cover/cover.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/cover/cover.vue"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/cover/cover.ai.yml"
                 ]
             },
             "stances": {
@@ -963,7 +966,7 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },

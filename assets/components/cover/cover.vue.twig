@@ -4,6 +4,10 @@
     {{ trans_js(render_pass, 'WexampleSymfonyDesignSystemBundle.common.system::frontend.placeholder.*') }}
 {%- endblock -%}
 
+{%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/spinner') -}}
+{%- endblock -%}
+
 {%- block vue_body -%}
     <div class="cover" :style="height ? { '--cover-height': height } : null">
         <div class="cover--media">
@@ -21,7 +25,12 @@
                 <span class="avatar"><img :src="portrait" :alt="portraitAlt"></span>
             </slot>
         </div>
-        <div v-if="$slots.float" class="cover--float zone--float">
+        <div v-if="$slots.float || regenerate" class="cover--float zone--float">
+            {#- Made again, as the caller makes it: waiting while it is. -#}
+            <button v-if="regenerate" type="button" class="toolbar--action" :disabled="Boolean(pending)" :aria-label="regenerateLabel" :data-tooltip="regenerateLabel" @click="regenerate()">
+                <spinner v-if="pending" align="inline"></spinner>
+                <template v-else>{{ icon('ph:bold/arrows-clockwise') }}</template>
+            </button>
             <slot name="float"></slot>
         </div>
         <div v-if="$slots.credit" class="cover--credit">

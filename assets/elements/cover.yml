@@ -11,6 +11,6 @@ formats:
   vue: true
   script: "a band needs nothing to run; a video plays by its own attributes"
   schema: todo
-  ai: todo
+  ai: true
   react: todo
   flutter: todo

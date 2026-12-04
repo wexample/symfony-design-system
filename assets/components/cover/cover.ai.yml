@@ -1,0 +1,7 @@
+# What an agent is told about the band across the head of a page; cover.vue
+# runs the actions. In english, never translated: see AgentContractService.
+type: cover
+description: "The band across the head of a page — a picture, a video, a drawing — and whether it is being made (`pending`). Where the application makes it, it is made again on demand (`regenerable`)."
+actions:
+  regenerate:
+    description: "Has what the band shows made again, as its button does: started, not waited for — from seconds to minutes; read the state again for `pending` to know when it is done."
