@@ -5,6 +5,7 @@ type: copy
 description: "A button copying a text to the clipboard — an id, an address, a key —: the text is its state (`value`)."
 actions:
   copy:
+    intent: view
     description: "Copies its text to the user's clipboard, as its click does."
     annotations:
       idempotentHint: true

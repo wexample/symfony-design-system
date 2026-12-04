@@ -10,6 +10,7 @@ actions:
     annotations:
       readOnlyHint: true
   open:
+    intent: view
     description: "Opens a tab, by its name, as a press on it does: a view shown in the page, or a page reached."
     input_schema:
       properties:

@@ -8,6 +8,7 @@ actions:
     annotations:
       readOnlyHint: true
   sort:
+    intent: view
     description: "Sorts by a column (its key or label). Without a direction, cycles as a click on its header does: ascending, descending, then the default order."
     input_schema:
       properties:
@@ -18,6 +19,7 @@ actions:
           enum: [asc, desc]
       required: [column]
   reset_sort:
+    intent: view
     description: Back to the default order.
     annotations:
       idempotentHint: true
@@ -54,6 +56,7 @@ actions:
       idempotentHint: true
       readOnlyHint: true
   clear_filters:
+    intent: view
     description: Empties the search and every filter, and the table shows everything again.
     annotations:
       idempotentHint: true

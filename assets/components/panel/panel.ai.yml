@@ -4,6 +4,7 @@ type: panel
 description: "A page opened beside the current one, which stays in reach: what the panel shows stands inside it."
 actions:
   close:
+    intent: view
     description: Closes the panel, as its close button does.
     annotations:
       idempotentHint: true

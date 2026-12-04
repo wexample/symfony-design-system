@@ -4,12 +4,16 @@ type: period
 description: "The period what the page shows covers — a month, a year, the last days —, by its key as an address writes it (`2026-10`, `2026`, `30d`) and as the reader reads it; what the page shows follows it."
 actions:
   previous:
+    intent: view
     description: "The period before, as its button goes there."
   next:
+    intent: view
     description: "The period after."
   today:
+    intent: view
     description: "The current period of the same kind."
   set:
+    intent: view
     description: "Another period: a kind among `kinds` (`month`, `year`, `30d`…), around the same time, or a period by its key (`2026-03`, `2025`)."
     input_schema:
       properties:

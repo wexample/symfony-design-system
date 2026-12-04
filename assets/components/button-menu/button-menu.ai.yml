@@ -9,10 +9,12 @@ actions:
     annotations:
       readOnlyHint: true
   open:
+    intent: view
     description: Opens the menu, as a press on the button does.
     annotations:
       idempotentHint: true
   close:
+    intent: view
     description: Closes the menu.
     annotations:
       idempotentHint: true

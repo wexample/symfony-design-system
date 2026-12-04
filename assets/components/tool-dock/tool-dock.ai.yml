@@ -9,6 +9,7 @@ actions:
     annotations:
       readOnlyHint: true
   open:
+    intent: view
     description: "Opens a tool, as its icon does: the other open one of its group closes. What it holds is then on the page."
     input_schema:
       properties:
@@ -20,6 +21,7 @@ actions:
       idempotentHint: true
       exclusiveHint: true
   close:
+    intent: view
     description: "Closes a tool."
     input_schema:
       properties:

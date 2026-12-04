@@ -5,10 +5,12 @@ type: disclosure
 description: "A line folding what it holds under it: its fields, its details, shown once it is open (`open`)."
 actions:
   open:
+    intent: view
     description: "Opens it, as a click on its line does: what it holds is then on the page."
     annotations:
       idempotentHint: true
   close:
+    intent: view
     description: "Closes it."
     annotations:
       idempotentHint: true

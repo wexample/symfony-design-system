@@ -2,6 +2,7 @@
 # breadcrumb.ts runs the actions. In english, never translated: see
 # AgentContractService.
 type: breadcrumb
+scope: [navigation]
 description: "The pages above the one read, from the top, the one read last: the way back up."
 actions:
   pages:
@@ -9,6 +10,7 @@ actions:
     annotations:
       readOnlyHint: true
   open:
+    intent: view
     description: "Goes to a page of the trail, as a click on it does. The page is replaced: the answer comes from the page reached."
     input_schema:
       properties:

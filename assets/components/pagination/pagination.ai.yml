@@ -4,6 +4,7 @@ type: pagination
 description: "The pages of a list, counted from one: the page being read, and the way to another."
 actions:
   go:
+    intent: view
     description: Goes to a page, by its number.
     input_schema:
       properties:
@@ -12,6 +13,8 @@ actions:
           minimum: 1
       required: [page]
   next:
+    intent: view
     description: Goes to the next page.
   previous:
+    intent: view
     description: Goes to the previous page.
