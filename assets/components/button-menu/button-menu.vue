@@ -73,7 +73,8 @@ export default {
       default: null
     },
     // Splits the button: { href } leads somewhere, anything else is a button
-    // emitting `action`. The caret stuck to its end alone opens the menu.
+    // emitting `action` — held back while `disabled`. The caret stuck to its
+    // end alone opens the menu.
     action: {
       type: Object,
       default: null

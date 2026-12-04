@@ -15,6 +15,7 @@
                     :class="['button', 'button-menu--action', buttonClass]"
                     :href="action.href || null"
                     :type="action.href ? null : (action.type || 'button')"
+                    :disabled="action.disabled || null"
                     @click="onAction"
             >
                 <span v-if="iconHtml" class="button--icon" v-html="iconHtml"></span>
