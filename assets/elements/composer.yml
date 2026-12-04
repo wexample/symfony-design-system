@@ -12,6 +12,6 @@ formats:
   vue: true
   script: "its behaviour is the vue component's"
   schema: todo
-  ai: "todo — write, attach, send"
+  ai: true
   react: todo
   flutter: todo

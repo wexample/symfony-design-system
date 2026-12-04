@@ -31,7 +31,9 @@
 
         {#- What writes to the conversation: the composer, handed what the
             chat lets be done besides, and sending through it. -#}
+        {#- Not an agent's to write in: a chat speaks for the person. -#}
         <composer
+                :agent="false"
                 ref="composer"
                 :submit="submitMessage"
                 :stop="awaitingReply && canStop() ? stopReply : null"

@@ -1,0 +1,47 @@
+# What an agent is told about the field writing a message; composer.vue runs
+# the actions. In english, never translated: see AgentContractService.
+type: composer
+description: "The field a message is written in, with the files going with it and what can be done besides (`actions`). Only the gestures this one gives are offered; a voice is the user's to record."
+actions:
+  write:
+    description: "Writes the message's words, in place of what was written."
+    input_schema:
+      properties:
+        text:
+          type: string
+      required: [text]
+    annotations:
+      idempotentHint: true
+  send:
+    description: "Sends what is written, with its files."
+  attach:
+    description: "Attaches a file to the message, its content written here as text: a name with its extension, and what it holds."
+    input_schema:
+      properties:
+        name:
+          type: string
+          description: "notes.md, data.csv…"
+        content:
+          type: string
+        type:
+          type: string
+          description: "Its type: text/plain unless said (text/markdown, text/csv, application/json…)."
+      required: [name, content]
+  detach:
+    description: "Takes a file back from the message."
+    input_schema:
+      properties:
+        file:
+          type: string
+          description: "The file, by its name."
+      required: [file]
+    annotations:
+      destructiveHint: true
+  run:
+    description: "Runs one of its `actions`, as its button does — asked first when it asks."
+    input_schema:
+      properties:
+        action:
+          type: string
+          description: "The action, by its label as the state gives it."
+      required: [action]

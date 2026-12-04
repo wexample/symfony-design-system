@@ -65,6 +65,26 @@ export default {
   },
 
   methods: {
+    // To an agent (`copy-button.ai.yml`): what it copies, told — what an
+    // agent most often wants of it —, and copied as its click copies.
+    getAgentLabel() {
+      return this.$el?.getAttribute?.('aria-label') || this.copyLabel;
+    },
+
+    getAgentState() {
+      return { value: this.value };
+    },
+
+    getAgentActions() {
+      return {
+        copy: async () => {
+          await this.onClick();
+
+          return { copied: this.copied ? this.value : null };
+        }
+      };
+    },
+
     async onClick() {
       this.copied = await clipboardCopy(this.value);
 

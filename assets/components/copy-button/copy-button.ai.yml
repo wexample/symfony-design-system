@@ -1,0 +1,10 @@
+# What an agent is told about a button copying a text; copy-button.vue and
+# copy-button.ts run the actions. In english, never translated: see
+# AgentContractService.
+type: copy
+description: "A button copying a text to the clipboard — an id, an address, a key —: the text is its state (`value`)."
+actions:
+  copy:
+    description: "Copies its text to the user's clipboard, as its click does."
+    annotations:
+      idempotentHint: true

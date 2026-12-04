@@ -745,6 +745,9 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/composer/composer.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/composer/composer.vue"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/composer/composer.ai.yml"
                 ]
             },
             "stances": {
@@ -753,14 +756,13 @@
                 "vue": "expected",
                 "script": "waived",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
             "notes": {
                 "template": "client-side by nature: it only makes sense inside a vue tree",
-                "script": "its behaviour is the vue component's",
-                "ai": "write, attach, send"
+                "script": "its behaviour is the vue component's"
             }
         },
         {
@@ -901,6 +903,9 @@
                 ],
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/copy-button/copy-button.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/copy-button/copy-button.ai.yml"
                 ]
             },
             "stances": {
@@ -909,7 +914,7 @@
                 "vue": "expected",
                 "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },

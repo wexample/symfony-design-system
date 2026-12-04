@@ -4,6 +4,8 @@ import { fileIcon } from '../../js/Helper/FileIconHelper';
 import { mentionFound, mentionHandle, mentionInsert, mentionMatches, mentionQuery } from '../../js/Helper/MentionHelper';
 import Avatar from '../avatar/avatar.vue';
 import VoiceNoteRecorder from '../../js/Class/VoiceNoteRecorder';
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import { agentNamed } from '../../js/Helper/AgentNamedHelper';
 
 // Where the composer's own words are.
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.composer.composer::';
@@ -19,6 +21,11 @@ const translated = buildTranslatedBindings({
 // nothing of where a message goes: `submit(content, files)` is handed by
 // whoever does — a chat, a form of a page —, awaited, and the field is
 // emptied once it returns; it keeps its words and files if it throws.
+//
+// To an agent (`composer.ai.yml`): what is written and the files going with
+// it; words written, a file attached — a text it writes —, one taken back,
+// an action run, the message sent. A voice is the user's to record. Whoever
+// holds it says which of these an agent is given (its `agent` option).
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-composer-composer',
 
@@ -205,6 +212,82 @@ export default {
   },
 
   methods: {
+    // To an agent: what it holds, and its gestures — each one this composer
+    // offers (`null`, those it does not: files where none are taken, actions
+    // where there are none).
+    getAgentLabel() {
+      return this.resolvedPlaceholder || undefined;
+    },
+
+    getAgentState() {
+      return {
+        written: this.draft.length,
+        ...(this.attachments.length ? { files: this.attachments.map((file) => file.name) } : {}),
+        ...(this.resolvedActions.length ? { actions: this.resolvedActions.map((action) => action.label) } : {}),
+        ...(this.isBusy ? { busy: true } : {})
+      };
+    },
+
+    agentFree() {
+      if (this.isBusy) {
+        throw new AgentToolError('busy');
+      }
+    },
+
+    getAgentActions() {
+      return {
+        write: ({ text }) => {
+          this.agentFree();
+          this.setDraft(String(text ?? ''));
+
+          return { written: this.draft.length };
+        },
+        send: async () => {
+          this.agentFree();
+
+          if (!this.canSubmit) {
+            throw new AgentToolError('nothing_to_send');
+          }
+
+          await this.submitMessage();
+
+          return { sent: true };
+        },
+        attach: this.acceptsAttachments ? ({ name, content, type = 'text/plain' }) => {
+          this.agentFree();
+
+          if (!name) {
+            throw new AgentToolError('name_required');
+          }
+
+          if (this.attachmentsFull) {
+            throw new AgentToolError('files_full', { files: this.attachments.length });
+          }
+
+          this.addAttachments([new File([String(content ?? '')], String(name), { type: String(type) })]);
+
+          return { attached: String(name), files: this.attachments.map((file) => file.name) };
+        } : null,
+        detach: this.acceptsAttachments ? ({ file }) => {
+          const index = this.attachments.indexOf(agentNamed(this.attachments, file, 'file', (candidate) => candidate.name));
+          this.removeAttachment(index);
+
+          return { files: this.attachments.map((candidate) => candidate.name) };
+        } : null,
+        run: this.resolvedActions.length ? async ({ action }) => {
+          const found = agentNamed(this.resolvedActions, action, 'action', (candidate) => candidate.label, (candidate) => String(candidate.key));
+
+          if (found.href) {
+            throw new AgentToolError('action_is_link', { action: found.label, href: found.href });
+          }
+
+          await this.runAction(found);
+
+          return { ran: found.label };
+        } : null
+      };
+    },
+
     // What whoever holds the composer does to it: puts the caret in it,
     // hands it words to send — a message being rewritten —, empties it.
     focus() {

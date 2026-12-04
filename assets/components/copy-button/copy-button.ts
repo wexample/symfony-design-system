@@ -1,5 +1,6 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
 import { clipboardCopy } from '../../js/Helper/ClipboardHelper';
+import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 
 // How long the check — or the cross — stays once the button was used.
 const COPY_BUTTON_FEEDBACK = 2000;
@@ -29,6 +30,26 @@ export default class extends Component {
     }
 
     return (copyTarget && document.getElementById(copyTarget)?.textContent?.trim()) || '';
+  }
+
+  // To an agent (`copy-button.ai.yml`): what it copies, and copied as its
+  // click copies.
+  public getAgentLabel(): string | undefined {
+    return this.el.getAttribute('aria-label') || undefined;
+  }
+
+  public getAgentState(): Record<string, any> {
+    return { value: this.text };
+  }
+
+  public getAgentActions(): AgentActionsImplementation {
+    return {
+      copy: async () => {
+        await this.onClick();
+
+        return { copied: this.el.classList.contains('is-copied') ? this.text : null };
+      },
+    };
   }
 
   private onClick = async (): Promise<void> => {
