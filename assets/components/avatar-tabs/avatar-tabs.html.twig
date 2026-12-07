@@ -6,7 +6,9 @@
     items: [{ href, label, avatar?, unread?, active? }]
         — `avatar`: { label?, src?, seed?, emoji?, presence? }, the label's
         initials without one.
-    add: { href, label }, none without it. -#}
+    add: { href, label }, none without it.
+    actions: [{ href, label, icon, target? }], under it: what is done with the
+        tabs — open them in a window of their own (`target: '_blank'`). -#}
 {%- set domain = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.conversations.' -%}
 <nav class="avatar-tabs{{ class|default(null) ? ' ' ~ class }}"{% if label|default(null) %} aria-label="{{ label }}"{% endif %}>
     {%- for item in items|default([]) -%}
@@ -25,4 +27,10 @@
             {{ icon('ph:bold/plus') }}
         </a>
     {%- endif -%}
+    {%- for action in actions|default([]) -%}
+        <a class="avatar-tabs--tab avatar-tabs--action" href="{{ action.href }}" data-tooltip="{{ action.label }}" aria-label="{{ action.label }}"
+            {%- if action.target|default(null) %} target="{{ action.target }}"{% if action.target == '_blank' %} rel="noopener"{% endif %}{% endif %}>
+            {{ icon(action.icon) }}
+        </a>
+    {%- endfor -%}
 </nav>
