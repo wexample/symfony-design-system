@@ -74,6 +74,8 @@ export default class ConfirmService extends AppService {
           // Captured, so the question comes before whatever else sends the
           // form — an ajax submission listening on the form itself.
           document.addEventListener('submit', this.onSubmit, true);
+          // Captured too: asked before whatever follows the link — the page, a zone holding it.
+          document.addEventListener('click', this.onLinkClick, true);
         },
       },
     };
@@ -102,6 +104,41 @@ export default class ConfirmService extends AppService {
     event.preventDefault();
     event.stopPropagation();
 
+    if (!(await this.askFor(source))) {
+      return;
+    }
+
+    form.dataset.confirmState = 'confirmed';
+    form.requestSubmit(submitter instanceof HTMLButtonElement || submitter instanceof HTMLInputElement ? submitter : undefined);
+    delete form.dataset.confirmState;
+  };
+
+  /**
+   * A link carrying `data-confirm-message` asks as a form does, before it is
+   * followed: answered yes, it is followed as it would have been — by the
+   * page, or the zone holding it.
+   */
+  private onLinkClick = async (event: MouseEvent): Promise<void> => {
+    const link = (event.target as HTMLElement | null)?.closest?.('a[data-confirm-message]') as HTMLAnchorElement | null;
+
+    if (!link || link.dataset.confirmState === 'confirmed') {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!(await this.askFor(link))) {
+      return;
+    }
+
+    link.dataset.confirmState = 'confirmed';
+    link.click();
+    delete link.dataset.confirmState;
+  };
+
+  /** The question an element carries (`data-confirm-*`), asked: whether it was answered yes. */
+  private async askFor(source: HTMLElement): Promise<boolean> {
     const locale = this.app.getServiceOrFail(LocaleService) as LocaleService;
     const domain = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.confirm.';
     const answer = await this.confirm({
@@ -113,14 +150,8 @@ export default class ConfirmService extends AppService {
       ],
     });
 
-    if (answer !== CONFIRM_RESPONSE_YES) {
-      return;
-    }
-
-    form.dataset.confirmState = 'confirmed';
-    form.requestSubmit(submitter instanceof HTMLButtonElement || submitter instanceof HTMLInputElement ? submitter : undefined);
-    delete form.dataset.confirmState;
-  };
+    return answer === CONFIRM_RESPONSE_YES;
+  }
 
   async confirm(options: ConfirmOptions): Promise<string> {
     return this.showConfirm({ ...options, toast: false });
