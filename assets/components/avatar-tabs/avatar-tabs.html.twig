@@ -3,7 +3,9 @@
     foot, what adds one more (`add`). Each tab a link: what holds the tabs says
     where it opens (`data-target-embedded`).
 
-    items: [{ href, label, avatar?, unread?, active? }]
+    items: [{ href, label, key?, avatar?, unread?, active? }]
+        — `key`: what the tab is known by (`data-tab-key`), for a script to
+        set its count (`countApply`) as it changes.
         — `avatar`: { label?, src?, seed?, emoji?, presence? }, the label's
         initials without one.
     add: { href, label }, none without it.
@@ -15,6 +17,7 @@
         {%- set unread = item.unread|default(0) -%}
         <a class="avatar-tabs--tab has-count{{ item.active|default(false) ? ' is-active' }}"
             href="{{ item.href|default('#') }}"
+            {%- if item.key|default(null) %} data-tab-key="{{ item.key }}"{% endif %}
             data-tooltip="{{ item.label|default('') }}"
             aria-label="{{ item.label|default('') }}"
             {%- if item.active|default(false) %} aria-current="page"{% endif %}>
