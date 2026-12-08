@@ -317,7 +317,8 @@ export default class ButtonMenu extends Component {
           (this as any).overlayOpen();
         }
 
-        return { open: true };
+        // Answered with what it holds: what to press next is read in the same turn.
+        return { open: true, items: this.itemLinks.map((link) => this.readAgentItem(link)) };
       },
       close: () => {
         (this as any).overlayClose();

@@ -258,28 +258,21 @@ export default {
 
     getAgentActions() {
       return {
+        // Answered with what it holds: what to press next is read in the same turn.
         open: async () => {
           if (!this.isOpen) {
             await rippleAgentPress(this.app, this.$refs.button);
             this.open();
           }
 
-          return { open: true };
+          return { open: true, items: this.agentItems() };
         },
         close: () => {
           this.close();
 
           return { open: false };
         },
-        items: () => this.items
-          .filter((item) => this.itemType(item) !== 'separator')
-          .map((item, index) => ({
-            item: this.agentItemName(item),
-            ...(item.value !== undefined ? { value: String(item.value) } : {}),
-            ...(this.itemType(item) === 'toggle' ? { checked: Boolean(item.checked) } : {}),
-            ...(item.href ? { href: item.href } : {}),
-            ...(item.disabled ? { disabled: true } : {})
-          })),
+        items: () => this.agentItems(),
         select: async ({ item }) => {
           const { entry, el } = this.findAgentItem(item);
 
@@ -317,6 +310,19 @@ export default {
           return { pointed: 1 };
         }
       };
+    },
+
+    // Its items as an agent reads them: each named, its value, ticked or not, its link.
+    agentItems() {
+      return this.items
+        .filter((item) => this.itemType(item) !== 'separator')
+        .map((item) => ({
+          item: this.agentItemName(item),
+          ...(item.value !== undefined ? { value: String(item.value) } : {}),
+          ...(this.itemType(item) === 'toggle' ? { checked: Boolean(item.checked) } : {}),
+          ...(item.href ? { href: item.href } : {}),
+          ...(item.disabled ? { disabled: true } : {})
+        }));
     },
 
     agentItemName(item) {

@@ -10,7 +10,7 @@ actions:
       readOnlyHint: true
   open:
     intent: view
-    description: Opens the menu, as a press on the button does.
+    description: "Opens the menu, as a press on the button does, and answers its items as `items` gives them — pressed next with `select`, a link followed with `navigate`."
     annotations:
       idempotentHint: true
   close:
