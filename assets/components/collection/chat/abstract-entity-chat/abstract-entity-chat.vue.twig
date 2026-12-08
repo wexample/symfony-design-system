@@ -12,7 +12,9 @@
 {%- endblock -%}
 
 {%- block vue_body -%}
-    <div class="chat">
+    {#- Not read by an agent: the lines of a conversation are the people's —
+        and the agent's own, in its chat —, never a part of the page to act on. -#}
+    <div class="chat" data-agent="false">
         {{ block('thread') }}
 
         {#- What writes to the conversation: the composer, handed what the
