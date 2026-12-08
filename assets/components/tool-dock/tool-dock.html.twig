@@ -31,7 +31,7 @@
         {%- set lead = tool.group == 'start' -%}
         {#- A region of the screen to an agent reading the page, named after
             the tool: closed, the dock says it is not seen. -#}
-        <div id="{{ tool.zone }}" class="zone zone--panel{{ lead ? ' tool-dock--lead' }}{{ tool.open ? '' : ' zone--closed' }}" data-agent-zone="tool" data-agent-zone-label="{{ tool.label }}"{% if lead %} {{ zone_state(id ~ '.' ~ tool.name ~ (horizontal ? '-width' : '-height')) }}{% endif %}>
+        <div id="{{ tool.zone }}" class="zone zone--panel{{ lead ? ' tool-dock--lead' }}{{ tool.open ? '' : ' zone--closed' }}" data-agent-zone="dock-panel" data-agent-zone-label="{{ tool.label }}"{% if lead %} {{ zone_state(id ~ '.' ~ tool.name ~ (horizontal ? '-width' : '-height')) }}{% endif %}>
             {%- if lead -%}
                 {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer') }}
             {%- endif -%}
