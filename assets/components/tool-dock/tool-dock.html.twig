@@ -29,7 +29,9 @@
     {#- The links of the bar open no zone. -#}
     {%- for tool in tools|filter(tool => tool.type == 'tool' and not tool.href) -%}
         {%- set lead = tool.group == 'start' -%}
-        <div id="{{ tool.zone }}" class="zone zone--panel{{ lead ? ' tool-dock--lead' }}{{ tool.open ? '' : ' zone--closed' }}"{% if lead %} {{ zone_state(id ~ '.' ~ tool.name ~ (horizontal ? '-width' : '-height')) }}{% endif %}>
+        {#- A region of the screen to an agent reading the page, named after
+            the tool: closed, the dock says it is not seen. -#}
+        <div id="{{ tool.zone }}" class="zone zone--panel{{ lead ? ' tool-dock--lead' }}{{ tool.open ? '' : ' zone--closed' }}" data-agent-zone="tool" data-agent-zone-label="{{ tool.label }}"{% if lead %} {{ zone_state(id ~ '.' ~ tool.name ~ (horizontal ? '-width' : '-height')) }}{% endif %}>
             {%- if lead -%}
                 {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer') }}
             {%- endif -%}
@@ -129,14 +131,14 @@
 {#- A bar of links alone opens nothing beside it. -#}
 {%- set has_zones = tools|filter(tool => tool.type == 'tool' and not tool.href) is not empty -%}
 {%- if horizontal -%}
-    <div class="zone zone--split zone--split--vertical zone--split--joined tool-dock tool-dock--horizontal{{ class ? ' ' ~ class }}">
+    <div class="zone zone--split zone--split--vertical zone--split--joined tool-dock tool-dock--horizontal{{ class ? ' ' ~ class }}"{% if zone|default(null) %} data-agent-zone="{{ zone }}"{% endif %}>
         {{ toolbar }}
         {%- if has_zones %}
         <div class="zone zone--split tool-dock--zones">{{ zones }}</div>
         {%- endif %}
     </div>
 {%- else -%}
-    <div class="zone zone--narrow zone--split zone--split--joined zone--joined-start tool-dock--root">
+    <div class="zone zone--narrow zone--split zone--split--joined zone--joined-start tool-dock--root"{% if zone|default(null) %} data-agent-zone="{{ zone }}"{% endif %}>
         {%- if has_zones -%}
         <div class="zone zone--narrow zone--split zone--split--vertical tool-dock tool-dock--vertical{{ class ? ' ' ~ class }}" {{ zone_state(id) }}>
             {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer', {}, { edge: 'start' }) }}

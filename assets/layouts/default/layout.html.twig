@@ -33,7 +33,10 @@
         the window — so the panel's ground runs under it all and the body is
         what scrolls. Not in wide mode, where the zones scroll by themselves. -#}
     {%- set pageZonesGrow = page_body_mode|default('default') != 'wide' and not (page_measure ?? true) -%}
-    <div class="zone zone--split{{ pageZonesGrow ? ' zone--split--grow' }}">
+    {#- The page's body, to an agent reading the page: a region of the screen
+        (`data-agent-zone`), as the dashboard's header, side menus, footer and
+        dock are. -#}
+    <div class="zone zone--split{{ pageZonesGrow ? ' zone--split--grow' }}" data-agent-zone="body">
         {{- pageZonesBefore -}}
         {#- What stands before the page — a tree — stays where it is: the page's
             zone and those after it are a row of their own, which is what

@@ -87,6 +87,10 @@ class ToolDockExtension extends AbstractTemplateExtension
                             // than of the page (zone--toolbar--compact).
                             'compact' => (bool) ($options['compact'] ?? false),
                             'class' => $options['class'] ?? null,
+                            // The region of the screen it is to an agent
+                            // reading the page (`data-agent-zone`): the
+                            // layout's dock, `dock`.
+                            'zone' => $options['zone'] ?? null,
                         ]
                     );
                 },

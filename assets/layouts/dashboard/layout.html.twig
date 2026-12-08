@@ -41,7 +41,7 @@
     {% set menuRight = menuRight|trim %}
     {%- if page_focus|default(false) -%}
         <div class="layout--focus">
-            <header class="layout--focus-header">
+            <header class="layout--focus-header" data-agent-zone="header">
                 <div class="layout--focus-logo">{{- block('page_menu_logo') -}}</div>
                 {{- block('page_header_menu_right') -}}
             </header>
@@ -52,7 +52,7 @@
                     {{- block('page_body_container') -}}
                 </section>
             </div>
-            <footer class="footer">
+            <footer class="footer" data-agent-zone="footer">
                 <div class="footer--body">{{- block('footer_start') -}}</div>
                 {{- block('footer_environment') -}}
                 {{- block('footer_items') -}}
@@ -166,7 +166,7 @@
                 {%- set menuLeftFolded = not menuLeftIcons and menu_left_folded|default(false) -%}
                 {%- set menuLeftResizable = not menuLeftIcons and menu_left_resizable|default(false) -%}
                 {%- set menuLeftSize = menuLeftResizable ? ui_state_get('ui.layout.menu.left.size') : null -%}
-                <div class="{{ component_init_class(render_pass, '@WexampleSymfonyDesignSystemBundle/components/menu-collapsible-panel', menu_left_agent is defined ? { agent: menu_left_agent } : {}) }}{% if menuLeftIcons %} layout--menu-icons{% else %} gutters--collapsible{% if menuLeftFolded or not ui_state_get('ui.layout.menu.left', true) %} gutters--collapsible--collapsed{% endif %}{% endif %}" id="layout-menu-left" data-menu-id="left"{% if menuLeftIcons %} data-menu-format="icons" data-tooltip-placement="right"{% endif %}{% if menuLeftFolded %} data-menu-transient{% endif %}
+                <div class="{{ component_init_class(render_pass, '@WexampleSymfonyDesignSystemBundle/components/menu-collapsible-panel', menu_left_agent is defined ? { agent: menu_left_agent } : {}) }}{% if menuLeftIcons %} layout--menu-icons{% else %} gutters--collapsible{% if menuLeftFolded or not ui_state_get('ui.layout.menu.left', true) %} gutters--collapsible--collapsed{% endif %}{% endif %}" id="layout-menu-left" data-menu-id="left" data-agent-zone="menu-left"{% if menuLeftIcons %} data-menu-format="icons" data-tooltip-placement="right"{% endif %}{% if menuLeftFolded %} data-menu-transient{% endif %}
                     {%- if menuLeftResizable %} data-resize-state="ui.layout.menu.left.size" data-resize-property="--menu-size"{% if menuLeftSize > 0 %} style="--menu-size: {{ menuLeftSize|round }}px"{% endif %}{% endif %}>
                     {%- if menuLeftResizable -%}
                         {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer', {}, { edge: 'end' }) }}
@@ -213,7 +213,7 @@
                     both axes: a page wider than the window slides under them. -#}
                 <div class="layout--vertical" id="main-content" tabindex="-1">
                         {% block page_header %}
-                            <header class="header">
+                            <header class="header" data-agent-zone="header">
                                 {#- Tabs in the header (`header_tabs`: [{ label, href, icon,
                                     active }]), drawn as the page or its layout chooses — where
                                     one is, the context the page stands in: a project, then its
@@ -349,7 +349,7 @@
                         {%- if false -%}{%- block footer_start -%}{%- endblock -%}{%- endif -%}
                         {%- if layout_footer|default('fixed') == 'fixed' -%}
                         {%- block layout_footer -%}
-                        <footer class="footer footer--{{ layout_footer|default('fixed') }}">
+                        <footer class="footer footer--{{ layout_footer|default('fixed') }}" data-agent-zone="footer">
                             <div class="footer--body">
                                 {% block footer_body %}
                                     {#- On top, the trail stands above the title instead. -#}
@@ -385,7 +385,7 @@
         {% if menuRight is not empty %}
             {%- set menuRightResizable = menu_right_resizable|default(false) -%}
             {%- set menuRightSize = menuRightResizable ? ui_state_get('ui.layout.menu.right.size') : null -%}
-            <div class="{{ component_init_class(render_pass, '@WexampleSymfonyDesignSystemBundle/components/menu-collapsible-panel') }} gutters--collapsible{% if not ui_state_get('ui.layout.menu.right', false) %} gutters--collapsible--collapsed{% endif %}" id="layout-menu-right" data-menu-id="right"
+            <div class="{{ component_init_class(render_pass, '@WexampleSymfonyDesignSystemBundle/components/menu-collapsible-panel') }} gutters--collapsible{% if not ui_state_get('ui.layout.menu.right', false) %} gutters--collapsible--collapsed{% endif %}" id="layout-menu-right" data-menu-id="right" data-agent-zone="menu-right"
                 {%- if menuRightResizable %} data-resize-state="ui.layout.menu.right.size" data-resize-property="--menu-size"{% if menuRightSize > 0 %} style="--menu-size: {{ menuRightSize|round }}px"{% endif %}{% endif %}>
                 {%- if menuRightResizable -%}
                     {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer', {}, { edge: 'start' }) }}
@@ -420,7 +420,7 @@
                 {%- set dockToolsDrawn = dockToolsDrawn|merge([tool.content_block is defined and tool.content_block ? tool|merge({ content: block(tool.content_block) }) : tool]) -%}
             {%- endfor -%}
             {%- set dockTools = dockToolsDrawn -%}
-            {{ tool_dock('layout', dockTools, { class: 'tool-dock--layout' }) }}
+            {{ tool_dock('layout', dockTools, { class: 'tool-dock--layout', zone: 'dock' }) }}
         {%- endif -%}
     </div>
     {#- The tools that follow the reader over a modal's veil (`overlay: true`):
