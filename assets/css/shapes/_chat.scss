@@ -30,10 +30,3 @@
   }
 }
 
-// What concerns the conversation itself — its sound —, above the thread and
-// out of its way: a thin bar, its controls at the end.
-.chat--toolbar {
-  flex: 0 0 auto;
-  justify-content: flex-end;
-  --toolbar-padding: var(--space-1);
-}

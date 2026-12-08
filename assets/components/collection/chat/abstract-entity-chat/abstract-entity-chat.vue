@@ -1,10 +1,8 @@
 <script>
 import AbstractEntityThread from "../../thread/abstract-entity-thread/abstract-entity-thread.vue";
 import AbstractEntityCollectionVueMixin from "../../../../js/Vue/AbstractEntityCollectionVueMixin";
-import {uiStateGet, uiStateSet} from "../../../../js/Helper/UiStateHelper";
 import DsButton from "../../../button/button.vue";
 import Composer from "../../../composer/composer.vue";
-import ZoneHeadActions from "../../../zone-head-actions/zone-head-actions.vue";
 
 // The chats open in the page, whatever draws them: one conversation may be
 // shown twice — in the dock, and again over the veil of a modal —, and one
@@ -20,11 +18,8 @@ document.addEventListener('overlay:change', syncChats);
 // (sounds/CREDITS.md).
 const SOUND_MESSAGE = new URL('../../../../sounds/chat-message.mp3', import.meta.url).href;
 
-// Whether messages make that sound, kept for the reader across pages.
-const UI_STATE_SOUND = 'ui.chat.sound';
 
 // Where the chat's own words are, for a line it writes itself.
-const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.collection.chat.abstract-entity-chat.abstract-entity-chat::';
 
 export { chatsOpen };
 
@@ -41,8 +36,7 @@ export default {
 
   components: {
     Composer,
-    DsButton,
-    ZoneHeadActions
+    DsButton
   },
 
   props: {
@@ -73,7 +67,6 @@ export default {
 
   data() {
     return {
-      soundEnabled: true,
       // The messages a sound was made for: one live message may be published
       // more than once.
       soundedMessages: new Set()
@@ -90,21 +83,10 @@ export default {
       }));
     },
 
-    // The bar above the thread holds what concerns the conversation itself,
-    // and is drawn when it holds anything.
-    hasToolbar() {
-      return this.hasSound();
-    },
-
-    // A toggle: one name whatever its state, the state said by `pressed`.
-    soundLabel() {
-      return this.trans(`${DOMAIN}toolbar.sound_on`);
-    }
   },
 
   mounted() {
     chatsOpen.add(this);
-    this.soundEnabled = uiStateGet(this.app, UI_STATE_SOUND, true);
     this.runWhenAppReady(() => syncChats());
   },
 
@@ -161,16 +143,10 @@ export default {
     },
 
     // Whether a message from the other side — a person, an agent alike —
-    // arriving while the chat is open makes a sound, the reader free to turn
-    // it off, for every chat at once (`ui.chat.sound`). A chat with nobody on
-    // the other side to hear from — a log read back — says none.
+    // arriving while the chat is open makes a sound: always. A chat with
+    // nobody on the other side to hear from — a log read back — says none.
     hasSound() {
       return true;
-    },
-
-    toggleSound() {
-      this.soundEnabled = !this.soundEnabled;
-      uiStateSet(this.app, UI_STATE_SOUND, this.soundEnabled);
     },
 
     // Whether this chat stands behind an open overlay's veil.
@@ -223,7 +199,7 @@ export default {
     playMessageSound(entity) {
       const key = entity?.id ?? entity?.secureId;
 
-      if (!this.hasSound() || !this.soundEnabled || !key || this.soundedMessages.has(key) || !this.isHeard()) {
+      if (!this.hasSound() || !key || this.soundedMessages.has(key) || !this.isHeard()) {
         return;
       }
 

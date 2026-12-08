@@ -2,7 +2,7 @@
 // The actions of what a zone holds, sent to the head of the nearest zone that
 // has one — a bar (`zone--head`) holding a `data-zone-head-actions`: a panel of
 // the tool dock (components/tool-dock), a chat's column —: adding one to a
-// list, switching a chat's sound. Out of such a zone — the same list on a page
+// list. Out of such a zone — the same list on a page
 // of its own —, in the page's bar or its tabs where the page made room for them, else
 // drawn where it is written, in a bar of its own (`fallbackClass`). A component holding them draws them once, wherever it is
 // shown.
