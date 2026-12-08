@@ -275,7 +275,7 @@ A row holding a `zone--fit-content` scrolls of itself. Every rule of the block w
 
 ## The regions an agent reads
 
-An agent reading the page (symfony-loader, *Regions of the screen* in `usage/agent-tools`) is told where each component stands by the regions the layout marks (`data-agent-zone`): the dashboard's `header`, `menu-left`, `menu-right`, `footer`, its dock (`dock`, `tool_dock(…, { zone: 'dock' })`), each tool of a dock (`tool`, labelled with the tool's name), and the page's body (`body`, drawn by the default layout, whatever `page_body_mode`). A region not drawn — `menu_left_format: 'none'`, the focus layout's missing menus — is not read. Whether the user sees one is said by the component drawing it: the side menu folded, a tool closed. An application marks its own regions the same way.
+An agent reading the page (symfony-loader, *Regions of the screen* in `usage/agent-tools`) is told where each component stands by the regions the layout marks (`data-agent-zone`): the dashboard's `header`, `menu-left`, `menu-right`, `footer`, its dock (`dock`, `tool_dock(…, { zone: 'dock' })`), each panel of a dock (`dock-panel`, labelled with the tool's name — never `tool`, which a model reads as its own tools), and the page's body (`body`, drawn by the default layout, whatever `page_body_mode`). A region not drawn — `menu_left_format: 'none'`, the focus layout's missing menus — is not read. Whether the user sees one is said by the component drawing it: the side menu folded, a tool closed. An application marks its own regions the same way.
 
 ## The development menu
 
