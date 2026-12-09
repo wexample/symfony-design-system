@@ -1,0 +1,4 @@
+# What an agent is told about a marker; marker.ts and marker.vue read it. In
+# english, never translated: see AgentContractService.
+type: marker
+description: "A tag saying one thing about what stands beside it — a state, a name, a version, a category —, by its tone (`success`, `running`, `neutral`, `cat-*`…) and how many when it counts (`count`)."

@@ -1,4 +1,5 @@
 <script>
+import { domReadText } from '@wexample/js-helpers/Helper/Dom';
 import IconService from '@wexample/symfony-loader/js/Services/IconService';
 import { STATUS_ICON_GLYPHS } from '../status-icon/status-icon.vue';
 
@@ -90,6 +91,21 @@ export default {
 
     hasCount() {
       return this.count !== null && this.count !== '' && this.count !== undefined;
+    }
+  },
+
+  methods: {
+    // To an agent (`marker.ai.yml`, shared with marker.ts): its words — what
+    // its slot adds included —, or the name a glyph alone carries.
+    getAgentLabel() {
+      return domReadText(this.$el.querySelector('.marker--label')) || this.title || undefined;
+    },
+
+    getAgentState() {
+      return {
+        tone: this.tone,
+        ...(this.hasCount ? { count: this.count } : {})
+      };
     }
   }
 };

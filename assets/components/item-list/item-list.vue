@@ -33,6 +33,16 @@ export default {
 
     itemClass(item) {
       return ['item-list--item', item.tone ? `item-list--item--${item.tone}` : null];
+    },
+
+    // To an agent (`item-list.ai.yml`, shared with item-list.ts).
+    getAgentState() {
+      return {
+        items: this.items.map((item) => ({
+          label: item.label,
+          ...(item.tone ? { tone: item.tone } : {})
+        }))
+      };
     }
   }
 };

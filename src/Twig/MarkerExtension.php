@@ -58,7 +58,10 @@ class MarkerExtension extends AbstractTemplateExtension
                             'title' => $options['title'] ?? null,
                             'class' => $options['class'] ?? null,
                             'attr' => $options['attr'] ?? [],
-                        ]
+                        ],
+                        // Held back from an agent (`agent: false`) where what
+                        // holds it already says it — a table's cell.
+                        array_key_exists('agent', $options) ? ['agent' => $options['agent']] : []
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

@@ -1,4 +1,5 @@
 <script>
+import { domReadText } from '@wexample/js-helpers/Helper/Dom';
 import Identifier from '../identifier/identifier.vue';
 
 // The twin of properties.html.twig. The modifiers the twig side builds in
@@ -78,6 +79,19 @@ export default {
 
     rowClass(item) {
       return ['properties--row', item.full ? 'properties--row--full' : null];
+    },
+
+    // To an agent (`properties.ai.yml`, shared with properties.ts): the rows,
+    // a value given as markup read as the reader reads it, an empty one null.
+    getAgentState() {
+      const values = this.$el.querySelectorAll(':scope > .properties--row > .properties--value');
+
+      return {
+        rows: this.items.map((item, index) => ({
+          key: item.key,
+          value: this.isEmpty(item) ? null : item.html ? domReadText(values[index]) : item.value
+        }))
+      };
     }
   },
 

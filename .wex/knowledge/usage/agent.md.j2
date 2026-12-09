@@ -19,7 +19,11 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 | `pagination` | `pagination` | `go({page})`, `next`, `previous`, pages counted from one |
 | `data-table` (twig and vue) | `table` | `rows`, `sort({column, direction?})`, `reset_sort`, `point_row`, `point_cell`, `point_column`, `clear_filters`, `row_actions({row})`, `run_row_action({row, action})` |
 | `modal`, `panel` | `modal`, `panel` | `close` — what they hold are nodes of their own, inside them |
-| a form (`form_load`, the loader's `Form`) | `form` | `fill({values})` — by name or by label, one field after the other —, `submit` — pressed through its button when the button is a node, so the press is seen and a confirmation asked —, `errors`; its fields stand inside it. Written, it says `unsaved` in its state, and `fill` and the fields' `set` answer `saved: false`: nothing is kept until it is sent |
+| `properties` (twig and vue) | `properties` | none: read from its state, `rows` of `{key, value}`, an empty value null |
+| `key_figure` | `key-figure` | none: labelled by its label; state `{label, value, trend?, sub?}`, the value with its unit |
+| `marker` (twig and vue) | `marker` | none: labelled by its words, or the name of a glyph alone; state `{tone, count?}`. A table's cell holds its own back (`agent: false`): the row says it |
+| `item_list` (twig and vue) | `item-list` | none: state `items` of `{label, tone?}` |
+| a form (`form_load`, the loader's `Form`) | `form` | `fill({values})` — by name or by label, one field after the other —, `submit` — pressed through its button when the button is a node, so the press is seen and a confirmation asked; its buttons drawn outside it (`form_actions(form, { outside: true })`, a card's foot) are `button`s —, `errors`; its fields stand inside it. Written, it says `unsaved` in its state, and `fill` and the fields' `set` answer `saved: false`: nothing is kept until it is sent |
 | `text-input` and its kinds (email, tel, url, password, number, textarea) | `text-field` | `get`, `set({value})` — typed in letter by letter —, `clear` |
 | `select-input` | `select-field` | `get`, `choose({option})` by value or label, `set`, `clear`; the choices in its state |
 | `checkbox-input`, `switch-input` | `toggle-field` | `get`, `set({value: boolean})`, `clear` |

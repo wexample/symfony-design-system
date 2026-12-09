@@ -264,6 +264,7 @@
                         <template v-else-if="isMarkerCell(column)">
                             <capsule
                                     v-if="getMarker(getCellValue(row, column))"
+                                    :agent="false"
                                     :tone="getMarker(getCellValue(row, column)).type"
                                     :label="getMarker(getCellValue(row, column)).label"
                                     :count="getMarker(getCellValue(row, column)).count"

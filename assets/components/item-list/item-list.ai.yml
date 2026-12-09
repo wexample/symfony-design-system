@@ -1,0 +1,5 @@
+# What an agent is told about a list of lines each led by a mark;
+# item-list.ts and item-list.vue read it. In english, never translated: see
+# AgentContractService.
+type: item-list
+description: "Lines one under the other (`items`), each its words and, when it has one, its tone (`success`, `warning`…)."

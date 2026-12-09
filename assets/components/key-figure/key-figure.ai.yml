@@ -1,0 +1,4 @@
+# What an agent is told about a key figure; key-figure.ts reads it. In
+# english, never translated: see AgentContractService.
+type: key-figure
+description: "A figure of the page, by its label: its value with its unit, how it moved (`trend`) or what it is measured against (`sub`)."

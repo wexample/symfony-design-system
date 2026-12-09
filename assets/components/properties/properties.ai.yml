@@ -1,0 +1,5 @@
+# What an agent is told about a list of keys and values; properties.ts and
+# properties.vue read it. In english, never translated: see
+# AgentContractService.
+type: properties
+description: "Facts about one thing, a key and its value each (`rows`); an empty value is null."
