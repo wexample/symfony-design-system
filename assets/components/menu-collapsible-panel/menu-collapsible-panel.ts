@@ -225,11 +225,11 @@ export default class extends Component {
 
   public getAgentActions(): AgentActionsImplementation {
     return {
-      expand: () => {
+      open: () => {
         this.open();
         return { expanded: true };
       },
-      collapse: () => {
+      close: () => {
         this.close();
         return { expanded: false };
       },
@@ -243,7 +243,7 @@ export default class extends Component {
   // The agent's hand goes to the buttons the user presses — the one opening
   // it stands outside it, tied by the menu's id.
   public getAgentActionElement(action: string): HTMLElement | null {
-    const handles: Record<string, HTMLElement | null | undefined> = { expand: this.openEl, collapse: this.closeEl };
+    const handles: Record<string, HTMLElement | null | undefined> = { open: this.openEl, close: this.closeEl };
 
     return handles[action] ?? null;
   }

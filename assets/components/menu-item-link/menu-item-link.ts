@@ -37,7 +37,7 @@ export default class extends Component {
   public getAgentActions(): AgentActionsImplementation {
     return {
       // Pressed where the reader sees it, then followed.
-      open: async () => {
+      go: async () => {
         await rippleAgentPress(this.app, this.linkEl);
 
         return new AgentNavigation(this.linkEl.href, { opened: this.getAgentLabel() });

@@ -41,7 +41,7 @@ export default class extends Component {
       pages: () => ({
         pages: this.items().map((item) => ({ page: item.name, ...(item.href ? { href: item.href } : {}), ...(item.current ? { current: true } : {}) })),
       }),
-      open: async ({ page }) => {
+      go: async ({ page }) => {
         const found = agentNamed(this.items(), page, 'page', (item) => item.name);
 
         if (!found.href) {

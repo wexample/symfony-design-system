@@ -4,12 +4,12 @@ type: side-menu
 scope: [navigation]
 description: A side menu of the application, which the user may fold away. Its entries are components of their own.
 actions:
-  expand:
+  open:
     intent: view
     description: Unfolds the menu, as its toggle does.
     annotations:
       idempotentHint: true
-  collapse:
+  close:
     intent: view
     description: Folds the menu away, as its toggle does.
     annotations:

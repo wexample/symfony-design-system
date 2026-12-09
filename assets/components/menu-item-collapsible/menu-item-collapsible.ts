@@ -38,17 +38,17 @@ export default class extends AbstractCollapsibleComponent {
 
   public getAgentActions(): AgentActionsImplementation {
     return {
-      expand: async () => {
+      open: async () => {
         await rippleAgentPress(this.app, this.toggleButtonEl);
         this.setOpen(true);
         return { expanded: true };
       },
-      collapse: async () => {
+      close: async () => {
         await rippleAgentPress(this.app, this.toggleButtonEl);
         this.setOpen(false);
         return { expanded: false };
       },
-      open: async () => {
+      go: async () => {
         await rippleAgentPress(this.app, this.linkEl);
 
         return new AgentNavigation(this.linkEl.href, { opened: this.getAgentLabel() });
@@ -61,9 +61,9 @@ export default class extends AbstractCollapsibleComponent {
     return this.el.querySelector('.menu-item-collapsible--header');
   }
 
-  // The hand goes to the chevron to fold or unfold, to the link to open.
+  // The hand goes to the chevron to fold or unfold, to the link to go.
   public getAgentActionElement(action: string): HTMLElement | null {
-    const handles: Record<string, HTMLElement | null> = { expand: this.toggleButtonEl, collapse: this.toggleButtonEl, open: this.linkEl };
+    const handles: Record<string, HTMLElement | null> = { open: this.toggleButtonEl, close: this.toggleButtonEl, go: this.linkEl };
 
     return handles[action] ?? null;
   }

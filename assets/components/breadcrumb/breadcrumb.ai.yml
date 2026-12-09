@@ -9,7 +9,7 @@ actions:
     description: "The pages of the trail, each by its name and its address, the one read marked (`current`)."
     annotations:
       readOnlyHint: true
-  open:
+  go:
     intent: view
     description: "Goes to a page of the trail, as a click on it does. The page is replaced: the answer comes from the page reached."
     input_schema:
