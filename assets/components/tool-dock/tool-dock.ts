@@ -11,9 +11,9 @@ import type { AgentActionsImplementation, AgentComponentProviderInterface } from
 // the first state itself (`aria-pressed`, `zone--closed`). A control of the bar
 // a zone owns (`data-zone-control-for`) is shown with it.
 //
-// To an agent (`tool-dock.ai.yml`), its zones are its tools, read, opened and
-// closed through their icons, as the user does; what a closed one holds is not
-// shown.
+// To an agent (`tool-dock.ai.yml`), its zones are its panels — never tools,
+// which are what an agent calls —, read, opened and closed through their
+// icons, as the user does; what a closed one holds is not shown.
 export default class extends Component {
   protected async activateListeners(): Promise<void> {
     await super.activateListeners();
@@ -95,13 +95,13 @@ export default class extends Component {
     return !zone.classList.contains('zone--closed');
   }
 
-  private zoneNamed(tool: string): HTMLElement {
-    const wanted = String(tool ?? '').trim().toLowerCase();
+  private zoneNamed(panel: string): HTMLElement {
+    const wanted = String(panel ?? '').trim().toLowerCase();
     const zones = this.zones();
     const zone = zones.find((candidate) => this.labelOf(candidate).toLowerCase() === wanted || candidate.id.toLowerCase() === wanted);
 
     if (!zone) {
-      throw new AgentToolError('unknown_tool', { tool, tools: zones.map((candidate) => this.labelOf(candidate)) });
+      throw new AgentToolError('unknown_panel', { panel, panels: zones.map((candidate) => this.labelOf(candidate)) });
     }
 
     return zone;
@@ -114,27 +114,27 @@ export default class extends Component {
     }
   }
 
-  // Its tools by name, and which are open: what a closed one holds is not
+  // Its panels by name, and which are open: what a closed one holds is not
   // read, so its name is what says it is there.
   public getAgentState(): Record<string, any> {
     const zones = this.zones();
 
-    return { tools: zones.map((zone) => this.labelOf(zone)), open: zones.filter((zone) => this.isZoneOpen(zone)).map((zone) => this.labelOf(zone)) };
+    return { panels: zones.map((zone) => this.labelOf(zone)), open: zones.filter((zone) => this.isZoneOpen(zone)).map((zone) => this.labelOf(zone)) };
   }
 
   public getAgentActions(): AgentActionsImplementation {
     return {
-      tools: () => ({
-        tools: this.zones().map((zone) => ({ tool: this.labelOf(zone), ...(this.isZoneOpen(zone) ? { open: true } : {}) })),
+      panels: () => ({
+        panels: this.zones().map((zone) => ({ panel: this.labelOf(zone), ...(this.isZoneOpen(zone) ? { open: true } : {}) })),
       }),
-      open: async ({ tool }) => {
-        const zone = this.zoneNamed(tool);
+      open: async ({ panel }) => {
+        const zone = this.zoneNamed(panel);
         await this.setZoneOpen(zone, true);
 
         return { opened: this.labelOf(zone) };
       },
-      close: async ({ tool }) => {
-        const zone = this.zoneNamed(tool);
+      close: async ({ panel }) => {
+        const zone = this.zoneNamed(panel);
         await this.setZoneOpen(zone, false);
 
         return { closed: this.labelOf(zone) };
@@ -142,14 +142,23 @@ export default class extends Component {
     };
   }
 
-  // The hand goes to the tool's icon, where the user presses it.
+  // A panel of the dock is a region (`dock-panel`): asked to open or close
+  // it by the region's own id, the dock does — the panel named as its
+  // actions name it.
+  public getAgentRegionArguments(region: HTMLElement): Record<string, any> | null {
+    const zone = this.zones().find((candidate) => candidate === region);
+
+    return zone ? { panel: this.labelOf(zone) } : null;
+  }
+
+  // The hand goes to the panel's icon, where the user presses it.
   public getAgentActionElement(action: string, args?: Record<string, any>): HTMLElement | null {
-    if (!args?.tool) {
+    if (!args?.panel) {
       return null;
     }
 
     try {
-      return this.toggleOf(this.zoneNamed(args.tool));
+      return this.toggleOf(this.zoneNamed(args.panel));
     } catch {
       return null;
     }

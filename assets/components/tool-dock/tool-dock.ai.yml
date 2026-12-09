@@ -1,32 +1,35 @@
-# What an agent is told about a dock of tools: panels beside the page, each
-# opened by an icon of its bar (tool-dock.ts runs the actions, pressing the
-# icons). In english, never translated: see AgentContractService.
-type: tool-dock
-description: "Panels beside the page — the dock —, each a tool opened by an icon of its bar, one open at a time in each group of the bar; its state names them all (`tools`) and those open (`open`). What a closed tool holds is not on the page: open the tool whose name fits what is asked before working with what is shown."
+# What an agent is told about a dock: panels beside the page, each opened by
+# an icon of its bar (tool-dock.ts runs the actions, pressing the icons). To
+# an agent it has panels, never tools — a tool is what an agent calls. In
+# english, never translated: see AgentContractService.
+type: dock-panels
+description: "Panels beside the page — the dock —, each opened by an icon of its bar, one open at a time in each group of the bar; its state names them all (`panels`) and those open (`open`). What a closed panel holds is not on the page: open the panel whose name fits what is asked before working with what is shown. Each panel open is a region of the page (`dock-panel`)."
+errors:
+  unknown_panel: "`unknown_panel`: the dock has no panel of that name — `panels` lists those it has."
 actions:
-  tools:
-    description: "The tools of the dock, by their names, and which are open."
+  panels:
+    description: "The panels of the dock, by their names, and which are open."
     annotations:
       readOnlyHint: true
   open:
     intent: view
-    description: "Opens a tool, as its icon does: the other open one of its group closes. What it holds is then on the page."
+    description: "Opens a panel, as its icon does: the other open one of its group closes. What it holds is then on the page."
     input_schema:
       properties:
-        tool:
+        panel:
           type: string
-          description: "The tool, by its name as `tools` gives it."
-      required: [tool]
+          description: "The panel, by its name as `panels` gives it."
+      required: [panel]
     annotations:
       idempotentHint: true
       exclusiveHint: true
   close:
     intent: view
-    description: "Closes a tool."
+    description: "Closes a panel."
     input_schema:
       properties:
-        tool:
+        panel:
           type: string
-      required: [tool]
+      required: [panel]
     annotations:
       idempotentHint: true
