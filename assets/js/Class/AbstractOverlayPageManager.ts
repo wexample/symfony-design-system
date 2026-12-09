@@ -128,10 +128,13 @@ export default abstract class AbstractOverlayPageManager extends PageManagerComp
     return action === 'close' ? this.el.querySelector<HTMLElement>(this.getCloseLinkSelector()) : null;
   }
 
+  // Closed as its button closes it — a form with changes asking first, the
+  // page under it told —, and answered once it is gone: what went with it
+  // is among the components gone.
   public getAgentActions(): AgentActionsImplementation {
     return {
-      close: () => {
-        (this as any).overlayClose();
+      close: async () => {
+        await this.close({ userInitiated: true });
 
         return { open: false };
       },
