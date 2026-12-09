@@ -19,7 +19,13 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 | `pagination` | `pagination` | `go({page})`, `next`, `previous`, pages counted from one |
 | `data-table` (twig and vue) | `table` | `rows`, `sort({column, direction?})`, `reset_sort`, `point_row`, `point_cell`, `point_column`, `clear_filters`, `row_actions({row})`, `run_row_action({row, action})` |
 | `modal`, `panel` | `modal`, `panel` | `close` — what they hold are nodes of their own, inside them |
-| a form (`form_load`, the loader's `Form`) | `form` | `fill({values})` — by name or by label, one field after the other —, `submit` — pressed through its button when the button is a node, so the press is seen and a confirmation asked —, `errors`; its fields stand inside it. Written, it says `unsaved` in its state, and `fill` and the fields' `set` answer `saved: false`: nothing is kept until it is sent |
+| `properties` (twig and vue) | `properties` | none: read from its state, `rows` of `{key, value}`, an empty value null, a value given as markup by its words |
+| `key_figure` | `key-figure` | none: labelled by its label; state `{label, value, trend?, sub?}`, the value with its unit, the trend as the card writes it |
+| `marker` (twig and vue) | `marker` | none: labelled by its words, or the name of a glyph alone (`title`) — what a vue's slot adds speaks for itself; state `{tone, count?}`. A table's cell holds its own back (`agent: false`): the row says it |
+| `item_list` (twig and vue) | `item-list` | none: state `items` of `{label, tone?}` |
+| `empty` (twig and vue) | `empty` | none: labelled by its message — what a list, a table, a part of the page says when it has nothing to show |
+| `block` (twig and vue) | a region, `block` | none: not a component — see *Blocks and leads* |
+| a form (`form_load`, the loader's `Form`) | `form` | `fill({values})` — by name or by label, one field after the other —, `submit` — pressed through its button when the button is a node, so the press is seen and a confirmation asked; its buttons drawn outside it (`form_actions(form, { outside: true })`, a card's foot) are `button`s —, `errors`; its fields stand inside it. Written, it says `unsaved` in its state, and `fill` and the fields' `set` answer `saved: false`: nothing is kept until it is sent |
 | `text-input` and its kinds (email, tel, url, password, number, textarea) | `text-field` | `get`, `set({value})` — typed in letter by letter —, `clear` |
 | `select-input` | `select-field` | `get`, `choose({option})` by value or label, `set`, `clear`; the choices in its state |
 | `checkbox-input`, `switch-input` | `toggle-field` | `get`, `set({value: boolean})`, `clear` |
@@ -27,7 +33,17 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 | `file-input` | `file-field` | `get` only: a file is the user's to pick |
 | `workspace_board` (symfony-workspace) | `workspace` | `widgets` — the zones with the widget each shows, then the widgets offered and shown nowhere —, `layouts` — the arrangements kept, the one shown marked; the widgets are nodes of their own, inside their zones |
 
+What these say is what they were given where they are drawn — the twig function's arguments, handed to the script as the component's options (`rows`, `figure`, `said`, `lines`, `message`), the vue's props —, never read back from their markup.
+
 A row, a cell, an action of a row, an item of a menu are parts of their node, reached through it: `data-table` names rows by `data-row-key` and columns by `data-column-key`, in both twins. The fields of a form, though, are nodes of their own: they differ too much — a text, a choice, a date, a file — for one `fill` to describe them all, so each kind says what it takes, and the form's `fill` only hands the values over in order. `Field` runs the common actions; a kind that writes its value its own way (`select`) overrides them as it overrides `writeValueAssisted`.
+
+## Blocks and leads
+
+A page's titles and sentences reach the agent from what they were given, never from the markup: Syrtis-style hand-written `<section class="block">…<span class="block--title-label">` is invisible to it.
+
+- `block`: `{% component '@WexampleSymfonyDesignSystemBundle/components/block' with { title, description, icon, heading, card, compact, placeholder, padded, body_class, class } %}…{% endcomponent %}`, the body its content, `{% slot 'leading' %}`, `'trailing'` and `'footer'` around it; the vue `<ds-block>`, the same props (`bodyClass`, `extraClass`) and slots. Titled or described, it is a region of the page (`data-agent-zone="block"`): its title the region's label, its description flagged in the page's frame (`described`) and given by `page_outline` on the region (`block:<title>`). A region takes no level of the frame: what the block holds is shown as it was without it. A sentence that matters to what the block holds is its description; `text-secondary` is a style.
+- `empty('message')`, `<ds-empty message>`: what stands where there is nothing to show, labelled by its message.
+- `page_lead`, set by a page as its title is: drawn under the title in the page's head (`lead`), and the description of the body's region — flagged in the frame, given by `page_outline` on `body`.
 
 ## Showing the page
 
