@@ -151,9 +151,12 @@ export default class extends Component {
 
   public getAgentActions(): AgentActionsImplementation {
     return {
+      // What each row holds, by column: the data — never its actions' cell,
+      // read and run through row_actions.
       rows: () => this.rows().map((tr) => ({
         row: tr.dataset.rowKey,
         ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
+          .filter((td) => !td.querySelector('.table--actions'))
           .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
       })),
       // The next order is a page: followed as the header's link is, which

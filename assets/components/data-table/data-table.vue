@@ -953,14 +953,16 @@ export default {
 
           return this.getAgentState().sort;
         },
+        // What each row holds, by column: the data — never its actions' cell,
+        // links and their tokens, read and run through row_actions.
         rows: () => this.visibleRows
           .filter((row) => !this.isGroupRow(row))
           .map((row) => ({
             row: String(this.getRowKey(row)),
-            ...Object.fromEntries(this.columns.map((column, index) => [
-              this.getColumnKey(column, index),
-              this.readCellText(row, column)
-            ]))
+            ...Object.fromEntries(this.columns
+              .map((column, index) => [column, index])
+              .filter(([column]) => !['actions', 'select'].includes(column?.cell))
+              .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)]))
           })),
         point_row: (args, context) => this.pointAt([this.findRowElement(args.row)], context),
         point_cell: (args, context) => this.pointAt(
