@@ -51,6 +51,11 @@ export default {
       type: String,
       default: null
     },
+    // Added to the foot's classes: `block--footer--end`, its one action at the end.
+    footerClass: {
+      type: String,
+      default: null
+    },
     extraClass: {
       type: String,
       default: null

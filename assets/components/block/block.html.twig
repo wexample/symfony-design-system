@@ -3,7 +3,7 @@
 
     `{% component '@WexampleSymfonyDesignSystemBundle/components/block' with {
         title, description, icon, heading, card, compact, placeholder, padded,
-        body_class, class } %}`, its body as the content; `{% slot 'leading' %}`
+        body_class, footer_class, class } %}`, its body as the content; `{% slot 'leading' %}`
     before the title — an icon is `icon` —, `{% slot 'trailing' %}` at its end,
     `{% slot 'footer' %}` at its foot.
 
@@ -52,6 +52,6 @@
         </div>
     {%- endif -%}
     {%- if footer -%}
-        <div class="block--footer">{{ footer|raw }}</div>
+        <div class="block--footer{{ footer_class|default(null) ? ' ' ~ footer_class }}">{{ footer|raw }}</div>
     {%- endif -%}
 </section>

@@ -19,6 +19,6 @@
             <p v-if="description" class="block--description">[[ description ]]</p>
             <slot></slot>
         </div>
-        <div v-if="$slots.footer" class="block--footer"><slot name="footer"></slot></div>
+        <div v-if="$slots.footer" :class="['block--footer', footerClass]"><slot name="footer"></slot></div>
     </section>
 {%- endblock -%}
