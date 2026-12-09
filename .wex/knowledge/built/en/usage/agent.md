@@ -4,6 +4,8 @@ The loader reads a page as a tree of nodes and lets an agent act on them (symfon
 
 ## What each offers
 
+A contract says, beside what each action is for, how to read what it answers — `answer` (by a key the answer holds) and `errors` (by code) on an action, `errors` beside `actions` for the codes they share (`data-table.ai.yml`): the server says them with the answers that call for them, never ahead (symfony-loader, *A tool's notice*). What an answer means is written there, never in a scenario.
+
 One vocabulary for every component: `open` and `close` unfold and fold something in place — a menu, a panel of the dock, a tab, a disclosure, the side menu —; `go` leaves for a page, answered from the page reached. An agent asked to open a thing looks for the `open` of what holds it.
 
 | Component | Kind | Actions |
@@ -17,7 +19,8 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 | `tab` (twig and vue), `page-tabs`, `avatar-tabs` | `tabs` | `tabs`, `open({tab})` — a view shown in place, or a page reached and answered from it —, `point({tab})`, by the tab's words or its key; `page-tabs` adds `back`, and opens a tab folded into its menu where the reader would find it. Tabs written as markup alone (`.tabs` without the component) run nothing and are reached only as pages |
 | `search-input` | `search` | `get`, `set({value})` — typed in letter by letter —, `clear` |
 | `pagination` | `pagination` | `go({page})`, `next`, `previous`, pages counted from one |
-| `data-table` (twig and vue) | `table` | `rows`, `sort({column, direction?})`, `reset_sort`, `point_row`, `point_cell`, `point_column`, `clear_filters`, `row_actions({row})`, `run_row_action({row, action})` |
+| `tool-dock` (twig) | `dock-panels` | `panels`, `open({panel})`, `close({panel})` — to an agent the dock has panels, never tools: a tool is what an agent calls. Each panel open is a region (`dock-panel`, labelled with its name); a name it has not answers `unknown_panel` |
+| `data-table` (twig and vue) | `table` | `rows({where?})` — the rows shown and their `count`; `where: {column, contains}` keeps those whose cell holds some words, so that a model is given a count instead of making one; `partial: {shown, total, page?, pages?}` when only some rows are shown (AgentTableRowsHelper) —, `sort({column, direction?})`, `reset_sort`, `point_row`, `point_cell`, `point_column`, `clear_filters`, `row_actions({row})`, `run_row_action({row, action})` |
 | `modal`, `panel` | `modal`, `panel` | `close` — what they hold are nodes of their own, inside them |
 | `properties` (twig and vue) | `properties` | none: named by its keys (`Email, Username`), so that the page's frame says what it tells; read from its state, `rows` of `{key, value}`, an empty value null, a value given as markup by its words |
 | `key_figure` | `key-figure` | none: labelled by its label; state `{label, value, trend?, sub?}`, the value with its unit, the trend as the card writes it |
