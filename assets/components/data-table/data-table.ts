@@ -3,6 +3,7 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
+import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
@@ -153,12 +154,16 @@ export default class extends Component {
     return {
       // What each row holds, by column: the data — never its actions' cell,
       // read and run through row_actions.
-      rows: () => this.rows().map((tr) => ({
-        row: tr.dataset.rowKey,
-        ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
-          .filter((td) => !td.querySelector('.table--actions'))
-          .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
-      })),
+      rows: ({ where }: Record<string, any> = {}) => agentTableRows(
+        this.rows().map((tr) => ({
+          row: tr.dataset.rowKey,
+          ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
+            .filter((td) => !td.querySelector('.table--actions'))
+            .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
+        })),
+        where,
+        (column) => this.findColumnHeader(column).dataset.columnKey,
+      ),
       // The next order is a page: followed as the header's link is, which
       // cycles as a click does. A direction asked for is reached by following
       // it as many times as it takes, each a page — one at a time here.

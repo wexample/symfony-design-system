@@ -4,7 +4,17 @@ type: table
 description: "A table of rows, searched, filtered, sorted and paged. Only the rows of the current page are shown (`rowsShown` of `total`): the others are reached through the pagination beside or inside it, or by typing in its search field. The search field, the filters (menus) and the pagination are components of their own. What cannot be done answers a code: `row_not_shown` (a row of another page — reach it through the pagination), `unknown_column`, `column_not_sortable`, `unknown_row_action`, `row_action_inert`, `order_is_the_pages` (the page keeps its own order), `no_filters` (the page narrows the rows)."
 actions:
   rows:
-    description: "The rows shown now — the current page only —, each with its `row` key and its text by column key, as the user sees them. Read before pointing at one."
+    description: "The rows shown now, each with its `row` key and its text by column key, as the user sees them, and how many (`count`). When the table shows only some of its rows — a page —, `partial` says how many of how many (`shown`, `total`, and `page` of `pages` when it knows them). `where` keeps the rows whose cell in a column (its key or label) holds some words: how many there are is `count`, never to be counted by hand. Read before pointing at one."
+    input_schema:
+      properties:
+        where:
+          type: object
+          properties:
+            column:
+              type: string
+            contains:
+              type: string
+          required: [column, contains]
     annotations:
       readOnlyHint: true
   sort:

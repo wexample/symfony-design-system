@@ -9,6 +9,7 @@ import FilePath from '../file-path/file-path.vue';
 import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
+import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { filterMatches, filterTextMatches } from '../../js/Helper/FilterHelper';
@@ -955,15 +956,24 @@ export default {
         },
         // What each row holds, by column: the data — never its actions' cell,
         // links and their tokens, read and run through row_actions.
-        rows: () => this.visibleRows
-          .filter((row) => !this.isGroupRow(row))
-          .map((row) => ({
-            row: String(this.getRowKey(row)),
-            ...Object.fromEntries(this.columns
-              .map((column, index) => [column, index])
-              .filter(([column]) => !['actions', 'select'].includes(column?.cell))
-              .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)]))
-          })),
+        rows: ({ where } = {}) => agentTableRows(
+          this.visibleRows
+            .filter((row) => !this.isGroupRow(row))
+            .map((row) => ({
+              row: String(this.getRowKey(row)),
+              ...Object.fromEntries(this.columns
+                .map((column, index) => [column, index])
+                .filter(([column]) => !['actions', 'select'].includes(column?.cell))
+                .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)]))
+            })),
+          where,
+          (column) => {
+            const found = this.findAgentColumn(column);
+
+            return this.getColumnKey(found, this.columns.indexOf(found));
+          },
+          { total: this.totalCount, page: this.page + 1, pages: this.pageSize > 0 ? this.pagesCount : 1 }
+        ),
         point_row: (args, context) => this.pointAt([this.findRowElement(args.row)], context),
         point_cell: (args, context) => this.pointAt(
           [this.findRowElement(args.row)?.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(this.findAgentColumn(args.column)))}"]`)],
