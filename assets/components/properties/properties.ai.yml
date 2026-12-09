@@ -2,4 +2,4 @@
 # properties.vue read it. In english, never translated: see
 # AgentContractService.
 type: properties
-description: "Facts about one thing, a key and its value each (`rows`); an empty value is null."
+description: "Facts about one thing, named by its keys: a key and its value each (`rows`); an empty value is null."

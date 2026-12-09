@@ -81,8 +81,13 @@ export default {
       return ['properties--row', item.full ? 'properties--row--full' : null];
     },
 
-    // To an agent (`properties.ai.yml`, shared with properties.ts): the rows,
-    // a value given as markup read by its words, an empty one null.
+    // To an agent (`properties.ai.yml`, shared with properties.ts): named by
+    // its keys — what it tells, read in the page's frame.
+    getAgentLabel() {
+      return this.items.map((item) => item.key).join(', ') || undefined;
+    },
+
+    // Its rows, a value given as markup read by its words, an empty one null.
     getAgentState() {
       return {
         rows: this.items.map((item) => ({
