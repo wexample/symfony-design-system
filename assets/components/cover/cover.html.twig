@@ -8,7 +8,10 @@
     alive (`placeholder--pending`), over what it held; true, or the words to
     say it with.
     alt: what the picture shows.
-    title, subtitle: the words over the band's foot.
+    title, subtitle: the words over the band's foot. The title is no heading:
+    the page's heading is the layout's — shown, or kept for screen readers
+    when the page shows no title (`page_show_title`) —, and a second `h1`
+    would compete with it.
     height: the band's (--cover-height).
     portrait: a picture of whom — or what — the page is about, round, astride
     the band's foot (`cover--portrait`), its words moved beside it;
@@ -60,7 +63,7 @@
     </div>
     {%- if title|default(null) or subtitle|default(null) -%}
         <div class="cover--words">
-            {%- if title|default(null) %}<h1 class="cover--title">{{ title }}</h1>{% endif -%}
+            {%- if title|default(null) %}<p class="cover--title">{{ title }}</p>{% endif -%}
             {%- if subtitle|default(null) %}<p class="cover--subtitle">{{ subtitle }}</p>{% endif -%}
         </div>
     {%- endif -%}

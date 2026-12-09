@@ -100,9 +100,12 @@
   }
 }
 
+// A title in look, not in the outline: the page's heading is the layout's.
 .cover--title {
   margin: 0;
+  font-family: var(--font-family-heading);
   font-size: var(--font-size-7);
+  font-weight: bold;
   line-height: 1.1;
 }
 
