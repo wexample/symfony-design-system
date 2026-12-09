@@ -19,7 +19,7 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 | `pagination` | `pagination` | `go({page})`, `next`, `previous`, pages counted from one |
 | `data-table` (twig and vue) | `table` | `rows`, `sort({column, direction?})`, `reset_sort`, `point_row`, `point_cell`, `point_column`, `clear_filters`, `row_actions({row})`, `run_row_action({row, action})` |
 | `modal`, `panel` | `modal`, `panel` | `close` — what they hold are nodes of their own, inside them |
-| `properties` (twig and vue) | `properties` | none: read from its state, `rows` of `{key, value}`, an empty value null, a value given as markup by its words |
+| `properties` (twig and vue) | `properties` | none: named by its keys (`Email, Username`), so that the page's frame says what it tells; read from its state, `rows` of `{key, value}`, an empty value null, a value given as markup by its words |
 | `key_figure` | `key-figure` | none: labelled by its label; state `{label, value, trend?, sub?}`, the value with its unit, the trend as the card writes it |
 | `marker` (twig and vue) | `marker` | none: labelled by its words, or the name of a glyph alone (`title`) — what a vue's slot adds speaks for itself; state `{tone, count?}`. A table's cell holds its own back (`agent: false`): the row says it |
 | `item_list` (twig and vue) | `item-list` | none: state `items` of `{label, tone?}` |
