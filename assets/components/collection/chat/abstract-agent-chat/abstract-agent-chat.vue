@@ -167,14 +167,16 @@ export default {
 
     // Tells the agent what came of a call: `results` is `[value]`, or
     // `[{error}]`; `userEvents` what the user did in the page meanwhile, for
-    // a chat that passes it on.
+    // a chat that passes it on; `contract` the view of the contract of the
+    // component the call acted on, when it acted on one — whoever drives the
+    // agent reads there how to use what the action answered.
     async postToolResult() {
       throw new Error('postToolResult(call, callId, results) must be implemented by a chat whose agent calls tools.');
     },
 
     // Tells whatever drives the agent that the page is left by a call, with
     // the answers held for the page reached (`held`: `{callId, call,
-    // results}` each) — for it to give them itself if that page sends none.
+    // results, contract}` each) — for it to give them itself if that page sends none.
     // Nothing by default: a chat whose engine waits for no page.
     async postPageLeft() {
     },
@@ -360,7 +362,7 @@ export default {
       // that ends up not leaving — a form sent in the background — is
       // answered from here after all.
       if (outcome.navigation && conversation) {
-        agentTools.held.hold(conversation, {callId, call, results});
+        agentTools.held.hold(conversation, {callId, call, results, contract: outcome.contract});
         await beforeLeaving?.();
 
         // Said before going: the page reached may hold no chat to send
@@ -395,7 +397,8 @@ export default {
         call,
         callId,
         this.withNotifications(results, outcome.readOnly ? [] : await this.collectNotifications(startedAt)),
-        this.takeUserEvents()
+        this.takeUserEvents(),
+        outcome.contract
       );
 
       if (outcome.navigation) {
@@ -454,7 +457,8 @@ export default {
             held.results.map((result) => (result && typeof result === 'object' && !result.error ? {...result, arrived} : result)),
             notifications
           ),
-          this.takeUserEvents()
+          this.takeUserEvents(),
+          held.contract
         );
       }
     },
