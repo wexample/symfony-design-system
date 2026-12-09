@@ -1,0 +1,57 @@
+{#- A block: a title naming what it holds, a sentence saying what it is about
+    (`description`), its body, its foot.
+
+    `{% component '@WexampleSymfonyDesignSystemBundle/components/block' with {
+        title, description, icon, heading, card, compact, placeholder, padded,
+        body_class, class } %}`, its body as the content; `{% slot 'leading' %}`
+    before the title — an icon is `icon` —, `{% slot 'trailing' %}` at its end,
+    `{% slot 'footer' %}` at its foot.
+
+    To an agent, a titled block is a region of the page: its title the
+    region's label, its description read when the agent reads the region,
+    never in the page's frame. A region takes no level of the frame: what the
+    block holds is shown as it would be without it. -#}
+{%- set slots = slots|default({}) -%}
+{%- set leading = slots.leading|default('')|trim -%}
+{%- set trailing = slots.trailing|default('')|trim -%}
+{%- set footer = slots.footer|default('')|trim -%}
+{%- set content = body|default('')|trim -%}
+{%- set title = title|default(null) -%}
+{%- set description = description|default(null) -%}
+{%- set heading = heading|default('h2') -%}
+<section class="block
+    {{- card|default(false) ? ' block--card' -}}
+    {{- compact|default(false) ? ' block--compact' -}}
+    {{- placeholder|default(false) ? ' block--placeholder' -}}
+    {{- padded|default(false) ? ' block--padded' -}}
+    {{- class|default(null) ? ' ' ~ class -}}"
+    {%- if title or description %} data-agent-zone="block"{% endif -%}
+    {%- if title %} data-agent-zone-label="{{ title }}"{% endif -%}
+    {%- if description %} data-agent-zone-description="{{ description }}"{% endif %}>
+    {%- if title or icon|default(null) or leading or trailing -%}
+        <div class="block--title">
+            {%- if icon|default(null) -%}
+                <span class="block--title-leading">{{ icon(icon) }}</span>
+            {%- elseif leading -%}
+                <span class="block--title-leading">{{ leading|raw }}</span>
+            {%- endif -%}
+            {%- if title -%}
+                <{{ heading }} class="block--title-label">{{ title }}</{{ heading }}>
+            {%- endif -%}
+            {%- if trailing -%}
+                <span class="block--title-trailing">{{ trailing|raw }}</span>
+            {%- endif -%}
+        </div>
+    {%- endif -%}
+    {%- if description or content -%}
+        <div class="block--body{{ body_class|default(null) ? ' ' ~ body_class }}">
+            {%- if description -%}
+                <p class="block--description">{{ description }}</p>
+            {%- endif -%}
+            {{- content|raw -}}
+        </div>
+    {%- endif -%}
+    {%- if footer -%}
+        <div class="block--footer">{{ footer|raw }}</div>
+    {%- endif -%}
+</section>

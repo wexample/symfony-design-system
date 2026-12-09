@@ -9,9 +9,9 @@ description: "A key figure in a card of its own: its label, its value as large a
 formats:
   style: true
   template: true
-  script: "it shows and does nothing"
+  script: true
   vue: todo
   schema: todo
-  ai: "it says, an agent reads it from the page"
+  ai: true
   react: todo
   flutter: todo

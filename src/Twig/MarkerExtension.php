@@ -59,9 +59,18 @@ class MarkerExtension extends AbstractTemplateExtension
                             'class' => $options['class'] ?? null,
                             'attr' => $options['attr'] ?? [],
                         ],
-                        // Held back from an agent (`agent: false`) where what
-                        // holds it already says it — a table's cell.
-                        array_key_exists('agent', $options) ? ['agent' => $options['agent']] : []
+                        // What it says, to an agent reading the page
+                        // (marker.ts): its words — or the name a glyph alone
+                        // carries —, its tone, how many. Held back (`agent:
+                        // false`) where what holds it already says it — a
+                        // table's cell.
+                        [
+                            'said' => [
+                                'tone' => $tone,
+                                'label' => null === $label || '' === $label ? ($options['title'] ?? null) : (string) $label,
+                                'count' => $options['count'] ?? null,
+                            ],
+                        ] + (array_key_exists('agent', $options) ? ['agent' => $options['agent']] : [])
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

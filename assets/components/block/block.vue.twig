@@ -1,0 +1,24 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
+
+{%- block vue_body -%}
+    {#- Client-side twin of block.html.twig: same classes, same order, the
+        same region for an agent. A change to either is a change to both. -#}
+    <section
+            :class="classes"
+            :data-agent-zone="zone"
+            :data-agent-zone-label="title || null"
+            :data-agent-zone-description="description || null"
+    >
+        <div v-if="hasTitle" class="block--title">
+            <span v-if="iconHtml" class="block--title-leading" v-html="iconHtml"></span>
+            <span v-else-if="$slots.leading" class="block--title-leading"><slot name="leading"></slot></span>
+            <component :is="heading" v-if="title" class="block--title-label">[[ title ]]</component>
+            <span v-if="$slots.trailing" class="block--title-trailing"><slot name="trailing"></slot></span>
+        </div>
+        <div v-if="description || $slots.default" :class="['block--body', bodyClass]">
+            <p v-if="description" class="block--description">[[ description ]]</p>
+            <slot></slot>
+        </div>
+        <div v-if="$slots.footer" class="block--footer"><slot name="footer"></slot></div>
+    </section>
+{%- endblock -%}

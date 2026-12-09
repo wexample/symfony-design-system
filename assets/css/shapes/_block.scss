@@ -120,6 +120,12 @@
   padding: var(--space-4);
 }
 
+// What the block is about, in a sentence, before what it holds: parted from
+// it as a title in the body is, unless the body is a stack with its gap.
+.block--body:not([class*='stack--']) > .block--description + * {
+  margin-block-start: var(--space-3);
+}
+
 // A part of the block among others stacked in it — what was said, then how,
 // then where it stands —: parted from the one above by the same separator as
 // the title and the footer, and inset as the body is. The first, or one under

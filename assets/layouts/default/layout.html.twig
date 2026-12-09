@@ -37,8 +37,9 @@
         (`data-agent-zone`), as the dashboard's header, side menus, footer and
         dock are — the one holding the page's own content, shown two levels
         deep in the page's frame (`data-agent-zone-outlined`), where the
-        others are folded. -#}
-    <div class="zone zone--split{{ pageZonesGrow ? ' zone--split--grow' }}" data-agent-zone="body" data-agent-zone-outlined="2">
+        others are folded. The page's lead is what it says of itself, read
+        when the agent reads the body. -#}
+    <div class="zone zone--split{{ pageZonesGrow ? ' zone--split--grow' }}" data-agent-zone="body" data-agent-zone-outlined="2"{% if page_lead|default(null) %} data-agent-zone-description="{{ page_lead }}"{% endif %}>
         {{- pageZonesBefore -}}
         {#- What stands before the page — a tree — stays where it is: the page's
             zone and those after it are a row of their own, which is what
@@ -126,6 +127,11 @@
                                     {%- if pageSubtitle -%}<p class="page--subtitle">{{ pageSubtitle }}</p>{%- endif -%}
                                 </div>
                             {%- endif -%}
+                        {%- endif -%}
+                        {#- What the page is for, in a sentence or two under its
+                            title (`page_lead`). -#}
+                        {%- if page_lead|default(null) -%}
+                            <p class="lead">{{ page_lead }}</p>
                         {%- endif -%}
                         {%- block page_head -%}{%- endblock -%}
                     {%- endset -%}

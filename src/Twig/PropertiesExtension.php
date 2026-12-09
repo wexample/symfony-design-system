@@ -27,14 +27,18 @@ class PropertiesExtension extends AbstractTemplateExtension
                     array $items,
                     array $options = [],
                 ) {
+                    $normalized = $this->normalizeItems($items);
+
                     return $this->renderComponent(
                         $twig,
                         $context,
                         '@WexampleSymfonyDesignSystemBundle/components/properties',
                         [
-                            'items' => $normalized = $this->normalizeItems($items),
+                            'items' => $normalized,
                             'class' => $this->buildClass($options, $normalized),
-                        ]
+                        ],
+                        // The rows, to an agent reading the page (properties.ts).
+                        ['rows' => array_map($this->buildRow(...), $normalized)]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS
@@ -68,6 +72,29 @@ class PropertiesExtension extends AbstractTemplateExtension
         }
 
         return $normalized;
+    }
+
+    /**
+     * A row as the reader reads it: an identifier whole rather than the end
+     * it shows, markup by its words, an empty value null.
+     */
+    private function buildRow(array $item): array
+    {
+        $value = $item['value'] instanceof \Stringable ? (string) $item['value'] : $item['value'];
+
+        if (null === $value || '' === $value) {
+            $value = null;
+        } elseif ($item['html'] && is_string($value)) {
+            $value = trim(preg_replace(
+                ['/\s+/u', '/ ([.,;:!?)\]])/u'],
+                [' ', '$1'],
+                html_entity_decode(preg_replace('/<[^>]*>/', ' ', $value), ENT_QUOTES | ENT_HTML5, 'UTF-8')
+            ));
+        }
+
+        $key = $item['key'] instanceof \Stringable ? (string) $item['key'] : $item['key'];
+
+        return ['key' => $key, 'value' => $value];
     }
 
     private function buildClass(array $options, array $items): string

@@ -26,6 +26,16 @@ class KeyFigureExtension extends AbstractTemplateExtension
                 ): string {
                     $value = (string) $value;
                     $unit = $options['unit'] ?? null;
+                    $trend = isset($options['trend']) ? (float) $options['trend'] : null;
+                    $trendDigits = $options['trend_digits'] ?? 2;
+                    $trendText = $options['trend_text'] ?? null;
+                    $sub = $options['sub'] ?? null;
+                    // What the card says, to an agent reading the page
+                    // (key-figure.ts): its value with its unit, how it moved
+                    // as the card writes it, else what it is measured against.
+                    $said = null !== $trendText
+                        ? (trim($trendText) ?: null)
+                        : (null !== $trend ? ($trend > 0 ? '+' : '').number_format($trend, $trendDigits, '.', ',').' %' : null);
 
                     return $this->renderComponent(
                         $twig,
@@ -40,22 +50,28 @@ class KeyFigureExtension extends AbstractTemplateExtension
                             // drawn as large as the card holds that many, never on two lines.
                             'chars' => max(1, mb_strlen($value) + (null === $unit ? 0 : mb_strlen($unit) + 1)),
                             // How it moved, a percent: signed, in the colour of where it went.
-                            'trend' => isset($options['trend']) ? (float) $options['trend'] : null,
-                            'trend_digits' => $options['trend_digits'] ?? 2,
+                            'trend' => $trend,
+                            'trend_digits' => $trendDigits,
                             // How it moved, said by the page — « +12 % vs the period before » —,
                             // in the colour of `trend_way` (`up`, `down`; none, muted): which way
                             // is good is the page's to say. An empty one keeps its line, so a row
                             // of cards stays aligned when one has nothing to compare with.
-                            'trend_text' => $options['trend_text'] ?? null,
+                            'trend_text' => $trendText,
                             'trend_way' => $options['trend_way'] ?? null,
                             // What it is measured against, when it has no trend.
-                            'sub' => $options['sub'] ?? null,
+                            'sub' => $sub,
                             // Where the value leads.
                             'href' => $options['href'] ?? null,
                             // A small chart at its foot, drawn by the page (chart_sparkline()).
                             'chart' => $options['chart'] ?? null,
                             'class' => $options['class'] ?? null,
-                        ]
+                        ],
+                        ['figure' => array_filter([
+                            'label' => $label,
+                            'value' => null === $unit ? $value : $value.' '.$unit,
+                            'trend' => $said,
+                            'sub' => null === $said && null === $trendText ? $sub : null,
+                        ], fn ($part) => null !== $part && '' !== $part)]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

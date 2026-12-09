@@ -1,0 +1,3 @@
+{#- What stands where a list, a table or a part of the page has nothing to
+    show (empty()): its message, once, in the room the rows would have taken. -#}
+<div class="empty{{ class|default(null) ? ' ' ~ class }}">{{ message }}</div>

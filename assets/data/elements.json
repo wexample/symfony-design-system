@@ -186,6 +186,37 @@
             }
         },
         {
+            "key": "block",
+            "source": "WexampleSymfonyDesignSystemBundle",
+            "description": "A block of the page: a title naming what it holds, with what leads and ends its line, a sentence saying what it is about, its body and its foot \u2014 card, compact, placeholder. To an agent, a region named by its title.",
+            "formats": {
+                "style": [
+                    "@WexampleSymfonyDesignSystemBundle/components/block/block.scss"
+                ],
+                "template": [
+                    "@WexampleSymfonyDesignSystemBundle/components/block/block.html.twig"
+                ],
+                "vue": [
+                    "@WexampleSymfonyDesignSystemBundle/components/block/block.vue",
+                    "@WexampleSymfonyDesignSystemBundle/components/block/block.vue.twig"
+                ]
+            },
+            "stances": {
+                "style": "expected",
+                "template": "expected",
+                "vue": "expected",
+                "script": "waived",
+                "schema": "todo",
+                "ai": "waived",
+                "react": "todo",
+                "flutter": "todo"
+            },
+            "notes": {
+                "script": "it shows and does nothing",
+                "ai": "a region of the page, not a component: its title and description are the region's"
+            }
+        },
+        {
             "key": "block-list",
             "source": "WexampleSymfonyDesignSystemBundle",
             "description": "An ordered list of things edited one by one: each a line folded on its body, moved up and down, taken off, more added under it \u2014 the caller's api answering each.",
@@ -1363,6 +1394,40 @@
             "notes": {
                 "vue": "a mount point, not a drawing: the component puts a whole loaded page inside .embed--content"
             }
+        },
+        {
+            "key": "empty",
+            "source": "WexampleSymfonyDesignSystemBundle",
+            "description": "What stands where a list, a table or a part of the page has nothing to show: its message said once, quietly \u2014 nothing having happened is not an error.",
+            "formats": {
+                "style": [
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.scss"
+                ],
+                "template": [
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.html.twig"
+                ],
+                "vue": [
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.vue",
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.vue.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.ai.yml"
+                ]
+            },
+            "stances": {
+                "style": "expected",
+                "template": "expected",
+                "vue": "expected",
+                "script": "expected",
+                "schema": "todo",
+                "ai": "expected",
+                "react": "todo",
+                "flutter": "todo"
+            },
+            "notes": []
         },
         {
             "key": "fallback",
@@ -2840,24 +2905,27 @@
                     "@WexampleSymfonyDesignSystemBundle/components/item-list/item-list.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/item-list/item-list.vue"
                 ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/item-list/item-list.ts"
+                ],
                 "schema": [
                     "@WexampleSymfonyDesignSystemBundle/components/item-list/item-list.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/item-list/item-list.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "expected",
-                "script": "waived",
+                "script": "expected",
                 "schema": "expected",
-                "ai": "waived",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "script": "it shows and does nothing",
-                "ai": "lines read, nothing to act on"
-            }
+            "notes": []
         },
         {
             "key": "key-figure",
@@ -2869,22 +2937,25 @@
                 ],
                 "template": [
                     "@WexampleSymfonyDesignSystemBundle/components/key-figure/key-figure.html.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/key-figure/key-figure.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/key-figure/key-figure.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "todo",
-                "script": "waived",
+                "script": "expected",
                 "schema": "todo",
-                "ai": "waived",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "script": "it shows and does nothing",
-                "ai": "it says, an agent reads it from the page"
-            }
+            "notes": []
         },
         {
             "key": "led",
@@ -3040,21 +3111,25 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/marker/marker.vue",
                     "@WexampleSymfonyDesignSystemBundle/components/marker/marker.vue.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/marker/marker.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/marker/marker.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "expected",
-                "script": "waived",
+                "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "script": "it shows and does nothing"
-            }
+            "notes": []
         },
         {
             "key": "media",
@@ -3599,21 +3674,25 @@
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/properties/properties.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/properties/properties.vue"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/properties/properties.ts"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/properties/properties.ai.yml"
                 ]
             },
             "stances": {
                 "style": "expected",
                 "template": "expected",
                 "vue": "expected",
-                "script": "waived",
+                "script": "expected",
                 "schema": "todo",
-                "ai": "todo",
+                "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
             },
-            "notes": {
-                "script": "it shows and does nothing"
-            }
+            "notes": []
         },
         {
             "key": "search-input",

@@ -82,14 +82,14 @@ export default {
     },
 
     // To an agent (`properties.ai.yml`, shared with properties.ts): the rows,
-    // a value given as markup read as the reader reads it, an empty one null.
+    // a value given as markup read by its words, an empty one null.
     getAgentState() {
-      const values = this.$el.querySelectorAll(':scope > .properties--row > .properties--value');
-
       return {
-        rows: this.items.map((item, index) => ({
+        rows: this.items.map((item) => ({
           key: item.key,
-          value: this.isEmpty(item) ? null : item.html ? domReadText(values[index]) : item.value
+          value: this.isEmpty(item)
+            ? null
+            : item.html ? domReadText(new DOMParser().parseFromString(item.value, 'text/html').body) : item.value
         }))
       };
     }

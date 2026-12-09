@@ -1,0 +1,4 @@
+# What an agent is told about an empty state; empty.ts and empty.vue read it.
+# In english, never translated: see AgentContractService.
+type: empty
+description: "Says a part of the page has nothing to show: its label is what the user reads there."
