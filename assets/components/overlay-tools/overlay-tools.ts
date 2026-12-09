@@ -8,9 +8,10 @@ export default class extends Component {
   private observer?: ResizeObserver;
 
   protected async activateListeners(): Promise<void> {
+    // Told first by the observer as it starts observing, once the page is
+    // laid out — read amid the page mounting, the width laid it all out again.
     this.observer = new ResizeObserver(() => this.tell());
     this.observer.observe(this.el);
-    this.tell();
   }
 
   protected async deactivateListeners(): Promise<void> {

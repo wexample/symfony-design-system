@@ -33,7 +33,16 @@ export default class ButtonMenu extends Component {
       this.visibleRows()[0]?.querySelector<HTMLElement>('a, button')?.click();
     }
   };
-  private defaultAlign: 'left' | 'right' = 'left';
+  // Read at the first placement, not as the menu mounts: the direction of
+  // the line is a style, and a style read amid a page mounting lays the whole
+  // page out again — once per menu, a table of a row each.
+  private alignEnd: boolean = false;
+
+  private alignResolved: 'left' | 'right' | null = null;
+
+  private get defaultAlign(): 'left' | 'right' {
+    return this.alignResolved ??= this.alignEnd !== this.isRtl() ? 'right' : 'left';
+  }
   private defaultVertical: 'bottom' | 'top' = 'bottom';
   private onDocumentPointerDown = (event: MouseEvent) => {
     const target = event.target as Node | null;
@@ -158,8 +167,8 @@ export default class ButtonMenu extends Component {
     // The alignment asked for is along the line: its start is the left, or
     // the right in a page read from the right. The placement itself is
     // measured in screen coordinates, so it is turned here once.
-    const alignEnd = this.panelEl.classList.contains('button-menu--panel--right');
-    this.defaultAlign = alignEnd !== this.isRtl() ? 'right' : 'left';
+    this.alignEnd = this.panelEl.classList.contains('button-menu--panel--right');
+    this.alignResolved = null;
     this.defaultVertical = this.panelEl.classList.contains('button-menu--panel--top')
       ? 'top'
       : 'bottom';

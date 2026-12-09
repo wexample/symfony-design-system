@@ -17,7 +17,23 @@ const KEYBOARD_STEP = 16;
 // custom property, which a vue does exactly like a script-mounted component.
 //
 // Returns the function that detaches it.
+//
+// Attached a frame later, once the page has mounted and laid out: the
+// direction of the line it reads is a style, and a style read amid a page
+// mounting lays the whole page out again — once per handle.
 export function attachZoneResize(handle: HTMLElement, app: App): () => void {
+  let detach: () => void = () => {};
+  const frame = requestAnimationFrame(() => {
+    detach = zoneResizeAttachNow(handle, app);
+  });
+
+  return () => {
+    cancelAnimationFrame(frame);
+    detach();
+  };
+}
+
+function zoneResizeAttachNow(handle: HTMLElement, app: App): () => void {
   let split: HTMLElement | undefined;
 
   // The region this handle sizes is the one the split sizes: the nearest zone
