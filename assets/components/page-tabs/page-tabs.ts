@@ -30,8 +30,11 @@ export default class extends Component {
       cancelAnimationFrame(this.frame);
       this.frame = requestAnimationFrame(() => this.fold());
     });
+    // Its first call, the observer's own as it starts observing — after the
+    // page laid out, not amid it mounting: read then, the bar's width laid
+    // the whole page out again.
+    this.width = -1;
     this.observer.observe(this.el);
-    this.fold();
   }
 
   protected async deactivateListeners(): Promise<void> {
