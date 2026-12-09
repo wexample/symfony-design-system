@@ -10,7 +10,9 @@ actions:
     annotations:
       readOnlyHint: true
   move:
-    description: "Moves an item one place up or down, as its arrows do. Not where it cannot go (`cannot_move`)."
+    description: "Moves an item one place up or down, as its arrows do."
+    errors:
+      cannot_move: "`cannot_move`: the item cannot go there — it is the first going up, or the last going down."
     input_schema:
       properties:
         item:
