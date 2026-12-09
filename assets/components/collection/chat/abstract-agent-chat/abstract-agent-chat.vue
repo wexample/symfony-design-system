@@ -2,6 +2,7 @@
 import AbstractEntityChat from "../abstract-entity-chat/abstract-entity-chat.vue";
 import AbstractEntityThread from "../../thread/abstract-entity-thread/abstract-entity-thread.vue";
 import AgentToolsService, { EVENT_AGENT_STOP } from "@wexample/symfony-loader/js/Services/AgentToolsService";
+import ErrorService from "@wexample/symfony-loader/js/Services/ErrorService";
 
 // How long what an action shows — a toast once a request is answered — is
 // waited for before the agent is told what came of it.
@@ -169,6 +170,13 @@ export default {
     // a chat that passes it on.
     async postToolResult() {
       throw new Error('postToolResult(call, callId, results) must be implemented by a chat whose agent calls tools.');
+    },
+
+    // Tells whatever drives the agent that the page is left by a call, with
+    // the answers held for the page reached (`held`: `{callId, call,
+    // results}` each) — for it to give them itself if that page sends none.
+    // Nothing by default: a chat whose engine waits for no page.
+    async postPageLeft() {
     },
 
     // By tool name, what draws its call in the thread: `(call) => string`.
@@ -354,6 +362,15 @@ export default {
       if (outcome.navigation && conversation) {
         agentTools.held.hold(conversation, {callId, call, results});
         await beforeLeaving?.();
+
+        // Said before going: the page reached may hold no chat to send
+        // them — whoever drives the agent then answers in its place. A
+        // notice that fails holds nobody back: the press goes on.
+        try {
+          await this.postPageLeft(agentTools.held.of(conversation));
+        } catch (error) {
+          this.app.getServiceOrFail(ErrorService).capture(error);
+        }
 
         let leaving = false;
         const onLeave = () => {
