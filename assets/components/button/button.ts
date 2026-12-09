@@ -145,9 +145,11 @@ export default class extends Component {
 
         await rippleAgentPress(this.app, button);
 
-        // Asked before leaving: a refused confirmation keeps the page.
+        // Asked before leaving — the button's question, else its form's, as
+        // ConfirmService asks it: pressed as confirmed, the form asks no
+        // more. A refused confirmation keeps the page.
         if (this.submits()) {
-          if (!(await confirmAskFor(this.app, button))) {
+          if (!(await confirmAskFor(this.app, button.dataset.confirmMessage ? button : button.form))) {
             return { clicked, refused: true };
           }
 

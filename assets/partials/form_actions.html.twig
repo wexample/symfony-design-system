@@ -29,18 +29,19 @@
         {%- for child in buttons -%}
             {%- if outside -%}
                 {#- Already settled by the form, which left it out: drawn here as
-                    the theme draws it, sending the form from where it stands. -#}
+                    the theme draws it, sending the form from where it stands —
+                    a button of the design system, which an agent presses where
+                    it stands outside the form (`button.ai.yml`), the form's
+                    `submit` pressing it too. -#}
                 {%- set label_key = child.vars.label is same as(false) ? child.vars.name : (child.vars.label ?? child.vars.name) -%}
                 {%- set label_key = label_key is same as(true) ? 'action.' ~ child.vars.name : label_key -%}
-                {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/submit-input', {
+                {{ button(child.vars.icon ?? 'ph:bold/paper-plane-tilt', child.vars.translation_domain is same as(false) ? label_key : label_key|trans(child.vars.label_translation_parameters ?? {}, child.vars.translation_domain), {
+                    type: 'submit',
                     name: child.vars.full_name,
                     id: child.vars.id,
-                    label: child.vars.translation_domain is same as(false) ? label_key : label_key|trans(child.vars.label_translation_parameters ?? {}, child.vars.translation_domain),
-                    value: child.vars.value ?? null,
-                    icon: child.vars.icon ?? null,
-                    primary: child.vars.primary ?? false,
-                    target_form: form.vars.attr.id,
-                }) }}
+                    value: (child.vars.value ?? null) ?: null,
+                    form: form.vars.attr.id ?? null,
+                }|merge((child.vars.primary ?? false) ? { class: 'button--invert' } : {})) }}
             {%- else -%}
                 {{ form_widget(child) }}
             {%- endif -%}
