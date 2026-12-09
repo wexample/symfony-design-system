@@ -4,14 +4,16 @@ The loader reads a page as a tree of nodes and lets an agent act on them (symfon
 
 ## What each offers
 
+One vocabulary for every component: `open` and `close` unfold and fold something in place — a menu, a panel of the dock, a tab, a disclosure, the side menu —; `go` leaves for a page, answered from the page reached. An agent asked to open a thing looks for the `open` of what holds it.
+
 | Component | Kind | Actions |
 |---|---|---|
 | `switch`, `color-scheme-switch` | `switch` | `get`, `set({checked})`, `toggle` |
 | `button`, `button-target` (twig and vue) | `button` | `click` — asks first when the button carries `confirm`; a form sent is answered from the page reached |
 | `button-menu` (twig and vue) | `menu-button` | `items`, `open`, `close`, `select({item})` — an item that is a link is answered from the page reached —, `point({item})` |
-| `menu-collapsible-panel` | `side-menu` | `expand`, `collapse` |
-| `menu-item-collapsible` | `menu-group` | `expand`, `collapse`, `open` |
-| `menu-item-link` | `menu-item` | `open` |
+| `menu-collapsible-panel` | `side-menu` | `open`, `close` |
+| `menu-item-collapsible` | `menu-group` | `open`, `close` — the entries under it —, `go` — the page it leads to |
+| `menu-item-link` | `menu-item` | `go` |
 | `tab` (twig and vue), `page-tabs`, `avatar-tabs` | `tabs` | `tabs`, `open({tab})` — a view shown in place, or a page reached and answered from it —, `point({tab})`, by the tab's words or its key; `page-tabs` adds `back`, and opens a tab folded into its menu where the reader would find it. Tabs written as markup alone (`.tabs` without the component) run nothing and are reached only as pages |
 | `search-input` | `search` | `get`, `set({value})` — typed in letter by letter —, `clear` |
 | `pagination` | `pagination` | `go({page})`, `next`, `previous`, pages counted from one |
