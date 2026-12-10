@@ -3,7 +3,7 @@ import { locationHashParamGet, locationHashParamSet } from '@wexample/js-helpers
 import { tabsScrollBy, tabsWatch } from '../../js/Helper/TabsHelper';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
-import { agentTabFind, agentTabName, agentTabOpen, agentTabRead } from '../../js/Helper/AgentTabsHelper';
+import { agentTabFind, agentTabName, agentTabOpen, agentTabRead, agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
 
 export default class extends Component {
   private group: string;
@@ -130,6 +130,10 @@ export default class extends Component {
   // or a page reached.
   private agentTabs(): HTMLElement[] {
     return [...this.el.querySelectorAll<HTMLElement>('.tabs--item')];
+  }
+
+  public getAgentLabel(): string | undefined {
+    return agentTabsLabel(this.el.getAttribute('aria-label'), this.agentTabs().map(agentTabName));
   }
 
   public getAgentState(): Record<string, any> {

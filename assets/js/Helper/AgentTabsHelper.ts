@@ -19,6 +19,15 @@ export function agentTabName(el: HTMLElement): string {
   return (label ?? '').replace(/\s+/g, ' ').trim();
 }
 
+// A bar named by its tabs, after its own name when it has one — « Navigation:
+// General, Security, API tokens »: the page's frame says which tabs there are,
+// as the reader sees them, without a call to list them.
+export function agentTabsLabel(own: string | null | undefined, names: string[]): string | undefined {
+  const tabs = names.filter(Boolean).join(', ');
+
+  return [own?.trim(), tabs].filter(Boolean).join(': ') || undefined;
+}
+
 // A link leading to a page, not a view shown in place (`data-tab`).
 function agentTabHref(el: HTMLElement): string | null {
   if (!(el instanceof HTMLAnchorElement) || el.hasAttribute('data-tab')) {
@@ -36,12 +45,18 @@ export function agentTabRead(el: HTMLElement, current: boolean): AgentTab {
   return { tab: agentTabName(el), current, ...(href ? { href } : {}) };
 }
 
-// The tab named — its words or its key, whatever the case —, or an error
+// A tab's name as it is compared: its letters and digits alone, whatever the
+// case — `API tokens`, `api-tokens` and `api_tokens` are one tab.
+export function agentTabKey(name: unknown): string {
+  return String(name ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+}
+
+// The tab named — its words or its key, whatever the case and the spaces —, or an error
 // naming the ones there are.
 export function agentTabFind(tabs: HTMLElement[], name: string): HTMLElement {
-  const wanted = String(name ?? '').trim().toLowerCase();
-  const found = tabs.find((el) => agentTabName(el).toLowerCase() === wanted
-    || (el.getAttribute('data-tab') ?? '').toLowerCase() === wanted);
+  const wanted = agentTabKey(name);
+  const found = tabs.find((el) => agentTabKey(agentTabName(el)) === wanted
+    || agentTabKey(el.getAttribute('data-tab')) === wanted);
 
   if (!found) {
     throw new AgentToolError('unknown_tab', { tab: name, tabs: tabs.map(agentTabName) });

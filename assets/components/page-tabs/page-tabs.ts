@@ -2,7 +2,7 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
-import { agentTabFind, agentTabName, agentTabOpen, agentTabRead } from '../../js/Helper/AgentTabsHelper';
+import { agentTabFind, agentTabName, agentTabOpen, agentTabRead, agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
@@ -81,7 +81,7 @@ export default class extends Component {
   }
 
   public getAgentLabel(): string | undefined {
-    return this.el.getAttribute('aria-label') ?? undefined;
+    return agentTabsLabel(this.el.getAttribute('aria-label'), this.agentTabs().map(agentTabName));
   }
 
   public getAgentState(): Record<string, any> {
