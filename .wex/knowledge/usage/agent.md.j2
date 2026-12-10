@@ -10,7 +10,7 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 
 | Component | Kind | Actions |
 |---|---|---|
-| `switch`, `color-scheme-switch` | `switch` | `get`, `set({checked})`, `toggle` |
+| `switch`, `color-scheme-switch` | `switch` | `get`, `set({checked})`, `toggle` — a switch is named by what « on » means (`Light mode`, never `Color scheme`): `checked` then reads one way |
 | `button`, `button-target` (twig and vue) | `button` | `click` — asks first when the button carries `confirm`; a form sent is answered from the page reached |
 | `button-menu` (twig and vue) | `menu-button` | `items`, `open`, `close`, `select({item})` — an item that is a link is answered from the page reached —, `point({item})` |
 | `menu-collapsible-panel` | `side-menu` | `open`, `close` |

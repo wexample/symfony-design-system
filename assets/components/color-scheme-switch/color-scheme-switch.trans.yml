@@ -1,68 +1,70 @@
+# What the switch says, on its own and to an agent: what « on » means —
+# light; off is dark. A switch named by its on value is read right.
 en:
-  label: Color scheme
+  label: Light mode
 
 ar:
-  label: 'نظام الألوان'
+  label: 'الوضع الفاتح'
 
 bn:
-  label: 'রঙের স্কিম'
+  label: 'লাইট মোড'
 
 de:
-  label: Farbschema
+  label: Heller Modus
 
 es:
-  label: 'Esquema de color'
+  label: 'Modo claro'
 
 fa:
-  label: 'طرح رنگ'
+  label: 'حالت روشن'
 
 fi:
-  label: Väriteema
+  label: 'Vaalea tila'
 
 fr:
-  label: 'Mode clair ou sombre'
+  label: 'Mode clair'
 
 he:
-  label: 'סכמת צבעים'
+  label: 'מצב בהיר'
 
 hi:
-  label: 'रंग योजना'
+  label: 'लाइट मोड'
 
 id:
-  label: 'Skema warna'
+  label: 'Mode terang'
 
 it:
-  label: 'Schema colori'
+  label: 'Modalità chiara'
 
 ja:
-  label: カラースキーム
+  label: ライトモード
 
 ko:
-  label: '색상 구성'
+  label: '라이트 모드'
 
 nl:
-  label: Kleurschema
+  label: 'Lichte modus'
 
 pl:
-  label: 'Schemat kolorów'
+  label: 'Tryb jasny'
 
 pt_BR:
-  label: 'Esquema de cores'
+  label: 'Modo claro'
 
 ru:
-  label: 'Цветовая схема'
+  label: 'Светлая тема'
 
 th:
-  label: โทนสี
+  label: โหมดสว่าง
 
 tr:
-  label: 'Renk şeması'
+  label: 'Açık mod'
 
 ur:
-  label: 'رنگوں کا منصوبہ'
+  label: 'لائٹ موڈ'
 
 vi:
-  label: 'Bảng màu'
+  label: 'Chế độ sáng'
 
 zh:
-  label: 配色方案
+  label: 浅色模式
