@@ -1,3 +1,14 @@
 # A switch, said what it is for.
 extends: '@WexampleSymfonyDesignSystemBundle/components/switch/switch'
 description: "Light or dark colours for the interface, named by its on value: on is light, off is dark. The choice is kept for the next visits."
+actions:
+  set_scheme:
+    description: "Puts the interface in the colours asked, light or dark, as switching it there does; the answer says the scheme shown."
+    input_schema:
+      properties:
+        scheme:
+          type: string
+          enum: [light, dark]
+      required: [scheme]
+    errors:
+      unknown_scheme: "`unknown_scheme`: the colours are `light` or `dark` (`schemes`); nothing was changed."

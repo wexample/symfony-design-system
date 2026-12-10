@@ -96,7 +96,9 @@ export default class extends Component {
       get: () => ({ checked: this.checked }),
       set: async ({ checked }) => {
         await press();
-        return outcome(await this.switchTo(checked === true));
+        // On or off, as an agent may write it in words: `"true"` is on,
+        // `"false"` off.
+        return outcome(await this.switchTo(typeof checked === 'string' ? checked.trim().toLowerCase() === 'true' : checked === true));
       },
       toggle: async () => {
         await press();

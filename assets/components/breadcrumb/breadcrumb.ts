@@ -41,8 +41,9 @@ export default class extends Component {
       pages: () => ({
         pages: this.items().map((item) => ({ page: item.name, ...(item.href ? { href: item.href } : {}), ...(item.current ? { current: true } : {}) })),
       }),
-      go: async ({ page }) => {
-        const found = agentNamed(this.items(), page, 'page', (item) => item.name);
+      // Where it goes (`to`): a page of the trail by its name.
+      go: async ({ to }) => {
+        const found = agentNamed(this.items(), to, 'page', (item) => item.name);
 
         if (!found.href) {
           throw new AgentToolError('current_page', { page: found.name });

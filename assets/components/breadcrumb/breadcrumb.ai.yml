@@ -14,10 +14,10 @@ actions:
     description: "Goes to a page of the trail, as a click on it does. The page is replaced: the answer comes from the page reached."
     input_schema:
       properties:
-        page:
+        to:
           type: string
-          description: "The page, by its name as `pages` gives it."
-      required: [page]
+          description: "The page gone to, by its name as the trail names it (its label, `pages`)."
+      required: [to]
     errors:
       unknown_page: "`unknown_page`: the trail has no page of that name — `pages` gives the names there are: call again with one of them, as written, if it is the one meant."
       page_name_shared: "`page_name_shared`: several pages of the trail bear that name (`count`) — it cannot tell which one is meant; nothing was done."
