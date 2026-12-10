@@ -3,7 +3,7 @@
   "description": "Design system assets for Symfony",
   "type": "library",
   "license": "MIT",
-  "version": "56.0.9",
+  "version": "56.0.10",
   "keywords": [
     "symfony-ux"
   ],
