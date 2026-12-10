@@ -96,9 +96,11 @@ export default class extends Component {
   }
 
   private zoneNamed(panel: string): HTMLElement {
-    const wanted = String(panel ?? '').trim().toLowerCase();
+    // By its name, its element's id, or the id its region bears in the
+    // page's frame (`dock-panel:templates`).
+    const wanted = String(panel ?? '').trim().toLowerCase().replace(/^dock-panel:/, '').replace(/-/g, ' ');
     const zones = this.zones();
-    const zone = zones.find((candidate) => this.labelOf(candidate).toLowerCase() === wanted || candidate.id.toLowerCase() === wanted);
+    const zone = zones.find((candidate) => this.labelOf(candidate).toLowerCase() === wanted || candidate.id.toLowerCase() === String(panel ?? '').trim().toLowerCase());
 
     if (!zone) {
       throw new AgentToolError('unknown_panel', { panel, panels: zones.map((candidate) => this.labelOf(candidate)) });
