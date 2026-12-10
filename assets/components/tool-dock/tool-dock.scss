@@ -32,6 +32,18 @@
   --zone-min: 0;
 }
 
+// Standing, a size the first group was dragged to on a taller window — or
+// alone, the room since shared — gives way: what the foot of the bar opened
+// keeps a floor, the first zone shrinking to leave it, rather than being
+// pushed out of the column.
+.tool-dock--vertical > .tool-dock--lead[style*='--zone-size'] {
+  flex-shrink: 1;
+}
+
+.tool-dock--vertical > .tool-dock--lead ~ .zone:not(.zone--closed, .tool-dock--lead) {
+  --zone-min: 10rem;
+}
+
 // Lying along the top, what the start of the bar opens is what the page is read
 // in — the source — and what its end opens a side to it: until the visitor
 // drags the line between them, the first takes twice the room of the second.
