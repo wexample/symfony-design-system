@@ -31,6 +31,11 @@
       "type": ["integer", "null"],
       "minimum": 1,
       "default": null
+    },
+    "loading": {
+      "enum": ["lazy", "eager"],
+      "description": "When the picture is fetched: once it nears the window (`lazy`), or with the page (`eager`) — a picture seen first.",
+      "default": "lazy"
     }
   },
   "required": ["src"],

@@ -24,6 +24,11 @@
       "description": "An icon name (`ph:bold/info`); null for the tone's own, false for none at all.",
       "default": null
     },
+    "compact": {
+      "type": "boolean",
+      "description": "Drawn small, its title as plain words: a message among others, a rule beside a field.",
+      "default": false
+    },
     "action": {
       "type": ["object", "null"],
       "description": "The one thing to do about it: where it leads, and where it opens there — a panel, a modal — without leaving the page.",

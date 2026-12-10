@@ -52,6 +52,17 @@
       "type": ["string", "null"],
       "description": "What names the list, for whoever reads it aloud.",
       "default": null
+    },
+    "filter_from": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "From how many options a field narrows them as one types; 0, never.",
+      "default": 0
+    },
+    "scrollable": {
+      "type": "boolean",
+      "description": "Held to a height, the options scrolling under the field.",
+      "default": false
     }
   },
   "required": ["items"],

@@ -29,10 +29,6 @@ class ProgressExtension extends AbstractTemplateExtension
                         [
                             'current' => $current,
                             'total' => $total,
-                            // What the stylesheet fills the bar with, between 0
-                            // and 1, and what the vue twin computes the same way.
-                            'ratio' => $total > 0 ? round($current / $total, 4) : 0,
-                            'percent' => $total > 0 ? (int) round($current / $total * 100) : 0,
                             'label' => $options['label'] ?? null,
                             'show_value' => $options['show_value'] ?? false,
                             // 'percent' or 'count': how the shown value reads,

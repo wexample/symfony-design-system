@@ -1,6 +1,10 @@
 {#- Server-side twin of vue/partials/progress-bar.vue: same classes, same value
     carried as a ratio. A change to either is a change to both — what the browser
     can do beyond this is move the value, which needs one that changes. -#}
+{#- What the stylesheet fills the bar with, between 0 and 1, computed as the
+    vue twin does: drawn from the value, never handed over. -#}
+{%- set ratio = total > 0 ? (current / total)|round(4) : 0 -%}
+{%- set percent = total > 0 ? (current / total * 100)|round : 0 -%}
 <div class="progress progress--{{ type|default('info') }}{% if size %} progress--{{ size }}{% endif %}{% if indeterminate %} progress--indeterminate{% endif %}{% if class %} {{ class }}{% endif %}"
      {% if not indeterminate %}style="--progress-value: {{ ratio }};"{% endif %}
      role="progressbar"

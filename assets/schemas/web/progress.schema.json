@@ -41,6 +41,11 @@
       "enum": ["info", "success", "warning", "error"],
       "description": "The tone the bar is drawn in.",
       "default": "info"
+    },
+    "size": {
+      "enum": ["compact", null],
+      "description": "`compact`: the bar short, on the line of what it measures — a figure in a list, a cell of a table.",
+      "default": null
     }
   },
   "additionalProperties": false
