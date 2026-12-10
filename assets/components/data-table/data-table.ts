@@ -7,6 +7,8 @@ import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import { agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
+import { sortAgentDirection } from '../../js/Helper/SortHelper';
 
 // What the server table needs of the browser once its rows can be ticked: the
 // box in the header ticks them all, the count says how many, and an action
@@ -130,7 +132,13 @@ export default class extends Component {
     });
   }
 
+  // Named by its caption and its columns, as tabs are by their tabs: the
+  // column `sort` and `rows` take is read in the page's outline, never guessed.
   public getAgentLabel(): string | undefined {
+    return agentTabsLabel(this.caption(), this.headers().map((th) => this.headerLabel(th)));
+  }
+
+  private caption(): string | undefined {
     return this.el.querySelector('caption')?.textContent?.trim() || undefined;
   }
 
@@ -167,8 +175,9 @@ export default class extends Component {
       // The next order is a page: followed as the header's link is, which
       // cycles as a click does. A direction asked for is reached by following
       // it as many times as it takes, each a page — one at a time here.
-      sort: async ({ column, direction }) => {
+      sort: async ({ column, direction: asked }) => {
         const th = this.findColumnHeader(column);
+        const direction = sortAgentDirection(asked);
         const link = th.querySelector<HTMLAnchorElement>('a.table--sort');
 
         if (!link) {

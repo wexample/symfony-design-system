@@ -10,10 +10,11 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
+import { agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { filterMatches, filterTextMatches } from '../../js/Helper/FilterHelper';
-import { sortApply, sortAria, sortNext, sortValueAt } from '../../js/Helper/SortHelper';
+import { sortAgentDirection, sortApply, sortAria, sortNext, sortValueAt } from '../../js/Helper/SortHelper';
 import { filterSelected } from '../../js/Helper/FilterHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import { sortActionsByRel, relOfActionName } from '../../js/Helper/TableRowActionHelper';
@@ -896,13 +897,19 @@ export default {
 
     // What an agent reads of the table and does to it (`data-table.ai.yml`):
     // its columns, order, rows, and the pieces it points the reader at.
+    // Named by its caption and its columns, as tabs are by their tabs: the
+    // column `sort` and `rows` take is read in the page's outline, never guessed.
     getAgentLabel() {
+      return agentTabsLabel(this.agentCaption(), this.columns.map((column) => this.getColumnLabel(column)));
+    },
+
+    agentCaption() {
       return this.$el?.querySelector('caption')?.textContent?.trim() || undefined;
     },
 
     // The table named in what the user did to it, when it has a name.
     agentTableName() {
-      const label = this.getAgentLabel();
+      const label = this.agentCaption();
 
       return label ? ` "${label}"` : '';
     },
@@ -928,8 +935,9 @@ export default {
 
     getAgentActions() {
       return {
-        sort: async ({ column, direction }) => {
+        sort: async ({ column, direction: asked }) => {
           const target = this.findAgentColumn(column);
+          const direction = sortAgentDirection(asked);
 
           if (!this.isColumnSortable(target)) {
             throw new AgentToolError('column_not_sortable', { column });

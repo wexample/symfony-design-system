@@ -28,8 +28,14 @@ export default class extends Component {
     }));
   }
 
+  // Named by its pages, as tabs are by their tabs: the page `go` takes is
+  // read in the page's outline, never guessed.
   public getAgentLabel(): string | undefined {
-    return this.el.classList.contains('breadcrumb--back') ? 'back' : undefined;
+    if (this.el.classList.contains('breadcrumb--back')) {
+      return 'back';
+    }
+
+    return this.items().map((item) => item.name).filter(Boolean).join(' › ') || undefined;
   }
 
   public getAgentState(): Record<string, any> {

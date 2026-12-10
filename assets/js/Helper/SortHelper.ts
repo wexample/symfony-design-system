@@ -1,3 +1,5 @@
+import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+
 export type SortDirection = 'asc' | 'desc';
 
 // What a list is sorted by: the key the rows are compared on — or the one an
@@ -8,6 +10,27 @@ export type SortState = {
 };
 
 export type SortAria = 'ascending' | 'descending' | 'none';
+
+// The direction an agent asked a list to be sorted in — `asc`, `desc`, or
+// the words they stand for —; none said, none. Anything else is refused
+// (`unknown_direction`) rather than read as the other way.
+export function sortAgentDirection(direction: unknown): SortDirection | undefined {
+  if (direction === undefined || direction === null || direction === '') {
+    return undefined;
+  }
+
+  const word = String(direction).trim().toLowerCase();
+
+  if (word === 'asc' || word === 'ascending') {
+    return 'asc';
+  }
+
+  if (word === 'desc' || word === 'descending') {
+    return 'desc';
+  }
+
+  throw new AgentToolError('unknown_direction', { direction, directions: ['asc', 'desc'] });
+}
 
 export function sortEquals(a: SortState | null | undefined, b: SortState | null | undefined): boolean {
   if (!a || !b) {

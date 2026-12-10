@@ -160,7 +160,7 @@
                 the selection names it, or its place in the rows. -#}
             <tr class="table--row{{ row_is_link ? ' table--row--link' }}" data-row-key="{{ attribute(row, options.selection_key|default('id'))|default(loop.index0) }}">
                 {% if selectable %}
-                    <td class="table--cell table--cell--select">
+                    <td class="table--cell table--cell--select" data-agent="false">
                         <input class="table--select table--select-row" type="checkbox"
                                form="{{ bulk_form_id }}"
                                name="{{ options.selection_name|default('ids[]') }}"
@@ -187,7 +187,10 @@
                     {#- `tint`: the key of the row saying which way the cell went
                         (`up`, `down`), its whole ground tinted — a map of results. -#}
                     {%- set tint = column.tint|default(null) ? attribute(row, column.tint)|default(null) : null -%}
-                    <td class="table--cell{{ column.class ? ' ' ~ column.class }}{{ column.secondary ? ' table--cell--secondary' }}{{ tint ? ' table--cell--tint table--cell--tint-' ~ tint }}" data-column-key="{{ column.key }}">
+                    {#- What a cell holds — markers, its row's links and buttons —
+                        an agent reaches through the table (`rows`, `row_actions`,
+                        data-table.ai.yml), never one by one: as the vue twin does. -#}
+                    <td class="table--cell{{ column.class ? ' ' ~ column.class }}{{ column.secondary ? ' table--cell--secondary' }}{{ tint ? ' table--cell--tint table--cell--tint-' ~ tint }}" data-column-key="{{ column.key }}" data-agent="false">
                         {%- if column.cell == 'actions' -%}
                             <span class="table--actions">
                                 {#- Ordered by what each is to the row (TableRowActionHelper):
@@ -313,7 +316,7 @@
                     </td>
                 {% endfor %}
                 {% if row_link %}
-                    <td class="table--cell table--cell--row-open">
+                    <td class="table--cell table--cell--row-open" data-agent="false">
                         {%- if row_href -%}
                             {%- set row_open_label = row_link.label|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.table.open'|trans) -%}
                             {%- if row_link.target|default(null) -%}

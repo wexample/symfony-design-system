@@ -8,6 +8,7 @@ errors:
   row_not_shown: "`row_not_shown`: a row of another page — reach it through the pagination."
   unknown_column: "`unknown_column`: the table has no column of that key or label — its state lists them (`columns`)."
   column_not_sortable: "`column_not_sortable`: this column keeps the order it has."
+  unknown_direction: "`unknown_direction`: nothing was sorted — `direction` is `asc` or `desc` (`directions`), or left out to sort as a click on the header does."
   unknown_row_action: "`unknown_row_action`: the row has no action of that name — `row_actions` lists its own."
   row_action_inert: "`row_action_inert`: this action does nothing on that row now."
   order_is_the_pages: "`order_is_the_pages`: the page keeps its own order."
