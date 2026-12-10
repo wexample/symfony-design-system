@@ -3,6 +3,11 @@
 # them. In english, never translated: see AgentContractService.
 type: list
 description: "A list of things, a row each, by their names. Read it with `items`; an item is then named by its name as given there. Only the gestures this list has are offered."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  unknown_item: "`unknown_item`: the list has no item of that name — `items` gives the names there are: call again with one of them, as written, if it is the one meant."
+  item_name_shared: "`item_name_shared`: several items bear that name — `ids` gives theirs; an id names one alone."
 actions:
   items:
     description: "The items, each by its name (`item`), what qualifies it (`subtitle`), and whether it is the one selected."
@@ -30,6 +35,8 @@ actions:
       required: [item]
     annotations:
       exclusiveHint: true
+    errors:
+      not_openable: "`not_openable`: that item opens nothing — it has no page of its own; nothing was done."
   remove:
     description: "Takes an item off. When the list asks first, the user is asked; `refused` when they say no. `removed: null` otherwise: it was kept, the page saying why."
     input_schema:
@@ -40,3 +47,5 @@ actions:
       required: [item]
     annotations:
       destructiveHint: true
+    errors:
+      not_removable: "`not_removable`: that item cannot be taken off — the list keeps it; nothing was done."

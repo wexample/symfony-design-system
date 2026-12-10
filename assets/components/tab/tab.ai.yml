@@ -20,6 +20,8 @@ actions:
           type: string
           description: "The tab's name, as the bar shows it — `API tokens`."
       required: [tab]
+    errors:
+      tab_disabled: "`tab_disabled`: that tab is disabled now (`disabled`, as `tabs` gives it) — it was not opened."
   point:
     description: Shows the user a tab, by its name.
     input_schema:

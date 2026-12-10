@@ -2,6 +2,10 @@
 # the actions. In english, never translated: see AgentContractService.
 type: composer
 description: "The field a message is written in, with the files going with it and what can be done besides (`actions`). Only the gestures this one gives are offered; a voice is the user's to record."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  busy: "`busy`: the field is disabled or still sending a message (`busy` in its state) — nothing was written, sent or attached. It takes a gesture again once `busy` is gone from its state."
 actions:
   write:
     description: "Writes the message's words, in place of what was written."
@@ -14,6 +18,8 @@ actions:
       idempotentHint: true
   send:
     description: "Sends what is written, with its files."
+    errors:
+      nothing_to_send: "`nothing_to_send`: nothing was sent — no words are written and no file is attached: the message is written with `write` first."
   attach:
     description: "Attaches a file to the message, its content written here as text: a name with its extension, and what it holds."
     input_schema:
@@ -27,6 +33,9 @@ actions:
           type: string
           description: "Its type: text/plain unless said (text/markdown, text/csv, application/json…)."
       required: [name, content]
+    errors:
+      name_required: "`name_required`: the file was not attached — it needs a `name`, with its extension (notes.md)."
+      files_full: "`files_full`: the file was not attached — the message holds as many files as it may (`files`, how many): one taken back with `detach` makes room."
   detach:
     description: "Takes a file back from the message."
     input_schema:
@@ -35,6 +44,9 @@ actions:
           type: string
           description: "The file, by its name."
       required: [file]
+    errors:
+      unknown_file: "`unknown_file`: the message holds no file of that name — `files` gives the names it holds: call again with one of them, as written, if it is the one meant."
+      file_name_shared: "`file_name_shared`: several files of the message bear that name (`count`) — it cannot tell which one is meant; nothing was taken back."
     annotations:
       destructiveHint: true
   run:
@@ -45,3 +57,7 @@ actions:
           type: string
           description: "The action, by its label as the state gives it."
       required: [action]
+    errors:
+      unknown_action: "`unknown_action`: the field has no action of that label — `actions` gives the labels there are: call again with one of them, as written, if it is the one meant."
+      action_name_shared: "`action_name_shared`: several of its actions bear that label — `ids` gives their keys; a key names one alone."
+      action_is_link: "`action_is_link`: that action only leads to another page (`href`) — nothing was run here. That page is reached with `navigate`, when one of its routes is it; otherwise tell the user where it leads."

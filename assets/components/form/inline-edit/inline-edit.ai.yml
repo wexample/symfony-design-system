@@ -17,3 +17,5 @@ actions:
       required: [value]
     annotations:
       exclusiveHint: true
+    errors:
+      not_editable: "`not_editable`: this value cannot be changed here (`editable` false in its state) — nothing was saved."

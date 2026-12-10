@@ -5,3 +5,5 @@ description: "The band across the head of a page — a picture, a video, a drawi
 actions:
   regenerate:
     description: "Has what the band shows made again, as its button does: started, not waited for — from seconds to minutes; read the state again for `pending` to know when it is done."
+    errors:
+      pending: "`pending`: the band is being made already (`pending` in its state) — it was not asked again; it shows the new one once `pending` is gone."

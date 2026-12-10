@@ -2,6 +2,10 @@
 # never translated: see AgentContractService.
 type: pagination
 description: "The pages of a list, counted from one: the page being read, and the way to another."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  unknown_page: "`unknown_page`: the list has no such page — pages run from 1 to `pages`; nothing changed."
 actions:
   go:
     intent: view

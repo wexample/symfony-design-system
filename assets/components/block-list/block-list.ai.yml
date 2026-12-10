@@ -4,6 +4,11 @@
 # translated: see AgentContractService.
 type: block-list
 description: "An ordered list of things edited one by one, each a line folding its own fields under it — a disclosure inside the list, opened to reach them. An item is named by its place, from 1 (`item`), or by its line as the user reads it."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  unknown_item: "`unknown_item`: the list has no item at that place or of that line — `items` gives each line, in order; an item is named by its place, from 1, or by its line as written."
+  not_editable: "`not_editable`: the list is read-only here — nothing was changed."
 actions:
   items:
     description: "The items, in their order: each by its place (`item`), its line (`label`), and whether it is open."

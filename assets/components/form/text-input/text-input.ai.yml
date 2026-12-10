@@ -17,6 +17,8 @@ actions:
     annotations:
       idempotentHint: true
       exclusiveHint: true
+    errors:
+      value_required: "`value_required`: nothing was written — `value` is missing: call again with it."
   clear:
     description: Empties the field.
     annotations:

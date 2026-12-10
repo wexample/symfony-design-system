@@ -3,6 +3,10 @@
 # translated: see AgentContractService.
 type: menu-button
 description: "A button opening a menu of items: links, choices to tick, actions."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  unknown_item: "`unknown_item`: the menu has no item of that name — `items` gives the names there are: call again with one of them, as written, if it is the one meant."
 actions:
   items:
     description: "The items of the menu: each named (`item`), ticked or not when it is a choice, with its link when it leads somewhere."

@@ -3,3 +3,7 @@
 # has. In english, never translated: see AgentContractService.
 extends: '@WexampleSymfonyDesignSystemBundle/components/bar-list/bar-list'
 description: "A list read one at a time, beside the page: its rows by their names, the one read marked (`selected`); one opened as its link opens it — the page replaced by the one it reads."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  item_name_shared: "`item_name_shared`: several rows bear that name (`count`) — the list cannot tell which one is meant; nothing was done."

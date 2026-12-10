@@ -4,6 +4,14 @@
 # translated.
 type: collection-field
 description: "A field of a form holding a list of items of one kind, in their order: its state says them (`value`, an item each — a value, or the values of its fields by name), how many, and whether items may be added or taken off. Each item's fields are components of their own, inside it, named `field[index][…]`: fill them through their own actions, or give the item's value to `add`. Writing saves nothing until the form is sent."
+# What its actions answer when something cannot be done: said with the answer
+# holding the code (symfony-loader, AgentToolNoticeService), never ahead.
+errors:
+  unknown_item: "`unknown_item`: no item at that `index` — items are counted from 0, and the field holds `items` of them; nothing was changed."
+  list_full: "`list_full`: the field takes no more items (`canAdd` false in its state) — nothing was changed."
+  not_removable: "`not_removable`: the field lets no item be taken off (`canRemove` false in its state) — nothing was changed."
+  unknown_field: "`unknown_field`: an item's value names a field its items do not have — `fields` gives their names: the value is written under them."
+  unknown_choice: "`unknown_choice`: a field of the item has no choice of that value or label — `choices` names some there are: write one of them, as written."
 actions:
   get:
     description: Tells the items, in their order.

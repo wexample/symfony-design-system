@@ -9,3 +9,5 @@ actions:
   back:
     intent: view
     description: Goes back to the list the page was opened from, as its way back does.
+    errors:
+      no_way_back: "`no_way_back`: the bar shows no way back on this page — nothing was done."

@@ -17,6 +17,8 @@ actions:
         value:
           type: string
       required: [key, value]
+    errors:
+      key_required: "`key_required`: the pair was not written — it needs a `key` that is not empty."
   remove:
     description: Takes the pairs of these keys off, as their cross does.
     input_schema:

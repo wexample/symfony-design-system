@@ -18,3 +18,7 @@ actions:
           type: string
           description: "The page, by its name as `pages` gives it."
       required: [page]
+    errors:
+      unknown_page: "`unknown_page`: the trail has no page of that name — `pages` gives the names there are: call again with one of them, as written, if it is the one meant."
+      page_name_shared: "`page_name_shared`: several pages of the trail bear that name (`count`) — it cannot tell which one is meant; nothing was done."
+      current_page: "`current_page`: that page is the one read now — it has no link, and nothing was done."

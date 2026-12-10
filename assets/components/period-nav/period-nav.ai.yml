@@ -6,9 +6,13 @@ actions:
   previous:
     intent: view
     description: "The period before, as its button goes there."
+    errors:
+      no_period_before: "`no_period_before`: the page offers no period before `period` — nothing changed."
   next:
     intent: view
     description: "The period after."
+    errors:
+      no_period_after: "`no_period_after`: the page offers no period after `period` — nothing changed."
   today:
     intent: view
     description: "The current period of the same kind."
@@ -22,3 +26,5 @@ actions:
       required: [period]
     annotations:
       idempotentHint: true
+    errors:
+      unknown_period: "`unknown_period`: no period of that kind or key here — `kinds` gives the kinds there are; a period by its key is written as an address writes it (`2026-03`, `2025`), within the dates the page covers. Nothing changed."
