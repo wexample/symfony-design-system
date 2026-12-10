@@ -20,12 +20,16 @@ export default class extends Switch {
 
     return {
       ...actions,
+      // Not offered: `set` and `toggle` say on and off, which an agent asked
+      // for dark colours read as on — the scheme is said by its name only.
+      set: null,
+      toggle: null,
       set_scheme: async ({ scheme }) => {
         if (scheme !== 'light' && scheme !== 'dark') {
           throw new AgentToolError('unknown_scheme', { scheme, schemes: ['light', 'dark'] });
         }
 
-        await actions.set({ checked: scheme === 'light' });
+        await actions.set!({ checked: scheme === 'light' });
 
         return { scheme: this.checked ? 'light' : 'dark' };
       },
