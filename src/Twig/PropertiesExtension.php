@@ -28,6 +28,7 @@ class PropertiesExtension extends AbstractTemplateExtension
                     array $options = [],
                 ) {
                     $normalized = $this->normalizeItems($items);
+                    $rows = array_map($this->buildRow(...), $normalized);
 
                     return $this->renderComponent(
                         $twig,
@@ -37,8 +38,13 @@ class PropertiesExtension extends AbstractTemplateExtension
                             'items' => $normalized,
                             'class' => $this->buildClass($options, $normalized),
                         ],
-                        // The rows, to an agent reading the page (properties.ts).
-                        ['rows' => array_map($this->buildRow(...), $normalized)]
+                        // Named by its keys — what it tells, read in the page's
+                        // frame —, and its rows, to an agent reading the page
+                        // (properties.ts).
+                        ['agent_said' => [
+                            'label' => implode(', ', array_column($rows, 'key')) ?: null,
+                            'rows' => $rows,
+                        ]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

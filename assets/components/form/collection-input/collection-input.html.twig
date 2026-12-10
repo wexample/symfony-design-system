@@ -1,11 +1,11 @@
 {#- Several values of one kind, an item each, drawn as the vue draws them.
-    Each item is what the caller drew (`items`, html: a field's widget and
+    Each item is what the caller drew (`drawn_items`, html: a field's widget and
     its errors, posted under its index); `prototype` the item added, its
     index `prototype_name` until the script puts the next one there, kept
     hidden and never posted. The
     script adds, takes off and moves, and posts the items again in the order
     shown. -#}
-{%- set items = items|default([]) -%}
+{%- set items = drawn_items|default([]) -%}
 {%- set allow_add = allow_add|default(true) -%}
 {%- set allow_delete = allow_delete|default(true) -%}
 {%- set domain = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.collection.' -%}

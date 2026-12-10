@@ -12,6 +12,16 @@
     },
     "icon": {
       "type": ["string", "null"]
+    },
+    "primary": {
+      "type": "boolean",
+      "description": "The action the form is for, set apart from the others it offers.",
+      "default": false
+    },
+    "target_form": {
+      "type": ["string", "null"],
+      "description": "The form it sends, by its id, when it is drawn outside of it — in a toolbar, a dialog's foot.",
+      "default": null
     }
   },
   "required": ["type", "name", "label"],

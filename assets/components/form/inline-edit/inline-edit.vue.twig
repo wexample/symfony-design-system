@@ -44,7 +44,7 @@
                     class="form--input inline-edit--input"
                     type="text"
                     :name="fieldName"
-                    :maxlength="fieldProps && fieldProps.maxLength ? fieldProps.maxLength : null"
+                    :maxlength="fieldProps && fieldProps.max_length ? fieldProps.max_length : null"
                     :required="fieldProps && fieldProps.required ? true : null"
                     :aria-label="label || null"
                     :aria-invalid="errors.length ? 'true' : null"

@@ -23,15 +23,35 @@
     "template": {
       "description": "What an item added starts from: an example to fill in. Unset, the entry's empty value."
     },
-    "allowAdd": {
+    "allow_add": {
       "type": "boolean",
       "default": true
     },
-    "allowDelete": {
+    "allow_delete": {
       "type": "boolean",
       "default": true
+    },
+    "drawn_items": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The items as a server already drew them, the markup of each, for a renderer handed a form rather than a definition: in place of `entry` and `items`.",
+      "default": []
+    },
+    "prototype": {
+      "type": ["string", "null"],
+      "description": "Drawn by the server too, the markup of an item added, its index written `prototype_name` until the next one is put there: in place of `template`.",
+      "default": null
+    },
+    "prototype_name": {
+      "type": "string",
+      "description": "What stands for the index of an item added, in `prototype`.",
+      "default": "__name__"
     }
   },
-  "required": ["type", "name", "label", "entry"],
+  "anyOf": [
+    { "required": ["entry"] },
+    { "required": ["drawn_items"] }
+  ],
+  "required": ["type", "name", "label"],
   "unevaluatedProperties": false
 }

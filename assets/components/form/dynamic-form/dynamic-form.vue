@@ -110,7 +110,7 @@ export default {
     },
 
     // What is drawn: a hidden field is sent and never shown; a field
-    // following another (`visibleWhen`), while that one holds what it says.
+    // following another (`visible_when`), while that one holds what it says.
     shownFields() {
       return (this.form.fields ?? []).filter((field) => field.type !== 'hidden' && formDefinitionVisible(field, this.draft));
     }

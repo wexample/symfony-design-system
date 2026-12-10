@@ -2,16 +2,16 @@
 {% for choice in choices | default([]) %}
     {% if choice.options is defined %}
         {% for option in choice.options %}
-            {% if option.value == selected %}{% set selected_label = option.label | trans %}{% endif %}
+            {% if option.value == value %}{% set selected_label = option.label | trans %}{% endif %}
         {% endfor %}
     {% else %}
-        {% if choice.value == selected %}{% set selected_label = choice.label | trans %}{% endif %}
+        {% if choice.value == value %}{% set selected_label = choice.label | trans %}{% endif %}
     {% endif %}
 {% endfor %}
 
 <div {{ component_render_tag_attributes({class:'form--group'}) }}>
     <label class="form--label" for="{{ id }}">{{ label }}</label>
-    <div class="select" data-value="{{ selected | default('') }}"{% if options_url|default(null) %} data-options-url="{{ options_url }}"{% endif %}>
+    <div class="select" data-value="{{ value | default('') }}"{% if options_url|default(null) %} data-options-url="{{ options_url }}"{% endif %}>
         <button class="select--trigger" id="{{ id }}" type="button" aria-haspopup="listbox" aria-expanded="false">
             <span class="select--trigger-label">{{ selected_label ?: (placeholder is defined and placeholder is not null ? placeholder : '') }}</span>
             <span class="select--icon" aria-hidden="true">{{ icon('ph:bold/caret-down') }}</span>
@@ -19,8 +19,8 @@
         <div class="select--dropdown" hidden>
             <ul class="select--list" role="listbox">
                 {%- if placeholder is defined and placeholder is not null -%}
-                    <li class="select--option{% if placeholder is empty %} select--option--empty{% endif %}{% if selected is not defined or selected == '' %} select--option--selected{% endif %}"
-                        role="option" data-value="" aria-selected="{{ (selected is not defined or selected == '') ? 'true' : 'false' }}">
+                    <li class="select--option{% if placeholder is empty %} select--option--empty{% endif %}{% if value is not defined or value == '' %} select--option--selected{% endif %}"
+                        role="option" data-value="" aria-selected="{{ (value is not defined or value == '') ? 'true' : 'false' }}">
                         {{ placeholder ?: '—' }}
                     </li>
                 {%- endif -%}
@@ -28,16 +28,16 @@
                     {%- if choice.options is defined -%}
                         <li class="select--group-label" aria-disabled="true">{{ choice.label | trans }}</li>
                         {%- for option in choice.options -%}
-                            <li class="select--option{% if option.value == selected %} select--option--selected{% endif %}"
+                            <li class="select--option{% if option.value == value %} select--option--selected{% endif %}"
                                 role="option" data-value="{{ option.value }}"
-                                aria-selected="{{ option.value == selected ? 'true' : 'false' }}">
+                                aria-selected="{{ option.value == value ? 'true' : 'false' }}">
                                 {{ option.label | trans }}
                             </li>
                         {%- endfor -%}
                     {%- else -%}
-                        <li class="select--option{% if choice.value == selected %} select--option--selected{% endif %}"
+                        <li class="select--option{% if choice.value == value %} select--option--selected{% endif %}"
                             role="option" data-value="{{ choice.value }}"
-                            aria-selected="{{ choice.value == selected ? 'true' : 'false' }}">
+                            aria-selected="{{ choice.value == value ? 'true' : 'false' }}">
                             {{ choice.label | trans }}
                         </li>
                     {%- endif -%}
@@ -48,12 +48,12 @@
             {#- The empty choice too: without it the browser takes the first
                 option as chosen, and the form sends what nobody picked. -#}
             {%- if placeholder is defined and placeholder is not null -%}
-                <option value=""{% if selected is not defined or selected == '' %} selected{% endif %}></option>
+                <option value=""{% if value is not defined or value == '' %} selected{% endif %}></option>
             {%- endif -%}
             {%- for choice in choices | default([]) -%}
                 <option
                     value="{{ choice.value }}"
-                    {% if selected is defined and selected == choice.value %}selected{% endif %}
+                    {% if value is defined and value == choice.value %}selected{% endif %}
                 >{{ choice.label | trans }}</option>
             {%- endfor -%}
         </select>

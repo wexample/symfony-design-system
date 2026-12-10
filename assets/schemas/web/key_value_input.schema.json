@@ -23,6 +23,16 @@
         "additionalProperties": false
       },
       "default": []
+    },
+    "key_placeholder": {
+      "type": ["string", "null"],
+      "description": "What an empty key shows, to say what a key is here: a header's name, a variable's.",
+      "default": null
+    },
+    "value_placeholder": {
+      "type": ["string", "null"],
+      "description": "What an empty value shows.",
+      "default": null
     }
   },
   "required": ["type", "name", "label"],

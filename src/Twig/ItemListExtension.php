@@ -30,11 +30,11 @@ class ItemListExtension extends AbstractTemplateExtension
                         ],
                         // Each line's words and its tone, to an agent reading
                         // the page (item-list.ts).
-                        ['lines' => array_map(
+                        ['agent_said' => ['items' => array_map(
                             fn (array $item) => ['label' => (string) ($item['label'] ?? '')]
                                 + (empty($item['tone']) ? [] : ['tone' => $item['tone']]),
                             array_values($items)
-                        )]
+                        )]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

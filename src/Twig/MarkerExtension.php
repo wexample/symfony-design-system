@@ -65,7 +65,7 @@ class MarkerExtension extends AbstractTemplateExtension
                         // false`) where what holds it already says it — a
                         // table's cell.
                         [
-                            'said' => [
+                            'agent_said' => [
                                 'tone' => $tone,
                                 'label' => null === $label || '' === $label ? ($options['title'] ?? null) : (string) $label,
                                 'count' => $options['count'] ?? null,

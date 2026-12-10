@@ -2,13 +2,11 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 
 // A key figure (key-figure.html.twig): to an agent (`key-figure.ai.yml`),
 // named by its label, and what the card says as it was given it
-// (KeyFigureExtension).
+// (KeyFigureExtension, `agent_said`).
 export default class extends Component {
-  public getAgentLabel(): string | undefined {
-    return this.options.figure?.label || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
-    return this.options.figure ?? {};
+    const { label, ...said } = this.agentSaid;
+
+    return said;
   }
 }

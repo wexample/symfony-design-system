@@ -22,12 +22,12 @@
       "description": "What the work is.",
       "default": null
     },
-    "showValue": {
+    "show_value": {
       "type": "boolean",
       "description": "Whether the value is said beside the bar.",
       "default": false
     },
-    "valueFormat": {
+    "value_format": {
       "enum": ["percent", "count"],
       "description": "How the value is said: the share it makes, or `current / total`.",
       "default": "percent"

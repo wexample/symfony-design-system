@@ -337,7 +337,11 @@ export default abstract class Field extends Component implements FieldController
 
     if (control instanceof HTMLInputElement
       && (control.type === 'checkbox' || control.type === 'radio')) {
-      control.checked = Boolean(value);
+      // A box ticked or not, as an agent may write it in words: `"false"`,
+      // `"0"` are no, where `Boolean()` would read any word as yes.
+      control.checked = typeof value === 'string'
+        ? !['', '0', 'false', 'off', 'no'].includes(value.trim().toLowerCase())
+        : Boolean(value);
       this.notifyChanged(control);
 
       return;

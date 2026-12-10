@@ -93,7 +93,7 @@ export default {
 
     // Where its options are read, the fields it follows put in (`__field:<name>__`).
     resolvedOptionsUrl() {
-      return formDefinitionResolveUrl(this.field.optionsUrl, this.draft);
+      return formDefinitionResolveUrl(this.field.options_url, this.draft);
     },
 
     collectionTemplate() {

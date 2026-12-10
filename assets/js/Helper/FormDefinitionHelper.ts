@@ -18,10 +18,10 @@ export const FORM_DEFINITION_ID_PLACEHOLDER = '__id__';
 const FORM_DEFINITION_FIELD_PLACEHOLDER = /__field:([A-Za-z0-9_.-]+)__/g;
 
 // Whether a field is shown, the form's values as they stand: always, unless
-// it follows another (`visibleWhen`), then while that one holds one of the
+// it follows another (`visible_when`), then while that one holds one of the
 // values given.
-export function formDefinitionVisible(field: { visibleWhen?: { field: string; in: string[] } }, values: Record<string, unknown>): boolean {
-  const when = field.visibleWhen;
+export function formDefinitionVisible(field: { visible_when?: { field: string; in: string[] } }, values: Record<string, unknown>): boolean {
+  const when = field.visible_when;
 
   if (!when) {
     return true;
@@ -83,15 +83,15 @@ export type FormDefinitionField = {
   label?: string;
   placeholder?: string | null;
   required?: boolean | null;
-  minLength?: number;
-  maxLength?: number;
+  min_length?: number;
+  max_length?: number;
   pattern?: string;
   value?: string | null;
   rows?: number;
   // What is attached to the field whatever its kind, by name (`field_base.schema.json`).
   extensions?: Record<string, Record<string, unknown>>;
   // Shown only while another field holds one of these values (`field_base.schema.json`).
-  visibleWhen?: { field: string; in: string[] };
+  visible_when?: { field: string; in: string[] };
   choices?: FormDefinitionChoice[];
   multiple?: boolean;
   // A key-value field's value: its pairs, in order (`key_value_input.schema.json`).
@@ -101,7 +101,7 @@ export type FormDefinitionField = {
   tags?: string[];
   separator?: string;
   suggestions?: { value: string; label: string }[];
-  suggestionsUrl?: string;
+  suggestions_url?: string;
   tone?: string;
   glyph?: string;
   // A searched select's own options, its source and the label of its value
@@ -109,8 +109,8 @@ export type FormDefinitionField = {
   // are read again at (`select_input.schema.json`) — another field's value
   // where it says `__field:<name>__`.
   options?: { value: string; label: string }[];
-  optionsUrl?: string;
-  valueLabel?: string;
+  options_url?: string;
+  value_label?: string;
   // Yes or no: whether it is on (`switch_input.schema.json`, `checkbox_input.schema.json`).
   checked?: boolean;
   // A number's bounds and step (`number_input.schema.json`).
@@ -125,8 +125,8 @@ export type FormDefinitionField = {
   entry?: FormDefinitionField;
   items?: unknown[];
   template?: unknown;
-  allowAdd?: boolean;
-  allowDelete?: boolean;
+  allow_add?: boolean;
+  allow_delete?: boolean;
 };
 
 export type FormDefinitionPair = { key: string; value: string };

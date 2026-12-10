@@ -1,5 +1,8 @@
 {#- `prefix` and `suffix`: a fixed word beside the value — a unit, a currency —
-    shown in the field's frame, read with the field, never submitted. -#}
+    shown in the field's frame, read with the field, never submitted.
+    `frozen`: the value shown, read and never written — no `name` on the
+    control, so nothing of it is sent. -#}
+{%- set frozen = frozen|default(false) -%}
 {%- set prefix = prefix|default(null) -%}
 {%- set suffix = suffix|default(null) -%}
 {%- set described_by = [prefix ? id ~ '-prefix', suffix ? id ~ '-suffix']|filter(entry => entry) -%}
@@ -13,7 +16,8 @@
         class="form--input"
         id="{{ id }}"
         type="{{ type|default('text') }}"
-        {% if name is defined %}name="{{ name }}"{% endif %}
+        {% if name is defined and not frozen %}name="{{ name }}"{% endif %}
+        {% if frozen %}readonly aria-readonly="true"{% endif %}
         {% if required is defined and required %}required{% endif %}
         {% if value is defined and value_attr is not defined %}value="{{ value }}"{% endif %}
         {% if value_attr is defined %}{{ value_attr|raw }}{% endif %}

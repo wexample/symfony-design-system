@@ -66,7 +66,7 @@ class KeyFigureExtension extends AbstractTemplateExtension
                             'chart' => $options['chart'] ?? null,
                             'class' => $options['class'] ?? null,
                         ],
-                        ['figure' => array_filter([
+                        ['agent_said' => array_filter([
                             'label' => $label,
                             'value' => null === $unit ? $value : $value.' '.$unit,
                             'trend' => $said,

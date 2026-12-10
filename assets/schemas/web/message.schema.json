@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "message.schema.json",
   "title": "Message",
-  "description": "A sentence in a tone, said to whoever reads the page: an information, a success, a warning, an error — or a note for the developers. The tone is one of the message's values, not a kind of message of its own: a message is one thing in several tones, as it is drawn. The words are the body; a title heads them when they need one; an icon says the tone at a glance, and one action may be offered when there is one thing to do about it.",
+  "description": "A sentence in a tone, said to whoever reads the page: an information, a success, a warning, an error — or a note for the developers. The tone is one of the message's values, not a kind of message of its own: a message is one thing in several tones, as it is drawn. The words are the body; a title heads them when they need one, or says alone a message of one sentence; an icon says the tone at a glance, and one action may be offered when there is one thing to do about it.",
   "type": "object",
   "properties": {
     "type": {
@@ -49,6 +49,9 @@
       "default": null
     }
   },
-  "required": ["body"],
+  "anyOf": [
+    { "required": ["body"] },
+    { "required": ["title"] }
+  ],
   "additionalProperties": false
 }

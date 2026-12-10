@@ -25,8 +25,8 @@ class EmptyExtension extends AbstractTemplateExtension
                             'message' => $message,
                             'class' => $options['class'] ?? null,
                         ],
-                        // The message, to an agent reading the page (empty.ts).
-                        ['message' => $message]
+                        // Named by its message, to an agent reading the page.
+                        ['agent_said' => ['label' => $message]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

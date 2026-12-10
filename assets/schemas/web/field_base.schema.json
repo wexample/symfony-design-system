@@ -27,11 +27,11 @@
       "type": ["boolean", "null"],
       "default": false
     },
-    "minLength": {
+    "min_length": {
       "type": "integer",
       "minimum": 0
     },
-    "maxLength": {
+    "max_length": {
       "type": "integer",
       "minimum": 1
     },
@@ -43,12 +43,17 @@
       "type": ["string", "null"],
       "default": null
     },
+    "frozen": {
+      "type": "boolean",
+      "description": "Shown as the value it holds, read and never written: nothing of it is sent, its `name` naming it only.",
+      "default": false
+    },
     "span": {
       "type": "boolean",
       "description": "Among fields laid in columns, the whole line for this one: a long text, a choice of many options.",
       "default": false
     },
-    "visibleWhen": {
+    "visible_when": {
       "type": "object",
       "description": "Shown only while another field of the form — by its name — holds one of these values; shown and hidden as that one changes, without saving. Hidden, the field is sent empty.",
       "properties": {

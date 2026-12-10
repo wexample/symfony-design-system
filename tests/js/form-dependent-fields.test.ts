@@ -1,5 +1,5 @@
 // Fields that depend on others: one shown only for some values of another
-// (`visibleWhen`), an address reading another's value (`__field:<name>__`).
+// (`visible_when`), an address reading another's value (`__field:<name>__`).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { register } from 'node:module';
@@ -9,7 +9,7 @@ register('./hooks.mjs', import.meta.url);
 const { formDefinitionVisible, formDefinitionUrlFields, formDefinitionResolveUrl } = await import('../../assets/js/Helper/FormDefinitionHelper.ts');
 
 test('a field is shown while the one it follows holds one of its values', () => {
-  const field = { visibleWhen: { field: 'scope', in: ['named'] } };
+  const field = { visible_when: { field: 'scope', in: ['named'] } };
 
   assert.equal(formDefinitionVisible(field, { scope: 'named' }), true);
   assert.equal(formDefinitionVisible(field, { scope: 'session' }), false);
