@@ -23,6 +23,16 @@
         { "const": "any" }
       ]
     },
+    "prefix": {
+      "type": ["string", "null"],
+      "description": "A fixed word before the value — a currency —: said beside it, never part of what is sent.",
+      "default": null
+    },
+    "suffix": {
+      "type": ["string", "null"],
+      "description": "A fixed word after the value — a unit —: said beside it, never part of what is sent.",
+      "default": null
+    },
     "stepper": {
       "type": "boolean",
       "default": false

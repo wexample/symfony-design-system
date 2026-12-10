@@ -1,7 +1,8 @@
 {#- `prefix` and `suffix`: a fixed word beside the value — a unit, a currency —
     shown in the field's frame, read with the field, never submitted.
     `frozen`: the value shown, read and never written — no `name` on the
-    control, so nothing of it is sent. -#}
+    control, so nothing of it is sent. `input_type`: the control the browser
+    draws (`search`…), never the field's kind (`type`, always `text`). -#}
 {%- set frozen = frozen|default(false) -%}
 {%- set prefix = prefix|default(null) -%}
 {%- set suffix = suffix|default(null) -%}
@@ -15,7 +16,7 @@
     <input
         class="form--input"
         id="{{ id }}"
-        type="{{ type|default('text') }}"
+        type="{{ input_type|default('text') }}"
         {% if name is defined and not frozen %}name="{{ name }}"{% endif %}
         {% if frozen %}readonly aria-readonly="true"{% endif %}
         {% if required is defined and required %}required{% endif %}

@@ -10,6 +10,11 @@
     "type": {
       "const": "text"
     },
+    "input_type": {
+      "enum": ["text", "search", "tel", "email", "url", "number"],
+      "description": "The control a browser draws for it, where the kind of the field is still a text: a search field, a number typed as text. Not the field's kind (`type`).",
+      "default": "text"
+    },
     "prefix": {
       "type": ["string", "null"],
       "description": "A fixed word before the value — a currency, a protocol —: said beside it, never part of what is sent.",
