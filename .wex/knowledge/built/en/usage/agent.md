@@ -16,7 +16,7 @@ One vocabulary for every component: `open` and `close` unfold and fold something
 | `menu-collapsible-panel` | `side-menu` | `open`, `close` |
 | `menu-item-collapsible` | `menu-group` | `open`, `close` — the entries under it —, `go` — the page it leads to |
 | `menu-item-link` | `menu-item` | `go` |
-| `tab` (twig and vue), `page-tabs`, `avatar-tabs` | `tabs` | `tabs`, `open({tab})` — a view shown in place, or a page reached and answered from it —, `point({tab})`, by the tab's words or its key; `page-tabs` adds `back`, and opens a tab folded into its menu where the reader would find it. Tabs written as markup alone (`.tabs` without the component) run nothing and are reached only as pages |
+| `tab` (twig and vue), `page-tabs`, `avatar-tabs` | `tabs` | named by its tabs after its own name (`Navigation: General, Security, API tokens`, `agentTabsLabel`) — but `avatar-tabs`, whose faces come and go —, so the page's frame says which there are; `tabs`, `open({tab})` — a view shown in place, or a page reached and answered from it —, `point({tab})`, by the tab's words or its key; `page-tabs` adds `back`, and opens a tab folded into its menu where the reader would find it. Tabs written as markup alone (`.tabs` without the component) run nothing and are reached only as pages |
 | `search-input` | `search` | `get`, `set({value})` — typed in letter by letter —, `clear` |
 | `pagination` | `pagination` | `go({page})`, `next`, `previous`, pages counted from one |
 | `tool-dock` (twig) | `dock-panels` | `panels`, `open({panel})`, `close({panel})` — to an agent the dock has panels, never tools: a tool is what an agent calls. Each panel open is a region (`dock-panel`, labelled with its name); a name it has not answers `unknown_panel` |
