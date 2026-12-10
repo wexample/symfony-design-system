@@ -1,143 +1,72 @@
-// The agent's hand (AgentCursor, in the loader): a dot of the agent's colour
-// going to what it is about to act on. Not an arrow — it is not the user's
-// pointer and must never be taken for it. Over everything, the pointer
-// passing through. Alive without being busy: a halo breathing out while it
-// waits, a short trail while it moves, a settle on arriving, a pinch on a
-// press. Its position is the script's (`translate`), its moods `scale` and
-// the halo: `scale` applies before `transform`, so a position held there
-// would be scaled with the dot.
-.agent-cursor,
-.agent-cursor-trail {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  border-radius: 50%;
-  background: var(--accent-9);
-  pointer-events: none;
-  will-change: transform, translate;
+// The agent's hand (AgentCursor, symfony-loader), drawn by @wexample/js-pointer:
+// what makes it work — where its pieces stand, the mouse going through them,
+// its size changes' spring — comes with the library; its look is the design
+// system's, from its tokens. The library's own theme is left out.
+@use '@wexample/js-pointer/css/pointer.base.css';
+
+// Over everything of the page — the tooltips, the agent's presence too: the
+// hand comes out of it.
+:root {
+  --pointer-z: calc(var(--z-tooltip, 1100) + 3);
+  --pointer-z-presence: calc(var(--z-tooltip, 1100) + 1);
 }
 
-.agent-cursor {
-  z-index: calc(var(--z-tooltip, 1100) + 3);
-  width: 0.875rem;
-  height: 0.875rem;
-  margin: -0.4375rem 0 0 -0.4375rem;
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--accent-9) 28%, transparent),
-    0 2px 6px color-mix(in srgb, var(--shadow-color) 30%, transparent);
-  opacity: 0;
-  transition: opacity 220ms ease-out, scale 90ms ease-out;
+// Its colours, set on its own pieces and not on the root: the palette's
+// scales are set below the root, where the colour scheme is — read at the
+// root, the accent is empty.
+.pointer,
+.pointer-ring,
+.pointer-label,
+.pointer-trace {
+  --pointer-color: var(--accent-9);
+  // One clear dot of the agent's colour, a white outline outside it: seen
+  // even over its own colour.
+  --pointer-outline-color: #fff;
+  --pointer-outline-width: 2px;
 }
 
-.agent-cursor--shown {
-  opacity: 1;
+.pointer--core {
+  background: var(--pointer-color);
+  box-shadow: 0 0 0 var(--pointer-outline-width) var(--pointer-outline-color);
 }
 
-// Waiting: a ring breathing out of it, slowly.
-@keyframes agent-cursor-halo {
-  from {
-    scale: 0.6;
-    opacity: 0.45;
-  }
-
-  to {
-    scale: 1.6;
-    opacity: 0;
-  }
+// A right button held: the white ring parting from the dot.
+.pointer::after {
+  box-shadow: inset 0 0 0 var(--pointer-outline-width) var(--pointer-outline-color);
 }
 
-.agent-cursor::after {
-  content: '';
-  position: absolute;
-  inset: -0.375rem;
-  border: 2px solid var(--accent-9);
-  border-radius: 50%;
-  opacity: 0;
-  animation: agent-cursor-halo 2.2s ease-out infinite;
-}
-
-// Moving: the halo still, the trail says the way.
-.agent-cursor--moving::after {
-  animation: none;
-}
-
-// Arriving: the hand finding its spot.
-@keyframes agent-cursor-settle {
-  0%,
-  100% {
-    scale: 1;
-  }
-
-  45% {
-    scale: 0.8;
-  }
-}
-
-.agent-cursor--settle {
-  animation: agent-cursor-settle 240ms ease-out;
-}
-
-// Pressing: pinched while the wave starts under it.
-.agent-cursor--pressed {
-  scale: 0.62;
-}
-
-// The way it came, a few dots fading behind it: drawn by the script.
-.agent-cursor-trail {
-  z-index: calc(var(--z-tooltip, 1100) + 2);
-  width: 0.625rem;
-  height: 0.625rem;
-  margin: -0.3125rem 0 0 -0.3125rem;
-  opacity: 0;
-}
-
-// What the agent says it is doing — « Archiving the report » —, beside the
-// dot, going with it: a tag of the agent's colour below and after it, before
-// it near the window's end. Placed by the script (`translate`), as the dot.
-.agent-cursor-label {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: calc(var(--z-tooltip, 1100) + 3);
+// What the agent is doing, beside its hand: a tag of the agent's colour, the
+// corner facing the hand tighter — the bottom one above the hand, the top one
+// below it.
+.pointer-label {
+  --agent-cursor-label-radius: 9px;
+  --agent-cursor-label-near: 5px;
   max-width: 18rem;
-  margin: 0.75rem 0 0 0.75rem;
   padding: 0.125rem var(--space-2);
   overflow: hidden;
-  // Its height, which its rounding reads: one line, with the room round it.
-  --agent-cursor-label-height: calc(1.5em + 0.25rem);
-  border-radius: var(--radius-pill);
-  // The corner pointing at the dot half as round: the tag hangs from it.
-  border-start-start-radius: calc(var(--agent-cursor-label-height) / 4);
-  background: var(--accent-9);
+  text-overflow: ellipsis;
+  border-radius: var(--agent-cursor-label-radius) var(--agent-cursor-label-radius) var(--agent-cursor-label-radius) var(--agent-cursor-label-near);
+  background: var(--pointer-color);
   color: var(--accent-contrast);
   font-size: var(--font-size-1);
   font-weight: var(--font-weight-strong);
   line-height: 1.5;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 180ms ease-out;
-  will-change: translate;
 }
 
-.agent-cursor-label--shown {
-  opacity: 1;
+.pointer-label--before {
+  border-radius: var(--agent-cursor-label-radius) var(--agent-cursor-label-radius) var(--agent-cursor-label-near) var(--agent-cursor-label-radius);
 }
 
-.agent-cursor-label--before {
-  margin-inline-start: 0;
-  // Before the dot: the corner pointing at it is the other one.
-  border-start-start-radius: var(--radius-pill);
-  border-start-end-radius: calc(var(--agent-cursor-label-height) / 4);
-  // Before it in the reading direction: to the left, or to the right read right to left.
-  transform: translateX(calc((-100% - 0.75rem) * var(--direction-sign, 1)));
+.pointer-label--below {
+  border-radius: var(--agent-cursor-label-near) var(--agent-cursor-label-radius) var(--agent-cursor-label-radius) var(--agent-cursor-label-radius);
 }
 
-// Without movement: there, still.
-@media (prefers-reduced-motion: reduce) {
-  .agent-cursor::after,
-  .agent-cursor--settle {
-    animation: none;
-  }
+.pointer-label--below.pointer-label--before {
+  border-radius: var(--agent-cursor-label-radius) var(--agent-cursor-label-near) var(--agent-cursor-label-radius) var(--agent-cursor-label-radius);
+}
+
+// What the hand traces round what it shows.
+.pointer-trace polyline {
+  stroke: var(--pointer-color);
+  stroke-width: 3px;
 }
