@@ -34,10 +34,6 @@ export default class extends Component {
 
   // To an agent (`copy-button.ai.yml`): what it copies, and copied as its
   // click copies.
-  public getAgentLabel(): string | undefined {
-    return this.el.getAttribute('aria-label') || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     return { value: this.text };
   }

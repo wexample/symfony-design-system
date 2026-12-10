@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "button.schema.json",
+  "title": "Button",
+  "description": "Something the page does when it is pressed, named by its label: the words on it, or — an icon alone (`icon_only`), an action of a bar, of a line, of a card — the name it is said by and its tooltip. It may send a form, one it stands in or one it names (`form`), ask before it acts (`confirm`), or be a toggle, on or off (`pressed`). Whatever else a page's script reads off it rides on its tag as `data-*` and `aria-*` attributes, said as they are written.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What it is called: the words on it, or the name of an icon alone. Never missing — a button nobody can name is one nobody can be told to press."
+    },
+    "icon": {
+      "type": ["string", "null"],
+      "description": "An icon name before the words, or the whole of an icon alone (`ph:bold/plus`).",
+      "default": null
+    },
+    "type": {
+      "enum": ["button", "submit", "reset"],
+      "description": "What pressing it does to the form it belongs to: nothing (`button`), sends it, or empties it.",
+      "default": "button"
+    },
+    "icon_only": {
+      "type": "boolean",
+      "description": "Its icon alone, its label the name it is said by and its tooltip: an action of a bar of icons, of a line or a card.",
+      "default": false
+    },
+    "shape": {
+      "type": ["string", "null"],
+      "enum": ["toolbar", "action", null],
+      "description": "Where an icon alone stands: a bar of icons (`toolbar`), or a line, a card, a list (`action`).",
+      "default": null
+    },
+    "pressed": {
+      "type": ["boolean", "null"],
+      "description": "A toggle — a pin, a full screen —, on or off; null for a button that is no toggle.",
+      "default": null
+    },
+    "confirm": {
+      "type": ["object", "null"],
+      "description": "Asked before it acts, whoever presses it — the reader or an agent —; refused, nothing happens.",
+      "properties": {
+        "title": {
+          "type": ["string", "null"],
+          "description": "The question's heading."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is asked."
+        },
+        "accept": {
+          "type": ["string", "null"],
+          "description": "The word that accepts, when « Confirm » does not say it."
+        }
+      },
+      "required": ["message"],
+      "additionalProperties": false,
+      "default": null
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Out of reach for now: drawn, not pressed.",
+      "default": false
+    },
+    "is_loading": {
+      "type": "boolean",
+      "description": "What it set off is under way: it spins, and cannot be pressed again meanwhile.",
+      "default": false
+    },
+    "name": {
+      "type": ["string", "null"],
+      "description": "The name it sends its `value` under, with the form it sends.",
+      "default": null
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "What it sends under its `name`: which of a form's buttons was pressed, a token.",
+      "default": null
+    },
+    "form": {
+      "type": ["string", "null"],
+      "description": "The form it sends, by its id, when it stands outside of it — in a toolbar, a dialog's foot.",
+      "default": null
+    },
+    "formaction": {
+      "type": ["string", "null"],
+      "description": "Where it sends its form, in place of the form's own address: one form, several actions.",
+      "default": null
+    },
+    "title": {
+      "type": ["string", "null"],
+      "description": "Said under the pointer: why it cannot be pressed yet, what it will do.",
+      "default": null
+    }
+  },
+  "patternProperties": {
+    "^(data|aria)-[a-z0-9-]+$": {
+      "type": ["string", "number", "boolean", "null"],
+      "description": "An attribute of its tag, written as it is: what a page's script reads off it (`data-*`), what it says to assistive technologies (`aria-*`)."
+    }
+  },
+  "required": ["label"],
+  "additionalProperties": false
+}

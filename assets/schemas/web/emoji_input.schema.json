@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "emoji_input.schema.json",
+  "title": "Emoji input field",
+  "description": "One emoji — a mark leading a title, a mood —, picked in a panel of the whole set searched by name: what is held is the emoji, however it is picked.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "emoji"
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "The emoji itself (🚀), held and sent as it is written; empty for none."
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

@@ -1,5 +1,7 @@
 # What an agent is told about a switch; `switch.ts` runs the actions.
 # In english, never translated: see AgentContractService.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 type: switch
 description: A switch, on or off.
 actions:

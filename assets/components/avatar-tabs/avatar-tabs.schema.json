@@ -1,0 +1,6 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "avatar-tabs.schema.json",
+    "description": "The contract of the component: the schema of vertical tabs a face each, named by what the tabs are, copied from the json-schema norm (design-system:schemas:sync).",
+    "$ref": "../../schemas/web/avatar_tabs.schema.json"
+}

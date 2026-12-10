@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "key_figure.schema.json",
+  "title": "Key figure",
+  "description": "A figure that matters, in a card of its own: what it counts (`label`), its value as large as the card holds and never on two lines, and under it the way it went or what it is measured against, a small chart at its foot. The label is its name — a row of them reads down the labels, then across the values —, so a figure always has one. How it moved is either a percent the card writes and colours itself (`trend`), or words the page wrote, in the colour the page says is good or bad (`trend_text`, `trend_way`): which way is good is the page's to know.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the figure counts, as it is read: its name."
+    },
+    "value": {
+      "type": "string",
+      "description": "The figure, as it is written."
+    },
+    "unit": {
+      "type": ["string", "null"],
+      "description": "What it is counted in, set back after the value: the eye reads the figure, the unit once.",
+      "default": null
+    },
+    "chars": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many characters the value and its unit take: the value is drawn as large as the card holds that many.",
+      "default": 1
+    },
+    "trend": {
+      "type": ["number", "null"],
+      "description": "How it moved, a percent: written signed, in the colour of the way it went.",
+      "default": null
+    },
+    "trend_digits": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many decimals the trend is written with.",
+      "default": 2
+    },
+    "trend_text": {
+      "type": ["string", "null"],
+      "description": "How it moved, said by the page — « +12 % vs the period before ». Empty, it keeps its line, so a row of cards stays aligned when one has nothing to compare with.",
+      "default": null
+    },
+    "trend_way": {
+      "type": ["string", "null"],
+      "enum": ["up", "down", null],
+      "description": "The colour the words of `trend_text` are said in: a way that is good (`up`) or bad (`down`); none, muted.",
+      "default": null
+    },
+    "sub": {
+      "type": ["string", "null"],
+      "description": "What it is measured against, when it has no trend.",
+      "default": null
+    },
+    "href": {
+      "type": ["string", "null"],
+      "description": "Where the value leads.",
+      "default": null
+    },
+    "chart": {
+      "type": ["string", "null"],
+      "description": "A small chart at its foot, drawn by the page, as markup.",
+      "default": null
+    }
+  },
+  "required": ["label", "value"],
+  "additionalProperties": false
+}

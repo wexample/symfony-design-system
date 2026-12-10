@@ -12,6 +12,8 @@ use Twig\TwigFunction;
  */
 class CopyExtension extends AbstractTemplateExtension
 {
+    private const string LABEL = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.copy.copy';
+
     public function getFunctions(): array
     {
         return [
@@ -32,9 +34,13 @@ class CopyExtension extends AbstractTemplateExtension
                             // Or the element whose text is copied, by its id:
                             // a block of code, read as it is when clicked.
                             'target' => $options['target'] ?? null,
-                            // The word beside the icon; the icon alone, where
+                            // What it is called — « Copy » unless the caller
+                            // says what it copies —, under the pointer, aloud,
+                            // and to an agent.
+                            'label' => $options['label'] ?? self::LABEL,
+                            // Its label beside the icon; the icon alone, where
                             // the button sits on what it copies.
-                            'label' => $options['label'] ?? false,
+                            'labelled' => $options['labelled'] ?? false,
                             // Says it copied in a toast too: where the button
                             // is small, beside what it copies, and its check
                             // is easily missed.

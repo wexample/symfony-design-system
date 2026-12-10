@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "avatar_tabs.schema.json",
+  "title": "Avatar tabs",
+  "description": "Vertical tabs, a face each — the people one talks with, an agent among them —, each a link: the open one marked, how many lines wait on its corner; at their foot, what adds one more (`add`) and what is done with them all (`actions`). Named by its label, what the tabs are; each tab by its own, its face's initials when it has no picture.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the tabs are: their name, said to whoever reads the page aloud and to an agent."
+    },
+    "items": {
+      "type": "array",
+      "description": "The tabs, in order.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Whom or what the tab opens, said under the pointer and aloud."
+          },
+          "href": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What it opens."
+          },
+          "key": {
+            "type": ["string", "null"],
+            "description": "What the tab is known by, for a script to set its count as it changes."
+          },
+          "avatar": {
+            "type": ["object", "null"],
+            "description": "Its face; none, the initials of its label.",
+            "properties": {
+              "label": { "type": ["string", "null"], "description": "Whose face, its initials drawn without a picture." },
+              "src": { "type": ["string", "null"], "description": "The picture." },
+              "seed": { "type": ["string", "null"], "description": "What its colour is drawn from, the same for the same one." },
+              "emoji": { "type": ["string", "null"], "description": "An emoji in place of a picture — an agent's." },
+              "presence": { "type": ["string", "null"], "description": "Whether they are there, said on the face." }
+            },
+            "additionalProperties": false
+          },
+          "unread": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many lines wait in it, on its corner."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "The one open."
+          }
+        },
+        "required": ["label", "href"],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "add": {
+      "type": ["object", "null"],
+      "description": "What adds one more tab — a conversation started —, at their foot; none without it.",
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "href": { "type": "string", "minLength": 1 },
+        "active": { "type": "boolean", "description": "Open: the page starting one is the one read." }
+      },
+      "required": ["label", "href"],
+      "additionalProperties": false,
+      "default": null
+    },
+    "actions": {
+      "type": "array",
+      "description": "What is done with the tabs, under them — open them in a window of their own.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "href": { "type": "string", "minLength": 1 },
+          "icon": { "type": "string", "minLength": 1 },
+          "target": { "type": ["string", "null"], "description": "Where it opens: `_blank`, a window of its own." }
+        },
+        "required": ["label", "href", "icon"],
+        "additionalProperties": false
+      },
+      "default": []
+    }
+  },
+  "required": ["label"],
+  "additionalProperties": false
+}

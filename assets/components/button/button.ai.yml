@@ -1,5 +1,7 @@
 # What an agent is told about a button; `button.ts` runs the action.
 # In english, never translated: see AgentContractService.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 type: button
 description: "A button of the page — or an action of a bar of icons, named by its tooltip. A toggle of the bar — a pin, a full screen — says whether it is on (`pressed`); a button folding what it controls, whether that is unfolded (`expanded`)."
 actions:

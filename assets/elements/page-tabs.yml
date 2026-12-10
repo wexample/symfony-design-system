@@ -10,7 +10,7 @@ formats:
   template: true
   vue: "a page's own navigation, drawn with the page by the server; each tab is a page load"
   script: true
-  schema: todo
+  schema: true
   ai: true
   react: todo
   flutter: todo

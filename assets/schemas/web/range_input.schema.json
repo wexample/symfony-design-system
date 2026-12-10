@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "range_input.schema.json",
+  "title": "Range input field",
+  "description": "A number taken along a scale — a coefficient, a buffer —, on a slider: from `min` to `max` by `step`, said beside the label as it moves. Held as its text (`value`), as a number field holds one; the slider at `min` while it holds none.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "range"
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 1
+    },
+    "suffix": {
+      "type": ["string", "null"],
+      "description": "A word after the value said — a unit, `weeks` —: said beside it, never part of what is sent.",
+      "default": null
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

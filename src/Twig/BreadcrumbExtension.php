@@ -51,15 +51,7 @@ class BreadcrumbExtension extends AbstractTemplateExtension
                     array $items,
                     array $options = [],
                 ) {
-                    return $this->renderComponent(
-                        $twig,
-                        $context,
-                        '@WexampleSymfonyDesignSystemBundle/components/breadcrumb',
-                        [
-                            'items' => $this->normalizeItems($items),
-                            'options' => $options,
-                        ]
-                    );
+                    return $this->renderTrail($twig, $context, $this->normalizeItems($items), $options);
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS
             ),
@@ -83,19 +75,78 @@ class BreadcrumbExtension extends AbstractTemplateExtension
             new TwigFunction(
                 'breadcrumb_render',
                 function (Environment $twig, $context, array $options = []) {
-                    return $this->renderComponent(
+                    return $this->renderTrail(
                         $twig,
                         $context,
-                        '@WexampleSymfonyDesignSystemBundle/components/breadcrumb',
-                        [
-                            'items' => $this->nameItems($this->normalizeItems($this->buildStackWithCurrentRoute($options['root'] ?? null))),
-                            'options' => $options,
-                        ]
+                        $this->nameItems($this->normalizeItems($this->buildStackWithCurrentRoute($options['root'] ?? null))),
+                        $options
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS
             ),
         ];
+    }
+
+    /**
+     * The trail drawn, each page under the words it reads — its own label, the
+     * current page's title (`current_label`), else the title its route's page
+     * gives itself —, settled here rather than in the template: the agent is
+     * told the trail by those same words (`agent_said.label`, « Home ›
+     * Projects › Members »; `back` alone where only the way back is drawn),
+     * and the schema checks every page has them.
+     */
+    private function renderTrail(Environment $twig, mixed $context, array $items, array $options): string
+    {
+        $items = $this->labelItems($twig, $items, $options);
+
+        return $this->renderComponent(
+            $twig,
+            $context,
+            '@WexampleSymfonyDesignSystemBundle/components/breadcrumb',
+            [
+                'items' => $items,
+                'options' => $options,
+            ],
+            ['agent_said' => [
+                'label' => ($options['back'] ?? false)
+                    ? 'back'
+                    : (implode(' › ', array_filter(array_map(
+                        static fn (array $item): string => trim((string) $item['label']),
+                        $items
+                    ), static fn (string $label): bool => '' !== $label)) ?: null),
+            ]]
+        );
+    }
+
+    /**
+     * Each page's words: its own label, the current page's title for the
+     * last one (or the one marked `current`) when the layout gives it, else
+     * the title its route's page gives itself. A page with neither label nor
+     * route has none, which its schema refuses.
+     */
+    private function labelItems(Environment $twig, array $items, array $options): array
+    {
+        $call = static fn (string $name, ...$arguments): mixed => $twig->getFunction($name)->getCallable()(...$arguments);
+        $last = count($items) - 1;
+
+        foreach (array_values($items) as $index => $item) {
+            $isCurrent = ($item['current'] ?? false) || $index === $last;
+            $label = $item['label'] ?? null;
+
+            if (! $label) {
+                if ($isCurrent && ($options['current_label'] ?? null)) {
+                    $label = $options['current_label'];
+                } elseif (is_string($item['route'] ?? null)) {
+                    $label = $twig->getFilter('trans')->getCallable()(
+                        $call('translation_build_domain_from_template_path', $call('page_translation_path_from_route', $item['route'])).'::page_title'
+                    );
+                }
+            }
+
+            $items[$index]['label'] = null === $label ? null : (string) $label;
+        }
+
+        return $items;
     }
 
     public function breadcrumbAppendRoute(string $route, array $params = [], ?string $label = null): void
@@ -401,6 +452,8 @@ class BreadcrumbExtension extends AbstractTemplateExtension
                 $normalized[] = [
                     'route' => $item,
                     'params' => [],
+                    'label' => null,
+                    'current' => false,
                 ];
 
                 continue;

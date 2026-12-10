@@ -1,24 +1,16 @@
 {% set separator_icon = options.separator_icon|default('ph:bold/caret-right') %}
 
-{#- What an item reads: its own label, the current page's title, or the title
-    its route's page gives itself. -#}
-{% macro label(item, is_current, options) %}
-    {{- item.label ? item.label : (
-        is_current and options.current_label|default(null)
-            ? options.current_label
-            : (translation_build_domain_from_template_path(page_translation_path_from_route(item.route)) ~ '::page_title') | trans
-    ) -}}
-{% endmacro %}
-{% import _self as breadcrumb %}
-
+{#- What an item reads (`label`) is settled by the helper (BreadcrumbExtension):
+    its own label, the current page's title, or the title its route's page
+    gives itself — the words the agent is told the trail by. -#}
 {#- `structured_data`: the trail the layout draws for the page, told to the
     engines as well — whole, even where only the way back is drawn. Written
     before the trail: the component is the element the template ends on
     (breadcrumb.ts). -#}
 {% if options.structured_data|default(false) %}
-    {{ breadcrumb_structured_data(items|map((item, index) => {
-        name: breadcrumb.label(item, item.current|default(false) or index == items|length - 1, options),
-        url: item.route is defined and item.route ? url(item.route, item.params|default({})) : null,
+    {{ breadcrumb_structured_data(items|map(item => {
+        name: item.label,
+        url: item.route|default(null) ? url(item.route, item.params|default({})) : null,
     })|filter(item => item.url or item.name|trim)) }}
 {% endif %}
 
@@ -27,11 +19,11 @@
     title already says where the reader is. Nothing above, nothing drawn. -#}
 {% if options.back|default(false) %}
     {% set parent = items|length > 1 ? items[items|length - 2] : null %}
-    {% if parent and parent.route is defined %}
+    {% if parent and parent.route|default(null) %}
         <nav class="breadcrumb breadcrumb--back{{ options.class is defined ? ' ' ~ options.class : '' }}">
             <a class="breadcrumb--item" href="{{ path(parent.route, parent.params|default({})) }}">
                 <span class="breadcrumb--back-icon">{{ icon('ph:bold/arrow-left') }}</span>
-                <span class="breadcrumb--label">{{ breadcrumb.label(parent, false, options) }}</span>
+                <span class="breadcrumb--label">{{ parent.label }}</span>
             </a>
         </nav>
     {% endif %}
@@ -39,15 +31,13 @@
 <nav class="breadcrumb{{ options.class is defined ? ' ' ~ options.class : '' }}">
     {% for item in items %}
         {% set is_current = item.current|default(false) or loop.last %}
-        {% set label = breadcrumb.label(item, is_current, options) %}
-
-        {% if not is_current and item.route is defined %}
+        {% if not is_current and item.route|default(null) %}
             <a class="breadcrumb--item" href="{{ path(item.route, item.params|default({})) }}">
-                <span class="breadcrumb--label" title="{{ label|trim }}">{{ label }}</span>
+                <span class="breadcrumb--label" title="{{ item.label }}">{{ item.label }}</span>
             </a>
         {% else %}
             <span class="breadcrumb--item breadcrumb--item--current">
-                <span class="breadcrumb--label" title="{{ label|trim }}">{{ label }}</span>
+                <span class="breadcrumb--label" title="{{ item.label }}">{{ item.label }}</span>
             </span>
         {% endif %}
 

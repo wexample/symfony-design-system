@@ -5,20 +5,25 @@ namespace Wexample\SymfonyDesignSystem\Twig;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
+use Twig\Markup;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 use Wexample\SymfonyDesignSystem\Helper\QueryHelper;
 use Wexample\SymfonyDesignSystem\Helper\SortHelper;
 use Wexample\SymfonyDesignSystem\Helper\TableRowActionHelper;
+use Wexample\SymfonyLoader\Service\ComponentSchemaService;
 use Wexample\SymfonyLoader\Service\VueService;
 use Wexample\SymfonyLoader\Twig\ComponentsExtension;
 
 class TableExtension extends AbstractTemplateExtension
 {
+    private const string VIEW = '@WexampleSymfonyDesignSystemBundle/components/data-table';
+
     public function __construct(
         ComponentsExtension $componentsExtension,
         private readonly RequestStack $requestStack,
         private readonly VueService $vueService,
+        private readonly ComponentSchemaService $componentSchemaService,
     ) {
         parent::__construct($componentsExtension);
     }
@@ -90,7 +95,7 @@ class TableExtension extends AbstractTemplateExtension
                     return $this->renderComponent(
                         $twig,
                         $context,
-                        '@WexampleSymfonyDesignSystemBundle/components/data-table',
+                        self::VIEW,
                         [
                             // An actions cell may render a target button, and a
                             // component cannot be registered without the pass.
@@ -99,7 +104,10 @@ class TableExtension extends AbstractTemplateExtension
                             'filters_clear_url' => $this->getFiltersClearUrl($options),
                             'rows' => $rows,
                             'options' => $options,
-                        ]
+                        ],
+                        // Named by its columns, as a bar of tabs by its tabs
+                        // (data-table.ts), « Project, Owner, Created ».
+                        ['agent_said' => ['label' => $this->agentLabel($columns)]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS + [self::FUNCTION_OPTION_NEEDS_CONTEXT => true]
@@ -114,6 +122,16 @@ class TableExtension extends AbstractTemplateExtension
      */
     private function renderVue(Environment $twig, array $context, array $columns, array $rows, array $options): string
     {
+        // Checked as the server table is, the same definitions handed the
+        // same way: drawn by `vueRender()` and not `vue()`, its props are not
+        // checked on their way, and they speak the twin's words besides
+        // (`dateFormat`, `sortKey` inside the columns).
+        $this->componentSchemaService->check($twig, self::VIEW, [
+            'columns' => $this->normalizeColumns($columns),
+            'rows' => $rows,
+            'options' => $options,
+        ]);
+
         $props = [
             'columns' => array_map(fn ($column) => is_string($column) ? ['key' => $column] : array_filter([
                 'key' => $column['key'] ?? null,
@@ -174,9 +192,24 @@ class TableExtension extends AbstractTemplateExtension
         return $this->vueService->vueRender(
             twig: $twig,
             renderPass: $context['render_pass'],
-            view: '@WexampleSymfonyDesignSystemBundle/components/data-table',
+            view: self::VIEW,
             props: $props,
         );
+    }
+
+    /**
+     * The table's name to an agent: its columns, by the words their headers
+     * read — markup, a markdown table's, by its text —, those without any (the
+     * actions) left out.
+     */
+    private function agentLabel(array $columns): ?string
+    {
+        return TabExtension::agentTabsLabel(null, array_map(
+            static fn (array $column): string => $column['label'] instanceof Markup
+                ? html_entity_decode(strip_tags((string) $column['label']), ENT_QUOTES | ENT_HTML5, 'UTF-8')
+                : (string) $column['label'],
+            $columns
+        ));
     }
 
     private function normalizeColumns(array $columns): array

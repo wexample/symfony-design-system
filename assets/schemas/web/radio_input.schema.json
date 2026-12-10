@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "radio_input.schema.json",
+  "title": "Radio input field",
+  "description": "One choice among a few, all shown at once, a radio each — where a select would hide them behind one line —: `value` the one chosen, sent as it is. The choices in one list, never grouped: a few at a glance.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "radio"
+    },
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Said beside its radio."
+          },
+          "value": {
+            "type": ["string", "number"],
+            "description": "Sent when it is the one chosen."
+          }
+        },
+        "required": ["label", "value"],
+        "additionalProperties": false
+      }
+    },
+    "segmented": {
+      "type": "boolean",
+      "description": "The same radios laid as a strip of segments, for a few short ones — a window of 3 or 6 months —: the same value sent.",
+      "default": false
+    }
+  },
+  "required": ["type", "name", "label", "choices"],
+  "unevaluatedProperties": false
+}

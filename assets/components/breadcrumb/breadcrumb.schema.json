@@ -1,0 +1,6 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "breadcrumb.schema.json",
+    "description": "The contract of the component: the schema of the trail of pages above the one read, each said in words, copied from the json-schema norm (design-system:schemas:sync).",
+    "$ref": "../../schemas/web/breadcrumb.schema.json"
+}

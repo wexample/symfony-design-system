@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "menu_item_collapsible.schema.json",
+  "title": "Collapsible menu item",
+  "description": "An entry of a side menu leading to a page and holding entries under it, folded and unfolded by its head — open when one of them is the page being read. Named by its label, which names the button folding it too.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the page it leads to is called."
+    },
+    "href": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the entry itself leads."
+    },
+    "icon": {
+      "type": ["string", "null"],
+      "description": "An icon name before the label.",
+      "default": null
+    },
+    "content": {
+      "type": "string",
+      "description": "The entries under it, drawn."
+    },
+    "is_open": {
+      "type": "boolean",
+      "description": "Unfolded: one of the entries under it is the page being read.",
+      "default": false
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Lit: the page it leads to is the one being read.",
+      "default": false
+    }
+  },
+  "required": ["label", "href", "content"],
+  "additionalProperties": false
+}

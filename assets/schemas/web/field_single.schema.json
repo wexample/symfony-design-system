@@ -20,6 +20,14 @@
     { "$ref": "code_input.schema.json" },
     { "$ref": "switch_input.schema.json" },
     { "$ref": "checkbox_input.schema.json" },
-    { "$ref": "number_input.schema.json" }
+    { "$ref": "number_input.schema.json" },
+    { "$ref": "date_input.schema.json" },
+    { "$ref": "datetime_input.schema.json" },
+    { "$ref": "time_input.schema.json" },
+    { "$ref": "week_input.schema.json" },
+    { "$ref": "emoji_input.schema.json" },
+    { "$ref": "file_input.schema.json" },
+    { "$ref": "radio_input.schema.json" },
+    { "$ref": "range_input.schema.json" }
   ]
 }

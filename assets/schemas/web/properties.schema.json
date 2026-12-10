@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "properties.schema.json",
+  "title": "Properties",
+  "description": "Facts about one thing, each a name and its value (`items`), laid as a list, in columns or as tiles. The names are what the list tells, and together its own name: a list of facts has at least one, and every fact is named. A value nobody gave is said with a dash rather than left blank — a blank reads as something missing from the page, a dash as something missing from the thing described. How a value reads — markup, a link, an identifier kept to its end — is the fact's to say, how the list is laid the list's.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The facts, in the order they are read.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": ["string", "number"],
+            "minLength": 1,
+            "description": "What the fact is, as it is read: its name."
+          },
+          "value": {
+            "type": ["string", "number", "boolean", "null"],
+            "description": "What it is worth, as it is read; none, a dash.",
+            "default": null
+          },
+          "html": {
+            "type": "boolean",
+            "description": "The value is markup, drawn as it is given.",
+            "default": false
+          },
+          "full": {
+            "type": "boolean",
+            "description": "In columns or tiles, a value no column holds without stretching the others: it takes the whole width.",
+            "default": false
+          },
+          "break": {
+            "type": "boolean",
+            "description": "A value with no word to break between — a path, an address —, broken anywhere, filling its lines.",
+            "default": false
+          },
+          "code": {
+            "type": "boolean",
+            "description": "An identifier — an id, a hash —, read as code.",
+            "default": false
+          },
+          "short": {
+            "type": "boolean",
+            "description": "An identifier kept to its end.",
+            "default": false
+          },
+          "copy": {
+            "type": "boolean",
+            "description": "An identifier copied whole at a press.",
+            "default": false
+          },
+          "href": {
+            "type": ["string", "null"],
+            "description": "Where the value leads: a link.",
+            "default": null
+          },
+          "tooltip": {
+            "type": ["string", "null"],
+            "description": "What a value that acts says under the pointer — drawn in the browser, where a value may act.",
+            "default": null
+          }
+        },
+        "required": ["key"],
+        "additionalProperties": false
+      }
+    },
+    "bordered": {
+      "type": "boolean",
+      "description": "A line around the list.",
+      "default": false
+    },
+    "split": {
+      "type": "boolean",
+      "description": "A line between the facts.",
+      "default": false
+    },
+    "compact": {
+      "type": "boolean",
+      "description": "Tighter, for a list read in a narrow place.",
+      "default": false
+    },
+    "stacked": {
+      "type": "boolean",
+      "description": "Each value under its name rather than beside it.",
+      "default": false
+    },
+    "columns": {
+      "type": "boolean",
+      "description": "The facts laid in columns.",
+      "default": false
+    },
+    "tiles": {
+      "type": "boolean",
+      "description": "Each fact a tile of its own, as many side by side as the width holds.",
+      "default": false
+    },
+    "tiles_wide": {
+      "type": "boolean",
+      "description": "With tiles: each asks room for its name before they lie side by side.",
+      "default": false
+    },
+    "extra_class": {
+      "type": ["string", "null"],
+      "description": "Classes the browser's drawing adds to its element, as the server's takes `class`.",
+      "default": null
+    }
+  },
+  "required": ["items"],
+  "additionalProperties": false
+}

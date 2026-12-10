@@ -108,6 +108,11 @@ class ButtonExtension extends AbstractTemplateExtension
                     $context = is_array($context) ? $context : [];
                     $options['href'] = $href;
                     $options['target'] = $target;
+                    // Empty target options are none: `{}` in a template is an
+                    // empty list, which the schema would read as no object.
+                    if ([] === ($options['target_options'] ?? null)) {
+                        unset($options['target_options']);
+                    }
                     // Markup already drawn — a table's title, escaped by the
                     // caller — led where the target says, untranslated.
                     $html = $options['html'] ?? null;

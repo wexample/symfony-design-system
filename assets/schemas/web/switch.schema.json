@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "switch.schema.json",
+  "title": "Switch",
+  "description": "A control that is on or off, outside any form — a preference, a mode, a filter —: a pill slid from one side to the other, named by its label beside it. Once on, it may wear a tone (`tone`), say it is a choice between two equal options rather than on and off, ask before it switches on (`confirm`), or have the server keep the choice (`action_on`, `action_off`). The value a form posts is a switch input's (`switch_input.schema.json`), not this one's.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What it switches, beside the pill."
+    },
+    "label_position": {
+      "enum": ["left", "right"],
+      "description": "Which side of the pill the label stands.",
+      "default": "right"
+    },
+    "aria_label": {
+      "type": ["string", "null"],
+      "description": "Said aloud and under the pointer over the pill, where it says more than the label beside it — an icon in the pill.",
+      "default": null
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "On or off.",
+      "default": false
+    },
+    "value": {
+      "type": "boolean",
+      "description": "On or off, as a vue holds it bound (`v-model`).",
+      "default": false
+    },
+    "tone": {
+      "type": ["string", "null"],
+      "description": "The colour of the pill once on: a state — `warning` for a mode that carries a risk —, a category (`cat-*`), or `choice`, none, for two equal options neither of which is « on ».",
+      "default": null
+    },
+    "off_inner": {
+      "type": ["string", "null"],
+      "description": "Markup inside the pill while off: an icon, a word.",
+      "default": null
+    },
+    "on_inner": {
+      "type": ["string", "null"],
+      "description": "Markup inside the pill while on.",
+      "default": null
+    },
+    "confirm": {
+      "type": ["object", "null"],
+      "description": "Asked before switching on, which only goes through if it is accepted; switching off is never questioned.",
+      "properties": {
+        "title": { "type": ["string", "null"], "description": "The question's heading." },
+        "message": { "type": "string", "minLength": 1, "description": "What is asked." },
+        "accept": { "type": ["string", "null"], "description": "The word that accepts." }
+      },
+      "required": ["message"],
+      "additionalProperties": false,
+      "default": null
+    },
+    "action_on": {
+      "type": ["string", "null"],
+      "description": "The address posted once switched on, for the server to keep the choice; the page follows the answer, as a form's button does.",
+      "default": null
+    },
+    "action_off": {
+      "type": ["string", "null"],
+      "description": "The address posted once switched off.",
+      "default": null
+    }
+  },
+  "required": ["label"],
+  "additionalProperties": false
+}

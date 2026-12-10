@@ -2,7 +2,7 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
-import { agentTabFind, agentTabName, agentTabOpen, agentTabRead, agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
+import { agentTabFind, agentTabName, agentTabOpen, agentTabRead } from '../../js/Helper/AgentTabsHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
@@ -72,16 +72,14 @@ export default class extends Component {
   // What an agent reads and does (`page-tabs.ai.yml`, a bar of tabs): the
   // views of the page's record or section, each a page, and the way back.
   // Folded into its menu, a tab is pressed where the reader would find it.
+  // Named by its name and its tabs as the helper gave them (TabExtension,
+  // `agent_said`), « Navigation: General, Security ».
   private agentTabs(): HTMLElement[] {
     return [...this.el.querySelectorAll<HTMLElement>('.page-tabs--items .tabs--item')];
   }
 
   private shownBy(el: HTMLElement): HTMLElement | null {
     return el.getClientRects().length ? null : this.el.querySelector<HTMLElement>('.page-tabs--fold .button');
-  }
-
-  public getAgentLabel(): string | undefined {
-    return agentTabsLabel(this.el.getAttribute('aria-label'), this.agentTabs().map(agentTabName));
   }
 
   public getAgentState(): Record<string, any> {

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "empty.schema.json",
+  "title": "Empty",
+  "description": "What stands where a list, a table or a part of the page has nothing to show: one message, said once and quietly — nothing having happened is not an error, so it has no tone, no icon and no action. The message is the whole of it, and its name.",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the reader is told there, as it is read."
+    },
+    "extra_class": {
+      "type": ["string", "null"],
+      "description": "Classes the browser's drawing adds to its element, as the server's takes `class`.",
+      "default": null
+    }
+  },
+  "required": ["message"],
+  "additionalProperties": false
+}

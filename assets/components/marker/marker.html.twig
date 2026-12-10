@@ -4,7 +4,7 @@
     thing. A tone that is not a state — the neutral one, a category — has none
     unless the caller names it. -#}
 {% set tone = tone|default('neutral') %}
-{% set glyph = glyph_name|default(status_glyph(tone)) %}
+{% set glyph = glyph|default(status_glyph(tone)) %}
 {#- A running state has no glyph of its own: the circle draws it with its arc,
     and a capsule has no room for one, so here it is named instead. -#}
 {% if not glyph and tone == 'running' %}{% set glyph = 'ph:bold/circle-notch' %}{% endif %}

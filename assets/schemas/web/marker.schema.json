@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marker.schema.json",
+  "title": "Marker",
+  "description": "One thing said about what stands beside it, in a word, as a capsule: a state, a name, a version, a category. The tone is the whole of what tells them apart — the shape and the ink are one, because a reader meets them in one row —, so it is the one thing a marker cannot go without. Its words are its name; a mark alone says itself by its title, or by what holds it (a table's cell), which is why neither is owed.",
+  "type": "object",
+  "properties": {
+    "tone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the capsule says: a state (`success`, `running`, `pending`…), `neutral` for a name or a version, or a category (`cat-mint`). A state brings its own glyph."
+    },
+    "label": {
+      "type": ["string", "number", "null"],
+      "description": "What it says, in words; none, the glyph is the whole of it.",
+      "default": null
+    },
+    "count": {
+      "type": ["number", "string", "null"],
+      "description": "How many of it there are: it qualifies what the marker says rather than being it.",
+      "default": null
+    },
+    "compact": {
+      "type": "boolean",
+      "description": "Read by the dozen, in a cell: it gives up the room it takes standing alone in a sentence.",
+      "default": false
+    },
+    "tiny": {
+      "type": "boolean",
+      "description": "Smaller still: set in a line of small text — a footer, a caption — whose height it keeps.",
+      "default": false
+    },
+    "glyph": {
+      "type": ["string", "null"],
+      "description": "An icon name (`ph:bold/user`) put inside instead of the state's own: the only way a tone with no glyph of its own gets one.",
+      "default": null
+    },
+    "title": {
+      "type": ["string", "null"],
+      "description": "What it says under the pointer; its name, where the glyph is all there is.",
+      "default": null
+    },
+    "dismiss_label": {
+      "type": ["string", "null"],
+      "description": "A marker the reader takes off — a filter, a path laid over a view —: a cross at its end, these words what it does. Drawn in the browser only: a marker the server draws has nothing to take it off with.",
+      "default": null
+    }
+  },
+  "required": ["tone"],
+  "additionalProperties": false
+}

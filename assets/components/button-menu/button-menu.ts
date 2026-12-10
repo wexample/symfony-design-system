@@ -295,12 +295,6 @@ export default class ButtonMenu extends Component {
   // twin). An item is named by its label or its value, as `items` returned
   // them; chosen, it is pressed as the reader presses it, so whatever it
   // does follows — a page, a toggle said out loud, an action posted.
-  public getAgentLabel(): string | undefined {
-    return this.buttonEl?.getAttribute('aria-label')
-      || this.buttonEl?.textContent?.trim()
-      || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     return { open: (this as any).overlayIsOpen() };
   }

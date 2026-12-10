@@ -1,6 +1,8 @@
 # What an agent is told about a list read one at a time; list-detail.ts
 # runs the actions. A list as bar-list's: its gestures the same, those it
 # has. In english, never translated: see AgentContractService.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 extends: '@WexampleSymfonyDesignSystemBundle/components/bar-list/bar-list'
 description: "A list read one at a time, beside the page: its rows by their names, the one read marked (`selected`); one opened as its link opens it — the page replaced by the one it reads."
 # What its actions answer when something cannot be done: said with the answer

@@ -81,17 +81,6 @@ export default abstract class Field extends Component implements FieldController
     return agentFieldWritten(this.fieldValue, Boolean(this.formEl), this.isAgentSecret());
   }
 
-  // What the field is called, as the reader sees it: its label, or what
-  // its control says of itself.
-  public getAgentLabel(): string | undefined {
-    const label = this.el.querySelector<HTMLElement>('.form--label')?.textContent?.trim();
-
-    return label
-      || this.assistedControl?.getAttribute('aria-label')
-      || this.assistedControl?.getAttribute('placeholder')
-      || undefined;
-  }
-
   // What an agent reads of the field: its name, what it holds, whether it
   // is wanted, and what the form said of its last value. A kind of field
   // adds its own — the choices of a select.

@@ -11,7 +11,7 @@ formats:
   style: "wears the style of menu and adds none of its own"
   vue: true
   script: true
-  schema: todo
+  schema: true
   ai: true
   react: todo
   flutter: todo

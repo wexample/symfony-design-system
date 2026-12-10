@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "button_target.schema.json",
+  "title": "Target button",
+  "description": "Somewhere to go, opened beside the page rather than in its place: in a panel, a modal, an embed the page holds (`target`) — a plain link where the target is not on the page. Named by its label: the words on it, the name of an icon alone (`icon_only`), or what names markup already drawn (`html`) — a table's title, a product's card — led where the target says. A button unless it runs in what holds it (`link`), a path among properties.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What it is called: the words on it, the name of an icon alone, or what the markup it leads from says."
+    },
+    "href": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The page it opens."
+    },
+    "target": {
+      "type": "string",
+      "description": "Where the page opens: `panel`, `modal`, `dock`, or the name of an embed the page holds; empty, it is a link that leaves for it."
+    },
+    "icon": {
+      "type": ["string", "null"],
+      "description": "An icon name before the words, or the whole of an icon alone (`ph:bold/plus`).",
+      "default": null
+    },
+    "icon_only": {
+      "type": "boolean",
+      "description": "Its icon alone, its label the name it is said by: an action of a bar, of a table's row.",
+      "default": false
+    },
+    "html": {
+      "type": ["string", "null"],
+      "description": "Markup already drawn — a title, a card —, escaped by whoever drew it, made to lead where the target says, in place of the words.",
+      "default": null
+    },
+    "link": {
+      "type": "boolean",
+      "description": "A link in the run of what holds it — a path, a title in a table — rather than a button, opening its target all the same.",
+      "default": false
+    },
+    "target_options": {
+      "type": ["object", "null"],
+      "description": "How the target opens, as it reads it — closed by Escape or by a click beside it, resized, kept in the address —: the target's own options, handed on whole.",
+      "default": null
+    },
+    "target_embedded": {
+      "type": ["string", "null"],
+      "description": "Where it opens when its target is not on the page — an embed a page opened in a panel does not hold —: `panel` unless said.",
+      "default": null
+    }
+  },
+  "required": ["label", "href", "target"],
+  "additionalProperties": false
+}

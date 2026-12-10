@@ -1,6 +1,10 @@
 # What an agent is told about a choice of a form, one among a list; the
 # select's script runs the actions. In english, never translated.
 type: select-field
+# Named for an agent by its label, as whoever reads the form names it: the
+# `label` the field is drawn with, checked by its schema, every field of this
+# kind and those extending it (agent_said.label).
+named_by: label
 description: "A field of a form choosing one among a list: its state says the choice made, and its choices as `value (label)` when they are few; many, only how many (`choiceCount`) — find the one wanted with `choices`, in several words at once, before choosing."
 # What its actions answer when something cannot be done: said with the answer
 # holding the code (symfony-loader, AgentToolNoticeService), never ahead.

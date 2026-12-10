@@ -1,0 +1,6 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "switch.schema.json",
+    "description": "The contract of the component: the schema of a control on or off outside any form, named by its label, copied from the json-schema norm (design-system:schemas:sync).",
+    "$ref": "../../schemas/web/switch.schema.json"
+}

@@ -28,10 +28,6 @@ export default class extends AbstractCollapsibleComponent {
     return this.el.querySelector('.menu-item-collapsible--link');
   }
 
-  public getAgentLabel(): string | undefined {
-    return this.linkEl?.querySelector('.menu--item--label')?.textContent?.trim() || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     return { expanded: this.isOpen() };
   }

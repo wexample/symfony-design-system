@@ -8,9 +8,13 @@ import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 
 // The trail of pages above the one read (breadcrumb.html.twig): to an agent
 // (`breadcrumb.ai.yml`), the pages by their names, the one read marked, each
-// above it reached as a click on it does. The element it is mounted on is
-// the one its template ends on: the trail — a way back drawn with nothing
-// above it draws nothing, and the component then shows nothing.
+// above it reached as a click on it does. Named by its pages, as tabs are
+// by their tabs — « Home › Projects › Members », `back` for the way back
+// alone —, as the helper gave them (BreadcrumbExtension, `agent_said`): the
+// page `go` takes is read in the page's outline, never guessed. The element
+// it is mounted on is the one its template ends on: the trail — a way back
+// drawn with nothing above it draws nothing, and the component then shows
+// nothing.
 export default class extends Component {
   private get isTrail(): boolean {
     return this.el?.classList?.contains('breadcrumb') ?? false;
@@ -26,16 +30,6 @@ export default class extends Component {
       href: item instanceof HTMLAnchorElement ? item.getAttribute('href') : null,
       current: item.classList.contains('breadcrumb--item--current'),
     }));
-  }
-
-  // Named by its pages, as tabs are by their tabs: the page `go` takes is
-  // read in the page's outline, never guessed.
-  public getAgentLabel(): string | undefined {
-    if (this.el.classList.contains('breadcrumb--back')) {
-      return 'back';
-    }
-
-    return this.items().map((item) => item.name).filter(Boolean).join(' › ') || undefined;
   }
 
   public getAgentState(): Record<string, any> {

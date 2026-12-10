@@ -213,11 +213,12 @@
                                     {%- elseif action.target|default(null) -%}
                                         {#- A link of the row like the others, not a button: `link`
                                             keeps button_target from adding its own class. -#}
-                                        {{ button_target(action.icon, '', action.href|default('#'), action.target, {
+                                        {{ button_target(action.icon, action_label, action.href|default('#'), action.target, {
                                             class: 'table--icon-link',
                                             link: true,
+                                            icon_only: true,
                                             target_options: action.target_options|default({}),
-                                            attr: action_label ? { title: action_label, 'aria-label': action_label } : {},
+                                            attr: { title: action_label },
                                         }) }}
                                     {%- else -%}
                                         <a class="table--icon-link" href="{{ action.href|default('#') }}"
@@ -292,7 +293,7 @@
                             {%- if link_action.target|default(null) -%}
                                 {#- The title handed as markup, not as a label: a
                                     label is translated, a title is data. -#}
-                                {{ button_target('', '', link_action.href, link_action.target, {
+                                {{ button_target('', value ~ '', link_action.href, link_action.target, {
                                     class: 'table--link',
                                     link: true,
                                     target_options: link_action.target_options|default({}),
@@ -320,10 +321,11 @@
                         {%- if row_href -%}
                             {%- set row_open_label = row_link.label|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.table.open'|trans) -%}
                             {%- if row_link.target|default(null) -%}
-                                {{ button_target('ph:bold/caret-right', '', row_href, row_link.target, {
+                                {{ button_target('ph:bold/caret-right', row_open_label, row_href, row_link.target, {
                                     class: 'table--icon-link table--row-open',
+                                    icon_only: true,
                                     target_options: row_link.target_options|default({}),
-                                    attr: { title: row_open_label, 'aria-label': row_open_label },
+                                    attr: { title: row_open_label },
                                 }) }}
                             {%- else -%}
                                 <a class="table--icon-link table--row-open" href="{{ row_href }}" title="{{ row_open_label }}" aria-label="{{ row_open_label }}">{{ icon('ph:bold/caret-right') }}</a>

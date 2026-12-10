@@ -109,14 +109,6 @@ export default class extends Component {
     return { checked: this.checked };
   }
 
-  // Named as the reader sees it: its label, or the name a switch showing none
-  // carries for assistive technologies.
-  public getAgentLabel(): string | undefined {
-    return this.el.querySelector('.switch--label')?.textContent?.trim()
-      || this.el.querySelector('.switch--pill')?.getAttribute('aria-label')
-      || undefined;
-  }
-
   protected async activateListeners(): Promise<void> {
     this.checked = this.el.dataset.checked === 'true';
     this.el.addEventListener('click', this.onToggle);

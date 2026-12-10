@@ -10,11 +10,11 @@
     {#- Markup kept in a variable is a string again: printed as it is. -#}
     {{ marker_html|raw }}
 {%- else -%}
-    {{ button_menu(null, null, items, {
+    {{ button_menu(null, 'WexampleSymfonyDesignSystemBundle.common.system::frontend.dev_menu' | trans, items, {
         trigger: marker_html,
+        icon_only: true,
         class: 'button--bare',
         menu_align: 'right',
         menu_vertical: 'top',
-        attr: { 'aria-label': 'WexampleSymfonyDesignSystemBundle.common.system::frontend.dev_menu' | trans },
     }) }}
 {%- endif -%}

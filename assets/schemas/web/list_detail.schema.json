@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "list_detail.schema.json",
+  "title": "List and detail",
+  "description": "A list read one at a time, as a mail client reads its mails: the list in a region before the page, the one chosen read in the page's own — its row marked, its address the page's —; one region at a time on a narrow screen, with the way back. Named by its label, what the list is. Its rows are given (`items`), or drawn by the page — a vue's most often — and handed whole, outside of its parameters.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the list is: its name, said to whoever reads the page aloud and to an agent."
+    },
+    "items": {
+      "type": "array",
+      "description": "Its rows, in order, as long as they are.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the row is named by."
+          },
+          "subtitle": {
+            "type": ["string", "null"],
+            "description": "What says more of it, under its title."
+          },
+          "meta": {
+            "type": ["string", "null"],
+            "description": "What qualifies it — a date —, set apart."
+          },
+          "trailing": {
+            "type": ["string", "null"],
+            "description": "Markup at its end: a mark, a result."
+          },
+          "icon": {
+            "type": ["string", "null"],
+            "description": "An icon name before its title."
+          },
+          "href": {
+            "type": ["string", "null"],
+            "description": "Its page, the one read when it is chosen."
+          },
+          "current": {
+            "type": ["boolean", "null"],
+            "description": "The one being read."
+          }
+        },
+        "required": ["title"],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "empty": {
+      "type": ["string", "null"],
+      "description": "What the list says when it holds nothing.",
+      "default": null
+    },
+    "state": {
+      "type": ["string", "null"],
+      "description": "Where the width the reader leaves it at is kept, by its key; none, it is not resized.",
+      "default": null
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Its width at first, a step of the zones' scale.",
+      "default": 7
+    }
+  },
+  "required": ["label"],
+  "additionalProperties": false
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tab.schema.json",
+  "title": "Tab bar",
+  "description": "The bar a run of tabs stands in: the views of one thing, one shown at a time, or the pages of one section, each a link; compact in a zone's head. Short of room it fits in three steps: its words, its icons alone where every tab has one, then scrolled between two arrows. Drawn by the server, its tabs are drawn by the page into its body, each a tab item, and the bar knows how many there are and nothing else about them — which is why they are no property here, and why it is named by them as they are drawn; drawn in the browser, they are handed over (`items`), the one shown named by its key (`active_key`). `group` keeps the tab shown in the page's address, apart from another bar's.",
+  "type": "object",
+  "properties": {
+    "group": {
+      "type": ["string", "null"],
+      "description": "The name the tab shown is kept under in the page's address, for a page holding several bars.",
+      "default": "default"
+    },
+    "fill": {
+      "type": "boolean",
+      "description": "The tabs share the whole width.",
+      "default": false
+    },
+    "compact": {
+      "type": "boolean",
+      "description": "Smaller, in a zone's head.",
+      "default": false
+    },
+    "items": {
+      "type": "array",
+      "description": "Drawn in the browser: the tabs, in the order they are read.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string", "minLength": 1, "description": "What names it among the others." },
+          "label": { "type": "string", "minLength": 1, "description": "Its name, as the bar shows it." },
+          "icon": { "type": ["string", "null"], "description": "An icon name before its words." },
+          "count": { "type": ["number", "string", "null"], "description": "How many there are behind it." },
+          "disabled": { "type": "boolean", "description": "Seen, not pressed." },
+          "visible": { "type": "boolean", "description": "False, it is left out." }
+        },
+        "required": ["key", "label"],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "active_key": {
+      "type": ["string", "null"],
+      "description": "Drawn in the browser: the key of the tab shown.",
+      "default": null
+    }
+  },
+  "additionalProperties": false
+}

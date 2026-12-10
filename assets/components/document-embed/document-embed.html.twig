@@ -11,8 +11,9 @@
                     {%- set action_label = action.label | trans -%}
                     {%- set action_attr = { 'aria-label': action_label, 'data-tooltip': action_label } -%}
                     {%- if action.target|default(null) -%}
-                        {#- Opened where a target button would — `panel`, `modal`. -#}
-                        {{ button_target(action.icon, '', action.href, action.target, { link: true, class: 'action-icon', attr: action_attr }) }}
+                        {#- Opened where a target button would — `panel`, `modal`:
+                            its icon alone, named by its label. -#}
+                        {{ button_target(action.icon, action_label, action.href, action.target, { link: true, icon_only: true, class: 'action-icon', attr: { 'data-tooltip': action_label } }) }}
                     {%- else -%}
                         <a class="action-icon" href="{{ action.href }}"
                            {%- if action.download|default(false) %} download{% endif -%}

@@ -7,7 +7,6 @@ import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
-import { agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
 import { sortAgentDirection } from '../../js/Helper/SortHelper';
 
 // What the server table needs of the browser once its rows can be ticked: the
@@ -18,7 +17,10 @@ import { sortAgentDirection } from '../../js/Helper/SortHelper';
 // The server's table: the rows it holds are those of the page, and an order
 // or a filter asked for is a page asked again. To an agent (`data-table.ai.yml`,
 // shared with the vue twin) the rows read the same; sorting leaves the page,
-// and what the page does not offer — a filter to clear — says so.
+// and what the page does not offer — a filter to clear — says so. Named by
+// its columns, as tabs are by their tabs — « Project, Owner, Created » —, as
+// the helper gave them (TableExtension, `agent_said`): the column `sort` and
+// `rows` take is read in the page's outline, never guessed.
 export default class extends Component {
   private formEl?: HTMLFormElement | null;
   private selectAllEl?: HTMLInputElement | null;
@@ -130,16 +132,6 @@ export default class extends Component {
 
       button.disabled = count === 0;
     });
-  }
-
-  // Named by its caption and its columns, as tabs are by their tabs: the
-  // column `sort` and `rows` take is read in the page's outline, never guessed.
-  public getAgentLabel(): string | undefined {
-    return agentTabsLabel(this.caption(), this.headers().map((th) => this.headerLabel(th)));
-  }
-
-  private caption(): string | undefined {
-    return this.el.querySelector('caption')?.textContent?.trim() || undefined;
   }
 
   public getAgentState(): Record<string, any> {

@@ -108,14 +108,6 @@ export default class extends Component {
     buttonSetLoading(this.el as HTMLButtonElement, loading);
   }
 
-  // Its text, or the name a button showing an icon alone carries.
-  public getAgentLabel(): string | undefined {
-    return this.el.getAttribute('aria-label')
-      || this.el.querySelector(':scope > span:last-child')?.textContent?.trim()
-      || this.el.getAttribute('title')
-      || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     const button = this.el as HTMLButtonElement;
 

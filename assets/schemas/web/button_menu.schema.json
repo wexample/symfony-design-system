@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "button_menu.schema.json",
+  "title": "Menu button",
+  "description": "A button and the panel of items it opens, named by its label: the words on it; or the name it is said by, where its face says no words — an icon, initials, markup of its own (`icon_only`) —, or shows the choice it holds instead (`value`): a language, a theme. Its items come in kinds told apart by what they carry — a target makes a link, a state a toggle, children a branch one level deep, a bare line a separator, a heading the head of the panel —; their keys are read by both twins of the component, each in its own spelling, so they are declared here and not closed. Given an action, the button is split: its body does the action, a caret opens the menu.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What it is called: the words on it, or the name it is said by and its tooltip when its face says something else."
+    },
+    "icon": {
+      "type": ["string", "null"],
+      "description": "An icon name on its face (`ph:bold/funnel`).",
+      "default": null
+    },
+    "items": {
+      "type": "array",
+      "description": "What the panel offers, in order.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": ["link", "toggle", "submenu", "separator", "heading"],
+            "description": "What the item is, when what it carries does not say it."
+          },
+          "label": {
+            "type": ["string", "null"],
+            "description": "What the item says; on a separator, the heading of what follows."
+          },
+          "icon": { "type": ["string", "null"] },
+          "trailing_icon": {
+            "type": ["string", "null"],
+            "description": "An icon at the end of the row, qualifying it."
+          },
+          "count": {
+            "type": ["integer", "string", "null"],
+            "description": "How many of what it leads to."
+          },
+          "href": {
+            "type": ["string", "null"],
+            "description": "Where a link leads; on a toggle, the address that turns it — a filter kept in the query."
+          },
+          "route": { "type": ["string", "null"], "description": "Where a link leads, by its route, without an `href`." },
+          "route_params": { "type": ["object", "array"] },
+          "target": {
+            "type": ["string", "null"],
+            "description": "Where a link opens: `panel`, `modal`, rather than in place."
+          },
+          "new_window": { "type": ["boolean", "null"], "description": "A link opened in a window of its own." },
+          "method": { "type": ["string", "null"], "description": "`post`: an action sent as a form to its address, rather than a page." },
+          "token": { "type": ["string", "null"], "description": "The token an action sends." },
+          "request": { "type": ["string", "null"] },
+          "busy": { "type": ["boolean", "null"], "description": "An action whose answer is a whole new page, slow to come." },
+          "confirm": {
+            "type": ["object", "null"],
+            "description": "Asked before an action is sent: { title, message, accept }."
+          },
+          "checked": { "type": ["boolean", "null"], "description": "A toggle, on or off." },
+          "value": { "type": ["string", "integer", "null"], "description": "What a toggle stands for, for a script to read." },
+          "box": { "type": ["boolean", "null"], "description": "A toggle's box, drawn before it is ticked." },
+          "radio": { "type": ["boolean", "null"], "description": "A toggle among others of which one is on: its box round." },
+          "tone": { "type": ["string", "null"], "description": "A state or a category (`dev`, `cat-*`) colouring the item." },
+          "disabled": { "type": ["boolean", "null"], "description": "Out of reach for now: there, leading nowhere." },
+          "separator": { "type": ["boolean", "null"], "description": "The line between two runs of items." },
+          "heading": { "type": ["string", "null"], "description": "Who or what the menu is about, at its head." },
+          "lines": { "type": "array", "items": { "type": "string" }, "description": "What says more of the heading, under it." },
+          "items": { "type": "array", "description": "The items of a branch, one level deep." },
+          "class": { "type": ["string", "null"] },
+          "attr": { "type": ["object", "array"], "description": "Attributes of the item's tag." }
+        }
+      },
+      "default": []
+    },
+    "icon_only": {
+      "type": "boolean",
+      "description": "Its face says no words — an icon, initials, markup of its own —: the label is the name it is said by.",
+      "default": false
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "The choice it holds, shown on its face in place of the label — a language, a theme —; the label stays the name it is said by.",
+      "default": null
+    },
+    "avatar": {
+      "type": ["string", "null"],
+      "description": "Initials on its face in place of an icon: the menu of a person — their account —, opened from their face.",
+      "default": null
+    },
+    "trigger": {
+      "type": ["string", "null"],
+      "description": "Markup making its whole face — a marker opening a menu.",
+      "default": null
+    },
+    "caret": {
+      "type": ["boolean", "null"],
+      "description": "The caret saying it opens something; by default beside words, never beside an icon alone.",
+      "default": null
+    },
+    "type": {
+      "enum": ["button", "submit"],
+      "description": "What pressing its button does to the form it stands in.",
+      "default": "button"
+    },
+    "action": {
+      "type": ["object", "null"],
+      "description": "What its body does when the button is split, the caret alone opening the menu: a page to go to (`href`), or the form it stands in sent (`type: submit`).",
+      "properties": {
+        "href": { "type": ["string", "null"] },
+        "type": { "enum": ["button", "submit"] },
+        "attr": { "type": ["object", "array"] }
+      },
+      "additionalProperties": false,
+      "default": null
+    },
+    "menu_align": {
+      "enum": ["left", "right"],
+      "description": "Which edge of the button the panel hangs from.",
+      "default": "left"
+    },
+    "menu_vertical": {
+      "enum": ["top", "bottom"],
+      "description": "Whether the panel opens under the button or above it — a button at the foot of the page.",
+      "default": "bottom"
+    },
+    "items_align": {
+      "enum": ["left", "right"],
+      "description": "Which side the items' words keep to.",
+      "default": "left"
+    },
+    "filter_from": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "From how many items the panel is read by looking for one, under a field narrowing it — a list of languages —; none, never.",
+      "default": 0
+    },
+    "wrapper_class": {
+      "type": ["string", "null"],
+      "description": "A class of what holds the button and its panel, to set the whole apart.",
+      "default": null
+    },
+    "wrapper_attr": {
+      "type": ["object", "array", "null"],
+      "description": "Attributes of what holds the button and its panel.",
+      "default": null
+    }
+  },
+  "required": ["label"],
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "key-figure.schema.json",
+    "description": "The contract of the component: the schema of a key figure in a card of its own, named by its label, copied from the json-schema norm (design-system:schemas:sync).",
+    "$ref": "../../schemas/web/key_figure.schema.json"
+}

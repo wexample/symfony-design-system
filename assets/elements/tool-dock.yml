@@ -11,7 +11,7 @@ formats:
   style: true
   vue: "drawn by the server: its tools are what a page describes, and a vue tree has none to describe"
   script: true
-  schema: todo
+  schema: true
   ai: true
   react: todo
   flutter: todo

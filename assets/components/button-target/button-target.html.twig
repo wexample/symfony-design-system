@@ -6,24 +6,28 @@
     target all the same: then it wears its class alone, as the twin does given
     a `className`. -#}
 {%- set buttonClass = options.link|default(false) ? '' : 'button' -%}
+{#- `icon_only`: the icon is the button, its label the name it is said by —
+    an action of a bar, of a table's row —, its tooltip the caller's. -#}
+{%- set icon_only = options.icon_only|default(false) -%}
 <a class="{{ [buttonClass, options.class|default('')]|filter(c => c)|join(' ') }}"
    href="{{ options.href|default('#') }}"
    data-target="{{ options.target }}"
    {#- Where it opens when its target is not on the page — an embed a page
        opened in a panel does not hold: `panel` unless said. -#}
    {% if options.target_embedded is defined %}data-target-embedded="{{ options.target_embedded }}"{% endif %}
-   {% if options.target_options is defined %}data-target-options="{{ options.target_options|json_encode|e('html_attr') }}"{% endif %}
+   {% if options.target_options|default(null) %}data-target-options="{{ options.target_options|json_encode|e('html_attr') }}"{% endif %}
+   {% if icon_only %}aria-label="{{ label | trans }}"{% endif %}
         {{ component_render_tag_attributes(options.attr|default({})) }}>
     {%- if html is defined and html -%}
         {#- Whatever the caller drew — a file path — made to lead where a
             target button leads. -#}
         {{- html|raw -}}
-    {%- elseif label -%}
+    {%- elseif icon_only -%}
+        {#- The icon is the button: wrapping it would only reserve room for
+            words that are not shown. -#}
+        {{- icon(icon) -}}
+    {%- else -%}
         {%- if icon -%}<span class="button--icon">{{ icon(icon) }}</span>{%- endif -%}
         <span>{{ label | trans }}</span>
-    {%- else -%}
-        {#- Without a label the icon is the button, and wrapping it would only
-            reserve room for the words that are not there. -#}
-        {{- icon(icon) -}}
     {%- endif -%}
 </a>

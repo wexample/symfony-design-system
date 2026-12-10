@@ -53,11 +53,12 @@ class FilePathExtension extends AbstractTemplateExtension
                         '@WexampleSymfonyDesignSystemBundle/components/button-target',
                         [
                             'icon' => null,
-                            'label' => null,
+                            // Named by the path it leads from.
+                            'label' => $path,
                             'options' => [
                                 'href' => $href,
                                 'target' => $options['target'] ?? '',
-                                'target_options' => $options['target_options'] ?? [],
+                                'target_options' => ($options['target_options'] ?? []) ?: null,
                                 'class' => 'file-path--link',
                                 // A link in the run of the text, not a button.
                                 'link' => true,

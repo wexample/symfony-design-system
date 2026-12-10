@@ -23,10 +23,6 @@ export default class extends Component {
     return this.el.querySelector('a[href]');
   }
 
-  public getAgentLabel(): string | undefined {
-    return this.el.querySelector('.menu--item--label')?.textContent?.trim() || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     return {
       href: this.linkEl?.getAttribute('href') ?? null,

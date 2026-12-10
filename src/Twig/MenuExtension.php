@@ -149,16 +149,22 @@ class MenuExtension extends AbstractTemplateExtension
                         return $this->renderMenuItem($twig, $context, $indexRoute, [], []);
                     }
 
+                    $domain = $this->routeDomain($twig, $indexRoute);
+
                     return $this->renderComponent(
                         $twig,
                         $context,
                         '@WexampleSymfonyDesignSystemBundle/components/menu-item-collapsible',
                         [
                             'render_pass' => $renderPass,
-                            'route' => $indexRoute,
+                            // Read from the index page's catalogue, as an item
+                            // pointing at a route reads them.
+                            'icon' => $twig->getFilter('trans')->getCallable()($domain.'::page_icon'),
+                            'label' => $domain.'::page_title',
                             'href' => $href,
                             'content' => $content,
                             'is_open' => $isOpen,
+                            'active' => $twig->getFunction('route_is_current')->getCallable()($indexRoute, [], true, false),
                         ]
                     );
                 },
@@ -196,7 +202,7 @@ class MenuExtension extends AbstractTemplateExtension
                         '@WexampleSymfonyDesignSystemBundle/components/menu-item-collapsible',
                         [
                             'render_pass' => $renderPass,
-                            'icon_name' => $iconName,
+                            'icon' => $iconName,
                             'label' => $label,
                             'href' => $href,
                             'content' => $content,
@@ -258,10 +264,7 @@ class MenuExtension extends AbstractTemplateExtension
             ...$arguments
         ): mixed => $twig->getFunction($name)->getCallable()(...$arguments);
 
-        $domain = $call(
-            'translation_build_domain_from_template_path',
-            $call('page_translation_path_from_route', $route)
-        );
+        $domain = $this->routeDomain($twig, $route);
 
         return $this->renderComponent(
             $twig,
@@ -278,7 +281,7 @@ class MenuExtension extends AbstractTemplateExtension
                 // read. The caller keeps the last word, since only it knows
                 // which pages are the same place -- `exact` for an item that is
                 // nobody's section head, `active` outright for the rest.
-                'options' => $options + [
+                'options' => array_diff_key($options, ['exact' => true]) + [
                     'active' => $call(
                         ($options['exact'] ?? false) ? 'route_is_current' : 'route_is_current_or_related',
                         $route,
@@ -288,6 +291,23 @@ class MenuExtension extends AbstractTemplateExtension
                     ),
                 ],
             ]
+        );
+    }
+
+    /**
+     * The catalogue of the page a route leads to, where its icon and its
+     * title are read.
+     */
+    private function routeDomain(Environment $twig, string $route): string
+    {
+        $call = static fn (
+            string $name,
+            ...$arguments
+        ): mixed => $twig->getFunction($name)->getCallable()(...$arguments);
+
+        return $call(
+            'translation_build_domain_from_template_path',
+            $call('page_translation_path_from_route', $route)
         );
     }
 

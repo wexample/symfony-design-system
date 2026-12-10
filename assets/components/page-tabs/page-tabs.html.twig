@@ -16,14 +16,15 @@
 
     The items come from a navigation (NavigationService), which gave each its
     address and told whether it is lit: on its own route, on a family of pages
-    (`match`), or as it says (`active`). -#}
+    (`match`), or as it says (`active`). The bar's name (`label`) is the
+    section's, else « Navigation », settled by the helper (TabExtension). -#}
 {%- set fold_items = [] -%}
 {%- set current = null -%}
 {%- for item in items -%}
     {%- if item.active -%}{%- set current = item -%}{%- endif -%}
     {%- set fold_items = fold_items|merge([{ label: item.label, href: item.href, icon: item.icon, checked: item.active }]) -%}
 {%- endfor -%}
-<nav class="tabs page-tabs" aria-label="{{ label|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.navigation'|trans) }}">
+<nav class="tabs page-tabs" aria-label="{{ label }}">
     {%- if back is iterable -%}
         <nav class="breadcrumb breadcrumb--back page-tabs--back">
             <a class="breadcrumb--item" href="{{ back.href }}">
@@ -43,7 +44,7 @@
     {%- endif -%}
     {%- if items is not empty -%}
     <div class="page-tabs--fold">
-        {{ button_menu(current.icon|default('ph:bold/list'), current ? current.label|trans : (label|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.navigation'|trans)), fold_items, { class: 'button--flat', caret: true }) }}
+        {{ button_menu(current.icon|default('ph:bold/list'), current ? current.label|trans : label, fold_items, { class: 'button--flat', caret: true }) }}
     </div>
     {%- endif -%}
     {%- if actions is iterable and actions is not empty -%}
@@ -64,9 +65,10 @@
             {%- endfor -%}
             {%- set more_label = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.more'|trans -%}
             <div class="page-tabs--actions-fold">
-                {{ button_menu('ph:bold/dots-three-vertical', null, actions, {
+                {{ button_menu('ph:bold/dots-three-vertical', more_label, actions, {
                     menu_align: 'right',
-                    attr: { 'aria-label': more_label, title: more_label },
+                    icon_only: true,
+                    attr: { title: more_label },
                 }) }}
             </div>
         </div>

@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data_table.schema.json",
+  "title": "Data table",
+  "description": "A table of rows and columns, drawn from column definitions — what each column reads in a row (`key`), what its header says (`label`), how its cell reads it (`cell`) — and rows each an object of values by key. The headers are what the table holds, and together its name, « Project, Owner, Created »: a table has at least one column, and at least one says what it is. Drawn by the server, the order and the filters are the page's query, each header a link to the next order (`sort_aria`, `sort_href`), and a cell value is already what is shown — `{label, href}` for a link, `{icon, href}` for an icon; drawn in the browser (`vue`), the whole list is handed over and sorted, searched and paged there. The bar above it, the ticked rows and what can be done to them, the totals under it are the table's options.",
+  "type": "object",
+  "properties": {
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The columns, in the order they are read.",
+      "items": { "$ref": "#/$defs/column" },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "minLength": 1 }
+        },
+        "required": ["label"]
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "The rows: each an object of values by column key — a value as the cell reads it —, or a line between two runs of rows, given a word (`group`).",
+      "items": { "type": "object" }
+    },
+    "filters_clear_url": {
+      "type": ["string", "null"],
+      "description": "Where « clear the filters » leads, while one of them holds something: the list is then empty because of them.",
+      "default": null
+    },
+    "vue": {
+      "type": "boolean",
+      "description": "Drawn in the browser, the whole list handed over: sorted, searched and paged there, without a round trip.",
+      "default": false
+    },
+    "sort_rows": {
+      "type": "boolean",
+      "description": "The whole list given, the table orders it itself; otherwise the page ordered it from the same query.",
+      "default": false
+    },
+    "default_sort": {
+      "type": ["object", "null"],
+      "description": "The order the list opens on and comes back to.",
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "direction": { "enum": ["asc", "desc"] }
+      },
+      "required": ["key", "direction"],
+      "additionalProperties": false,
+      "default": null
+    },
+    "query_key": {
+      "type": ["string", "null"],
+      "description": "The key of the page's query the order and the filters live under, for a page holding several tables.",
+      "default": null
+    },
+    "filters": {
+      "type": "array",
+      "description": "A filter bar at the head of the table, kept in the page's query: the page narrows the rows from the same query.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string", "minLength": 1, "description": "The query key it is kept under." },
+          "label": { "type": "string", "minLength": 1, "description": "What it filters, as it is read." },
+          "multiple": { "type": "boolean", "description": "Several options at once.", "default": false },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": { "type": ["string", "number"] },
+                "label": { "type": ["string", "number"] },
+                "count": { "type": ["number", "null"] },
+                "tone": { "type": ["string", "null"], "description": "A state or a `cat-*` colour its box is coloured in." }
+              },
+              "required": ["value", "label"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["key", "label", "options"],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "show_count": {
+      "type": "boolean",
+      "description": "How many rows the table holds, at the end of the bar above it.",
+      "default": false
+    },
+    "show_header": {
+      "type": "boolean",
+      "description": "The headers drawn.",
+      "default": true
+    },
+    "empty_label": {
+      "type": ["string", "null"],
+      "description": "What stands in place of rows when there are none.",
+      "default": null
+    },
+    "empty_filtered_label": {
+      "type": ["string", "null"],
+      "description": "What stands in place of rows the filters left none of.",
+      "default": null
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "The rows are on their way: a spinner in their place.",
+      "default": false
+    },
+    "loading_label": {
+      "type": ["string", "null"],
+      "description": "What the spinner says.",
+      "default": null
+    },
+    "row_link": {
+      "type": ["object", "null"],
+      "description": "Each row opening its detail: its address under `key` in the row, opened where `target` says — a panel, a modal —; a press on the row is a press on it.",
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "default": "href" },
+        "label": { "type": ["string", "null"], "description": "What the link says to whoever cannot see it." },
+        "target": { "type": ["string", "null"] },
+        "target_options": { "type": ["object", "array"] }
+      },
+      "additionalProperties": false,
+      "default": null
+    },
+    "selectable": {
+      "type": "boolean",
+      "description": "Rows that can be ticked, a box at the head of each.",
+      "default": false
+    },
+    "selection_key": {
+      "type": ["string", "null"],
+      "description": "The key of a row that names it in the selection.",
+      "default": "id"
+    },
+    "selection_name": {
+      "type": ["string", "null"],
+      "description": "The name the ticked keys are posted under.",
+      "default": "ids[]"
+    },
+    "bulk_actions": {
+      "type": "array",
+      "description": "What can be done to the ticked rows, each posting them to its own address.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "icon": { "type": ["string", "null"] },
+          "href": { "type": "string", "minLength": 1 },
+          "token": { "type": ["string", "null"] },
+          "all": { "type": "boolean", "description": "Acts on every row, ticked or not." },
+          "class": { "type": ["string", "null"] }
+        },
+        "required": ["label", "href"],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "bulk_actions_mode": {
+      "enum": ["buttons", "select"],
+      "description": "Buttons when there are few, a select when there are enough to crowd the bar.",
+      "default": "buttons"
+    },
+    "totals": {
+      "type": ["object", "array", "null"],
+      "description": "The totals under the rows, one value per column key, handed over by the page: the table cannot know what they are the sum of.",
+      "default": null
+    },
+    "sticky": {
+      "type": "boolean",
+      "description": "The header stays in view while the rows scroll under it.",
+      "default": false
+    },
+    "scroll": {
+      "type": "boolean",
+      "description": "The table scrolls sideways on its own, for a container that does not.",
+      "default": false
+    },
+    "fill": {
+      "type": "boolean",
+      "description": "The whole row rather than the width of its columns.",
+      "default": false
+    },
+    "natural": {
+      "type": "boolean",
+      "description": "Its columns as wide as what they hold, on one line, whatever the room.",
+      "default": false
+    },
+    "striped": {
+      "type": "boolean",
+      "description": "One row in two on a faint ground.",
+      "default": true
+    },
+    "hover": {
+      "type": "boolean",
+      "description": "The whole row lit under the pointer.",
+      "default": true
+    },
+    "searchable": {
+      "type": "boolean",
+      "description": "Drawn in the browser: a search box narrowing the rows to those holding what is typed.",
+      "default": false
+    },
+    "search_placeholder": {
+      "type": ["string", "null"],
+      "description": "Drawn in the browser: what the search box says it searches.",
+      "default": null
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Drawn in the browser: rows shown at once, the others a page turn away; 0 shows them all.",
+      "default": 0
+    },
+    "pagination_position": {
+      "enum": ["bottom", "top", "both"],
+      "description": "Drawn in the browser: where the pagination stands.",
+      "default": "bottom"
+    }
+  },
+  "required": ["columns", "rows"],
+  "additionalProperties": false,
+  "$defs": {
+    "column": {
+      "type": "object",
+      "description": "A column: what it reads in a row, what its header says, how its cell reads it.",
+      "properties": {
+        "key": {
+          "type": ["string", "null"],
+          "description": "The key of the row's value it shows."
+        },
+        "label": {
+          "type": ["string", "null"],
+          "description": "What its header says: the column's name."
+        },
+        "tooltip": {
+          "type": ["string", "null"],
+          "description": "The column's name whole, behind a short label.",
+          "default": null
+        },
+        "cell": {
+          "enum": ["text", "html", "number", "code", "date", "link", "icon", "status", "actions", "path", "clamp", "progress"],
+          "description": "How the cell reads its value.",
+          "default": "text"
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "A clamp cell: how many lines of its text it shows.",
+          "default": 2
+        },
+        "date_format": {
+          "type": "string",
+          "description": "A date cell: one of the format names both sides answer to.",
+          "default": "auto"
+        },
+        "secondary": {
+          "type": "boolean",
+          "description": "Greyed: read after the others.",
+          "default": false
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "description": "A quantity: the unit written after the figure, set back.",
+          "default": null
+        },
+        "digits": {
+          "type": ["integer", "null"],
+          "description": "How many decimals a figure is written with, at most.",
+          "default": null
+        },
+        "negative": {
+          "type": "boolean",
+          "description": "A figure below zero drawn in the error tone.",
+          "default": false
+        },
+        "signed": {
+          "type": "boolean",
+          "description": "A change: its sign said and toned either way.",
+          "default": false
+        },
+        "sortable": {
+          "type": "boolean",
+          "description": "Its header orders the rows.",
+          "default": false
+        },
+        "sort_key": {
+          "type": ["string", "null"],
+          "description": "The key it sorts on, when not the one it shows.",
+          "default": null
+        },
+        "sort_aria": {
+          "enum": ["none", "ascending", "descending"],
+          "description": "Drawn by the server, a sortable column: the order in force on it."
+        },
+        "sort_href": {
+          "type": "string",
+          "description": "Drawn by the server, a sortable column: the same page in the next order."
+        },
+        "link": {
+          "type": ["string", "array", "null"],
+          "items": { "type": "string" },
+          "description": "The rel, or the rels in order, of the row's action its cell leads to.",
+          "default": null
+        },
+        "tint": {
+          "type": ["string", "null"],
+          "description": "The key of the row saying which way the cell went (`up`, `down`): its ground tinted.",
+          "default": null
+        },
+        "class": {
+          "type": ["string", "null"],
+          "description": "Classes of its cells: its alignment, its width, a line it keeps whole.",
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

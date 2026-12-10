@@ -1,6 +1,10 @@
 # What an agent is told about a text field of a form; `Field` runs the
 # actions. In english, never translated: see AgentContractService.
 type: text-field
+# Named for an agent by its label, as whoever reads the form names it: the
+# `label` the field is drawn with, checked by its schema, every field of this
+# kind and those extending it (agent_said.label).
+named_by: label
 description: "A field of a form holding a text."
 actions:
   get:

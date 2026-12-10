@@ -220,6 +220,8 @@ export default {
       return {
         item: this.titleOf(item),
         ...(item.subtitle ? { subtitle: String(item.subtitle) } : {}),
+        // What its end says — a result, a count —, as list-detail reads its rows.
+        ...(item.end ? { end: String(item.end) } : {}),
         ...(this.isSelected(item) ? { selected: true } : {})
       };
     },

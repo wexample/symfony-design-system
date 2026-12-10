@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "time_input.schema.json",
+  "title": "Time input field",
+  "description": "A time of day and no day: an hour a thing happens at, whatever the day it happens on.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "time"
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "The time, held and sent as `HH:MM` (14:30) — `HH:MM:SS` when the field takes seconds —; empty for none."
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

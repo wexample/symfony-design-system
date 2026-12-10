@@ -53,7 +53,7 @@ class MarkerExtension extends AbstractTemplateExtension
                             // Overrides what a state would put inside; the
                             // only way a tone with no glyph of its own gets
                             // one.
-                            'glyph_name' => $options['glyph'] ?? null,
+                            'glyph' => $options['glyph'] ?? null,
                             // Said out loud where the glyph is all there is.
                             'title' => $options['title'] ?? null,
                             'class' => $options['class'] ?? null,

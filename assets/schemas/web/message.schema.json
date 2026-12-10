@@ -42,6 +42,11 @@
         "target": {
           "type": ["string", "null"],
           "description": "Where it opens: `panel`, `modal`; none, the page goes there."
+        },
+        "new_window": {
+          "type": "boolean",
+          "description": "Opened beside the page rather than in its place — a page of another site, a document to keep open.",
+          "default": false
         }
       },
       "required": ["label", "href"],

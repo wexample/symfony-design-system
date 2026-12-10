@@ -1,6 +1,8 @@
 # What an agent is told about a button opening a menu — a filter of a table,
 # the actions of a record —; the vue runs the actions. In english, never
 # translated: see AgentContractService.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 type: menu-button
 description: "A button opening a menu of items: links, choices to tick, actions."
 # What its actions answer when something cannot be done: said with the answer

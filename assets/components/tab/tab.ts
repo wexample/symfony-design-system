@@ -132,6 +132,9 @@ export default class extends Component {
     return [...this.el.querySelectorAll<HTMLElement>('.tabs--item')];
   }
 
+  // Named by its tabs as they are drawn, and not by a parameter: the server
+  // bar's tabs are tab items the page draws into its body (`slots.body`),
+  // which no helper hands it as data (tab.schema.json).
   public getAgentLabel(): string | undefined {
     return agentTabsLabel(this.el.getAttribute('aria-label'), this.agentTabs().map(agentTabName));
   }

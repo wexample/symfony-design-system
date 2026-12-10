@@ -1,5 +1,7 @@
 # What an agent is told about an entry of a menu folding others under it; the
 # script runs the actions. In english, never translated: see AgentContractService.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 type: menu-group
 scope: [navigation]
 description: An entry of a menu leading to a page, with the entries folded under it.

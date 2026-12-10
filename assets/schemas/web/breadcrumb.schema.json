@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "breadcrumb.schema.json",
+  "title": "Breadcrumb",
+  "description": "Where the page stands: the pages above it, from the top, each a link, the one read last. Every page of the trail is said in words (`label`) — they are what the trail reads and what it is named by, « Home › Projects › Members » —, settled before it is drawn: a page's own label, the current page's title, or the title the page a route leads to gives itself. A page is reached by a route (`route`, `params`) where the server draws the trail, by an address (`href`) where the browser does. A trail with nothing in it — a page reached by no route — draws nothing, which is why a page is not owed. `back` keeps the page above alone, as the way back to it, for a page whose title already says where the reader is.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "The pages, from the top; the last is the one read, whether it says so or not.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The page, in words: its name in the trail."
+          },
+          "route": {
+            "type": ["string", "null"],
+            "description": "The route leading to it; none, it is no link.",
+            "default": null
+          },
+          "params": {
+            "type": ["object", "array"],
+            "description": "What the route is built with.",
+            "default": {}
+          },
+          "href": {
+            "type": ["string", "null"],
+            "description": "Where it leads, as an address — drawn in the browser, which has no routes.",
+            "default": null
+          },
+          "current": {
+            "type": "boolean",
+            "description": "The page read, drawn as no link.",
+            "default": false
+          }
+        },
+        "required": ["label"],
+        "additionalProperties": false
+      }
+    },
+    "back": {
+      "type": "boolean",
+      "description": "The page above alone, as the way back to it; nothing above, nothing drawn.",
+      "default": false
+    },
+    "current_label": {
+      "type": ["string", "null"],
+      "description": "What the page read is called, when it has no label of its own: the title the page gave itself.",
+      "default": null
+    },
+    "root": {
+      "type": ["string", "null"],
+      "description": "The route the trail starts from — a part of the site's own home —; the page at the site's root when none.",
+      "default": null
+    },
+    "structured_data": {
+      "type": "boolean",
+      "description": "The trail told the search engines as well (a schema.org BreadcrumbList), whole even where only the way back is drawn.",
+      "default": false
+    },
+    "separator_icon": {
+      "type": ["string", "null"],
+      "description": "The icon between two pages (`ph:bold/caret-right`).",
+      "default": null
+    },
+    "extra_class": {
+      "type": ["string", "null"],
+      "description": "Classes the browser's drawing adds to its element, as the server's takes `class`.",
+      "default": null
+    }
+  },
+  "required": ["items"],
+  "additionalProperties": false
+}

@@ -2,6 +2,10 @@
 # or taken among suggestions; the field's script, server's or vue's, runs the
 # actions. In english, never translated.
 type: tags-field
+# Named for an agent by its label, as whoever reads the form names it: the
+# `label` the field is drawn with, checked by its schema, every field of this
+# kind and those extending it (agent_said.label).
+named_by: label
 description: "A field of a form holding several words, its tags: its state says them (`value`), and the suggestions it offers when it has some (`searchable`: a source holds more). `add` and `remove` change some, `set` all of them; writing saves nothing until the form is sent."
 actions:
   get:

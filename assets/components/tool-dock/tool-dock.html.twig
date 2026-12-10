@@ -90,10 +90,11 @@
                             {#- A link of the bar: where its page opens is its
                                 target's — an overlay, another window, or here. -#}
                             {%- if tool.target in ['panel', 'modal', 'dock'] -%}
-                                {{ button_target(tool.icon, '', tool.href, tool.target, {
+                                {{ button_target(tool.icon, tool.label, tool.href, tool.target, {
                                     link: true,
+                                    icon_only: true,
                                     class: 'action-icon',
-                                    attr: { 'aria-label': tool.label, 'data-tooltip': tool.label },
+                                    attr: { 'data-tooltip': tool.label },
                                 }) }}
                             {%- else -%}
                                 <a class="action-icon"

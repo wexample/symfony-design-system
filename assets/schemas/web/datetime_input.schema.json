@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "datetime_input.schema.json",
+  "title": "Date and time input field",
+  "description": "A moment — a day and a time of it —, picked in the browser's own field or typed, read in the zone the form shows its times in.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "datetime"
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "The moment, held and sent as `YYYY-MM-DDTHH:MM` (2026-12-10T14:30) — its seconds after when the field takes them —; empty for none."
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "week_input.schema.json",
+  "title": "Week input field",
+  "description": "A week picked as a whole — an ISO one, Monday to Sunday, the year's first the one holding its first Thursday —, for what is counted by the week rather than the day.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "week"
+    },
+    "value": {
+      "type": ["string", "null"],
+      "description": "The week, held and sent as its key `YYYY-Www` (2026-W49); empty for none."
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

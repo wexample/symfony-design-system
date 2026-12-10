@@ -1,6 +1,8 @@
 # What an agent is told about a button copying a text; copy-button.vue and
 # copy-button.ts run the actions. In english, never translated: see
 # AgentContractService.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 type: copy
 description: "A button copying a text to the clipboard — an id, an address, a key —: the text is its state (`value`)."
 actions:

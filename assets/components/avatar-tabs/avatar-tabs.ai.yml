@@ -1,4 +1,6 @@
 # The faces one talks with — the agent among them —, a tab each, the open one
 # marked, and the way to start another at their foot.
+# Named by its label, checked against its schema (named_by).
+named_by: label
 extends: '@WexampleSymfonyDesignSystemBundle/components/tab/tab'
 description: "The conversations, a face each: the open one marked; opening one shows its chat. The last tab starts a new conversation."

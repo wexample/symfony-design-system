@@ -2,6 +2,10 @@
 # its value: metadata, headers, parameters —; the field's script, server's
 # or vue's, runs the actions. In english, never translated.
 type: key-value-field
+# Named for an agent by its label, as whoever reads the form names it: the
+# `label` the field is drawn with, checked by its schema, every field of this
+# kind and those extending it (agent_said.label).
+named_by: label
 description: "A field of a form holding pairs, a key and its value each, in the order written: its state says them (`value`, `[{key, value}]`) and the keys written twice (`duplicates`). `put` writes one pair, `remove` takes some off by their keys, `set` holds these pairs and no others; writing saves nothing until the form is sent."
 actions:
   get:

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tool_dock.schema.json",
+  "title": "Tool dock",
+  "description": "Tools as an IDE has them: a bar of icons along an edge, each opening a zone beside what the bar stands against, one at a time in each of the bar's two groups (`start`, `end`). Standing on its end (`vertical`) it opens a column beside the page's row; lying along the top (`horizontal`) it is the page's body. A page describes its tools and nothing else: the zones, their heads and the bar are drawn from that description, so where a tool stands is a value — the one a visitor moves — and not markup, and what each was left at comes back with the page (`open`, kept under `state`). Between the tools, a line setting them apart (`separator`) or a control the page draws (`control`), shown while the zone it is `for` is open. One dock to a page: the region it is (`zone`) names it, and it needs no name of its own.",
+  "type": "object",
+  "properties": {
+    "tools": {
+      "type": "array",
+      "description": "The items of the bar, those of its start first, as they are drawn.",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/tool" },
+          { "$ref": "#/$defs/between" }
+        ]
+      }
+    },
+    "orientation": {
+      "enum": ["vertical", "horizontal"],
+      "description": "Standing on its end at the end of the page's row, or lying along the top as the page's body.",
+      "default": "vertical"
+    },
+    "compact": {
+      "type": "boolean",
+      "description": "A bar a notch smaller, part of a panel rather than of the page.",
+      "default": false
+    },
+    "zone": {
+      "type": ["string", "null"],
+      "description": "The region of the screen it is to an agent reading the page: the layout's dock, `dock`.",
+      "default": null
+    }
+  },
+  "required": ["tools"],
+  "additionalProperties": false,
+  "$defs": {
+    "tool": {
+      "type": "object",
+      "description": "An icon of the bar opening a zone — or, given an address, a link opening no zone.",
+      "properties": {
+        "type": { "const": "tool" },
+        "name": { "type": "string", "minLength": 1, "description": "What names it in the dock, and what it was left at." },
+        "label": { "type": "string", "minLength": 1, "description": "What it is, as it is read: under the pointer, and heading its zone." },
+        "icon": { "type": ["string", "null"], "description": "Its icon name." },
+        "group": { "enum": ["start", "end"], "description": "The group of the bar it stands in." },
+        "zone": { "type": "string", "minLength": 1, "description": "The id of the zone it opens." },
+        "state": { "type": "string", "minLength": 1, "description": "The preference it is kept open or closed under." },
+        "open": { "type": "boolean", "description": "Open as the page is drawn: as the visitor left it, else as the page wants it the first time; one at most in a group." },
+        "url": { "type": ["string", "null"], "description": "A page it loads the first time it opens." },
+        "content": { "type": ["string", "null"], "description": "What the page drew for it, as markup." },
+        "fill": { "type": "boolean", "description": "Edge to edge, taking the zone's height: sized by the room rather than by what it holds." },
+        "head": { "type": "boolean", "description": "Headed by its label and the actions of what it holds, unless the page heads its own regions." },
+        "href": { "type": ["string", "null"], "description": "A link of the bar, opening its page rather than a zone." },
+        "target": { "type": ["string", "null"], "description": "Where a link opens: `panel`, `modal`, `dock`, `_blank`; in place when none." },
+        "count": { "type": ["integer", "null"], "description": "What waits behind it, on its icon's corner; zero shows nothing." }
+      },
+      "required": ["type", "name", "label", "group", "zone", "state", "open"],
+      "additionalProperties": false
+    },
+    "between": {
+      "type": "object",
+      "description": "What stands in the bar between the tools: a line setting them apart, or a control the page draws.",
+      "properties": {
+        "type": { "enum": ["separator", "control"] },
+        "group": { "enum": ["start", "end"], "description": "The group of the bar it stands in." },
+        "content": { "type": ["string", "null"], "description": "A control: what the page drew, as markup." },
+        "for": { "type": ["string", "null"], "description": "The name of the tool whose zone owns it: shown while that zone is open." },
+        "for_zone": { "type": ["string", "null"], "description": "The id of that zone." },
+        "shown": { "type": "boolean", "description": "A control: shown as the page is drawn." }
+      },
+      "required": ["type", "group"],
+      "additionalProperties": false
+    }
+  }
+}

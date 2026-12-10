@@ -196,6 +196,12 @@
 {% set wrapper_class = options.wrapper_class|default('') %}
 {% set wrapper_attr = options.wrapper_attr|default({}) %}
 {% set button_attr = options.attr|default({}) %}
+{#- The label names the button. Its face says it, unless it says no words —
+    an icon, initials, markup of its own (`icon_only`) — or shows the choice it
+    holds instead (`value`: a language, a theme): the label is then the name
+    it is said by. -#}
+{% set face_value = options.value ?? null %}
+{% set face_words = face_value is not null ? face_value : (options.icon_only|default(false) ? null : label) %}
 {#- A menu that asks for it with `filter_from` is read by looking for one:
     from that many items the panel scrolls under a field that narrows it — a
     list of languages, not a toolbar's handful of actions. Off unless asked. -#}
@@ -233,6 +239,7 @@
                 type="{{ options.type|default('button') }}"
                 aria-haspopup="menu"
                 aria-expanded="false"
+                {%- if face_words != label %} aria-label="{{ label }}"{% endif %}
                 {{ component_render_tag_attributes(button_attr) }}>
             {#- `trigger` — markup — is the button's whole face: a marker that
                 opens a menu. `avatar` — initials — stands for a person: the
@@ -247,12 +254,12 @@
                     {{ icon(icon) }}
                 </span>
             {%- endif -%}
-            {%- if label -%}
-                <span class="button-menu--label">{{ label }}</span>
+            {%- if face_words is not empty -%}
+                <span class="button-menu--label">{{ face_words }}</span>
             {%- endif -%}
             {#- An icon on its own says it opens something by what it is — a caret
                 beside it is noise. Anything with a word keeps one. -#}
-            {%- if options.caret|default(label is not empty and not options.avatar|default(null) and not options.trigger|default(null)) -%}
+            {%- if options.caret|default(face_words is not empty and not options.avatar|default(null) and not options.trigger|default(null)) -%}
                 <span class="button-menu--caret" aria-hidden="true"></span>
             {%- endif -%}
         </button>

@@ -34,10 +34,6 @@ export default class extends Component {
     }));
   }
 
-  public getAgentLabel(): string | undefined {
-    return this.el.getAttribute('aria-label') || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     const rows = this.rows();
     const current = rows.find((row) => row.current);

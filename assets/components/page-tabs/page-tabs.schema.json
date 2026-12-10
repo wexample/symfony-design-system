@@ -1,0 +1,6 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "page-tabs.schema.json",
+    "description": "The contract of the component: the schema of the bar of a page's views under its header, always named, copied from the json-schema norm (design-system:schemas:sync).",
+    "$ref": "../../schemas/web/page_tabs.schema.json"
+}

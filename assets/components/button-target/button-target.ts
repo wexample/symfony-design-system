@@ -102,13 +102,6 @@ export default class extends Component {
     this.load(...request);
   };
 
-  public getAgentLabel(): string | undefined {
-    return this.el.getAttribute('aria-label')
-      || this.el.querySelector(':scope > span:last-child')?.textContent?.trim()
-      || this.el.getAttribute('title')
-      || undefined;
-  }
-
   public getAgentState(): Record<string, any> {
     return { opens: this.getTarget() || null };
   }

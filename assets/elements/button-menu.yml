@@ -11,7 +11,7 @@ formats:
   vue: true
   script: true
   style: "wears the style of button and adds none of its own"
-  schema: todo
+  schema: true
   ai: true
   react: todo
   flutter: todo

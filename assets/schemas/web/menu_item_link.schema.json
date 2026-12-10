@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "menu_item_link.schema.json",
+  "title": "Menu item",
+  "description": "An entry of a side menu leading to a page, named by its label beside its icon. Lit when it is the page being read or the section that page stands in — unless the caller, knowing better, says it (`active`); never when it opens another window. How many of what it leads to may wait at its end (`count`).",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the page it leads to is called."
+    },
+    "href": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where it leads."
+    },
+    "icon": {
+      "type": ["string", "null"],
+      "description": "An icon name before the label (`ph:bold/house`).",
+      "default": null
+    },
+    "active": {
+      "type": ["boolean", "null"],
+      "description": "Lit as the page being read, said outright; null, lit when the address read is its own or under it.",
+      "default": null
+    },
+    "count": {
+      "type": ["integer", "null"],
+      "description": "How many of what it leads to, at its end.",
+      "default": null
+    },
+    "new_window": {
+      "type": "boolean",
+      "description": "Opened in a window of its own, never lit.",
+      "default": false
+    }
+  },
+  "required": ["label", "href"],
+  "additionalProperties": false
+}

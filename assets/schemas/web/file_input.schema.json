@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "file_input.schema.json",
+  "title": "File input field",
+  "description": "A file — several when `multiple` —, dropped on the field or chosen with its button, sent as the file itself with the form. Only the user picks one: no page nor agent may put a file in, and a file held before is not offered again — the field starts empty.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "file"
+    },
+    "multiple": {
+      "type": "boolean",
+      "description": "Several files taken at once, each sent under the field's name.",
+      "default": false
+    },
+    "accept": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The kinds of file offered, as the browser's `accept` says them — types (`image/*`, `application/pdf`) or extensions (`.csv`), separated by commas —: what the picker shows first, never a check — the server checks what it receives."
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

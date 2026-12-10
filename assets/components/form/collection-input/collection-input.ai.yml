@@ -3,6 +3,10 @@
 # field's script, server's or vue's, runs the actions. In english, never
 # translated.
 type: collection-field
+# Named for an agent by its label, as whoever reads the form names it: the
+# `label` the field is drawn with, checked by its schema, every field of this
+# kind and those extending it (agent_said.label).
+named_by: label
 description: "A field of a form holding a list of items of one kind, in their order: its state says them (`value`, an item each — a value, or the values of its fields by name), how many, and whether items may be added or taken off. Each item's fields are components of their own, inside it, named `field[index][…]`: fill them through their own actions, or give the item's value to `add`. Writing saves nothing until the form is sent."
 # What its actions answer when something cannot be done: said with the answer
 # holding the code (symfony-loader, AgentToolNoticeService), never ahead.

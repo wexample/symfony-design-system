@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "page_tabs.schema.json",
+  "title": "Page tabs",
+  "description": "The views of one thing in a bar under a page's header: at its start the way back to the list the thing was opened from, then its tabs — each a page of its own, lit on it —, at the far end what can be done to it. The tabs are the level of a navigation the page stands in, each given its address and told whether it is lit, so they are drawn and not decided here. The bar is always named (`label`): the section's name, else « Navigation » — what whoever cannot see it is told, and with its tabs its name, « Navigation: General, Security ». A bar may hold no tab at all, the way back and the page's actions alone.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the bar is called: the section's name, else « Navigation »."
+    },
+    "items": {
+      "type": "array",
+      "description": "The tabs, in the order they are read.",
+      "items": { "$ref": "#/$defs/tab" },
+      "default": []
+    },
+    "back": {
+      "description": "The way back, at the bar's start: read from where the page stands (true), given (`href`, `label`), or none (false).",
+      "oneOf": [
+        { "type": "boolean" },
+        {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Where it leads."
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What it leads back to, in words."
+            }
+          },
+          "required": ["href", "label"],
+          "additionalProperties": false
+        }
+      ],
+      "default": false
+    },
+    "actions": {
+      "description": "What can be done to the thing, at the far end: markup the page drew itself, or a list of actions drawn as buttons and gathered in one menu on a narrow screen.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "$ref": "#/$defs/action" } },
+        { "type": "null" }
+      ],
+      "default": null
+    }
+  },
+  "required": ["label"],
+  "additionalProperties": false,
+  "$defs": {
+    "tab": {
+      "type": "object",
+      "description": "A view of the thing, a page of its own.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Its name, as the bar shows it."
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where it leads."
+        },
+        "route": {
+          "type": ["string", "null"],
+          "description": "The route it leads to, its address built from it.",
+          "default": null
+        },
+        "params": {
+          "type": ["object", "array"],
+          "description": "What the route is built with.",
+          "default": {}
+        },
+        "icon": {
+          "type": ["string", "null"],
+          "description": "An icon name before its words, all a folded bar keeps of it.",
+          "default": null
+        },
+        "count": {
+          "type": ["number", "string", "null"],
+          "description": "How many there are behind it.",
+          "default": null
+        },
+        "match": {
+          "type": ["string", "array", "null"],
+          "items": { "type": "string" },
+          "description": "The prefixes of the routes it stays lit on: a family of pages.",
+          "default": null
+        },
+        "current": {
+          "type": "boolean",
+          "description": "It is the page being read.",
+          "default": false
+        },
+        "active": {
+          "type": "boolean",
+          "description": "It is lit: the page being read, or one of its own views.",
+          "default": false
+        },
+        "children": {
+          "type": "array",
+          "description": "Its own views, a level down.",
+          "items": { "$ref": "#/$defs/tab" },
+          "default": []
+        }
+      },
+      "required": ["label", "href"],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "description": "One thing to do to what the page shows, as a menu's item.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is pressed, as it is read."
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where it leads, or where it posts."
+        },
+        "icon": {
+          "type": ["string", "null"],
+          "description": "An icon name, all a folded bar keeps of it.",
+          "default": null
+        },
+        "target": {
+          "type": ["string", "null"],
+          "description": "Where it opens: `panel`, `modal`; none, the page goes there.",
+          "default": null
+        },
+        "method": {
+          "type": ["string", "null"],
+          "enum": ["get", "post", null],
+          "description": "`post` for one that changes something, sent with its token.",
+          "default": "get"
+        },
+        "token": {
+          "type": ["string", "null"],
+          "description": "The form token a post is sent with.",
+          "default": null
+        },
+        "request": {
+          "type": ["string", "null"],
+          "description": "`api`: posted without leaving the page.",
+          "default": null
+        },
+        "confirm": {
+          "type": ["object", "null"],
+          "description": "What is asked before it is done.",
+          "properties": {
+            "title": { "type": ["string", "null"] },
+            "message": { "type": "string", "minLength": 1 },
+            "accept": { "type": ["string", "null"] }
+          },
+          "required": ["message"],
+          "additionalProperties": false,
+          "default": null
+        }
+      },
+      "required": ["label", "href"],
+      "additionalProperties": false
+    }
+  }
+}
