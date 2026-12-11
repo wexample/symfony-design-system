@@ -6,7 +6,7 @@ scope: [navigation]
 description: "The pages above the one read, from the top, the one read last: the way back up."
 actions:
   pages:
-    description: "The pages of the trail, each by its name and its address, the one read marked (`current`)."
+    description: "The pages of the trail, each by its name, the one read marked (`current`)."
     annotations:
       readOnlyHint: true
   go:
@@ -14,10 +14,10 @@ actions:
     description: "Goes to a page of the trail, as a click on it does. The page is replaced: the answer comes from the page reached."
     input_schema:
       properties:
-        to:
+        page:
           type: string
-          description: "The page gone to, by its name as the trail names it (its label, `pages`)."
-      required: [to]
+          description: "The page gone to, by its name as the trail names it (its overview's `pages`)."
+      required: [page]
     errors:
       unknown_page: "`unknown_page`: the trail has no page of that name — `pages` gives the names there are: call again with one of them, as written, if it is the one meant."
       page_name_shared: "`page_name_shared`: several pages of the trail bear that name (`count`) — it cannot tell which one is meant; nothing was done."
