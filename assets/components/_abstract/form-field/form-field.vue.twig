@@ -54,7 +54,7 @@
         the pointer, rather than each control being locked one by one. -#}
     <div
             class="form--group"
-            :class="{ 'has-error': hasErrors, 'is-disabled': controllerDisabled, 'is-assisted': isAssisted, 'field-extended': fieldExtensions.length > 0 }"
+            :class="{ 'has-error': hasErrors, 'is-disabled': controllerDisabled, 'is-assisted': isAssisted, 'field-extended': fieldExtensions.length > 0 && !isFrozenText }"
             :inert="isAssisted ? true : null"
     >
         <template v-if="isFrozenText">
@@ -72,18 +72,20 @@
             {{ block('field_label') }}
             {{ block('field_control') }}
         </template>
-        {#- Extended: the control in a frame an extension may step into. -#}
+        {#- Extended: the control and what extends it in one frame
+            (shapes/form/frame) — the control on its line, an extension at
+            its end beside it, those under it after; one standing in for the
+            control takes its line away. -#}
         <template v-else>
             {{ block('field_label') }}
             <template v-for="extension in extensionsAbove" :key="extension.name">{{ block('field_extension') }}</template>
-            <div class="form--control" :class="{ 'form--control--ended': extensionsEnd.length > 0 }" v-show="!controlReplaced">
-                {#- Wrapped so the end's extensions stand beside the whole
-                    control, whatever it is made of. -#}
-                <div v-if="extensionsEnd.length" class="form--control-main">{{ block('field_control') }}</div>
-                <template v-else>{{ block('field_control') }}</template>
-                <template v-for="extension in extensionsEnd" :key="extension.name">{{ block('field_extension') }}</template>
+            <div class="field-frame">
+                <div class="form--control" v-show="!controlReplaced">
+                    <div class="form--control-main">{{ block('field_control') }}</div>
+                    <template v-for="extension in extensionsEnd" :key="extension.name">{{ block('field_extension') }}</template>
+                </div>
+                <template v-for="extension in extensionsBelow" :key="extension.name">{{ block('field_extension') }}</template>
             </div>
-            <template v-for="extension in extensionsBelow" :key="extension.name">{{ block('field_extension') }}</template>
         </template>
         {{ block('field_errors') }}
         {{ block('field_help') }}

@@ -5,19 +5,32 @@
   pointer-events: none;
 }
 
+// The frame a field draws round itself: its border, its corners, its ground.
+// Each read through a variable, so that what holds a field with other things
+// in one frame — a field and its extensions (`field-frame`,
+// shapes/form/_frame.scss) — takes the frame over: it says
+// `--field-border: 0`, and every field drawn with this mixin stands in it
+// without one, whatever kind it is.
 @mixin field-base {
-  border: var(--border-default);
-  border-radius: var(--radius-box);
-  background: var(--surface-1);
+  border: var(--field-border, var(--border-default));
+  border-radius: var(--field-radius, var(--radius-box));
+  background: var(--field-ground, var(--surface-1));
   color: inherit;
   font-size: var(--font-size-3);
 }
 
+// The ring of a field being written in, as a value: what a frame holding the
+// field draws round the whole of itself.
+@function field-ring() {
+  @return 0 0 0 var(--border-focus-width) var(--neutral-a3);
+}
+
 // How a field says it is the one being written in. Applied on `:focus` where the
 // field is the element itself, on `:focus-within` where it is a wrapper holding
-// the control.
+// the control. Read through a variable, as its frame is: a frame holding the
+// field takes the ring over (`--field-ring: none`).
 @mixin field-focus {
   outline: none;
-  box-shadow: 0 0 0 var(--border-focus-width) var(--neutral-a3);
+  box-shadow: var(--field-ring, #{field-ring()});
   transition: box-shadow 160ms ease, border-color 160ms ease;
 }

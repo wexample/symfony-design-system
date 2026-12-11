@@ -2,7 +2,7 @@
 // An expression in place of a value: the editor where the control stood,
 // and under the field the strip that switches — a code glyph to write an
 // expression, letters to come back to a value.
-@use '../footer';
+@use '../strip';
 
 .field-expression {
   display: flex;
@@ -11,13 +11,7 @@
 }
 
 .field-expression--bar {
-  @include footer.strip;
-}
-
-// The editor takes the field's place: its corners the field's, squared below.
-.field-expression--editor {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+  @include strip.strip;
 }
 
 .field-expression--text {

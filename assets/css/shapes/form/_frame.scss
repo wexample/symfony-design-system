@@ -1,0 +1,184 @@
+// A field and what extends it, in one frame (`field-frame`): the control, a
+// button at its end, the strips under it. The frame draws what a field draws
+// round itself — the border, the corners, the ground, the ring while
+// something in it is written in or pressed — and what stands in it draws
+// none of its own: every field reads its frame through variables
+// (mixins/field), set here to nothing. Inside, hairlines part the pieces.
+//
+// Loaded with every field (shapes/form/field): a field extended stands right
+// whatever extends it.
+//
+// So the frame is the same whatever it holds — a strip or none, a button at
+// the end or none, a control of any kind —, and nothing is glued edge to
+// edge by squaring corners piece by piece.
+@use '../../mixins/field' as field;
+
+.field-frame {
+  // As tall as any other field, its border included: what stands in it is
+  // two hairlines shorter.
+  --field-frame-control-size: calc(var(--control-size) - 2px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  border: var(--border-default);
+  border-radius: var(--radius-box);
+  background: var(--surface-1);
+
+  &:focus-within {
+    box-shadow: field.field-ring();
+    transition: box-shadow 160ms ease, border-color 160ms ease;
+  }
+
+  // What stands in it hands its frame over.
+  > * {
+    --control-size: var(--field-frame-control-size);
+    --field-border: 0;
+    --field-radius: 0;
+    --field-ground: transparent;
+    --field-ring: none;
+  }
+
+  // What opens out of it — the list of a select — is a thing of its own
+  // again: its fields framed as any field is.
+  .select--dropdown {
+    --control-size: initial;
+    --field-border: initial;
+    --field-radius: initial;
+    --field-ground: initial;
+    --field-ring: initial;
+  }
+}
+
+// A value settled, not to be written: the frame says so, as a field alone does.
+.field-frame:has(.form--input[readonly], .form--textarea[readonly], .is-readonly) {
+  border-style: dashed;
+}
+
+// What the field refuses: said by the frame; what stands in it stays plain.
+.form--group.has-error > .field-frame {
+  border: var(--border-focus);
+  border-color: var(--error-11);
+}
+
+.form--group.has-error > .field-frame :is(.form--input, .form--textarea, .form--input-group, .code-input--editor) {
+  border: 0;
+}
+
+// The control and what stands at its end, on one line: each as tall as the
+// line, the control taking what is left.
+.field-frame > .form--control {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: var(--control-size);
+}
+
+.field-frame .form--control-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-width: 0;
+
+  // A control made of a box holding its trigger — a select —: the trigger
+  // as tall as the line.
+  > :is(.select, .select--search) {
+    display: grid;
+  }
+
+  // A stepped number takes the line, its buttons at the ends.
+  .form--stepper .form--input {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+// ─── Until the server's fields draw the frame ────────────────────────────
+//
+// A field drawn by the twig theme (symfony-forms, `form_row`) has no frame
+// yet: each of its kinds draws its own group, label included, and its
+// extensions stand after it. Glued edge to edge as before — the control's
+// lower corners squared, the strips' upper ones, the ring cut between them —
+// for these alone (`:not(:has(> .field-frame))`). To go with the theme
+// drawing the frame (design-system journal, todo d70970bd7187, « Champs étendus : un seul
+// cadre »).
+.form--group.field-extended:not(:has(> .field-frame)) {
+  row-gap: 0;
+
+  > .form--label {
+    margin-block-end: var(--space-2);
+  }
+
+  > .form--field-errors,
+  > .form--help {
+    margin-block-start: var(--space-2);
+  }
+
+  .field-extension--strip {
+    border: var(--border-default);
+    border-radius: var(--radius-box);
+    background: var(--surface-1);
+  }
+
+  &:not(:has(.has-error)) {
+    :is(textarea.form--input, .form--textarea, .code-input--editor, .form--input, .form--input-group, .select--trigger) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    .field-extension--strip {
+      border-block-start: var(--border-separator);
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    .field-extension--strip:not(:last-of-type) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  &:focus-within {
+    --field-ring-width: calc(var(--border-focus-width) + 1px);
+
+    :is(textarea.form--input, .form--textarea, .code-input--editor, .form--input, .form--input-group, .select--trigger) {
+      @include field.field-focus;
+      clip-path: inset(calc(-1 * var(--field-ring-width)) calc(-1 * var(--field-ring-width)) 0 calc(-1 * var(--field-ring-width)));
+    }
+
+    .field-extension--strip {
+      @include field.field-focus;
+      clip-path: inset(0 calc(-1 * var(--field-ring-width)) calc(-1 * var(--field-ring-width)) calc(-1 * var(--field-ring-width)));
+    }
+
+    .field-extension--strip:not(:last-of-type) {
+      clip-path: inset(0 calc(-1 * var(--field-ring-width)) 0 calc(-1 * var(--field-ring-width)));
+    }
+  }
+
+  // The button an `open` extension moves to the end of the control.
+  .form--control--ended {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+
+    > :first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    > :first-child :is(.form--input, .form--input-group, .select--trigger, .code-input--editor),
+    > :first-child:is(.form--input, .form--input-group) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    .field-open {
+      @include field.field-base;
+      min-height: var(--control-size);
+      margin-inline-start: -1px;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+}
