@@ -1,4 +1,6 @@
 <script>
+import { fieldExtensionHost } from '../../../../js/Helper/FieldExtensionHostHelper';
+
 // The `toggle` extension of a field (FieldExtensionsHelper): whether the
 // field is something more — entered in a test matrix —, a yes or no of its
 // own beside the field's value, which it never touches. Its glyph alone in
@@ -8,7 +10,8 @@
 //
 // Its value is sent under `<field>__toggle` (FormDefinitionHelper): kept in
 // the dynamic form's context, posted with the fields; on a page's field
-// (`target`, the twig theme), in a hidden input of that name, « 1 » or « 0 ».
+// (`target`, drawn by the server), in a hidden input named after the field
+// it stands in (FieldExtensionHostHelper), « 1 » or « 0 ».
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-extension-toggle-toggle',
 
@@ -36,7 +39,7 @@ export default {
       type: String,
       default: null
     },
-    // The page's field, by its id (the twig theme).
+    // Said when the field is the page's, drawn by the server: its control's id.
     target: {
       type: String,
       default: null
@@ -47,14 +50,16 @@ export default {
     return {
       on: this.value,
       // The strip it stands in: the field's first, when another drew one.
-      joined: null
+      joined: null,
+      // The name the page's field posts under, once that field is known.
+      hostName: null
     };
   },
 
   computed: {
     // `<field>__toggle`, as the form reads it back.
     postedName() {
-      const name = this.target ? document.getElementById(this.target)?.getAttribute('name') : this.fieldName;
+      const name = this.target ? this.hostName : this.fieldName;
 
       return name ? name.replace(/(\]?)$/, '__toggle$1') : null;
     },
@@ -107,12 +112,20 @@ export default {
   },
 
   mounted() {
+    if (this.target) {
+      this.stopHost = fieldExtensionHost(this.$el, (field) => { this.hostName = field.fieldName || null; });
+    }
+
     this.join();
     // A page's fields are drawn one app each: the strip it joins may come
     // a moment later.
     if (!this.joined && this.target) {
       requestAnimationFrame(() => this.join());
     }
+  },
+
+  beforeUnmount() {
+    this.stopHost?.();
   },
 
   methods: {

@@ -30,7 +30,6 @@ const STUBS = {
   '@wexample/symfony-loader/js/Class/Component': './stubs/Component.mjs',
   '@wexample/symfony-loader/js/Services/KeyboardService': './stubs/Service.mjs',
   '@wexample/symfony-design-system/js/Services/OverlayService': './stubs/Service.mjs',
-  '@wexample/symfony-loader/js/Constants/FormEvents': './stubs/FormEvents.mjs',
   '@wexample/js-helpers/Helper/ElementSize': './stubs/ElementSize.mjs',
   'markdown-it': './stubs/MarkdownIt.mjs',
   '@wexample/symfony-loader/js/Services/ModalService': './stubs/ServiceModalService.mjs',
@@ -46,17 +45,19 @@ const STUBS = {
 // The package naming itself, as a component imports a sibling by it.
 const SELF = '@wexample/symfony-design-system/';
 
-// The loader's helpers, plain functions: read as they are, where the stack
-// keeps the loader beside this package — what is tested is the loader's own.
-const LOADER_HELPERS = '@wexample/symfony-loader/js/Helper/';
+// The loader's helpers and constants, plain functions and words: read as
+// they are, where the stack keeps the loader beside this package — what is
+// tested is the loader's own.
+const LOADER_PLAIN = ['@wexample/symfony-loader/js/Helper/', '@wexample/symfony-loader/js/Constants/'];
+const LOADER = '@wexample/symfony-loader/js/';
 
 export async function resolve(specifier, context, next) {
   if (STUBS[specifier]) {
     return next(new URL(STUBS[specifier], import.meta.url).href, context);
   }
 
-  if (specifier.startsWith(LOADER_HELPERS)) {
-    return next(new URL(`../../../symfony-loader/assets/js/Helper/${specifier.slice(LOADER_HELPERS.length)}.ts`, import.meta.url).href, context);
+  if (LOADER_PLAIN.some((prefix) => specifier.startsWith(prefix))) {
+    return next(new URL(`../../../symfony-loader/assets/js/${specifier.slice(LOADER.length)}.ts`, import.meta.url).href, context);
   }
 
   if (specifier.startsWith(SELF)) {

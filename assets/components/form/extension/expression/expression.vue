@@ -1,5 +1,6 @@
 <script>
 import { fieldExpressionMatches } from '../../../../js/Helper/FieldExpressionHelper';
+import { fieldExtensionHost } from '../../../../js/Helper/FieldExtensionHostHelper';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.field_expression.';
 
@@ -11,9 +12,10 @@ const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.field_
 // holds the value — the editor the form hands over for code when it has one
 // (`fieldComponents.code`), a plain text area otherwise. The value kept
 // before switching is given back when switching back. The field is reached
-// as the vue field's value (`modelValue`) or as the page's element (`target`,
-// the twig theme): there, the control is disabled while the editor, named as
-// it, is what the form posts.
+// as the vue field's value (`modelValue`) or as the field of the page it
+// stands in (`target`, drawn by the server — FieldExtensionHostHelper): there,
+// the field sets its control aside while the editor, named as it, is what
+// the form posts.
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-extension-expression-expression',
 
@@ -52,7 +54,9 @@ export default {
       // The value held before the expression, given back once it is left.
       kept: null,
       // What the editor holds while on; the page's field value otherwise.
-      held: ''
+      held: '',
+      // The name the page's field posts under, the editor's while it is on.
+      targetName: null
     };
   },
 
@@ -60,10 +64,6 @@ export default {
     // The editor the form hands over for code, when it has one.
     editor() {
       return this.dynamicFormContext?.components?.code?.component ?? null;
-    },
-
-    targetName() {
-      return this.targetElement()?.getAttribute('name') ?? null;
     }
   },
 
@@ -75,16 +75,31 @@ export default {
     }
   },
 
-  mounted() {
-    this.held = this.read();
+  created() {
+    // Not reactive: the page's field it stands in, and the way to stop
+    // waiting for it.
+    this.host = null;
+    this.stopHost = null;
+  },
 
-    if (fieldExpressionMatches(this.pattern, this.held)) {
-      this.switchOn(false);
+  mounted() {
+    if (this.target) {
+      // The page's field: what it holds is what decides how it starts.
+      this.stopHost = fieldExtensionHost(this.$el, (field) => {
+        this.host = field;
+        this.targetName = field.fieldName || null;
+        this.start();
+      });
+
+      return;
     }
+
+    this.start();
   },
 
   beforeUnmount() {
-    this.stepAside(false);
+    this.stopHost?.();
+    this.host?.setControlAside(false);
   },
 
   methods: {
@@ -92,12 +107,17 @@ export default {
       return this.trans(`${DOMAIN}${key}`);
     },
 
-    targetElement() {
-      return this.target ? document.getElementById(this.target) : null;
+    // As an expression when what the field holds is one.
+    start() {
+      this.held = this.read();
+
+      if (fieldExpressionMatches(this.pattern, this.held)) {
+        this.switchOn(false);
+      }
     },
 
     read() {
-      return this.target ? (this.targetElement()?.value ?? '') : String(this.modelValue ?? '');
+      return String((this.target ? this.host?.fieldValue : this.modelValue) ?? '');
     },
 
     write(content) {
@@ -109,28 +129,7 @@ export default {
         return;
       }
 
-      const element = this.targetElement();
-
-      if (element) {
-        element.value = content;
-        element.dispatchEvent(new Event('input', { bubbles: true }));
-        element.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    },
-
-    // The page's control stepping aside: disabled, so the editor named as
-    // it is what the form posts; and hidden with what frames it.
-    stepAside(aside) {
-      const element = this.targetElement();
-
-      if (!element) {
-        return;
-      }
-
-      const frame = element.closest('.select, .switch, .form--input-group, .code-input') ?? element;
-      frame.hidden = aside;
-      element.disabled = aside;
-      frame.querySelectorAll('input, select, textarea').forEach((control) => { control.disabled = aside; });
+      this.host?.writeFieldValue(content);
     },
 
     switchOn(keep = true) {
@@ -140,13 +139,13 @@ export default {
 
       this.on = true;
       this.held = this.read();
-      this.stepAside(true);
+      this.host?.setControlAside(true);
       this.$emit('control', true);
     },
 
     switchOff() {
       this.on = false;
-      this.stepAside(false);
+      this.host?.setControlAside(false);
       this.$emit('control', false);
       this.write(this.kept ?? '');
       this.kept = null;

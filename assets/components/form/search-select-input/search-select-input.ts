@@ -140,6 +140,11 @@ export default class extends Field {
     return this.valueEl?.value ?? '';
   }
 
+  // What the form is sent: the value chosen, not what is typed to search.
+  get fieldValue(): unknown {
+    return this.value;
+  }
+
   private openList(): void {
     if (!this.dropdownEl || this.isOpen) {
       return;

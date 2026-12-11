@@ -1,6 +1,7 @@
 <script>
 import { FORM_DEFINITION_ID_PLACEHOLDER } from '../../../../js/Helper/FormDefinitionHelper';
 import { loadIntoTarget } from '../../../../js/Helper/TargetHelper';
+import { fieldExtensionHost } from '../../../../js/Helper/FieldExtensionHostHelper';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.field_open.';
 
@@ -15,10 +16,10 @@ export const FIELD_OPEN_TARGET_TAB = 'tab';
 // tab, a modal or a panel (`in` — `target` is what every extension is given
 // of the page's field). A button at the end of the field's
 // frame, glued to it, pressed only while the field holds a value. The field
-// is read as the vue field's value (`modelValue`), or — drawn by the twig
-// theme beside the field (`target`, its control's id) — as the value of the
-// named control of its group, followed as it changes. Either way the field's
-// base draws it where it stands: at the end of the control's line.
+// is read as the vue field's value (`modelValue`), or — drawn by the server
+// in a field of the page (`target`) — as the value that field gives it and
+// tells it of as it changes (FieldExtensionHostHelper). Either way the
+// field's base draws it where it stands: at the end of the control's line.
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-extension-open-open',
 
@@ -44,7 +45,7 @@ export default {
       type: [String, Number],
       default: null
     },
-    // The id of the field's control, when the field is the page's.
+    // Said when the field is the page's, drawn by the server: its control's id.
     target: {
       type: String,
       default: null
@@ -91,45 +92,33 @@ export default {
     }
   },
 
+  created() {
+    // Not reactive: the ways to stop waiting for the page's field, and
+    // following it.
+    this.stopHost = null;
+    this.stopFollowing = null;
+  },
+
   mounted() {
     if (!this.target) {
       return;
     }
 
-    const group = this.targetGroup();
-
-    this.held = this.readTarget();
-    group?.addEventListener('input', this.onTargetChange);
-    group?.addEventListener('change', this.onTargetChange);
-    group?.addEventListener('select:change', this.onTargetChange);
+    // The page's field it stands in: its value now, then as it changes.
+    this.stopHost = fieldExtensionHost(this.$el, (field) => {
+      this.held = field.fieldValue;
+      this.stopFollowing = field.onFieldChange((value) => { this.held = value; });
+    });
   },
 
   beforeUnmount() {
-    const group = this.targetGroup();
-
-    group?.removeEventListener('input', this.onTargetChange);
-    group?.removeEventListener('change', this.onTargetChange);
-    group?.removeEventListener('select:change', this.onTargetChange);
+    this.stopHost?.();
+    this.stopFollowing?.();
   },
 
   methods: {
     t(key) {
       return this.trans(`${DOMAIN}${key}`);
-    },
-
-    targetGroup() {
-      return this.target ? document.getElementById(this.target)?.closest('.form--group') ?? null : null;
-    },
-
-    // The value the group posts: its first named control.
-    readTarget() {
-      const control = this.targetGroup()?.querySelector('input[name]:not([type="search"]), select[name], textarea[name]');
-
-      return control?.value ?? '';
-    },
-
-    onTargetChange() {
-      this.held = this.readTarget();
     },
 
     open() {

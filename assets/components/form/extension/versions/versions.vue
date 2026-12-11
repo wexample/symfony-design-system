@@ -3,6 +3,7 @@ import DiffText from '../../../diff-text/diff-text.vue';
 import { FORM_DEFINITION_ID_PLACEHOLDER } from '../../../../js/Helper/FormDefinitionHelper';
 import { fieldVersionsNormalize, fieldVersionsFetch } from '../../../../js/Helper/FieldVersionsHelper';
 import { formSuccessEvent } from '@wexample/symfony-loader/js/Constants/FormEvents';
+import { fieldExtensionHost } from '../../../../js/Helper/FieldExtensionHostHelper';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.field_versions.';
 
@@ -18,9 +19,10 @@ export const FIELD_VERSIONS_DRAFT = 'draft';
 // draft (diff-text); « take this version back » makes it the draft, nothing
 // saved. The draft is never lost: kept aside while a version is read, given
 // back when the draft is chosen again. The field is reached two ways: as the
-// vue field's value (`modelValue`, the base hands it), or as the element of
-// the page it is drawn beside (`target`, its id — the twig theme), written
-// to as a person would (an `input` event an editor follows).
+// vue field's value (`modelValue`, the base hands it), or as the field of
+// the page it stands in (`target`, drawn by the server —
+// FieldExtensionHostHelper), written to as a person would (an `input` event
+// an editor follows).
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-extension-versions-versions',
 
@@ -128,29 +130,37 @@ export default {
   },
 
   created() {
-    // Not reactive: nothing drawn reads it.
+    // Not reactive: nothing drawn reads it. The page's field it stands in
+    // (`host`), and the ways to stop waiting for it and following it.
     this.successEventName = null;
+    this.host = null;
+    this.stopHost = null;
+    this.stopFollowing = null;
   },
 
   async mounted() {
-    // The page's field: followed as a person types in it; its form saved,
-    // the versions read again.
-    const element = this.targetElement();
-    element?.addEventListener('input', this.onTargetInput);
-    this.held = this.read();
+    // The page's field it stands in: what it holds now, followed as a
+    // person types in it; its form saved, the versions read again.
+    if (this.target) {
+      this.stopHost = fieldExtensionHost(this.$el, (field) => {
+        this.host = field;
+        this.held = this.read();
+        this.initial = this.held;
+        this.stopFollowing = field.onFieldChange((value) => { this.held = value ?? ''; });
 
-    const formName = element?.closest('form')?.getAttribute('name');
-
-    if (formName) {
-      this.successEventName = formSuccessEvent(formName);
-      document.addEventListener(this.successEventName, this.refresh);
+        if (field.formName) {
+          this.successEventName = formSuccessEvent(field.formName);
+          document.addEventListener(this.successEventName, this.refresh);
+        }
+      });
     }
 
     await this.refresh();
   },
 
   beforeUnmount() {
-    this.targetElement()?.removeEventListener('input', this.onTargetInput);
+    this.stopHost?.();
+    this.stopFollowing?.();
 
     if (this.successEventName) {
       document.removeEventListener(this.successEventName, this.refresh);
@@ -162,13 +172,9 @@ export default {
       return this.trans(`${DOMAIN}${key}`, parameters);
     },
 
-    targetElement() {
-      return this.target ? document.getElementById(this.target) : null;
-    },
-
     // What the field holds now.
     read() {
-      return this.target ? (this.targetElement()?.value ?? '') : (this.modelValue ?? '');
+      return this.target ? (this.host?.fieldValue ?? '') : (this.modelValue ?? '');
     },
 
     // The versions read at their address, what the field holds the version
@@ -189,10 +195,6 @@ export default {
       this.loading = false;
     },
 
-    onTargetInput(event) {
-      this.held = event?.target?.value ?? '';
-    },
-
     // The field given a content, as a person would type it.
     write(content) {
       this.held = content;
@@ -203,13 +205,7 @@ export default {
         return;
       }
 
-      const element = this.targetElement();
-
-      if (element) {
-        element.value = content;
-        element.dispatchEvent(new Event('input', { bubbles: true }));
-        element.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+      this.host?.writeFieldValue(content);
     },
 
     // A version read: shown in the field, the draft kept aside; the draft

@@ -7,6 +7,8 @@ import {
 } from '@wexample/js-api/Helper/Assistance';
 import {
   FORM_FIELD_COLLECT,
+  FORM_FIELD_HOST,
+  FORM_FIELD_READY,
   FORM_FIELD_REGISTER,
   FORM_FIELD_UNREGISTER,
 } from '@wexample/symfony-loader/js/Constants/FormEvents';
@@ -57,10 +59,80 @@ export default abstract class Field extends Component implements FieldController
   private assistanceAbort: AbortController | null = null;
   private counterControl: HTMLInputElement | HTMLTextAreaElement | null = null;
   private counterEl: HTMLElement | null = null;
+  // Who follows the field's value: what extends it (onFieldChange).
+  private changeListeners: Set<(value: unknown) => void> = new Set();
+
+  // Where the field's own control stands: its line in the field's frame when
+  // it is extended (css/shapes/form/frame) — what extends it, drawn in the
+  // field too, holds controls of its own —, the field itself else.
+  protected get controlRoot(): HTMLElement {
+    return this.el.querySelector<HTMLElement>('.form--control-main') ?? this.el;
+  }
 
   get fieldName(): string {
-    return (this.el.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]'))?.name ?? '';
+    return (this.controlRoot.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]'))?.name ?? '';
   }
+
+  // The name of the form the field stands in, null in none.
+  get formName(): string | null {
+    return this.formEl?.getAttribute('name') ?? null;
+  }
+
+  // ─── For what extends the field (FieldExtensionHostHelper) ───────────────
+
+  // Told each time the field's value changes — typed, picked, written —,
+  // with the value. Returns the way to stop being told.
+  public onFieldChange(listener: (value: unknown) => void): () => void {
+    this.changeListeners.add(listener);
+
+    return () => this.changeListeners.delete(listener);
+  }
+
+  // The field given a value at once, as if typed whole: what follows it —
+  // its form, its editor — told.
+  public writeFieldValue(value: unknown): void {
+    const control = this.assistedControl;
+
+    if (!control) {
+      return;
+    }
+
+    if (control instanceof HTMLInputElement && (control.type === 'checkbox' || control.type === 'radio')) {
+      control.checked = Boolean(value);
+    } else {
+      control.value = String(value ?? '');
+    }
+
+    this.notifyChanged(control);
+  }
+
+  // The control stepping aside for what stands in for it — an expression's
+  // editor —: its line hidden, its controls disabled, so that what is named
+  // as it is what the form posts.
+  public setControlAside(aside: boolean): void {
+    const line = this.el.querySelector<HTMLElement>('.field-frame > .form--control');
+
+    if (!line) {
+      return;
+    }
+
+    line.hidden = aside;
+    line.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea, button')
+      .forEach((control) => { control.disabled = aside; });
+  }
+
+  private onHostAsked = (event: Event): void => {
+    (event as CustomEvent).detail.field = this;
+    event.stopPropagation();
+  };
+
+  // A change of the field's own control — not of what extends it, standing
+  // in the field too.
+  private onControlChange = (event: Event): void => {
+    if (this.changeListeners.size && this.controlRoot.contains(event.target as Node)) {
+      this.changeListeners.forEach((listener) => listener(this.fieldValue));
+    }
+  };
 
   // What the field is set to, as the form would send it: a box ticked or
   // not, a choice's value, a text. A field made of several controls says it
@@ -147,6 +219,11 @@ export default abstract class Field extends Component implements FieldController
     // the announcement. Whichever comes second finds the first.
     document.addEventListener(FORM_FIELD_COLLECT, this.onFormCollect);
     this.announceToForm();
+    // What extends the field asks whose it is; one that asked before the
+    // field was ready hears it now.
+    this.el.addEventListener(FORM_FIELD_HOST, this.onHostAsked);
+    ['input', 'change', 'select:change'].forEach((type) => this.el.addEventListener(type, this.onControlChange));
+    document.dispatchEvent(new CustomEvent(FORM_FIELD_READY, { detail: { field: this } }));
     this.counterActivate();
   }
 
@@ -156,6 +233,9 @@ export default abstract class Field extends Component implements FieldController
     this.formEl?.removeEventListener('loading:start', this.onFormLoadingStart);
     this.formEl?.removeEventListener('loading:end', this.onFormLoadingEnd);
     this.el.removeEventListener('change', this.onUserChange);
+    this.el.removeEventListener(FORM_FIELD_HOST, this.onHostAsked);
+    ['input', 'change', 'select:change'].forEach((type) => this.el.removeEventListener(type, this.onControlChange));
+    this.changeListeners.clear();
     document.removeEventListener(FORM_FIELD_COLLECT, this.onFormCollect);
     this.counterControl?.removeEventListener('input', this.counterUpdate);
     this.counterEl?.remove();
@@ -377,7 +457,7 @@ export default abstract class Field extends Component implements FieldController
    * group — answers with none and writes its value its own way.
    */
   protected get assistedControl(): HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null {
-    return this.el.querySelector('input:not([type="hidden"]), textarea, select');
+    return this.controlRoot.querySelector('input:not([type="hidden"]), textarea, select');
   }
 
   protected notifyChanged(control: HTMLElement): void {
