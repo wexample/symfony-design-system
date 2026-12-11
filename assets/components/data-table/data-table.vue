@@ -967,13 +967,19 @@ export default {
         rows: ({ where } = {}) => agentTableRows(
           this.visibleRows
             .filter((row) => !this.isGroupRow(row))
-            .map((row) => ({
-              row: String(this.getRowKey(row)),
-              ...Object.fromEntries(this.columns
-                .map((column, index) => [column, index])
-                .filter(([column]) => !['actions', 'select'].includes(column?.cell))
-                .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)]))
-            })),
+            .map((row) => {
+              // What may be done to it, by name: run_row_action takes them as they are.
+              const actions = this.readRowActions(row).filter((entry) => entry.kind !== 'none').map((entry) => entry.name);
+
+              return {
+                row: String(this.getRowKey(row)),
+                ...Object.fromEntries(this.columns
+                  .map((column, index) => [column, index])
+                  .filter(([column]) => !['actions', 'select'].includes(column?.cell))
+                  .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)])),
+                ...(actions.length ? { actions } : {})
+              };
+            }),
           where,
           (column) => {
             const found = this.findAgentColumn(column);
@@ -1010,15 +1016,34 @@ export default {
     },
 
     // The row of the rows shown, by the key `rows` returned.
+    // A row as an agent names it: by the key `rows` gave it, or by its name —
+    // the words of its first column, as the reader names it —, whole, else
+    // the one row whose name holds them.
     findAgentRow(key) {
-      const wanted = String(key ?? '');
-      const row = this.visibleRows.find((entry) => !this.isGroupRow(entry) && String(this.getRowKey(entry)) === wanted);
+      const wanted = String(key ?? '').trim();
+      const rows = this.visibleRows.filter((entry) => !this.isGroupRow(entry));
+      const byKey = rows.find((entry) => String(this.getRowKey(entry)) === wanted);
 
-      if (!row) {
-        throw new AgentToolError('row_not_shown', { row: key });
+      if (byKey) {
+        return byKey;
       }
 
-      return row;
+      const asked = wanted.toLowerCase();
+      const named = rows.filter((entry) => this.agentRowName(entry).toLowerCase() === asked);
+      const holding = named.length ? named : rows.filter((entry) => asked && this.agentRowName(entry).toLowerCase().includes(asked));
+
+      if (holding.length === 1) {
+        return holding[0];
+      }
+
+      throw new AgentToolError(holding.length > 1 ? 'row_name_shared' : 'row_not_shown', { row: key, ...(holding.length > 1 ? { count: holding.length } : {}) });
+    },
+
+    // Its name: the words of its first column holding data.
+    agentRowName(row) {
+      const column = this.columns.find((entry) => !['actions', 'select'].includes(entry?.cell));
+
+      return column ? this.readCellText(row, column).trim() : '';
     },
 
     // What may be done to a row: the actions of its action columns, each with
@@ -1026,6 +1051,11 @@ export default {
     readRowActions(row) {
       const tr = this.findRowElement(this.getRowKey(row));
       const read = [];
+
+      // A row not drawn — of a list longer than what is shown — offers nothing.
+      if (!tr) {
+        return read;
+      }
 
       this.columns.forEach((column, columnIndex) => {
         if (!this.hasCellActions(column)) {
@@ -1042,6 +1072,24 @@ export default {
             el: cell?.querySelector(`[data-row-action="${index}"]`) ?? null
           });
         });
+      });
+
+      // A cell leading somewhere of its own — not one of the row's actions,
+      // already read —: pressed as its link, named by its words.
+      const hrefs = new Set(read.map((entry) => entry.action?.href).filter(Boolean));
+
+      this.columns.forEach((column, columnIndex) => {
+        const href = ['actions', 'select'].includes(column?.cell) || this.getCellRelAction(row, column) ? '' : this.getCellHref(row, column);
+        const name = href && !hrefs.has(href) ? this.readCellText(row, column).trim() : '';
+
+        if (name) {
+          read.push({
+            action: { href, confirm: null },
+            name,
+            kind: 'link',
+            el: tr.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(column, columnIndex))}"] a`)
+          });
+        }
       });
 
       const link = this.getRowLink(row);

@@ -155,12 +155,18 @@ export default class extends Component {
       // What each row holds, by column: the data — never its actions' cell,
       // read and run through row_actions.
       rows: ({ where }: Record<string, any> = {}) => agentTableRows(
-        this.rows().map((tr) => ({
-          row: tr.dataset.rowKey,
-          ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
-            .filter((td) => !td.querySelector('.table--actions'))
-            .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
-        })),
+        this.rows().map((tr) => {
+          // What may be done to it, by name: run_row_action takes them as they are.
+          const actions = this.readRowActions(tr).filter((entry) => entry.kind !== 'none').map((entry) => entry.name);
+
+          return {
+            row: tr.dataset.rowKey,
+            ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
+              .filter((td) => !td.querySelector('.table--actions'))
+              .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
+            ...(actions.length ? { actions } : {}),
+          };
+        }),
         where,
         (column) => this.findColumnHeader(column).dataset.columnKey,
       ),
@@ -213,17 +219,35 @@ export default class extends Component {
   }
 
   // What may be done to a row, read off its markup: the controls of its
-  // action cells, named as the reader reads them, and the row's own link.
+  // action cells, named as the reader reads them, the row's own link, and a
+  // cell leading somewhere of its own — named by its words.
   private readRowActions(tr: HTMLElement): { name: string; kind: 'post' | 'link' | 'handler' | 'none'; el: HTMLElement }[] {
     const controls = Array.from(tr.querySelectorAll<HTMLElement>('.table--actions > *, .table--row-open'));
-
-    return controls.map((el) => {
+    const read = controls.map((el) => {
       const pressed = el.tagName === 'FORM' ? el.querySelector<HTMLElement>('button') : el;
       const name = pressed?.getAttribute('aria-label') || pressed?.getAttribute('title') || pressed?.textContent?.trim() || '';
-      const kind = el.tagName === 'FORM' ? 'post' : (el.tagName === 'A' ? 'link' : (el.tagName === 'BUTTON' ? 'handler' : 'none'));
+      const kind: 'post' | 'link' | 'handler' | 'none' = el.tagName === 'FORM' ? 'post' : (el.tagName === 'A' ? 'link' : (el.tagName === 'BUTTON' ? 'handler' : 'none'));
 
       return { name, kind, el };
     }).filter((entry) => entry.name);
+    const hrefs = new Set(read.map((entry) => entry.el.getAttribute('href')).filter(Boolean));
+
+    tr.querySelectorAll<HTMLElement>('td[data-column-key] a.table--link').forEach((el) => {
+      const name = el.textContent?.trim() ?? '';
+
+      if (name && !hrefs.has(el.getAttribute('href'))) {
+        read.push({ name, kind: 'link', el });
+      }
+    });
+
+    return read;
+  }
+
+  // Its name: the words of its first cell holding data.
+  private rowName(tr: HTMLElement): string {
+    const td = Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]')).find((cell) => !cell.querySelector('.table--actions'));
+
+    return td?.textContent?.trim() ?? '';
   }
 
   private async runRowAction(tr: HTMLElement, name: unknown): Promise<any> {
@@ -289,14 +313,27 @@ export default class extends Component {
     return th;
   }
 
+  // A row as an agent names it: by the key `rows` gave it, or by its name —
+  // the words of its first cell, as the reader names it —, whole, else the
+  // one row whose name holds them.
   private findRow(key: unknown): HTMLElement {
-    const tr = this.el.querySelector<HTMLElement>(`tbody tr[data-row-key="${CSS.escape(String(key ?? ''))}"]`);
+    const wanted = String(key ?? '').trim();
+    const tr = this.el.querySelector<HTMLElement>(`tbody tr[data-row-key="${CSS.escape(wanted)}"]`);
 
-    if (!tr) {
-      throw new AgentToolError('row_not_shown', { row: key });
+    if (tr) {
+      return tr;
     }
 
-    return tr;
+    const asked = wanted.toLowerCase();
+    const rows = this.rows();
+    const named = rows.filter((row) => this.rowName(row).toLowerCase() === asked);
+    const holding = named.length ? named : rows.filter((row) => asked !== '' && this.rowName(row).toLowerCase().includes(asked));
+
+    if (holding.length === 1) {
+      return holding[0];
+    }
+
+    throw new AgentToolError(holding.length > 1 ? 'row_name_shared' : 'row_not_shown', { row: key, ...(holding.length > 1 ? { count: holding.length } : {}) });
   }
 
   private pointAt(elements: (HTMLElement | null)[], context?: AgentCallContext): Record<string, any> {

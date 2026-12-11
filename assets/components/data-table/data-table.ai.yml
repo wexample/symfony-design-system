@@ -5,7 +5,8 @@ description: "A table of rows, searched, filtered, sorted and paged. Only the ro
 # What its actions answer when something cannot be done: said with the answer
 # holding the code (AgentToolNoticeService), never ahead.
 errors:
-  row_not_shown: "`row_not_shown`: a row of another page — reach it through the pagination."
+  row_not_shown: "`row_not_shown`: no row shown has that key or that name — it may be on another page: reach it through the pagination."
+  row_name_shared: "`row_name_shared`: several rows bear that name (`count`) — name it whole, or by the `row` key `rows` gives; nothing was done."
   unknown_column: "`unknown_column`: the table has no column of that key or label — its state lists them (`columns`)."
   column_not_sortable: "`column_not_sortable`: this column keeps the order it has."
   unknown_direction: "`unknown_direction`: nothing was sorted — `direction` is `asc` or `desc` (`directions`), or left out to sort as a click on the header does."
@@ -15,7 +16,7 @@ errors:
   no_filters: "`no_filters`: the page narrows the rows, not the table."
 actions:
   rows:
-    description: "The rows shown now, each with its `row` key and its text by column key, as the user sees them, and how many (`count`). `where` keeps the rows whose cell in a column (its key or label) holds some words. Read before pointing at one."
+    description: "The rows shown now, each with its `row` key, its text by column key, as the user sees them, and what may be done to it (`actions`, the names `run_row_action` takes), and how many (`count`). `where` keeps the rows whose cell in a column (its key or label) holds some words."
     answer:
       count: "`count`: how many rows these are. To tell how many match something — a date, a state, a name —, call `rows` again with `where` (its `column`, and the words it `contains`) and give its `count`: never count rows yourself."
       partial: "`partial`: these are only the rows shown (`shown` of `total`) — one page. What you say of them is said of these: say so, or reach the others through the pagination."
@@ -53,6 +54,7 @@ actions:
       properties:
         row:
           type: string
+          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
       required: [row]
     annotations:
       idempotentHint: true
@@ -63,6 +65,7 @@ actions:
       properties:
         row:
           type: string
+          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
         column:
           type: string
       required: [row, column]
@@ -90,15 +93,17 @@ actions:
       properties:
         row:
           type: string
+          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
       required: [row]
     annotations:
       readOnlyHint: true
   run_row_action:
-    description: "Presses an action of a row, as the user would, by the row key and the action's name. One that asks for confirmation asks the user first: `refused` is true when they declined. One that posts or leaves the page is answered from the page reached."
+    description: "Presses an action of a row, as the user would — its main link among them, named by its words —, by the row and the action's name as `rows` lists it. One that asks for confirmation asks the user first: `refused` is true when they declined. One that posts or leaves the page is answered from the page reached."
     input_schema:
       properties:
         row:
           type: string
+          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
         action:
           type: string
       required: [row, action]

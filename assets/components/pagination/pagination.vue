@@ -148,7 +148,18 @@ export default {
 
   methods: {
     // What an agent reads and does (`pagination.ai.yml`): pages counted from
-    // one, as the reader counts them.
+    // one, as the reader counts them. Named by how many there are — read in
+    // the page's frame, never guessed; the page read is its state, the name
+    // kept while it moves —, and out of sight with one page only: there is
+    // nowhere else to go.
+    getAgentExposure() {
+      return this.pagesCount !== null && this.pagesCount !== undefined && this.pagesCount <= 1 ? false : undefined;
+    },
+
+    getAgentLabel() {
+      return this.pagesCount ? `${this.pagesCount} pages` : undefined;
+    },
+
     getAgentState() {
       return {
         page: this.page + 1,
