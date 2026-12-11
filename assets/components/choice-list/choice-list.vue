@@ -52,6 +52,12 @@ export default {
     };
   },
 
+  created() {
+    // Each choice's button, by its value: where an agent's hand goes. Not
+    // reactive: read as it is asked.
+    this.choices = {};
+  },
+
   computed: {
     current() {
       return this.modelValue === undefined ? this.innerValue : this.modelValue;
@@ -97,6 +103,14 @@ export default {
   },
 
   methods: {
+    setChoice(key, el) {
+      if (el) {
+        this.choices[key] = el;
+      } else {
+        delete this.choices[key];
+      }
+    },
+
     isChosen(item) {
       return this.current !== null && this.current !== undefined && item.value === this.current;
     },
@@ -153,8 +167,7 @@ export default {
 
           this.filterQuery = '';
           await this.$nextTick();
-          const index = this.items.indexOf(found);
-          await rippleAgentPress(this.app, this.$el.querySelectorAll('.choice-list--choice')[index] ?? null);
+          await rippleAgentPress(this.app, this.choices[found.value] ?? null);
           this.choose(found);
           await this.$nextTick();
 

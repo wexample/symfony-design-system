@@ -10,6 +10,7 @@
         <a
                 v-for="item in resolvedItems"
                 :key="item.key"
+                :ref="(el) => setTab(item.key, el)"
                 href="#"
                 class="tabs--item"
                 :class="{ 'tabs--item--active': isActive(item) }"

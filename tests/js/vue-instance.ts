@@ -28,6 +28,9 @@ export function vueInstance(component: any, props: Record<string, unknown> = {},
       Object.defineProperty(vm, name, { get: () => getter.call(vm), configurable: true });
     });
   });
+  // As vue does once the instance is set: what a component keeps aside,
+  // outside what is watched (`created`).
+  chain.forEach((options) => options.created?.call(vm));
   // An event and what it carries: one payload as ever, several in their order.
   vm.$emit = (event: string, payload?: unknown, ...more: unknown[]) => emitted.push([event, payload, ...more]);
   // What every vue is given by the loader (VueService): what it tells an

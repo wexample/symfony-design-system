@@ -142,6 +142,9 @@ export default {
   created() {
     // The bin of each row, by its item: its question is the agent's too.
     this.bins = {};
+    // Each row's element, by what names its item as a part: shown to the
+    // user by an agent (`show`).
+    this.rows = {};
   },
 
   methods: {
@@ -163,6 +166,14 @@ export default {
 
     canRemove(item) {
       return Boolean(this.remove) && (!this.removable || this.removable(item));
+    },
+
+    setRow(key, row) {
+      if (row) {
+        this.rows[key] = row.$el ?? row;
+      } else {
+        delete this.rows[key];
+      }
     },
 
     setBin(key, bin) {
@@ -238,11 +249,11 @@ export default {
       return agentPartAction(part, action, 'item', ['select', 'open', 'remove'].filter((name) => this.getAgentActions()[name]));
     },
 
-    // Where an item stands, for `show`: its row, in the order of the items.
+    // Where an item stands, for `show`: its row.
     getAgentPartElement(part) {
-      const index = this.items.findIndex((item) => `item:${this.agentPartKeyOf(item)}` === part);
+      const item = this.items.find((candidate) => `item:${this.agentPartKeyOf(candidate)}` === part);
 
-      return index < 0 ? null : this.$el.querySelector?.('.block--rows')?.children[index] ?? null;
+      return item ? this.rows[this.agentPartKeyOf(item)] ?? null : null;
     },
 
     // What names an item as a part: its id, its name when it has none.

@@ -30,7 +30,7 @@
                                 <button type="button" class="action-icon" :disabled="index === 0" :aria-label="resolvedUpLabel" :data-tooltip="resolvedUpLabel" @click.stop.prevent="move(item, index, 'up')" v-html="renderIcon('ph:bold/arrow-up')"></button>
                                 <button type="button" class="action-icon" :disabled="index === items.length - 1" :aria-label="resolvedDownLabel" :data-tooltip="resolvedDownLabel" @click.stop.prevent="move(item, index, 'down')" v-html="renderIcon('ph:bold/arrow-down')"></button>
                             </template>
-                            <button type="button" class="action-icon block-list--remove" :aria-label="resolvedRemoveLabel" :data-tooltip="resolvedRemoveLabel" :data-confirm-message="removeConfirm || null" @click.stop.prevent="remove(item, $event)" v-html="renderIcon('ph:bold/trash')"></button>
+                            <button :ref="(bin) => setBin(index, bin)" type="button" class="action-icon block-list--remove" :aria-label="resolvedRemoveLabel" :data-tooltip="resolvedRemoveLabel" :data-confirm-message="removeConfirm || null" @click.stop.prevent="remove(item, $event)" v-html="renderIcon('ph:bold/trash')"></button>
                         </template>
                     </template>
                     <slot :item="item" :index="index"></slot>

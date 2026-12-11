@@ -8,6 +8,7 @@
 {%- block vue_body -%}
     <nav v-if="isVisible" class="pagination" :aria-label="resolvedLabel">
         <button
+                ref="previous"
                 type="button"
                 class="pagination--control"
                 :disabled="!hasPrevious || disabled"
@@ -29,6 +30,7 @@
                 </span>
                 <button
                         v-else
+                        :ref="(el) => setNumber(entryIndex, el)"
                         type="button"
                         class="pagination--number"
                         :class="{ 'pagination--number--current': entry === page }"
@@ -44,6 +46,7 @@
         <span v-else class="pagination--status">[[ compactStatus ]]</span>
 
         <button
+                ref="next"
                 type="button"
                 class="pagination--control"
                 :disabled="!hasNext || disabled"

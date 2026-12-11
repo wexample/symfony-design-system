@@ -73,6 +73,8 @@ export default {
   created() {
     // Not reactive: what an agent reads at the time it asks.
     this.disclosures = {};
+    // The bin of each item, by its place: its question is the agent's too.
+    this.bins = {};
   },
 
   methods: {
@@ -115,7 +117,7 @@ export default {
         remove: async ({ item }) => {
           this.agentWritable();
           const index = this.agentIndex(item);
-          const bin = this.$el.querySelectorAll(':scope > .block-list--items > .block-list--item')[index]?.querySelector('.block-list--remove');
+          const bin = this.bins[index] ?? null;
           let asked = false;
 
           await this.agentAfterChange(async () => {
@@ -157,6 +159,14 @@ export default {
     // order, a ref per place does.
     agentDisclosure(index) {
       return this.disclosures[index] ?? null;
+    },
+
+    setBin(index, bin) {
+      if (bin) {
+        this.bins[index] = bin;
+      } else {
+        delete this.bins[index];
+      }
     },
 
     setDisclosure(index, disclosure) {

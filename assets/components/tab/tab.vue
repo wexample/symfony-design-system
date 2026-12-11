@@ -58,6 +58,12 @@ export default {
     }
   },
 
+  created() {
+    // Each tab's element, by its key: focused, pressed by an agent's hand.
+    // Not reactive: read as it is asked.
+    this.tabs = {};
+  },
+
   mounted() {
     this.unwatchFit = tabsWatch(this.$el);
   },
@@ -67,6 +73,14 @@ export default {
   },
 
   methods: {
+    setTab(key, el) {
+      if (el) {
+        this.tabs[key] = el;
+      } else {
+        delete this.tabs[key];
+      }
+    },
+
     scrollTabs(direction) {
       tabsScrollBy(this.$el, direction);
     },
@@ -110,7 +124,7 @@ export default {
       if (items[next] && !this.isActive(items[next])) {
         // The tab reached takes the focus itself: whoever holds the bar may
         // show its view only once it has what the view needs.
-        this.$el.querySelectorAll(':scope > .tabs--item')[this.resolvedItems.indexOf(items[next])]?.focus();
+        this.tabs[items[next].key]?.focus();
         this.$emit('change', items[next].key, items[next]);
       }
     },
@@ -173,7 +187,7 @@ export default {
       const wanted = agentTabKey(name);
       const index = this.resolvedItems.findIndex((item) => agentTabKey(item.label) === wanted
         || agentTabKey(item.key) === wanted);
-      const el = index >= 0 ? this.$el.querySelectorAll(':scope > .tabs--item')[index] : null;
+      const el = index >= 0 ? this.tabs[this.resolvedItems[index].key] ?? null : null;
 
       if (!el) {
         throw new AgentToolError('unknown_tab', { tab: name, tabs: this.resolvedItems.map((item) => item.label ?? item.key) });

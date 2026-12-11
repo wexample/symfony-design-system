@@ -1,5 +1,4 @@
 <script>
-import { markRaw } from 'vue';
 import DateDisplay from '../date-display/date-display.vue';
 import Spinner from '../spinner/spinner.vue';
 import ButtonTarget from '../button-target/button-target.vue';
@@ -281,20 +280,6 @@ export default {
 
   data() {
     return {
-      // The elements the template hands over as it draws them (`setEl`, a
-      // function ref each), by what they are and their key: reached by
-      // whatever points at one or presses it, never searched for in the
-      // markup. Kept out of what is watched: nothing is drawn from it.
-      els: markRaw({
-        headers: new Map(),
-        sorts: new Map(),
-        rows: new Map(),
-        cells: new Map(),
-        actions: new Map(),
-        submits: new Map(),
-        links: new Map(),
-        opens: new Map()
-      }),
       ownSelected: [],
       bulkActionIndex: '',
       ownFilterValues: {},
@@ -442,6 +427,23 @@ export default {
     hasBulkActions() {
       return this.selectable && this.bulkActions.length > 0;
     }
+  },
+
+  created() {
+    // The elements the template hands over as it draws them (`setEl`, a
+    // function ref each), by what they are and their key: reached by
+    // whatever points at one or presses it, never searched for in the
+    // markup. Not reactive: nothing is drawn from it.
+    this.els = {
+      headers: new Map(),
+      sorts: new Map(),
+      rows: new Map(),
+      cells: new Map(),
+      actions: new Map(),
+      submits: new Map(),
+      links: new Map(),
+      opens: new Map()
+    };
   },
 
   watch: {

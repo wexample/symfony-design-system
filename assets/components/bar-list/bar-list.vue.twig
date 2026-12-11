@@ -27,6 +27,7 @@
                 <bar
                         v-for="item in items"
                         :key="keyOf(item)"
+                        :ref="(row) => setRow(agentPartKeyOf(item), row)"
                         :icon="item.icon || icon"
                         :class="{ 'is-selectable': selectable }"
                         :aria-current="isSelected(item) ? 'true' : null"

@@ -68,6 +68,13 @@ export default {
 
   emits: ['change'],
 
+  created() {
+    // The button of each page drawn, by its place among those drawn
+    // (`visiblePages`), as the template keys them: where the agent's hand
+    // goes. Not reactive: read as it asks.
+    this.numbers = {};
+  },
+
   computed: {
     ...translated.computed,
 
@@ -147,6 +154,14 @@ export default {
   },
 
   methods: {
+    setNumber(place, button) {
+      if (button) {
+        this.numbers[place] = button;
+      } else {
+        delete this.numbers[place];
+      }
+    },
+
     // What an agent reads and does (`pagination.ai.yml`): pages counted from
     // one, as the reader counts them. Named by how many there are — read in
     // the page's frame, never guessed; the page read is its state, the name
@@ -171,9 +186,9 @@ export default {
 
     getAgentActions() {
       return {
-        go: async ({ page }) => this.selectAssisted(Number(page) - 1, this.$el.querySelector(`.pagination--number[aria-label$=" ${Number(page)}"]`)),
-        next: async () => this.selectAssisted(this.page + 1, this.$el.querySelectorAll('.pagination--control')[1]),
-        previous: async () => this.selectAssisted(this.page - 1, this.$el.querySelector('.pagination--control'))
+        go: async ({ page }) => this.selectAssisted(Number(page) - 1, this.numbers[this.visiblePages.indexOf(Number(page) - 1)] ?? null),
+        next: async () => this.selectAssisted(this.page + 1, this.$refs.next ?? null),
+        previous: async () => this.selectAssisted(this.page - 1, this.$refs.previous ?? null)
       };
     },
 

@@ -126,7 +126,7 @@ export default {
         return { checked: this.isChecked, switched };
       };
       // Pressed where the reader sees it, then switched.
-      const press = () => rippleAgentPress(this.app, this.$el.querySelector('.switch--pill'));
+      const press = () => rippleAgentPress(this.app, this.$refs.pill ?? null);
 
       return {
         get: () => ({ checked: this.isChecked }),
