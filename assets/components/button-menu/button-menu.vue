@@ -160,7 +160,39 @@ export default {
     }
   },
 
+  created() {
+    // What the template hands over of each item, by its place: its row, what
+    // is pressed in it, the branch it opens. Not reactive: read as asked.
+    this.rows = {};
+    this.presses = {};
+    this.sublists = {};
+  },
+
   methods: {
+    setRow(key, el) {
+      if (el) {
+        this.rows[key] = el;
+      } else {
+        delete this.rows[key];
+      }
+    },
+
+    setPress(key, el) {
+      if (el) {
+        this.presses[key] = el;
+      } else {
+        delete this.presses[key];
+      }
+    },
+
+    setSublist(key, el) {
+      if (el) {
+        this.sublists[key] = el;
+      } else {
+        delete this.sublists[key];
+      }
+    },
+
     renderIcon(name) {
       return this.app.getServiceOrFail(IconService).icon(name);
     },
@@ -281,7 +313,7 @@ export default {
             await this.$nextTick();
           }
 
-          const pressed = el.querySelector('a, button') ?? el;
+          const pressed = this.presses[this.items.indexOf(entry)] ?? el;
           await rippleAgentPress(this.app, pressed);
 
           // An item leading somewhere is answered from the page reached: the
@@ -333,7 +365,7 @@ export default {
       const wanted = String(name ?? '').toLowerCase();
       const index = this.items.findIndex((item) => this.itemType(item) !== 'separator'
         && (this.agentItemName(item).toLowerCase() === wanted || String(item.value ?? '').toLowerCase() === wanted));
-      const el = index >= 0 ? this.$el.querySelector(`[data-item-index="${index}"]`) : null;
+      const el = index >= 0 ? this.rows[index] ?? null : null;
 
       if (!el) {
         throw new AgentToolError('unknown_item', { item: name, items: this.items.filter((item) => this.itemType(item) !== 'separator').map((item) => this.agentItemName(item)) });
@@ -403,7 +435,7 @@ export default {
 
       if (type === 'submenu') {
         this.openSubmenu = this.openSubmenu === index ? null : index;
-        this.$nextTick(() => this.placeSubmenu(event));
+        this.$nextTick(() => this.placeSubmenu(index));
 
         return;
       }
@@ -485,9 +517,8 @@ export default {
     },
 
     // A branch opens to the right of the panel unless the window ends there.
-    placeSubmenu(event) {
-      const row = event?.currentTarget ?? event?.target;
-      const list = row?.parentElement?.querySelector('.button-menu--sublist');
+    placeSubmenu(index) {
+      const list = this.sublists[index];
 
       if (!list) {
         return;
@@ -606,9 +637,9 @@ export default {
 
     // Enter in the field follows the first item left.
     followFirstVisible() {
-      const first = this.$refs.panel?.querySelector(':scope > .button-menu--list > li:not(.button-menu--separator):not([style*="display: none"]) a, :scope > .button-menu--list > li:not(.button-menu--separator):not([style*="display: none"]) button');
+      const index = this.items.findIndex((item) => this.itemType(item) !== 'separator' && this.itemVisible(item));
 
-      first?.click();
+      this.presses[index]?.click();
     },
 
     // The alignment asked for is along the line; the placement is measured

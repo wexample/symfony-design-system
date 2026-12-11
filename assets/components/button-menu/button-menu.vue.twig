@@ -85,12 +85,13 @@
                             :class="{ 'button-menu--separator--titled': item.label }"
                             role="separator"
                     >[[ item.label ]]</li>
-                    <li v-else v-show="itemVisible(item)" :class="itemClasses(item, index)" :data-item-index="index" role="none">
+                    <li v-else v-show="itemVisible(item)" :ref="(el) => setRow(index, el)" :class="itemClasses(item, index)" role="none">
                         {#- One row for the three kinds: a link goes somewhere and
                             is an anchor, a toggle and a branch go nowhere and are
                             buttons. -#}
                         <component
                                 :is="itemTag(item)"
+                                :ref="(el) => setPress(index, el)"
                                 :class="linkClasses(item)"
                                 :href="isAnchor(item) ? itemHref(item) : null"
                                 :type="isAnchor(item) ? null : 'button'"
@@ -101,7 +102,7 @@
                                 :disabled="item.disabled || null"
                                 v-bind="itemAttributes(item)"
                                 @click="onItemClick(item, index, $event)"
-                                @mouseenter="itemType(item) === 'submenu' ? placeSubmenu($event) : null"
+                                @mouseenter="itemType(item) === 'submenu' ? placeSubmenu(index) : null"
                         >
                             <span
                                     v-if="itemType(item) === 'toggle'"
@@ -134,6 +135,7 @@
                             a page. -#}
                         <ul
                                 v-if="itemType(item) === 'submenu'"
+                                :ref="(el) => setSublist(index, el)"
                                 class="button-menu--list button-menu--sublist"
                                 role="menu"
                         >

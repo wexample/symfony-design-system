@@ -35,7 +35,7 @@
             ></dynamic-field>
         </div>
         <div v-if="!readonly" class="form--actions">
-            <button type="submit" class="button button--invert" :disabled="formIsSubmitting">
+            <button ref="submit" type="submit" class="button button--invert" :disabled="formIsSubmitting">
                 <span class="button--icon">{{ icon('ph:bold/check') }}</span>[[ submitText ]]
             </button>
         </div>

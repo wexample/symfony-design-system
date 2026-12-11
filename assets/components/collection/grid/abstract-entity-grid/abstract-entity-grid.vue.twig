@@ -8,7 +8,7 @@
             v-if="column.editor === 'checkbox'"
             class="entity-grid--check"
             type="checkbox"
-            :data-grid-column="column.key"
+            :ref="(el) => setEditor(cellId({{ row }}, column), el)"
             :aria-label="column.label"
             :checked="cellChecked({{ row }}, column)"
             {% if row == 'null' -%}
@@ -22,7 +22,7 @@
             v-else-if="column.editor === 'select'"
             class="entity-grid--input"
             :class="{ 'entity-grid--input--invalid': isCellInvalid({{ row }}, column) }"
-            :data-grid-column="column.key"
+            :ref="(el) => setEditor(cellId({{ row }}, column), el)"
             :aria-label="column.label"
             :value="cellText({{ row }}, column)"
             {% if row == 'null' -%}
@@ -45,7 +45,7 @@
             :class="{ 'entity-grid--input--figure': isFigureEditor(column), 'entity-grid--input--invalid': isCellInvalid({{ row }}, column) }"
             type="text"
             :inputmode="isFigureEditor(column) ? 'decimal' : null"
-            :data-grid-column="column.key"
+            :ref="(el) => setEditor(cellId({{ row }}, column), el)"
             :aria-label="column.label"
             :aria-invalid="isCellInvalid({{ row }}, column) ? 'true' : null"
             :value="cellText({{ row }}, column)"

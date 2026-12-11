@@ -75,7 +75,20 @@ export default {
     }
   },
 
+  created() {
+    // Each cell drawn, by its place: where a click lands. Not reactive.
+    this.cellEls = {};
+  },
+
   methods: {
+    setCell(index, el) {
+      if (el) {
+        this.cellEls[index] = el;
+      } else {
+        delete this.cellEls[index];
+      }
+    },
+
     onBeforeInput(event) {
       if (event.inputType === 'insertText' && event.data !== null) {
         event.preventDefault();
@@ -115,7 +128,7 @@ export default {
     },
 
     onMouseDown(event) {
-      const cells = Array.from(this.$el.querySelectorAll('.otp-input--cell'));
+      const cells = this.cells.map((cell, index) => this.cellEls[index]).filter(Boolean);
       const index = cells.findIndex((cell) => event.clientX < cell.getBoundingClientRect().right);
 
       event.preventDefault();

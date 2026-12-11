@@ -102,9 +102,20 @@ export default {
 
   created() {
     this.resetDraft();
+    // The input of each cell drawn, by its cell (`cellId`): the row typed at
+    // the foot's as `new:<column>`. Not reactive: read as asked.
+    this.editors = {};
   },
 
   methods: {
+    setEditor(id, el) {
+      if (el) {
+        this.editors[id] = el;
+      } else {
+        delete this.editors[id];
+      }
+    },
+
     t(key, parameters = {}) {
       return this.trans(`${T}${key}`, parameters);
     },
@@ -278,7 +289,12 @@ export default {
         return;
       }
 
-      const cells = [...this.$el.querySelectorAll(`[data-grid-column="${column.key}"]`)];
+      // The column's inputs down the table, in the order the table draws its
+      // rows — it may sort them —, the one typed at the foot last.
+      const cells = Object.entries(this.editors)
+        .filter(([id]) => id.endsWith(`:${column.key}`))
+        .map(([, el]) => el)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
       const next = cells[cells.indexOf(event.target) + 1];
 
       // Moving away is what saves it: the cell's change fires as it is left.
@@ -293,7 +309,7 @@ export default {
       this.$nextTick(() => {
         const wanted = key ?? this.editorColumns[0]?.key;
 
-        this.$el.querySelector(`.table--row--append [data-grid-column="${wanted}"]`)?.focus();
+        this.editors[`new:${wanted}`]?.focus();
       });
     },
 

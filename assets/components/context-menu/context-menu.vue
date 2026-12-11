@@ -116,7 +116,8 @@ export default {
     // Opened without a point — by an agent —: at the start of what it wraps.
     open() {
       if (!this.pointX && !this.pointY) {
-        const rect = this.$el.querySelector(':scope > :not(.button-menu--panel)')?.getBoundingClientRect();
+        // What it wraps: its own box, the panel floating out of it.
+        const rect = this.$el?.getBoundingClientRect();
 
         if (rect) {
           this.pointX = rect.left;
@@ -127,7 +128,9 @@ export default {
       ButtonMenu.methods.open.call(this);
       this.$nextTick(() => {
         if (this.fromKeyboard && !this.filterable) {
-          this.$refs.panel?.querySelector('a:not([disabled]), button:not(:disabled)')?.focus();
+          const index = this.items.findIndex((item) => this.itemType(item) !== 'separator' && !item.disabled);
+
+          this.presses[index]?.focus();
         }
       });
     },

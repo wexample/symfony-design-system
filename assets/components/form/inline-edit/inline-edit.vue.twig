@@ -12,6 +12,7 @@
             <button
                     v-if="pencil && form"
                     type="button"
+                    ref="pencil"
                     class="action-icon inline-edit--pencil"
                     :title="editLabel"
                     :aria-label="editLabel"
@@ -21,7 +22,7 @@
         </span>
         {#- Shown: what the page puts in the frame — a select, a value —, the
             pencil after it, and the page's own actions last. -#}
-        <div v-else-if="!editing" class="form--input-group inline-edit--frame">
+        <div v-else-if="!editing" ref="frame" class="form--input-group inline-edit--frame">
             <slot>
                 <span class="form--input inline-edit--value">[[ startValue ]]</span>
             </slot>
@@ -37,7 +38,7 @@
             <slot name="actions"></slot>
         </div>
         {#- Edited: the field in the same frame, saved or let go from it. -#}
-        <div v-else class="form--input-group inline-edit--frame" :class="{ 'has-error': errors.length }">
+        <div v-else ref="frame" class="form--input-group inline-edit--frame" :class="{ 'has-error': errors.length }">
             <input
                     ref="input"
                     v-model="draft"

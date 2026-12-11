@@ -30,6 +30,12 @@ export default {
     }
   },
 
+  created() {
+    // Each line's two inputs, by `<place>:key` and `<place>:value`: what
+    // Enter and Backspace move to. Not reactive.
+    this.inputs = {};
+  },
+
   computed: {
     pairs() {
       if (Array.isArray(this.modelValue)) {
@@ -68,6 +74,14 @@ export default {
   },
 
   methods: {
+    setInput(index, field, el) {
+      if (el) {
+        this.inputs[`${index}:${field}`] = el;
+      } else {
+        delete this.inputs[`${index}:${field}`];
+      }
+    },
+
     t(key) {
       return this.trans(`${DOMAIN}${key}`);
     },
@@ -117,7 +131,7 @@ export default {
     },
 
     focusLine(index, field) {
-      this.$el.querySelector(`[data-pair="${index}"] .key-value-input--${field}`)?.focus();
+      this.inputs[`${index}:${field}`]?.focus();
     },
 
     // What an agent reads and does (`key-value-input.ai.yml`): its pairs,

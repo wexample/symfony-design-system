@@ -298,14 +298,16 @@ export default {
       return visible.slice(Math.min(from, to), Math.max(from, to) + 1);
     },
 
-    // Display order is the only order a range can mean, and the DOM is where it
-    // is written: a node knows neither its siblings nor the levels unfolded above
-    // it. Rows carrying no item, such as the one offering the rest of a level,
-    // fall out on their own.
+    // Display order is the only order a range can mean, and the rows drawn
+    // are where it is written: a node knows neither its siblings nor the
+    // levels unfolded above it. The rows registered (`registerRow`), put in
+    // the order they stand in; one offering the rest of a level carries no
+    // item and registers none.
     visibleItems() {
-      return Array.from(this.$el.querySelectorAll('.tree--row'))
-        .map(el => this.rowItems.get(el))
-        .filter(item => undefined !== item);
+      return [...this.rowItems.keys()]
+        .filter((el) => el.isConnected)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .map((el) => this.rowItems.get(el));
     }
   }
 };

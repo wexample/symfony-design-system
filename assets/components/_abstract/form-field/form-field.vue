@@ -223,13 +223,12 @@ export default {
     },
 
     // What the field is called, as the reader sees it — its label, or what
-    // its control says of itself —, as the twig field says it (js/Class/Field).
+    // its control is told to say of itself (`aria-label` handed through, its
+    // placeholder) —, as the twig field says it (js/Class/Field).
     getAgentLabel() {
-      const control = this.$el instanceof Element ? this.$el.querySelector('input, select, textarea') : null;
-
       return this.resolveLabel(this.label)
-        || control?.getAttribute('aria-label')
-        || control?.getAttribute('placeholder')
+        || this.$attrs?.['aria-label']
+        || this.placeholder
         || undefined;
     },
 
@@ -255,7 +254,7 @@ export default {
 
     // A password: never told to an agent.
     isAgentSecret() {
-      return this.$el instanceof Element && Boolean(this.$el.querySelector('input[type="password"]'));
+      return this.type === 'password';
     },
 
     // What the field holds once written — and, in a form, that nothing is

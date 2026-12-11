@@ -151,9 +151,10 @@ export default {
       };
     },
 
+    // Named as it is told to be (`aria-label` handed through), or by its
+    // definition's name.
     getAgentLabel() {
-      return this.$el?.getAttribute?.('aria-label')
-        || this.$el?.querySelector?.('legend, .form--title')?.textContent?.trim()
+      return this.$attrs?.['aria-label']
         || this.agentFormName()
         || undefined;
     },
@@ -162,9 +163,10 @@ export default {
       return agentFormState(this.agentFormFacts());
     },
 
-    // The hand goes to its button to send it.
+    // The hand goes to its button to send it: the one the form's template
+    // hands over (`ref="submit"`).
     getAgentActionElement(action) {
-      return action === 'submit' ? this.$el?.querySelector?.('[type="submit"]') ?? null : null;
+      return action === 'submit' ? this.$refs.submit ?? null : null;
     },
 
     getAgentActions() {

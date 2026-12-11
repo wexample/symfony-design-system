@@ -17,9 +17,9 @@
             <template v-for="(line, index) in lines" :key="index">
                 <div v-if="!line.isNew || editable"
                      class="key-value-input--pair"
-                     :class="{ 'key-value-input--new': line.isNew }"
-                     :data-pair="index">
-                    <input class="key-value-input--key"
+                     :class="{ 'key-value-input--new': line.isNew }">
+                    <input :ref="(el) => setInput(index, 'key', el)"
+                           class="key-value-input--key"
                            :class="{ 'is-duplicate': isDuplicate(line) }"
                            type="text"
                            :id="index === 0 ? resolvedId : null"
@@ -33,7 +33,8 @@
                            @input="update(index, 'key', $event.target.value)"
                            @keydown.enter.prevent="focusLine(index, 'value')"
                            @keydown.backspace="onKeyBackspace(index, $event)">
-                    <input class="key-value-input--value"
+                    <input :ref="(el) => setInput(index, 'value', el)"
+                           class="key-value-input--value"
                            type="text"
                            :value="line.value"
                            :aria-label="t('value')"

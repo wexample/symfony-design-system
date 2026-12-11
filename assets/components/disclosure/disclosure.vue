@@ -67,9 +67,7 @@ export default {
     // Its line as the reader reads it: the words of its parts apart, not
     // run together as their text is.
     getAgentLabel() {
-      const line = this.$el?.querySelector?.(':scope > .disclosure--head > .disclosure--label');
-
-      return this.label || domReadText(line) || undefined;
+      return this.label || domReadText(this.$refs.line) || undefined;
     },
 
     getAgentState() {

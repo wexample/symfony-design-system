@@ -189,7 +189,7 @@ export default {
 
     // The hand goes to its pencil, or to the frame it writes in.
     getAgentActionElement(action) {
-      return action === 'set' ? this.$el?.querySelector?.('.inline-edit--pencil, .inline-edit--frame') ?? null : null;
+      return action === 'set' ? this.$refs.pencil ?? this.$refs.frame ?? null : null;
     },
 
     getAgentActions() {

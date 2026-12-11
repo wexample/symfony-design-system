@@ -103,6 +103,7 @@
                     </div>
                     <div v-for="(item, index) in shownItems"
                          :key="itemKey(item)"
+                         :ref="(el) => setCell(index, el)"
                          role="row"
                          class="file-explorer--row file-explorer--cell"
                          :class="{ 'is-selected': isSelected(item), 'is-cursor': index === cursorIndex, 'is-dragover': isDropTarget(item.path) }"
@@ -131,6 +132,7 @@
                 <div v-else class="disk-item-explorer file-explorer--grid" role="grid" :aria-busy="loading ? 'true' : null">
                     <div v-for="(item, index) in shownItems"
                          :key="itemKey(item)"
+                         :ref="(el) => setCell(index, el)"
                          role="gridcell"
                          class="disk-item file-explorer--cell"
                          :class="[isDirectory(item) ? 'disk-item--directory' : 'disk-item--file', { 'is-selected': isSelected(item), 'is-cursor': index === cursorIndex, 'is-dragover': isDropTarget(item.path) }]"

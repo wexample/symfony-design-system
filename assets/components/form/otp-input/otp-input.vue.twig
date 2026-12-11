@@ -28,6 +28,7 @@
             <span
                     v-for="(cell, index) in cells"
                     :key="index"
+                    :ref="(el) => setCell(index, el)"
                     class="otp-input--cell"
                     :class="{ 'is-filled': cell.char !== '', 'is-active': cell.active }"
             >[[ cell.char ]]</span>

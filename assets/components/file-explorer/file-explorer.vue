@@ -197,6 +197,12 @@ export default {
     }
   },
 
+  created() {
+    // Each item drawn, by its place among those shown, in the list or the
+    // grid alike. Not reactive: read as asked.
+    this.cells = {};
+  },
+
   mounted() {
     this.load(true);
 
@@ -206,6 +212,14 @@ export default {
   },
 
   methods: {
+    setCell(key, el) {
+      if (el) {
+        this.cells[key] = el;
+      } else {
+        delete this.cells[key];
+      }
+    },
+
     t(key, parameters = {}) {
       return this.trans(`${T}${key}`, parameters);
     },
@@ -486,7 +500,7 @@ export default {
 
     // How many items stand on one line of the grid, read off the drawn items.
     gridColumns() {
-      const cells = this.$refs.main?.querySelectorAll('.file-explorer--cell');
+      const cells = this.shownItems.map((item, index) => this.cells[index]).filter(Boolean);
 
       if (!cells?.length) {
         return 1;
@@ -516,7 +530,7 @@ export default {
         event.preventDefault();
         const next = Math.min(Math.max((this.cursorIndex < 0 ? -moves[event.key] : this.cursorIndex) + moves[event.key], 0), count - 1);
         this.select(next, { shiftKey: event.shiftKey });
-        this.$nextTick(() => this.$refs.main?.querySelector('.is-cursor')?.scrollIntoView({ block: 'nearest' }));
+        this.$nextTick(() => this.cells[this.cursorIndex]?.scrollIntoView({ block: 'nearest' }));
       } else if (event.key === 'Enter' && this.shownItems[this.cursorIndex]) {
         event.preventDefault();
         this.open(this.shownItems[this.cursorIndex]);
