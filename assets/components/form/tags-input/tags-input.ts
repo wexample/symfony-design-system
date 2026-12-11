@@ -3,7 +3,7 @@ import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Int
 import { agentFieldTagsActions, agentFieldTagsState } from '../../../js/Helper/AgentFieldHelper';
 import {
   TAGS_SUGGESTIONS_DELAY_MS,
-  TagsSuggestion,
+  type TagsSuggestion,
   tagsFetchSuggestions,
   tagsFilterSuggestions,
   tagsJoin,
@@ -88,7 +88,7 @@ export default class extends Field {
   }
 
   private get separator(): string {
-    return this.el.dataset.separator || ',';
+    return this.el?.dataset.separator || ',';
   }
 
   private readTags(): string[] {

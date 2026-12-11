@@ -16,17 +16,24 @@ export function vueInstance(component: any, props: Record<string, unknown> = {},
     });
   });
   Object.assign(vm, props);
+  // As vue does: the methods are there for data() to call.
+  chain.forEach((options) => {
+    Object.entries(options.methods ?? {}).forEach(([name, method]: [string, any]) => {
+      vm[name] = method.bind(vm);
+    });
+  });
   chain.forEach((options) => Object.assign(vm, options.data?.call(vm) ?? {}));
   chain.forEach((options) => {
     Object.entries(options.computed ?? {}).forEach(([name, getter]: [string, any]) => {
       Object.defineProperty(vm, name, { get: () => getter.call(vm), configurable: true });
     });
-    Object.entries(options.methods ?? {}).forEach(([name, method]: [string, any]) => {
-      vm[name] = method.bind(vm);
-    });
   });
   // An event and what it carries: one payload as ever, several in their order.
   vm.$emit = (event: string, payload?: unknown, ...more: unknown[]) => emitted.push([event, payload, ...more]);
+  // What every vue is given by the loader (VueService): what it tells an
+  // agent of the user's doings, kept for a test to read.
+  vm.agentEvents = [];
+  vm.logAgentEvent = (summary: string, options: Record<string, unknown> = {}) => vm.agentEvents.push({ summary, ...options });
   vm.trans = (key: string, args: Record<string, unknown> = {}) => `${key.split('.').pop()}${Object.keys(args).length ? ' ' + JSON.stringify(args) : ''}`;
 
   return { vm, emitted };

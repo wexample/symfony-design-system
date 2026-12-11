@@ -181,7 +181,7 @@ const people = () => [
   { id: 3, first: 'Zoé', last: 'Petit', city: 'Lyon', measured: '2026-09-03' },
   { id: 4, first: 'Adam', last: 'Leroy', city: 'Angers', measured: '2026-09-04' },
 ];
-const type = (vm: any, text: string) => vm.onSearchInput({ target: { value: text } });
+const type = (vm: any, text: string) => vm.onSearchInput(text);
 
 test('the search finds what is typed, case and accents aside, on the searched columns only', () => {
   const { vm } = mount({ rows: people(), columns: [NAME, CITY, { ...MEASURED, cell: 'date' }], searchable: true, app: {} });
@@ -294,19 +294,20 @@ test('an actions cell with no actions declared reads them off the row, as the se
 
   assert.equal(vm.hasCellActions(column), true);
   assert.deepEqual(vm.getCellActions(row, column), [
-    { href: '/delete', target: '', targetOptions: {}, method: 'post', token: 't', label: 'Delete', icon: 'ph:bold/trash', confirm: 'Delete it?' },
-    { href: '/edit', target: 'panel', targetOptions: { closeOnEscape: true }, method: 'get', token: undefined, label: undefined, icon: 'ph:bold/pencil-simple', confirm: null },
+    { href: '/delete', target: '', targetOptions: {}, method: 'post', token: 't', label: 'Delete', icon: 'ph:bold/trash', confirm: 'Delete it?', rel: null, handler: null },
+    { href: '/edit', target: 'panel', targetOptions: { closeOnEscape: true }, method: 'get', token: undefined, label: undefined, icon: 'ph:bold/pencil-simple', confirm: null, rel: null, handler: null },
   ]);
 });
 
-test('a row whose only action is a link is pressed as that link; two actions, or a post, are not', () => {
+// A row is pressed as a link only when the table says where rows lead
+// (`rowLink`): its actions, a single link among them, stay buttons of their own.
+test('a row is not pressed as its actions, a single link among them', () => {
   const column = { key: 'operations', cell: 'actions' };
   const { vm } = mount({ rows: [], columns: [{ key: 'name' }, column], app: {} });
   const link = { icon: 'ph:bold/arrow-right', href: '/open' };
 
-  assert.equal(vm.isRowLink({ operations: [link] }), true);
+  assert.equal(vm.isRowLink({ operations: [link] }), false);
   assert.equal(vm.isRowLink({ operations: [link, { icon: 'ph:bold/trash', href: '/delete', method: 'post' }] }), false);
-  assert.equal(vm.isRowLink({ operations: [{ icon: 'ph:bold/trash', href: '/delete', method: 'post' }] }), false);
   assert.equal(vm.isRowLink({ operations: [] }), false);
   assert.equal(vm.isRowLink({ group: 'North' }), false);
 });

@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const STUBS = {
   '@wexample/js-api/Helper/Assistance': './stubs/Assistance.mjs',
+  '@wexample/js-api/Vue/AbstractFormMixin': './stubs/AbstractFormMixin.mjs',
   '@wexample/symfony-loader/js/Class/App': './stubs/App.mjs',
   '@wexample/symfony-loader/js/Class/AgentNavigation': './stubs/AgentNavigation.mjs',
   '@wexample/symfony-loader/js/Class/AgentToolError': './stubs/AgentToolError.mjs',
-  '@wexample/symfony-loader/js/Helper/AgentMatchHelper': './stubs/AgentMatchHelper.mjs',
   '@wexample/js-helpers/Helper/Bytes': './stubs/Bytes.mjs',
   '@wexample/js-helpers/Helper/Keyboard': './stubs/Keyboard.mjs',
   '@wexample/js-api-entity/Helper/ApiEntityCollectionHelper': './stubs/ApiEntityCollectionHelper.mjs',
@@ -19,6 +19,11 @@ const STUBS = {
   '@wexample/symfony-loader/js/Services/EntityService': './stubs/Service.mjs',
   '@wexample/symfony-loader/js/Services/EventsService': './stubs/Service.mjs',
   '@wexample/symfony-loader/js/Services/LiveUpdatesService': './stubs/Service.mjs',
+  '@wexample/symfony-loader/js/Services/PollingService': './stubs/Service.mjs',
+  '@wexample/js-helpers/Helper/Promise': './stubs/Promise.mjs',
+  '@emoji-mart/data': './stubs/EmojiMartData.mjs',
+  'emoji-mart': './stubs/EmojiMart.mjs',
+  'vue': './stubs/Vue.mjs',
   '@wexample/symfony-loader/js/Services/AdaptiveService': './stubs/Service.mjs',
   '@wexample/symfony-loader/js/Services/LocaleService': './stubs/Service.mjs',
   '@wexample/symfony-loader/js/Services/IconService': './stubs/Service.mjs',
@@ -41,9 +46,17 @@ const STUBS = {
 // The package naming itself, as a component imports a sibling by it.
 const SELF = '@wexample/symfony-design-system/';
 
+// The loader's helpers, plain functions: read as they are, where the stack
+// keeps the loader beside this package — what is tested is the loader's own.
+const LOADER_HELPERS = '@wexample/symfony-loader/js/Helper/';
+
 export async function resolve(specifier, context, next) {
   if (STUBS[specifier]) {
     return next(new URL(STUBS[specifier], import.meta.url).href, context);
+  }
+
+  if (specifier.startsWith(LOADER_HELPERS)) {
+    return next(new URL(`../../../symfony-loader/assets/js/Helper/${specifier.slice(LOADER_HELPERS.length)}.ts`, import.meta.url).href, context);
   }
 
   if (specifier.startsWith(SELF)) {
@@ -59,6 +72,15 @@ export async function resolve(specifier, context, next) {
   }
 
   if (/^\.\.?\//.test(specifier) && !/\.[a-z]+(\?.*)?$/.test(specifier)) {
+    // A loader helper's own import of the loader: its stub, when it has one.
+    const within = context.parentURL?.includes('/symfony-loader/assets/js/')
+      ? `@wexample/symfony-loader/js/${new URL(specifier, context.parentURL).pathname.split('/symfony-loader/assets/js/')[1]}`
+      : null;
+
+    if (within && STUBS[within]) {
+      return next(new URL(STUBS[within], import.meta.url).href, context);
+    }
+
     return next(`${specifier}.ts`, context);
   }
 

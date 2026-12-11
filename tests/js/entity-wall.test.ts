@@ -9,6 +9,7 @@ import { vueInstance } from './vue-instance.ts';
 register('./hooks.mjs', import.meta.url);
 
 const { default: Mixin } = await import('../../assets/js/Vue/AbstractEntityCollectionVueMixin.ts');
+const { default: ScrollMixin } = await import('../../assets/js/Vue/AbstractEntityScrollCollectionVueMixin.ts');
 const { default: Wall } = await import('../../assets/components/collection/wall/abstract-entity-wall/abstract-entity-wall.vue?script');
 
 const PHOTOS = Array.from({ length: 5 }, (value, index) => ({ id: index + 1, name: `Photo ${index + 1}`, width: 1600, height: 1200 }));
@@ -23,7 +24,7 @@ function mount() {
       return { items, pagination: { page, length, total: PHOTOS.length, hasMore: page * length + length < PHOTOS.length } };
     },
   };
-  const { vm } = vueInstance(Wall, {}, [Mixin]);
+  const { vm } = vueInstance(Wall, {}, [Mixin, ScrollMixin]);
   vm.pageLength = 2;
   vm.getEntityRepository = () => repository;
   vm.$nextTick = () => {};

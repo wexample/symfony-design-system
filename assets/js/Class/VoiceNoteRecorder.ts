@@ -22,13 +22,14 @@ export default class VoiceNoteRecorder {
 
   private stopping: Promise<File> | null = null;
 
-  constructor(
-    private readonly options: {
-      maxMs: number;
-      onTick?: (elapsedMs: number) => void;
-      onLimit?: (file: File) => void;
-    }
-  ) {
+  private readonly options: {
+    maxMs: number;
+    onTick?: (elapsedMs: number) => void;
+    onLimit?: (file: File) => void;
+  };
+
+  constructor(options: VoiceNoteRecorder['options']) {
+    this.options = options;
   }
 
   // The files recorded here, as long as they live.

@@ -39,6 +39,25 @@ function declaredActions(yaml: string): string[] {
   return actions;
 }
 
+// A required prop with nothing in it, as its type says nothing is: the
+// actions are read, not run.
+function requiredProps(chain: any[]): Record<string, unknown> {
+  const empty = new Map<unknown, () => unknown>([[Object, () => ({})], [Array, () => []], [String, () => ''], [Number, () => 0], [Boolean, () => false]]);
+  const props: Record<string, unknown> = {};
+
+  for (const options of chain) {
+    for (const [name, definition] of Object.entries(options.props ?? {}) as [string, any][]) {
+      const type = Array.isArray(definition?.type) ? definition.type[0] : definition?.type;
+
+      if (definition?.required && empty.has(type)) {
+        props[name] = empty.get(type)!();
+      }
+    }
+  }
+
+  return props;
+}
+
 async function exists(url: URL): Promise<boolean> {
   return stat(url).then(() => true, () => false);
 }
@@ -72,7 +91,7 @@ for (const name of components) {
         chain.unshift(current);
       }
 
-      const { vm } = vueInstance(options, {}, chain.slice(0, -1));
+      const { vm } = vueInstance(options, requiredProps(chain), chain.slice(0, -1));
       faces.vue = Object.keys(vm.getAgentActions());
     }
 

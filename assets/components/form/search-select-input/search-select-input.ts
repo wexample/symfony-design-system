@@ -11,7 +11,7 @@ import {
 import { floatingFollow } from '../../../js/Helper/FloatingHelper';
 import { formElementResolveUrl } from '../../../js/Helper/FormDefinitionHelper';
 import {
-  Option,
+  type Option,
   OPTIONS_SOURCE_DELAY_MS,
   optionsFetch,
   optionsFilter,

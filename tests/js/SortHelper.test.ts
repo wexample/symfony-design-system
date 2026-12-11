@@ -2,7 +2,12 @@
 // tests/Unit/Helper/SortHelperTest.php holds the same cases.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sortApply, sortAria, sortFromQuery, sortNext, sortToQuery, type SortState } from '../../assets/js/Helper/SortHelper.ts';
+import { register } from 'node:module';
+import type { SortState } from '../../assets/js/Helper/SortHelper.ts';
+
+register('./hooks.mjs', import.meta.url);
+
+const { sortApply, sortAria, sortFromQuery, sortNext, sortToQuery } = await import('../../assets/js/Helper/SortHelper.ts');
 
 const DEFAULT: SortState = { key: 'measured', direction: 'desc' };
 
