@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- Several values of one kind, an item each, drawn as the vue draws them.
     Each item is what the caller drew (`drawn_items`, html: a field's widget and
     its errors, posted under its index); `prototype` the item added, its
@@ -18,11 +20,17 @@
         {%- endif %}
     </span>
 {%- endset -%}
-<div {{ component_render_tag_attributes({ class: 'form--group' }) }}
-        data-name="{{ name|default('') }}"
-        data-id="{{ id }}"
-        data-prototype-name="{{ prototype_name|default('__name__') }}">
+{%- block field_group_attributes -%}
+    data-name="{{ name|default('') }}"
+    data-id="{{ id }}"
+    data-prototype-name="{{ prototype_name|default('__name__') }}"
+{%- endblock -%}
+
+{%- block field_label -%}
     <span class="form--label" id="{{ id }}_label">{{ label }}</span>
+{%- endblock -%}
+
+{%- block field_control -%}
     <div class="collection-input">
         <div class="collection-input--items" role="group" aria-labelledby="{{ id }}_label">
             {%- for item in items %}
@@ -47,4 +55,4 @@
         </button>
         {%- endif %}
     </div>
-</div>
+{%- endblock -%}

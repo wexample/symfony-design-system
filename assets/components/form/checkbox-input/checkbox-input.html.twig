@@ -1,6 +1,11 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- A box ticked or not, its label beside it: the plain checkbox. The switch
     says the same thing drawn as a switch; the application picks. -#}
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
+{#- Its label is part of its control. -#}
+{%- block field_label -%}{%- endblock -%}
+
+{%- block field_control -%}
     <div class="checkbox-option">
         <input
             class="form--checkbox"
@@ -13,4 +18,4 @@
         >
         <label class="form--checkbox-label" for="{{ id }}">{{ label }}</label>
     </div>
-</div>
+{%- endblock -%}

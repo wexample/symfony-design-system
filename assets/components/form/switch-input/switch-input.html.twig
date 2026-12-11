@@ -1,4 +1,9 @@
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
+{#- Its label is part of its control. -#}
+{%- block field_label -%}{%- endblock -%}
+
+{%- block field_control -%}
     <input class="switch--checkbox" type="checkbox" id="{{ id }}"
         name="{{ name }}" value="{{ value | default('1') }}"
         {% if required | default(false) %}required{% endif %}
@@ -9,4 +14,4 @@
         </span>
         <span class="switch--label">{{ label }}</span>
     </label>
-</div>
+{%- endblock -%}

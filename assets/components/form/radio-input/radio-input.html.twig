@@ -1,7 +1,12 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- `segmented`: the options as a strip of segments, for a few short ones —
     a window of 3 or 6 months. The same radios, the same value sent. -#}
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
+{%- block field_label -%}
     <label class="form--label" id="{{ id }}-label">{{ label }}</label>
+{%- endblock -%}
+
+{%- block field_control -%}
     <div class="radio-group{{ segmented|default(false) ? ' radio-group--segmented' }}" role="radiogroup" aria-labelledby="{{ id }}-label">
         {%- for choice in choices | default([]) -%}
             {%- set choice_id = id ~ '_' ~ loop.index0 -%}
@@ -18,4 +23,4 @@
             </div>
         {%- endfor -%}
     </div>
-</div>
+{%- endblock -%}

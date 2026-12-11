@@ -1,14 +1,20 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- A file field shaped as a place to drop it on: the file dragged there or
     chosen with the button, named once taken, then a chip each — the image
     itself when it is one. The control itself stays in the form, out of sight, so the form
     sends and checks it as any other. -#}
 {%- set system = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.file_input.' -%}
 {%- set many = multiple is defined and multiple -%}
-<div {{ component_render_tag_attributes({class:'form--group file-input'}) }}
-     data-hint="{{ (system ~ (many ? 'hint_many' : 'hint_one')) | trans }}"
-     data-count="{{ (system ~ 'count') | trans }}"
-     data-remove="{{ (system ~ 'remove') | trans }}">
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_group_class -%}file-input{%- endblock -%}
+
+{%- block field_group_attributes -%}
+    data-hint="{{ (system ~ (many ? 'hint_many' : 'hint_one')) | trans }}"
+    data-count="{{ (system ~ 'count') | trans }}"
+    data-remove="{{ (system ~ 'remove') | trans }}"
+{%- endblock -%}
+
+{%- block field_control -%}
     <div class="dropzone dropzone--compact file-input--zone">
         <input
             class="form--input-file file-input--control"
@@ -28,4 +34,4 @@
         </button>
     </div>
     <ul class="file-chips file-input--files" hidden></ul>
-</div>
+{%- endblock -%}

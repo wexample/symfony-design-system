@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- A choice among options searched rather than all given, drawn as the vue
     draws it. The value is a text, posted by the hidden input as it is; the
     option chosen is shown by its label — `value_label`, else the option of
@@ -16,8 +18,7 @@
     {%- endfor -%}
 {%- endif -%}
 {%- set shown = value != '' ? (value_label ?? value) : '' -%}
-<div {{ component_render_tag_attributes({ class: 'form--group' }) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_control -%}
     <div class="select select--search search-select-input"
             data-options="{{ options|json_encode }}"
             {% if options_url|default(null) %}data-options-url="{{ options_url }}"{% endif %}
@@ -53,4 +54,4 @@
                value="{{ value }}"
                {% if required|default(false) %}required{% endif %}>
     </div>
-</div>
+{%- endblock -%}

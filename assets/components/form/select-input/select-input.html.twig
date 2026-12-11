@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {% set selected_label = '' %}
 {% for choice in choices | default([]) %}
     {% if choice.options is defined %}
@@ -9,8 +11,7 @@
     {% endif %}
 {% endfor %}
 
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_control -%}
     <div class="select" data-value="{{ value | default('') }}"{% if options_url|default(null) %} data-options-url="{{ options_url }}"{% endif %}>
         <button class="select--trigger" id="{{ id }}" type="button" aria-haspopup="listbox" aria-expanded="false">
             <span class="select--trigger-label">{{ selected_label ?: (placeholder is defined and placeholder is not null ? placeholder : '') }}</span>
@@ -58,4 +59,4 @@
             {%- endfor -%}
         </select>
     </div>
-</div>
+{%- endblock -%}

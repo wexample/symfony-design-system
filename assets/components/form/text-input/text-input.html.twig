@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- `prefix` and `suffix`: a fixed word beside the value — a unit, a currency —
     shown in the field's frame, read with the field, never submitted.
     `frozen`: the value shown, read and never written — no `name` on the
@@ -7,8 +9,7 @@
 {%- set prefix = prefix|default(null) -%}
 {%- set suffix = suffix|default(null) -%}
 {%- set described_by = [prefix ? id ~ '-prefix', suffix ? id ~ '-suffix']|filter(entry => entry) -%}
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_control -%}
     {%- if described_by is not empty %}
     <div class="form--input-group">
         {%- if prefix %}<span class="form--input-addon" id="{{ id }}-prefix">{{ prefix }}</span>{% endif -%}
@@ -30,4 +31,4 @@
         {%- if suffix %}<span class="form--input-addon" id="{{ id }}-suffix">{{ suffix }}</span>{% endif -%}
     </div>
     {%- endif %}
-</div>
+{%- endblock -%}

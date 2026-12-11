@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- A colour, drawn as the vue draws it: its swatch opening the browser's
     picker, its hex beside it — the field the form posts, `#rrggbb` —, the
     colours offered under it (`swatches`, `#hex` or `{ value, label }`). The
@@ -7,8 +9,7 @@
 {%- set value = value|default('') -%}
 {%- set swatches = swatches|default([]) -%}
 {%- set is_color = value matches '/^#[0-9a-fA-F]{6}$/' -%}
-<div {{ component_render_tag_attributes({ class: 'form--group' }) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_control -%}
     <div class="color-input{{ is_color ? '' : ' is-empty' }}"{% if is_color %} style="--color-input-value: {{ value|lower }}"{% endif %}>
         <div class="form--input-group color-input--frame">
             <label class="color-input--swatch" title="{{ (domain ~ 'pick')|trans }}">
@@ -47,4 +48,4 @@
         </div>
         {%- endif %}
     </div>
-</div>
+{%- endblock -%}

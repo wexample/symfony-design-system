@@ -1,10 +1,13 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- One real input holds the code, so the server reads a single value and the
     browser does what it already knows: pasting, the code the phone offers,
     backspace, the label. The cells beneath only draw what it holds. -#}
 {%- set length = length|default(6) -%}
 {%- set alphanumeric = alphanumeric|default(false) -%}
-<div {{ component_render_tag_attributes({class:'form--group otp-input'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_group_class -%}otp-input{%- endblock -%}
+
+{%- block field_control -%}
     <div class="otp-input--control" style="--otp-input-length: {{ length }}">
         <input
             class="otp-input--field"
@@ -28,4 +31,4 @@
             {%- endfor -%}
         </div>
     </div>
-</div>
+{%- endblock -%}

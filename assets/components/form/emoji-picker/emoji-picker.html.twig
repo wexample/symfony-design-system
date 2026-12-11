@@ -1,5 +1,8 @@
-<div {{ component_render_tag_attributes({class:'form--group form--group-emoji-picker'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
+{%- block field_group_class -%}form--group-emoji-picker{%- endblock -%}
+
+{%- block field_control -%}
     <div class="form--emoji-picker-control">
         <input
             class="form--input-emoji-picker"
@@ -19,4 +22,4 @@
         >{{ value|default('😀') }}</button>
         <div class="form--emoji-picker-panel" hidden></div>
     </div>
-</div>
+{%- endblock -%}

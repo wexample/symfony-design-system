@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- Pairs of words, a key and its value, one line each, drawn as the vue
     draws them. Each line is posted as it is written — `name[0][key]`,
     `name[0][value]` —, the last one blank: without a script, what is typed
@@ -9,12 +11,16 @@
 {%- set key_label = (domain ~ 'key')|trans -%}
 {%- set value_label = (domain ~ 'value')|trans -%}
 {%- set remove_label = (domain ~ 'remove')|trans -%}
-<div {{ component_render_tag_attributes({ class: 'form--group key-value-input' }) }}
-        data-name="{{ name|default('') }}"
-        data-key-label="{{ key_label }}"
-        data-value-label="{{ value_label }}"
-        data-remove-label="{{ remove_label }}">
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_group_class -%}key-value-input{%- endblock -%}
+
+{%- block field_group_attributes -%}
+    data-name="{{ name|default('') }}"
+    data-key-label="{{ key_label }}"
+    data-value-label="{{ value_label }}"
+    data-remove-label="{{ remove_label }}"
+{%- endblock -%}
+
+{%- block field_control -%}
     <div class="key-value-input--frame" role="group" aria-label="{{ label }}">
         {%- for pair in pairs|merge([{ key: '', value: '', new: true }]) %}
         {%- set index = loop.index0 -%}
@@ -45,4 +51,4 @@
     <template class="key-value-input--remove-template">
         <button type="button" class="key-value-input--remove" aria-label="{{ remove_label }}" title="{{ remove_label }}">{{ icon('ph:bold/x') }}</button>
     </template>
-</div>
+{%- endblock -%}

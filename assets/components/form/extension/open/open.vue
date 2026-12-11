@@ -17,8 +17,8 @@ export const FIELD_OPEN_TARGET_TAB = 'tab';
 // frame, glued to it, pressed only while the field holds a value. The field
 // is read as the vue field's value (`modelValue`), or — drawn by the twig
 // theme beside the field (`target`, its control's id) — as the value of the
-// named control of its group, followed as it changes; there the button steps
-// to the end of the field's frame itself.
+// named control of its group, followed as it changes. Either way the field's
+// base draws it where it stands: at the end of the control's line.
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-extension-open-open',
 
@@ -98,7 +98,6 @@ export default {
 
     const group = this.targetGroup();
 
-    this.placeBesideTarget();
     this.held = this.readTarget();
     group?.addEventListener('input', this.onTargetChange);
     group?.addEventListener('change', this.onTargetChange);
@@ -131,23 +130,6 @@ export default {
 
     onTargetChange() {
       this.held = this.readTarget();
-    },
-
-    // Drawn after the field by the twig theme: moved to the end of the
-    // field's frame, the two read as one, as the vue field holds it.
-    placeBesideTarget() {
-      const control = document.getElementById(this.target);
-      const frame = control?.closest('.form--input-group, .select, .code-input') ?? control;
-      const host = this.$el?.parentElement;
-
-      if (!frame || !host || frame.parentElement?.classList.contains('form--control--ended')) {
-        return;
-      }
-
-      const row = document.createElement('div');
-      row.className = 'form--control form--control--ended';
-      frame.replaceWith(row);
-      row.append(frame, host);
     },
 
     open() {

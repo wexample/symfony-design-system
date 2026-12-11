@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- Words kept as tags, drawn as the vue draws them. The text input is the
     field: it is what the form posts, the words joined by `separator`, and
     what is left when no script runs. The script sets it aside and draws each
@@ -9,14 +11,18 @@
 {%- set tone = tone|default('neutral') ?: 'neutral' -%}
 {%- set glyph = glyph|default(null) -%}
 {%- set domain = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.tags_input.' -%}
-<div {{ component_render_tag_attributes({ class: 'form--group tags-input' }) }}
-        data-separator="{{ separator }}"
-        data-tone="{{ tone }}"
-        data-suggestions="{{ suggestions|default([])|json_encode }}"
-        {% if suggestions_url|default(null) %}data-suggestions-url="{{ suggestions_url }}"{% endif %}
-        data-remove-label="{{ (domain ~ 'remove')|trans }}"
-        data-suggest-label="{{ (domain ~ 'suggest')|trans }}">
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_group_class -%}tags-input{%- endblock -%}
+
+{%- block field_group_attributes -%}
+    data-separator="{{ separator }}"
+    data-tone="{{ tone }}"
+    data-suggestions="{{ suggestions|default([])|json_encode }}"
+    {% if suggestions_url|default(null) %}data-suggestions-url="{{ suggestions_url }}"{% endif %}
+    data-remove-label="{{ (domain ~ 'remove')|trans }}"
+    data-suggest-label="{{ (domain ~ 'suggest')|trans }}"
+{%- endblock -%}
+
+{%- block field_control -%}
     <input
         class="form--input tags-input--source"
         id="{{ id }}"
@@ -59,4 +65,4 @@
             <span class="tags-input--option-value"></span>
         </li>
     </template>
-</div>
+{%- endblock -%}

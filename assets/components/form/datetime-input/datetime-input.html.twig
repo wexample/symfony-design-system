@@ -1,5 +1,6 @@
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
+{%- block field_control -%}
     <input
         class="form--input"
         id="{{ id }}"
@@ -10,4 +11,4 @@
         {% if value_attr is defined %}{{ value_attr|raw }}{% endif %}
         {% if input_attr is defined %}{{ input_attr|raw }}{% endif %}
     >
-</div>
+{%- endblock -%}

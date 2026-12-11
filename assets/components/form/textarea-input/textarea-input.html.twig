@@ -1,5 +1,6 @@
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
+{%- block field_control -%}
     <textarea
         class="form--input"
         id="{{ id }}"
@@ -9,4 +10,4 @@
         {% if placeholder is defined %}placeholder="{{ placeholder }}"{% endif %}
         {% if rows is defined and rows %}rows="{{ rows }}"{% endif %}
     >{% if value is defined %}{{ value }}{% endif %}</textarea>
-</div>
+{%- endblock -%}

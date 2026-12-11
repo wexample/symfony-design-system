@@ -1,3 +1,5 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
 {#- `prefix` and `suffix`: a fixed word beside the value — a unit, a currency —
     shown in the field's frame, read with the field, never submitted.
     `stepper`: a button on each side to take one step down or up, held within
@@ -7,8 +9,7 @@
 {%- set prefix = prefix|default(null) -%}
 {%- set suffix = suffix|default(null) -%}
 {%- set described_by = [prefix ? id ~ '-prefix', suffix ? id ~ '-suffix']|filter(entry => entry) -%}
-<div {{ component_render_tag_attributes({class:'form--group'}) }}>
-    <label class="form--label" for="{{ id }}">{{ label }}</label>
+{%- block field_control -%}
     {%- if stepper %}
     <div class="form--stepper">
         <button type="button" class="button button--flat button--compact form--stepper-down" aria-label="{{ (system ~ 'less') | trans }}" title="{{ (system ~ 'less') | trans }}">{{ icon('ph:bold/minus') }}</button>
@@ -37,4 +38,4 @@
         <button type="button" class="button button--flat button--compact form--stepper-up" aria-label="{{ (system ~ 'more') | trans }}" title="{{ (system ~ 'more') | trans }}">{{ icon('ph:bold/plus') }}</button>
     </div>
     {%- endif %}
-</div>
+{%- endblock -%}

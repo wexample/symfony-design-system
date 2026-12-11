@@ -1,0 +1,49 @@
+{#- What every field drawn by the server shares, whatever its kind — the twin
+    of form-field.vue.twig: its group, its label, its control, and what
+    extends it. A field's own template extends this one and draws its control
+    alone (`field_control`); one whose label is part of its control — a
+    checkbox, a switch — empties `field_label`.
+
+    Extended (`extensions`, by name — the norm's field_base), the control
+    and its extensions stand in one frame (css/shapes/form/frame): the
+    control on its line, an extension at its end beside it, those under it
+    after, each where `extension_places` says — under it when unsaid. Each
+    is the design system's component of its name
+    (`components/form/extension/<name>`), told the control it extends by
+    its id (`target`). -#}
+{%- import _self as field -%}
+{%- set extensions = extensions|default({}) -%}
+{%- set extension_places = extension_places|default({}) -%}
+{%- set framed = extensions is not empty -%}
+{#- What the field's own template draws, taken once: its control, and for
+    the group a class of its own (`field_group_class`) and what its script
+    reads on it (`field_group_attributes`). -#}
+{%- set control -%}{%- block field_control -%}{%- endblock -%}{%- endset -%}
+{%- set group_class -%}{%- block field_group_class -%}{%- endblock -%}{%- endset -%}
+{%- set group_attributes -%}{%- block field_group_attributes -%}{%- endblock -%}{%- endset -%}
+<div {{ component_render_tag_attributes({class: ['form--group', group_class|trim, framed ? 'field-extended']|filter(entry => entry)|join(' ')}) }}{{ group_attributes|trim ? (' ' ~ group_attributes|trim)|raw }}>
+    {%- block field_label -%}
+        <label class="form--label" for="{{ id }}">{{ label }}</label>
+    {%- endblock -%}
+    {%- if framed -%}
+        {{- field.extensions(render_pass, id, extensions, extension_places, 'header') -}}
+        <div class="field-frame">
+            <div class="form--control">
+                <div class="form--control-main">{{ control|raw }}</div>
+                {{- field.extensions(render_pass, id, extensions, extension_places, 'end') -}}
+            </div>
+            {{- field.extensions(render_pass, id, extensions, extension_places, 'footer') -}}
+        </div>
+    {%- else -%}
+        {{ control|raw }}
+    {%- endif -%}
+</div>
+
+{#- The extensions standing at one place, each drawn by its component. -#}
+{%- macro extensions(render_pass, id, extensions, places, place) -%}
+    {%- for name, extension in extensions -%}
+        {%- if places[name]|default('footer') == place -%}
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/extension/' ~ name, extension|merge({ target: id })) }}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endmacro -%}

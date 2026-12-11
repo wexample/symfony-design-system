@@ -73,6 +73,11 @@
         "toggle": { "$ref": "extension_toggle.schema.json" }
       },
       "additionalProperties": false
+    },
+    "extension_places": {
+      "type": "object",
+      "description": "A field drawn by the server: where each of its extensions stands around the control, by its name — under it (`footer`, a strip of the field's frame), at its end (`end`, a button on its line), above it (`header`).",
+      "additionalProperties": { "enum": ["footer", "end", "header"] }
     }
   }
 }
