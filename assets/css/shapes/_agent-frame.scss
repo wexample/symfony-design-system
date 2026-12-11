@@ -25,12 +25,38 @@
   }
 }
 
-// Rounded as a box is, whatever it frames — a row has square corners, the
-// frame round ones —, and as much as the element when it is rounder: a pill.
+// Rounded half as a box is, whatever it frames — a row has square corners,
+// the frame barely round ones —, and half as the element when it is rounder:
+// a pill stays one.
 .agent-frame {
   position: absolute;
   box-sizing: border-box;
-  border-radius: max(var(--agent-frame-element-radius, 0px), var(--radius-box));
+  border-radius: calc(max(var(--agent-frame-element-radius, 0px), var(--radius-box)) / 2);
   pointer-events: none;
   @include assisted.assisted-outline;
+}
+
+// The component an action runs on (Flash, in the develop tools): framed as a
+// focus is — still, a little off the element, its corners following —, in
+// the agent's colour, softer than what the agent itself points at.
+.agent-frame--flash {
+  outline: var(--border-focus-width) solid var(--agent-7);
+  outline-offset: 4px;
+  animation: none;
+}
+
+// Taken back: fading, still following its element (AgentFrameLayer::fade).
+.agent-frame--ending {
+  animation: agent-frame-ending 900ms ease-out forwards;
+}
+
+@keyframes agent-frame-ending {
+  0%,
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
