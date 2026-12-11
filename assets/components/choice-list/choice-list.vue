@@ -103,6 +103,11 @@ export default {
   },
 
   methods: {
+    // Typing goes to it: its filter when it shows one, its first choice else.
+    focus(options = {}) {
+      (this.$refs.filter ?? Object.values(this.choices)[0])?.focus(options);
+    },
+
     setChoice(key, el) {
       if (el) {
         this.choices[key] = el;

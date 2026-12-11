@@ -12,6 +12,7 @@
             <div class="form--input-group form--filter form--filter--compact choice-list--filter">
                 <span class="form--input-addon" aria-hidden="true" v-html="searchIconHtml"></span>
                 <input
+                        ref="filter"
                         v-model="filterQuery"
                         class="form--input choice-list--filter-input"
                         type="search"
