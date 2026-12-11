@@ -1044,7 +1044,7 @@ export default {
       return agentTableRowPartAction(part, action);
     },
 
-    // Where a row stands, for `focus`: null for one not shown.
+    // Where a row stands, for `point`: null for one not shown.
     getAgentPartElement(part) {
       const key = agentTableRowPartKey(part);
 

@@ -262,7 +262,7 @@ export default class extends Component {
     return agentTableRowPartAction(part, action);
   }
 
-  // Where a row stands, for `focus`: null for one not shown.
+  // Where a row stands, for `point`: null for one not shown.
   public getAgentPartElement(part: string): HTMLElement | null {
     const key = agentTableRowPartKey(part);
 
