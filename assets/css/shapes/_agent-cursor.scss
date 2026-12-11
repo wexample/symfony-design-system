@@ -13,12 +13,12 @@
 
 // Its colours, set on its own pieces and not on the root: the palette's
 // scales are set below the root, where the colour scheme is — read at the
-// root, the accent is empty.
+// root, the agent's colour is empty.
 .pointer,
 .pointer-ring,
 .pointer-label,
 .pointer-trace {
-  --pointer-color: var(--accent-9);
+  --pointer-color: var(--agent-9);
   // One clear dot of the agent's colour, a white outline outside it: seen
   // even over its own colour.
   --pointer-outline-color: #fff;
@@ -47,7 +47,7 @@
   text-overflow: ellipsis;
   border-radius: var(--agent-cursor-label-radius) var(--agent-cursor-label-radius) var(--agent-cursor-label-radius) var(--agent-cursor-label-near);
   background: var(--pointer-color);
-  color: var(--accent-contrast);
+  color: var(--agent-contrast);
   font-size: var(--font-size-1);
   font-weight: var(--font-weight-strong);
   line-height: 1.5;

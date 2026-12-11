@@ -35,8 +35,11 @@
 .led--error { @include feedback.feedback-error; }
 .led--dev { @include feedback.feedback-dev; }
 
-// The application's own colour — an agent at work in the page.
+// The application's own colour.
 .led--accent { --feedback-fill: var(--accent-9); }
+
+// An agent at work in the page.
+.led--agent { --feedback-fill: var(--agent-9); }
 
 @each $name in feedback.$category-names {
   .led--cat-#{$name} {

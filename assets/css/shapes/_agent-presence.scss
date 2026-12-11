@@ -40,8 +40,8 @@
   position: absolute;
   inset: 0;
   box-shadow:
-    inset 0 0 0 4px var(--accent-9),
-    inset 0 0 6rem color-mix(in srgb, var(--accent-9) 45%, transparent);
+    inset 0 0 0 4px var(--agent-9),
+    inset 0 0 6rem color-mix(in srgb, var(--agent-9) 45%, transparent);
   animation: agent-presence-breathe 2.4s ease-in-out infinite;
 }
 
@@ -49,7 +49,7 @@
 // capsule (shapes/capsule) — the agent's led beating, its words, a flat Stop
 // —, edged in the agent's colour; the one part the pointer reaches.
 .agent-presence--pill {
-  border-color: var(--accent-9);
+  border-color: var(--agent-9);
   pointer-events: auto;
 }
 

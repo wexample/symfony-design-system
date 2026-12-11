@@ -2,16 +2,16 @@
   0%,
   100% {
     outline-offset: 2px;
-    outline-color: var(--accent-8);
+    outline-color: var(--agent-8);
   }
   50% {
     outline-offset: 6px;
-    outline-color: var(--accent-9);
+    outline-color: var(--agent-9);
   }
 }
 
 @mixin assisted-outline {
-  outline: var(--border-focus-width) solid var(--accent-8);
+  outline: var(--border-focus-width) solid var(--agent-8);
   outline-offset: 2px;
   animation: assisted-pulse 1600ms ease-in-out infinite;
 }

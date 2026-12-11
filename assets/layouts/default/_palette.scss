@@ -1,10 +1,14 @@
 @use '../../css/mixins/categories' as categories;
 
-// The design system's own palette: blue for the brand and for what an agent
-// holds, pure greys, the four states and the categories. An application gives
+// The design system's own palette: blue for the brand — and for what an agent
+// holds, unless an application gives the agent a colour of its own (`$agent`) —,
+// pure greys, the four states and the categories. An application gives
 // its own by configuring this module — `@use '…/palette' with ($accent: …)` —
 // in its `layout.palette.default.scss`, and nowhere else.
 $accent: #2f6fed !default;
+// What an agent holds, points at or presses — apart from what the person
+// selected, which wears the accent. Null: the accent's.
+$agent: null !default;
 // The greys' hue and chroma, in OKLCH: (0 0) is grey without a cast; a warm or
 // a cool neutral is a hue and a few thousandths of chroma.
 $neutral: (0 0) !default;
@@ -19,6 +23,7 @@ $categories: categories.$categories !default;
 
 $palette: (
   'accent': $accent,
+  'agent': $agent,
   'neutral': $neutral,
   'info': $info,
   'success': $success,

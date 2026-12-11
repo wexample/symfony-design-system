@@ -108,7 +108,8 @@ $contrast-threshold: 75%;
 
 // Every scale of a palette, for one face. A palette is a map:
 //
-//   accent      the colour of the brand, which a field held by an agent wears too
+//   accent      the colour of the brand, and of what the person selected
+//   agent       what an agent holds, points at or presses — the accent when null
 //   neutral     (hue chroma) of the greys — (0 0) for pure greys
 //   info, success, warning, error
 //   dev         what development alone shows (violet unless said)
@@ -122,6 +123,7 @@ $contrast-threshold: 75%;
 
   @include neutral($appearance, $hue, $chroma);
   @include scale('accent', map.get($palette, 'accent'), $ground, $ink);
+  @include scale('agent', map.get($palette, 'agent') or map.get($palette, 'accent'), $ground, $ink);
 
   @each $state in ('info', 'success', 'warning', 'error') {
     @include scale($state, map.get($palette, $state), $ground, $ink);
