@@ -238,6 +238,13 @@ export default {
       return agentPartAction(part, action, 'item', ['select', 'open', 'remove'].filter((name) => this.getAgentActions()[name]));
     },
 
+    // Where an item stands, for `focus`: its row, in the order of the items.
+    getAgentPartElement(part) {
+      const index = this.items.findIndex((item) => `item:${this.agentPartKeyOf(item)}` === part);
+
+      return index < 0 ? null : this.$el.querySelector?.('.block--rows')?.children[index] ?? null;
+    },
+
     // What names an item as a part: its id, its name when it has none.
     agentPartKeyOf(item) {
       return this.keyOf(item) || this.titleOf(item);

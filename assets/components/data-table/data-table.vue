@@ -10,7 +10,7 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableRowFind, agentTableRowPartAction, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { agentPartActionName } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
@@ -1042,6 +1042,13 @@ export default {
     // A row acted on by its own id (`table/row:<key>`): its action pressed.
     getAgentPartAction(part, action) {
       return agentTableRowPartAction(part, action);
+    },
+
+    // Where a row stands, for `focus`: null for one not shown.
+    getAgentPartElement(part) {
+      const key = agentTableRowPartKey(part);
+
+      return key === null ? null : this.$el.querySelector(`tr[data-row-key="${CSS.escape(key)}"]`);
     },
 
     // A row as an agent asks for it: its key, or the words of its cells

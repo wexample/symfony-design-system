@@ -58,6 +58,11 @@ export default class extends Component {
     return agentPartAction(part, action, 'item', ['open']);
   }
 
+  // Where a row stands, for `focus`.
+  public getAgentPartElement(part: string): HTMLElement | null {
+    return this.rows().find((row) => `item:${row.title}` === part)?.el ?? null;
+  }
+
   public getAgentActions(): AgentActionsImplementation {
     return {
       items: () => ({
