@@ -25,6 +25,18 @@
       "description": "On or off.",
       "default": false
     },
+    "on_value": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "What the switch stands for when on — `light` —, said with `off_value`: its state read and set by that word rather than as on or off, which a label read the other way round turns around.",
+      "default": null
+    },
+    "off_value": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "What the switch stands for when off — `dark` —, said with `on_value`.",
+      "default": null
+    },
     "value": {
       "type": "boolean",
       "description": "On or off, as a vue holds it bound (`v-model`).",

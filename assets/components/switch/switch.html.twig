@@ -10,11 +10,15 @@
     does not (color-scheme-switch.ai.yml); see `switch.ai.yml`.
     `action_on`, `action_off`: a choice the server keeps — a preference —,
     the address posted once switched on, or off; the page then follows the
-    answer, as a form's button does. -#}
+    answer, as a form's button does. `on_value`, `off_value`: what it stands
+    for on and off — `light`, `dark` —, the words an agent reads and sets it
+    by (AgentSwitchHelper). -#}
 <div class="switch{% if label_position is defined and label_position == 'left' %} switch--label-left{% endif %}{% if tone is defined and tone %} switch--{{ tone }}{% endif %}{% if class is defined %} {{ class }}{% endif %}" data-checked="{{ checked | default(false) ? 'true' : 'false' }}"
     {%- if confirm is defined and confirm %} data-confirm-title="{{ confirm.title|default('') }}" data-confirm-message="{{ confirm.message|default('') }}" data-confirm-accept="{{ confirm.accept|default('') }}"{% endif %}
     {%- if action_on is defined and action_on %} data-action-on="{{ action_on }}"{% endif %}
-    {%- if action_off is defined and action_off %} data-action-off="{{ action_off }}"{% endif %}>
+    {%- if action_off is defined and action_off %} data-action-off="{{ action_off }}"{% endif %}
+    {%- if on_value is defined and on_value %} data-on-value="{{ on_value }}"{% endif %}
+    {%- if off_value is defined and off_value %} data-off-value="{{ off_value }}"{% endif %}>
     {%- if label is defined and label_position is defined and label_position == 'left' -%}
         <span class="switch--label">{{ label | trans }}</span>
     {%- endif -%}

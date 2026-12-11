@@ -1,5 +1,6 @@
 <script>
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
+import { agentSwitchOverview, agentSwitchState, agentSwitchWanted } from '../../js/Helper/AgentSwitchHelper';
 
 // The twin of switch.html.twig. Server-side the toggling is switch.ts flipping
 // a data attribute; here it is state, so the component is usable with v-model
@@ -10,6 +11,16 @@ export default {
   emits: ['update:modelValue', 'change'],
 
   props: {
+    // What it stands for on and off — `light`, `dark` —, the words an agent
+    // reads and sets it by (AgentSwitchHelper).
+    onValue: {
+      type: String,
+      default: null
+    },
+    offValue: {
+      type: String,
+      default: null
+    },
     modelValue: {
       type: Boolean,
       default: null
@@ -116,29 +127,38 @@ export default {
     },
 
     getAgentState() {
-      return { checked: this.isChecked };
+      return agentSwitchState(this.isChecked, this.agentValues());
+    },
+
+    getAgentOverview() {
+      return agentSwitchOverview(this.agentValues());
     },
 
     getAgentActions() {
       // Read once the parent bound to v-model has taken the new value.
       const outcome = async (switched) => {
         await this.$nextTick();
-        return { checked: this.isChecked, switched };
+        return { ...agentSwitchState(this.isChecked, this.agentValues()), switched };
       };
       // Pressed where the reader sees it, then switched.
       const press = () => rippleAgentPress(this.app, this.$refs.pill ?? null);
 
       return {
-        get: () => ({ checked: this.isChecked }),
-        set: async ({ checked }) => {
+        get: () => agentSwitchState(this.isChecked, this.agentValues()),
+        set: async (asked) => {
+          const wanted = agentSwitchWanted(asked, this.agentValues());
           await press();
-          return outcome(await this.switchTo(checked === true));
+          return outcome(await this.switchTo(wanted));
         },
         toggle: async () => {
           await press();
           return outcome(await this.switchTo(!this.isChecked));
         }
       };
+    },
+
+    agentValues() {
+      return { on: this.onValue || null, off: this.offValue || null };
     },
 
     async askConfirmation() {

@@ -2,6 +2,7 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
+import { agentSwitchOverview, agentSwitchState, agentSwitchWanted, type AgentSwitchValues } from '../../js/Helper/AgentSwitchHelper';
 
 // Flips the switch and says so: `switch:change`, with the new state, bubbles
 // from the switch for whatever the page hangs on it. A switch carrying a
@@ -86,19 +87,25 @@ export default class extends Component {
     );
   }
 
+  // What it stands for when on and when off, when it says (`on_value`,
+  // `off_value`).
+  protected get agentValues(): AgentSwitchValues {
+    return { on: this.el.dataset.onValue || null, off: this.el.dataset.offValue || null };
+  }
+
   // What the actions of `switch.ai.yml` do: the same as a click.
   public getAgentActions(): AgentActionsImplementation {
-    const outcome = (switched: boolean) => ({ checked: this.checked, switched });
+    const outcome = (switched: boolean) => ({ ...agentSwitchState(this.checked, this.agentValues), switched });
     // Pressed where the reader sees it, then switched.
     const press = () => rippleAgentPress(this.app, this.el.querySelector<HTMLElement>('.switch--pill'));
 
     return {
-      get: () => ({ checked: this.checked }),
-      set: async ({ checked }) => {
+      get: () => agentSwitchState(this.checked, this.agentValues),
+      set: async (asked) => {
+        const wanted = agentSwitchWanted(asked, this.agentValues);
         await press();
-        // On or off, as an agent may write it in words: `"true"` is on,
-        // `"false"` off.
-        return outcome(await this.switchTo(typeof checked === 'string' ? checked.trim().toLowerCase() === 'true' : checked === true));
+
+        return outcome(await this.switchTo(wanted));
       },
       toggle: async () => {
         await press();
@@ -108,7 +115,11 @@ export default class extends Component {
   }
 
   public getAgentState(): Record<string, any> {
-    return { checked: this.checked };
+    return agentSwitchState(this.checked, this.agentValues);
+  }
+
+  public getAgentOverview(): Record<string, any> | undefined {
+    return agentSwitchOverview(this.agentValues);
   }
 
   protected async activateListeners(): Promise<void> {

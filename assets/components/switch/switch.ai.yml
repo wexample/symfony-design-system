@@ -3,19 +3,24 @@
 # Named by its label, checked against its schema (named_by).
 named_by: label
 type: switch
-description: A switch, on or off.
+description: "A switch, on or off. One saying what it stands for on and off (`states` in its state — `light`, `dark`) is read and set by those words (`state`): on and off mean nothing of themselves."
+errors:
+  unknown_state: "`unknown_state`: the switch stands for none of that — `states` gives its words; nothing was changed."
 actions:
   get:
-    description: Tells whether the switch is on.
+    description: "Tells whether the switch is on, and the word it stands for then (`state`) when it has them."
     annotations:
       readOnlyHint: true
   set:
-    description: "Turns the switch on or off. A switch may ask the user to confirm before turning on: `switched` is false when they refused."
+    description: "Turns the switch to a state: by its word (`state`, one of its `states`) when it has them, else on or off (`checked`). A switch may ask the user to confirm before turning on: `switched` is false when they refused."
     input_schema:
       properties:
+        state:
+          type: string
+          description: "One of the switch's `states`, when it has them."
         checked:
           type: boolean
-      required: [checked]
+          description: "On or off, for a switch with no `states`."
     annotations:
       idempotentHint: true
       exclusiveHint: true
