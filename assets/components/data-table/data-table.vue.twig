@@ -113,6 +113,7 @@
                 <th
                         v-for="(column, columnIndex) in columns"
                         :key="getColumnKey(column, columnIndex)"
+                        :ref="(el) => setEl('headers', getColumnKey(column, columnIndex), el)"
                         :data-column-key="getColumnKey(column, columnIndex)"
                         class="table--cell"
                         :class="getColumnClass(column)"
@@ -123,6 +124,7 @@
                         arrow says the order in force, the default one included. -#}
                     <button
                             v-if="isColumnSortable(column)"
+                            :ref="(el) => setEl('sorts', getColumnKey(column, columnIndex), el)"
                             class="table--sort"
                             :class="{ 'is-active': isColumnSorted(column) }"
                             type="button"
@@ -173,6 +175,7 @@
         <tr
                 v-for="row in (error ? [] : visibleRows)"
                 :key="getRowKey(row)"
+                :ref="(el) => setEl('rows', getRowKey(row), el)"
                 :data-row-key="getRowKey(row)"
                 class="table--row"
                 :class="{ 'table--row--group': isGroupRow(row), 'table--row--link': isRowLink(row) }"
@@ -197,6 +200,7 @@
                 <td
                         v-for="(column, columnIndex) in columns"
                         :key="getColumnKey(column, columnIndex)"
+                        :ref="(el) => setEl('cells', [getRowKey(row), getColumnKey(column, columnIndex)], el)"
                         :data-column-key="getColumnKey(column, columnIndex)"
                         class="table--cell"
                         :class="[getColumnClass(column), getCellTintClass(row, column)]"
@@ -280,7 +284,7 @@
                                     <button
                                             v-if="action.handler"
                                             :key="`action-handler-${actionIndex}`"
-                                            :data-row-action="actionIndex"
+                                            :ref="(el) => setEl('actions', [getRowKey(row), getColumnKey(column, columnIndex), actionIndex], el)"
                                             class="table--icon-button"
                                             type="button"
                                             :title="action.label || null"
@@ -295,7 +299,7 @@
                                     <form
                                             v-else-if="action.method === 'post' && action.href"
                                             :key="`action-form-${actionIndex}`"
-                                            :data-row-action="actionIndex"
+                                            :ref="(el) => setEl('actions', [getRowKey(row), getColumnKey(column, columnIndex), actionIndex], el)"
                                             :action="action.href"
                                             method="post"
                                             :data-confirm-title="action.confirm ? action.confirm.title : null"
@@ -304,6 +308,7 @@
                                     >
                                         <input v-if="action.token" type="hidden" name="_token" :value="action.token">
                                         <button
+                                                :ref="(el) => setEl('submits', [getRowKey(row), getColumnKey(column, columnIndex), actionIndex], el)"
                                                 class="table--icon-button"
                                                 type="submit"
                                                 :title="action.label || null"
@@ -314,7 +319,7 @@
                                     <button-target
                                             v-else-if="action.href"
                                             :key="`action-link-${actionIndex}`"
-                                            :data-row-action="actionIndex"
+                                            :ref="(el) => setEl('actions', [getRowKey(row), getColumnKey(column, columnIndex), actionIndex], el)"
                                             :agent="false"
                                             :app="app"
                                             :href="action.href"
@@ -328,7 +333,7 @@
                                     <span
                                             v-else
                                             :key="`action-icon-${actionIndex}`"
-                                            :data-row-action="actionIndex"
+                                            :ref="(el) => setEl('actions', [getRowKey(row), getColumnKey(column, columnIndex), actionIndex], el)"
                                             class="table--icon"
                                             :title="action.label || null"
                                             :aria-label="action.label || null"
@@ -340,6 +345,7 @@
                         <template v-else-if="column.icon">
                             <a
                                     v-if="getCellHref(row, column)"
+                                    :ref="(el) => setEl('links', [getRowKey(row), getColumnKey(column, columnIndex)], el)"
                                     :href="getCellHref(row, column)"
                                     class="table--icon-link"
                                     v-html="getCellIcon(row, column)"
@@ -363,7 +369,11 @@
                             >[[ getCellValue(row, column) ]]</button-target>
                         </template>
                         <template v-else-if="getCellHref(row, column)">
-                            <a class="table--link" :href="getCellHref(row, column)">[[ getCellValue(row, column) ]]</a>
+                            <a
+                                    :ref="(el) => setEl('links', [getRowKey(row), getColumnKey(column, columnIndex)], el)"
+                                    class="table--link"
+                                    :href="getCellHref(row, column)"
+                            >[[ getCellValue(row, column) ]]</a>
                         </template>
                         <template v-else-if="isCodeCell(column)">
                             <code
@@ -386,7 +396,7 @@
                 <td v-if="rowLink" class="table--cell table--cell--row-open">
                     <button-target
                             v-if="getRowLink(row)"
-                            data-row-action="open"
+                            :ref="(el) => setEl('opens', getRowKey(row), el)"
                             :agent="false"
                             :app="app"
                             :href="getRowLink(row).href"

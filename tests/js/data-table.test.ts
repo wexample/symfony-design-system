@@ -398,23 +398,24 @@ test('a refresh lights the cells it changed', () => {
   const columns = [{ key: 'name' }, { key: 'worth', unit: 'USDT' }];
   const { vm } = mount({ rows: [{ id: 1, name: 'a', worth: 10 }, { id: 2, name: 'b', worth: 5 }], columns, rowKey: (row: any) => row.id, lightChanges: true });
   const lit: Record<string, string[]> = {};
-  (globalThis as any).CSS ??= { escape: (value: string) => value };
   vm.$nextTick = (callback: () => void) => callback();
-  vm.$el = {
-    querySelector: (selector: string) => {
-      const classes = new Set<string>();
-      lit[selector] = [];
 
-      return {
+  // The cells, handed over as the template hands them (`setEl`).
+  for (const row of [1, 2]) {
+    for (const column of ['name', 'worth']) {
+      const classes = new Set<string>();
+
+      vm.setEl('cells', [row, column], {
         classList: {
-          add: (...names: string[]) => { names.forEach((name) => classes.add(name)); lit[selector] = [...classes]; },
+          add: (...names: string[]) => { names.forEach((name) => classes.add(name)); lit[`${row}:${column}`] = [...classes]; },
           remove: (...names: string[]) => names.forEach((name) => classes.delete(name)),
         },
         addEventListener: () => {},
         offsetWidth: 0,
-      };
-    },
-  };
+      });
+    }
+  }
+
   const first = vm.cellSnapshot;
 
   DataTable.watch.cellSnapshot.call(vm, first, new Map());
@@ -422,10 +423,10 @@ test('a refresh lights the cells it changed', () => {
 
   vm.rows = [{ id: 1, name: 'a', worth: 12 }, { id: 2, name: 'c', worth: 4 }];
   DataTable.watch.cellSnapshot.call(vm, vm.cellSnapshot, first);
-  assert.deepEqual(lit['tr[data-row-key="1"] > td[data-column-key="worth"]'], ['is-changed', 'is-changed--up']);
-  assert.deepEqual(lit['tr[data-row-key="2"] > td[data-column-key="worth"]'], ['is-changed', 'is-changed--down']);
-  assert.deepEqual(lit['tr[data-row-key="2"] > td[data-column-key="name"]'], ['is-changed']);
-  assert.equal(lit['tr[data-row-key="1"] > td[data-column-key="name"]'], undefined);
+  assert.deepEqual(lit['1:worth'], ['is-changed', 'is-changed--up']);
+  assert.deepEqual(lit['2:worth'], ['is-changed', 'is-changed--down']);
+  assert.deepEqual(lit['2:name'], ['is-changed']);
+  assert.equal(lit['1:name'], undefined);
 
   const unasked = mount({ rows: [{ id: 1, worth: 1 }], columns, rowKey: (row: any) => row.id }).vm;
   assert.equal(unasked.cellSnapshot.size, 0);

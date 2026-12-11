@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import DateDisplay from '../date-display/date-display.vue';
 import Spinner from '../spinner/spinner.vue';
 import ButtonTarget from '../button-target/button-target.vue';
@@ -280,6 +281,20 @@ export default {
 
   data() {
     return {
+      // The elements the template hands over as it draws them (`setEl`, a
+      // function ref each), by what they are and their key: reached by
+      // whatever points at one or presses it, never searched for in the
+      // markup. Kept out of what is watched: nothing is drawn from it.
+      els: markRaw({
+        headers: new Map(),
+        sorts: new Map(),
+        rows: new Map(),
+        cells: new Map(),
+        actions: new Map(),
+        submits: new Map(),
+        links: new Map(),
+        opens: new Map()
+      }),
       ownSelected: [],
       bulkActionIndex: '',
       ownFilterValues: {},
@@ -454,7 +469,7 @@ export default {
       this.$nextTick(() => {
         changed.forEach(([key, way]) => {
           const [rowKey, columnKey] = key.split('\u0000');
-          const cell = this.$el?.querySelector?.(`tr[data-row-key="${CSS.escape(rowKey)}"] > td[data-column-key="${CSS.escape(columnKey)}"]`);
+          const cell = this.getEl('cells', [rowKey, columnKey]);
 
           if (cell) {
             changedLight(cell, way);
@@ -572,7 +587,7 @@ export default {
       this.ownFilterValues = values;
       this.page = 0;
       this.$emit('update:filterValues', values);
-      this.logAgentEvent(`Changed the filters of the table${this.agentTableName()}`, { key: 'filters', detail: values });
+      this.logAgentEvent(`Changed the filters of the table`, { key: 'filters', detail: values });
     },
 
     // Sortable only when the column says so: an actions, a selection or a
@@ -622,8 +637,8 @@ export default {
         : this.transTable('sort_reset');
       this.$emit('update:sort', next);
       this.logAgentEvent(next
-        ? `Sorted the table${this.agentTableName()} by "${sorted ? this.getColumnLabel(sorted) : next.key}" ${next.direction}`
-        : `Reset the order of the table${this.agentTableName()}`, { key: 'sort', detail: next ?? undefined });
+        ? `Sorted the table by "${sorted ? this.getColumnLabel(sorted) : next.key}" ${next.direction}`
+        : `Reset the order of the table`, { key: 'sort', detail: next ?? undefined });
     },
 
     setSelected(keys) {
@@ -728,8 +743,8 @@ export default {
       this.page = 0;
       this.$emit('update:search', this.search);
       this.logAgentEvent(this.search.trim()
-        ? `Searched "${this.search.trim()}" in the table${this.agentTableName()}`
-        : `Cleared the search of the table${this.agentTableName()}`, { key: 'search' });
+        ? `Searched "${this.search.trim()}" in the table`
+        : `Cleared the search of the table`, { key: 'search' });
 
       // What the api finds is not known yet: the page says it once it is.
       if (!this.searchRows) {
@@ -899,25 +914,10 @@ export default {
 
     // What an agent reads of the table and does to it (`data-table.ai.yml`):
     // its columns, order, rows, and the pieces it points the reader at.
-    // Named by its caption when it has one; its columns at a glance, in the
-    // page's frame (`overview`): what `sort` and `rows` take, never guessed.
-    getAgentLabel() {
-      return this.agentCaption();
-    },
-
+    // Its columns at a glance, in the page's frame (`overview`): what `sort`
+    // and `rows` take, never guessed.
     getAgentOverview() {
       return { columns: this.columns.map((column) => String(this.getColumnLabel(column) ?? '').trim()).filter(Boolean) };
-    },
-
-    agentCaption() {
-      return this.$el?.querySelector('caption')?.textContent?.trim() || undefined;
-    },
-
-    // The table named in what the user did to it, when it has a name.
-    agentTableName() {
-      const label = this.agentCaption();
-
-      return label ? ` "${label}"` : '';
     },
 
     getAgentState() {
@@ -949,7 +949,7 @@ export default {
             throw new AgentToolError('column_not_sortable', { column });
           }
 
-          await rippleAgentPress(this.app, this.findColumnHeader(target)?.querySelector('.table--sort'));
+          await rippleAgentPress(this.app, this.getEl('sorts', this.columnElKey(target)));
 
           if (direction === 'asc' || direction === 'desc') {
             this.applySort({ key: this.getColumnSortKey(target), direction });
@@ -982,13 +982,17 @@ export default {
         ),
         point_row: (args, context) => this.pointAt([this.findRowElement(this.getRowKey(this.findAgentRow(args.row)))], context),
         point_cell: (args, context) => this.pointAt(
-          [this.findRowElement(this.getRowKey(this.findAgentRow(args.row)))?.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(this.findAgentColumn(args.column)))}"]`)],
+          [this.getEl('cells', [this.getRowKey(this.findAgentRow(args.row)), this.columnElKey(this.findAgentColumn(args.column))])],
           context
         ),
         point_column: (args, context) => {
-          const key = this.getColumnKey(this.findAgentColumn(args.column));
+          const key = this.columnElKey(this.findAgentColumn(args.column));
 
-          return this.pointAt(Array.from(this.$el.querySelectorAll(`[data-column-key="${CSS.escape(key)}"]`)), context);
+          // Its header, then its cell in each row shown.
+          return this.pointAt([
+            this.getEl('headers', key),
+            ...this.visibleRows.filter((row) => !this.isGroupRow(row)).map((row) => this.getEl('cells', [this.getRowKey(row), key]))
+          ].filter(Boolean), context);
         },
         clear_filters: async () => {
           this.clearFilters();
@@ -1055,7 +1059,7 @@ export default {
 
       const key = agentTableRowPartKey(part);
 
-      return key === null ? null : this.$el.querySelector(`tr[data-row-key="${CSS.escape(key)}"]`);
+      return key === null ? null : this.getEl('rows', key);
     },
 
     // A row as an agent asks for it: its key, or the words of its cells
@@ -1069,11 +1073,11 @@ export default {
     // What may be done to a row: the actions of its action columns, each with
     // the element pressing it, and the row's own link, named `open`.
     readRowActions(row) {
-      const tr = this.findRowElement(this.getRowKey(row));
+      const rowKey = this.getRowKey(row);
       const read = [];
 
       // A row not drawn — of a list longer than what is shown — offers nothing.
-      if (!tr) {
+      if (!this.getEl('rows', rowKey)) {
         return read;
       }
 
@@ -1082,14 +1086,16 @@ export default {
           return;
         }
 
-        const cell = tr.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(column, columnIndex))}"]`);
+        const columnKey = this.getColumnKey(column, columnIndex);
 
         this.getCellActions(row, column).forEach((action, index) => {
           read.push({
             action,
-            name: action.label || `${this.getColumnKey(column, columnIndex)}:${index}`,
+            name: action.label || `${columnKey}:${index}`,
             kind: action.handler ? 'handler' : (action.method === 'post' && action.href ? 'post' : (action.href ? 'link' : 'none')),
-            el: cell?.querySelector(`[data-row-action="${index}"]`) ?? null
+            el: this.getEl('actions', [rowKey, columnKey, index]),
+            // A form is posted by its button: what the hand presses.
+            pressed: this.getEl('submits', [rowKey, columnKey, index])
           });
         });
       });
@@ -1105,7 +1111,7 @@ export default {
             action: { href, confirm: null },
             name: column.linkLabel,
             kind: 'link',
-            el: tr.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(column, columnIndex))}"] a`)
+            el: this.getEl('links', [rowKey, this.getColumnKey(column, columnIndex)])
           });
         }
       });
@@ -1117,7 +1123,7 @@ export default {
           action: { ...link, confirm: null },
           name: link.label,
           kind: 'link',
-          el: tr.querySelector('[data-row-action="open"]')
+          el: this.getEl('opens', rowKey)
         });
       }
 
@@ -1138,7 +1144,7 @@ export default {
       }
 
       const { action, kind, el } = found;
-      const pressed = kind === 'post' ? el.querySelector('button') : el;
+      const pressed = found.pressed ?? el;
       const result = { row: String(this.getRowKey(row)), action: found.name };
 
       if (kind === 'none') {
@@ -1182,11 +1188,37 @@ export default {
     },
 
     findColumnHeader(column) {
-      return this.$el.querySelector(`th[data-column-key="${CSS.escape(this.getColumnKey(column))}"]`);
+      return this.getEl('headers', this.columnElKey(column));
+    },
+
+    // The key a column's elements are kept by: the one its header is drawn with.
+    columnElKey(column) {
+      return this.getColumnKey(column, this.columns.indexOf(column));
+    },
+
+    // An element the template handed over (`els`), by its kind and its key —
+    // one value, or several: a row and a column for a cell. Null when it is
+    // not drawn.
+    getEl(kind, key) {
+      return this.els[kind].get(this.elKey(key)) ?? null;
+    },
+
+    // Kept as the template draws it, let go as it takes it away: a function
+    // ref, the element of a component when it is one.
+    setEl(kind, key, el) {
+      if (el) {
+        this.els[kind].set(this.elKey(key), el.$el ?? el);
+      } else {
+        this.els[kind].delete(this.elKey(key));
+      }
+    },
+
+    elKey(key) {
+      return JSON.stringify([].concat(key).map(String));
     },
 
     findRowElement(key) {
-      const el = this.$el.querySelector(`tr[data-row-key="${CSS.escape(String(key ?? ''))}"]`);
+      const el = this.getEl('rows', key ?? '');
 
       if (!el) {
         throw new AgentToolError('row_not_shown', { row: key });
