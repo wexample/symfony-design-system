@@ -156,8 +156,8 @@ export default {
       return this.pagesCount !== null && this.pagesCount !== undefined && this.pagesCount <= 1 ? false : undefined;
     },
 
-    getAgentLabel() {
-      return this.pagesCount ? `${this.pagesCount} pages` : undefined;
+    getAgentOverview() {
+      return { page: this.page + 1, ...(this.pagesCount ? { pages: this.pagesCount } : {}) };
     },
 
     getAgentState() {

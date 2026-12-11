@@ -3,7 +3,7 @@ import { locationHashParamGet, locationHashParamSet } from '@wexample/js-helpers
 import { tabsScrollBy, tabsWatch } from '../../js/Helper/TabsHelper';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
-import { agentTabFind, agentTabName, agentTabOpen, agentTabRead, agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
+import { agentTabFind, agentTabName, agentTabOpen, agentTabRead, agentTabNames } from '../../js/Helper/AgentTabsHelper';
 
 export default class extends Component {
   private group: string;
@@ -132,11 +132,15 @@ export default class extends Component {
     return [...this.el.querySelectorAll<HTMLElement>('.tabs--item')];
   }
 
-  // Named by its tabs as they are drawn, and not by a parameter: the server
-  // bar's tabs are tab items the page draws into its body (`slots.body`),
-  // which no helper hands it as data (tab.schema.json).
+  // Its tabs at a glance as they are drawn, and not from a parameter: the
+  // server bar's tabs are tab items the page draws into its body
+  // (`slots.body`), which no helper hands it as data (tab.schema.json).
+  public getAgentOverview(): Record<string, any> {
+    return { tabs: agentTabNames(this.agentTabs().map(agentTabName)) };
+  }
+
   public getAgentLabel(): string | undefined {
-    return agentTabsLabel(this.el.getAttribute('aria-label'), this.agentTabs().map(agentTabName));
+    return this.el.getAttribute('aria-label') || undefined;
   }
 
   public getAgentState(): Record<string, any> {

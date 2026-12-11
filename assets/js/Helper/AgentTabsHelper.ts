@@ -19,13 +19,10 @@ export function agentTabName(el: HTMLElement): string {
   return (label ?? '').replace(/\s+/g, ' ').trim();
 }
 
-// A bar named by its tabs, after its own name when it has one — « Navigation:
-// General, Security, API tokens »: the page's frame says which tabs there are,
-// as the reader sees them, without a call to list them.
-export function agentTabsLabel(own: string | null | undefined, names: string[]): string | undefined {
-  const tabs = names.filter(Boolean).join(', ');
-
-  return [own?.trim(), tabs].filter(Boolean).join(': ') || undefined;
+// A bar's tabs as its overview names them in the page's frame — what `open`
+// takes —: as the reader sees them, those with no words left out.
+export function agentTabNames(names: string[]): string[] {
+  return names.map((name) => name.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
 // A link leading to a page, not a view shown in place (`data-tab`).

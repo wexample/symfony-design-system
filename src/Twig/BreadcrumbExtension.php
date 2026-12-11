@@ -107,14 +107,15 @@ class BreadcrumbExtension extends AbstractTemplateExtension
                 'items' => $items,
                 'options' => $options,
             ],
-            ['agent_said' => [
-                'label' => ($options['back'] ?? false)
-                    ? 'back'
-                    : (implode(' › ', array_filter(array_map(
-                        static fn (array $item): string => trim((string) $item['label']),
-                        $items
-                    ), static fn (string $label): bool => '' !== $label)) ?: null),
-            ]]
+            // The way back named so; a trail's pages at a glance, in the
+            // page's frame (`overview`): what `go` takes.
+            ['agent_said' => ($options['back'] ?? false)
+                ? ['label' => 'back']
+                : ['overview' => ['pages' => TabExtension::agentNames(array_map(
+                    static fn (array $item): string => (string) ($item['label'] ?? ''),
+                    $items
+                ))]],
+            ]
         );
     }
 

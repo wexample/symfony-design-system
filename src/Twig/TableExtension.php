@@ -105,9 +105,9 @@ class TableExtension extends AbstractTemplateExtension
                             'rows' => $rows,
                             'options' => $options,
                         ],
-                        // Named by its columns, as a bar of tabs by its tabs
-                        // (data-table.ts), « Project, Owner, Created ».
-                        ['agent_said' => ['label' => $this->agentLabel($columns)]]
+                        // Its columns at a glance, in the page's frame
+                        // (`overview`): what `sort` and `rows` take.
+                        ['agent_said' => ['overview' => ['columns' => $this->agentColumns($columns)]]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS + [self::FUNCTION_OPTION_NEEDS_CONTEXT => true]
@@ -198,13 +198,15 @@ class TableExtension extends AbstractTemplateExtension
     }
 
     /**
-     * The table's name to an agent: its columns, by the words their headers
-     * read — markup, a markdown table's, by its text —, those without any (the
+     * The table's columns to an agent, by the words their headers read —
+     * markup, a markdown table's, by its text —, those without any (the
      * actions) left out.
+     *
+     * @return list<string>
      */
-    private function agentLabel(array $columns): ?string
+    private function agentColumns(array $columns): array
     {
-        return TabExtension::agentTabsLabel(null, array_map(
+        return TabExtension::agentNames(array_map(
             static fn (array $column): string => $column['label'] instanceof Markup
                 ? html_entity_decode(strip_tags((string) $column['label']), ENT_QUOTES | ENT_HTML5, 'UTF-8')
                 : (string) $column['label'],

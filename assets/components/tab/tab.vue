@@ -1,7 +1,7 @@
 <script>
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { tabsFit, tabsRevealActive, tabsScrollBy, tabsWatch } from '../../js/Helper/TabsHelper';
-import { agentTabKey, agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
+import { agentTabKey, agentTabNames } from '../../js/Helper/AgentTabsHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
 // A bar of tabs fits the width it is given: its words while they fit, its
@@ -118,10 +118,14 @@ export default {
     // What an agent reads and does (`tab.ai.yml`, shared with the server's
     // bar): the tabs by their words, one opened as the reader presses it —
     // whoever holds the bar shows its view.
-    // Named by its tabs, after its own name when it has one: the page's
-    // frame says which tabs there are (agentTabsLabel).
+    // Named by its own name when it has one; its tabs at a glance, in the
+    // page's frame (`overview`): what `open` takes.
+    getAgentOverview() {
+      return { tabs: agentTabNames(this.resolvedItems.map((item) => String(item.label ?? item.key))) };
+    },
+
     getAgentLabel() {
-      return agentTabsLabel(this.$el?.getAttribute?.('aria-label'), this.resolvedItems.map((item) => String(item.label ?? item.key)));
+      return this.$el?.getAttribute?.('aria-label') || undefined;
     },
 
     getAgentState() {

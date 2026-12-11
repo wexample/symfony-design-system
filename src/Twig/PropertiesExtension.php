@@ -38,11 +38,11 @@ class PropertiesExtension extends AbstractTemplateExtension
                             'items' => $normalized,
                             'class' => $this->buildClass($options, $normalized),
                         ],
-                        // Named by its keys — what it tells, read in the page's
-                        // frame —, and its rows, to an agent reading the page
+                        // Its keys at a glance, in the page's frame (`overview`),
+                        // and its rows, to an agent reading the page
                         // (properties.ts).
                         ['agent_said' => [
-                            'label' => implode(', ', array_column($rows, 'key')) ?: null,
+                            'overview' => ['keys' => array_column($rows, 'key')],
                             'rows' => $rows,
                         ]]
                     );

@@ -10,7 +10,6 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { agentMatch, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
@@ -898,10 +897,14 @@ export default {
 
     // What an agent reads of the table and does to it (`data-table.ai.yml`):
     // its columns, order, rows, and the pieces it points the reader at.
-    // Named by its caption and its columns, as tabs are by their tabs: the
-    // column `sort` and `rows` take is read in the page's outline, never guessed.
+    // Named by its caption when it has one; its columns at a glance, in the
+    // page's frame (`overview`): what `sort` and `rows` take, never guessed.
     getAgentLabel() {
-      return agentTabsLabel(this.agentCaption(), this.columns.map((column) => this.getColumnLabel(column)));
+      return this.agentCaption();
+    },
+
+    getAgentOverview() {
+      return { columns: this.columns.map((column) => String(this.getColumnLabel(column) ?? '').trim()).filter(Boolean) };
     },
 
     agentCaption() {

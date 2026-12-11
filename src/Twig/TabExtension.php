@@ -98,13 +98,13 @@ class TabExtension extends AbstractTemplateExtension
                             'actions' => $options['actions'] ?? $navigation['actions'],
                             'label' => $label,
                         ],
-                        // Named by its name and its tabs as they read
-                        // (page-tabs.ts), « Navigation: General, Security ».
+                        // Named by its name; its tabs as they read at a glance,
+                        // in the page's frame (`overview`): what `open` takes.
                         ['agent_said' => [
-                            'label' => self::agentTabsLabel(
-                                (string) $label,
+                            'label' => (string) $label,
+                            'overview' => ['tabs' => self::agentNames(
                                 array_map(static fn (array $item): string => (string) $trans((string) $item['label']), $navigation['items'])
-                            ),
+                            )],
                         ]]
                     );
                 },
@@ -114,19 +114,19 @@ class TabExtension extends AbstractTemplateExtension
     }
 
     /**
-     * A bar named by what it holds, after its own name when it has one —
-     * « Navigation: General, Security, API tokens » —, as AgentTabsHelper's
-     * agentTabsLabel() writes it: the page's frame says which tabs there are,
-     * as the reader reads them, without a call to list them. A table is named
-     * the same way by its columns (TableExtension).
+     * What a component holds, as its overview names it to an agent — tabs,
+     * columns, panels —: each as the reader reads it, spaces gathered, those
+     * with no words left out.
      *
      * @param list<string> $names
+     *
+     * @return list<string>
      */
-    public static function agentTabsLabel(?string $own, array $names): ?string
+    public static function agentNames(array $names): array
     {
-        $words = static fn (?string $text): string => trim(preg_replace('/\s+/u', ' ', (string) $text));
-        $tabs = implode(', ', array_filter(array_map($words, $names), static fn (string $name): bool => '' !== $name));
-
-        return implode(': ', array_filter([$words($own), $tabs], static fn (string $part): bool => '' !== $part)) ?: null;
+        return array_values(array_filter(
+            array_map(static fn (string $name): string => trim(preg_replace('/\s+/u', ' ', $name)), $names),
+            static fn (string $name): bool => '' !== $name
+        ));
     }
 }
