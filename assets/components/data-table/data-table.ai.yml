@@ -137,7 +137,7 @@ actions:
     annotations:
       readOnlyHint: true
   run_row_action:
-    description: "Presses an action of a row, as the user would — its main link among them, named by its words —, by the row and the action's name as `rows` lists it. One that asks for confirmation asks the user first: `refused` is true when they declined. One that posts or leaves the page is answered from the page reached."
+    description: "Presses an action of a row, as the user would — a link one of its cells holds among them, when the table names it —, by the row and the action's name as `rows` lists it. One that asks for confirmation asks the user first: `refused` is true when they declined. One that posts or leaves the page is answered from the page reached."
     input_schema:
       properties:
         row:

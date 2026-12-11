@@ -305,6 +305,12 @@
           "description": "The rel, or the rels in order, of the row's action its cell leads to.",
           "default": null
         },
+        "link_label": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "A link cell: what following its link does, in the reader's words — the name its link is pressed by, by whoever does not see it. None: the link is the reader's alone.",
+          "default": null
+        },
         "tint": {
           "type": ["string", "null"],
           "description": "The key of the row saying which way the cell went (`up`, `down`): its ground tinted.",

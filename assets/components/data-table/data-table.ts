@@ -210,9 +210,10 @@ export default class extends Component {
     };
   }
 
-  // What may be done to a row, read off its markup: the controls of its
-  // action cells, named as the reader reads them, the row's own link, and a
-  // cell leading somewhere of its own — named by its words.
+  // What may be done to a row: the controls of its action cells, named as
+  // the reader reads them, the row's own link, and the links its cells hold
+  // that the table names (`agent_said.links`, a column's `link_label`) —
+  // each by what following it does, never by the cell's words.
   private readRowActions(tr: HTMLElement): { name: string; kind: 'post' | 'link' | 'handler' | 'none'; el: HTMLElement }[] {
     const controls = Array.from(tr.querySelectorAll<HTMLElement>('.table--actions > *, .table--row-open'));
     const read = controls.map((el) => {
@@ -222,12 +223,11 @@ export default class extends Component {
 
       return { name, kind, el };
     }).filter((entry) => entry.name);
-    const hrefs = new Set(read.map((entry) => entry.el.getAttribute('href')).filter(Boolean));
 
-    tr.querySelectorAll<HTMLElement>('td[data-column-key] a.table--link').forEach((el) => {
-      const name = el.textContent?.trim() ?? '';
+    Object.entries((this.agentSaid.links ?? {}) as Record<string, string>).forEach(([column, name]) => {
+      const el = tr.querySelector<HTMLElement>(`td[data-column-key="${CSS.escape(column)}"] a.table--link`);
 
-      if (name && !hrefs.has(el.getAttribute('href'))) {
+      if (el) {
         read.push({ name, kind: 'link', el });
       }
     });

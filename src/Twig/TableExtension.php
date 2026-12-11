@@ -106,8 +106,14 @@ class TableExtension extends AbstractTemplateExtension
                             'options' => $options,
                         ],
                         // Its columns at a glance, in the page's frame
-                        // (`overview`): what `sort` and `rows` take.
-                        ['agent_said' => ['overview' => ['columns' => $this->agentColumns($columns)]]]
+                        // (`overview`): what `sort` and `rows` take. And the
+                        // links its cells hold, by column, each by what
+                        // following it does (`link_label`): a row's actions
+                        // beside its buttons — one unnamed is not one.
+                        ['agent_said' => [
+                            'overview' => ['columns' => $this->agentColumns($columns)],
+                            'links' => array_filter(array_column($columns, 'link_label', 'key')),
+                        ]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS + [self::FUNCTION_OPTION_NEEDS_CONTEXT => true]
@@ -151,6 +157,7 @@ class TableExtension extends AbstractTemplateExtension
                 'width' => $column['width'] ?? null,
                 'className' => $column['class'] ?? null,
                 'link' => $column['link'] ?? null,
+                'linkLabel' => $column['link_label'] ?? null,
             ], fn ($value) => $value !== null), $columns),
             'rows' => $rows,
             'sortRows' => true,
@@ -252,6 +259,9 @@ class TableExtension extends AbstractTemplateExtension
                 // leads to (TableRowActionHelper): the title opening what the
                 // eye opens.
                 'link' => $column['link'] ?? null,
+                // A link cell: what following its link does, the name an
+                // agent presses it by (`agent_said.links`).
+                'link_label' => $column['link_label'] ?? null,
                 // The row's key saying which way the cell went (`up`,
                 // `down`): its whole ground tinted.
                 'tint' => $column['tint'] ?? null,

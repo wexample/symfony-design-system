@@ -1094,18 +1094,16 @@ export default {
         });
       });
 
-      // A cell leading somewhere of its own — not one of the row's actions,
-      // already read —: pressed as its link, named by its words.
-      const hrefs = new Set(read.map((entry) => entry.action?.href).filter(Boolean));
-
+      // A cell leading somewhere of its own, that its column names
+      // (`linkLabel`): pressed as its link, by what following it does — never
+      // by the cell's words. One unnamed is the reader's alone.
       this.columns.forEach((column, columnIndex) => {
-        const href = ['actions', 'select'].includes(column?.cell) || this.getCellRelAction(row, column) ? '' : this.getCellHref(row, column);
-        const name = href && !hrefs.has(href) ? this.readCellText(row, column).trim() : '';
+        const href = column?.linkLabel ? this.getCellHref(row, column) : '';
 
-        if (name) {
+        if (href) {
           read.push({
             action: { href, confirm: null },
-            name,
+            name: column.linkLabel,
             kind: 'link',
             el: tr.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(column, columnIndex))}"] a`)
           });
