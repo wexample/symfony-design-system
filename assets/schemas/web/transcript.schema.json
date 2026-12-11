@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "transcript.schema.json",
+  "title": "Transcript",
+  "description": "A record of words shown to whoever reads it, turn by turn — a debate, a meeting, an interview, a thread read back —: each turn its speaker's face beside their words, the room's reactions set apart between them. What conversation/transcript.schema.json records, drawn: who speaks named as the page reads them, a link to them, their picture. Read whole and in order, at the width of the page; nothing in it is acted on.",
+  "type": "object",
+  "properties": {
+    "turns": {
+      "type": "array",
+      "description": "The turns, in the order they came.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": ["speech", "reaction"],
+            "description": "Someone speaking, or those listening reacting between the words: a reaction is said apart, quietly, with no face.",
+            "default": "speech"
+          },
+          "speaker": {
+            "type": ["string", "null"],
+            "description": "Who speaks, as the record names them: « Mme la présidente », « M. Jean Terlier ». A speech without one is words alone.",
+            "default": null
+          },
+          "href": {
+            "type": ["string", "null"],
+            "format": "uri-reference",
+            "description": "Where the speaker is to be read about: their page.",
+            "default": null
+          },
+          "avatar": {
+            "type": ["string", "null"],
+            "format": "uri-reference",
+            "description": "The address of their picture; none, their initials stand for it.",
+            "default": null
+          },
+          "capacity": {
+            "type": ["string", "null"],
+            "description": "In what capacity they speak here: « présidente de séance », « ministre des Armées ».",
+            "default": null
+          },
+          "text": {
+            "type": "string",
+            "description": "The words, clean: each line a paragraph."
+          }
+        },
+        "required": ["text"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["turns"],
+  "additionalProperties": false
+}

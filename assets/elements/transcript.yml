@@ -1,0 +1,16 @@
+# Declares `transcript` to the design system registry.
+# formats, per format — whose move it is next:
+#   true            it is there, nothing is owed
+#   todo — a note   it is wanted and missing, someone should build it
+#   a sentence      it does without on purpose, and this is why
+#   left out        nobody has ruled yet, and the check will name it
+description: "A record of words read back turn by turn — a debate, a meeting, an interview —: each speaker's face in a column of its own beside their name and words, a turn of a few words drawn smaller, the room's reactions set apart between them."
+formats:
+  style: true
+  template: true
+  vue: "drawn by the server: a record read whole, often found by a search engine, never changed in the page"
+  script: "it is read and does nothing"
+  schema: true
+  ai: "its words are the page's text: an agent finds them with find_text"
+  react: todo
+  flutter: todo

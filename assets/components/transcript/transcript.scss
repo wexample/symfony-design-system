@@ -1,0 +1,139 @@
+/* Component: transcript */
+// A record of words read turn by turn, at the page's width: each turn a row,
+// its speaker's face in a column of its own, a rule down its side — running
+// on from one row to the next —, then their name and their words. Rows
+// parted by a rule across. The words are prose (`.content`), a step below an
+// article's size.
+@use '../../css/shapes/content';
+
+.transcript {
+  // The face of a speech, and the room its column takes beside it.
+  --transcript-face: var(--space-7);
+  --transcript-gap: var(--space-4);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// A row: the face's column, the words'. The cells carry the room so the
+// rule down the face's column meets the rule across. Default rules, not
+// discreet ones: drawn on the page itself, outside any block, a discreet
+// rule is all but gone.
+.transcript--turn {
+  display: grid;
+  grid-template-columns: calc(var(--transcript-face) + var(--transcript-gap)) minmax(0, 1fr);
+  border-block-start: var(--border-default);
+
+  &:first-child {
+    border-block-start: 0;
+  }
+}
+
+// The face's column keeps its width whatever the face: the rule down it
+// runs straight from row to row, a smaller face centred on the larger one's
+// place.
+.transcript--side {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: var(--transcript-gap);
+  padding-inline-end: var(--transcript-gap);
+  border-inline-end: var(--border-default);
+}
+
+// The face stays in sight while a long speech goes by. Its size the
+// column's, over the one an avatar's holder takes by default.
+.transcript--side .transcript--face {
+  position: sticky;
+  inset-block-start: var(--space-4);
+  --avatar-size: var(--transcript-avatar, var(--transcript-face));
+}
+
+.transcript--body {
+  min-width: 0;
+  padding-block: var(--transcript-gap);
+  padding-inline-start: var(--transcript-gap);
+}
+
+// Who speaks, and as what: the name strong, a link to them read as the name
+// it is; the capacity quiet after it.
+.transcript--head {
+  margin-block-end: var(--space-2);
+  line-height: 1.3;
+}
+
+.transcript--speaker {
+  font-weight: var(--font-weight-strong);
+  color: var(--text-color-default);
+  text-decoration: none;
+}
+
+a.transcript--speaker:hover {
+  text-decoration: underline;
+}
+
+.transcript--capacity {
+  font-size: var(--font-size-2);
+  color: var(--text-color-muted);
+}
+
+// The words: prose, its paragraphs closer than an article's.
+.transcript--text.content {
+  font-size: var(--font-size-3);
+
+  > * + * {
+    margin-top: var(--space-3);
+  }
+}
+
+// A speech of a few words — the chair giving the floor —: smaller, quieter,
+// out of the way of the speeches around it.
+.transcript--turn--brief {
+  --transcript-avatar: var(--space-6);
+
+  .transcript--side,
+  .transcript--body {
+    padding-block: var(--space-2);
+  }
+
+  .transcript--head {
+    margin-block-end: var(--space-1);
+  }
+
+  .transcript--text.content {
+    font-size: var(--font-size-2);
+    color: var(--text-color-muted);
+  }
+}
+
+// The room reacting, under the speech it came within: no rule across, no
+// face, a quiet line in the words' column.
+.transcript--turn--reaction {
+  border-block-start: 0;
+
+  .transcript--side {
+    padding-block: 0;
+  }
+}
+
+.transcript--reaction {
+  margin: 0;
+  padding-block-end: var(--space-3);
+  padding-inline-start: var(--transcript-gap);
+  font-size: var(--font-size-2);
+  font-style: italic;
+  color: var(--text-color-muted);
+}
+
+// Narrow — a phone, a panel —: a smaller face, a tighter column.
+@container (max-width: 32rem) {
+  .transcript--turn {
+    --transcript-face: var(--space-6);
+    --transcript-gap: var(--space-3);
+  }
+
+  .transcript--turn--brief {
+    --transcript-avatar: var(--space-5);
+  }
+}

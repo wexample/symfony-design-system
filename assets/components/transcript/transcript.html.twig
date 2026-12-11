@@ -1,0 +1,50 @@
+{#- A record of words, turn by turn (`turns`, web/transcript.schema.json):
+    each speech a row — its speaker's face in a column of its own, a rule,
+    their name, the capacity they speak in, their words as paragraphs, one a
+    line —; a reaction a quiet line under the speech it came within, no face.
+    A speech of a few words — one paragraph, short: the chair giving the
+    floor — is drawn smaller, out of the way of the speeches around it. -#}
+{%- set brief_max = 200 -%}
+<div class="transcript{{ class|default(null) ? ' ' ~ class }}">
+    {%- for turn in turns -%}
+        {%- set text = turn.text|default('') -%}
+        {%- if turn.kind|default('speech') == 'reaction' -%}
+            <div class="transcript--turn transcript--turn--reaction">
+                <div class="transcript--side"></div>
+                <p class="transcript--reaction">{{ text }}</p>
+            </div>
+        {%- else -%}
+            {%- set paragraphs = text|split("\n")|map(line => line|trim)|filter(line => line is not same as('')) -%}
+            {%- set speaker = turn.speaker|default(null) -%}
+            {%- set brief = paragraphs|length <= 1 and text|length <= brief_max -%}
+            <article class="transcript--turn{{ brief ? ' transcript--turn--brief' }}">
+                <div class="transcript--side">
+                    {%- if speaker -%}
+                        {{- component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/avatar', {
+                            src: turn.avatar|default(null),
+                            label: speaker,
+                            class: 'transcript--face',
+                        }) -}}
+                    {%- endif -%}
+                </div>
+                <div class="transcript--body">
+                    {%- if speaker -%}
+                        <header class="transcript--head">
+                            {%- if turn.href|default(null) -%}
+                                <a class="transcript--speaker" href="{{ turn.href }}">{{ speaker }}</a>
+                            {%- else -%}
+                                <span class="transcript--speaker">{{ speaker }}</span>
+                            {%- endif -%}
+                            {%- if turn.capacity|default(null) %} <span class="transcript--capacity">{{ turn.capacity }}</span>{% endif -%}
+                        </header>
+                    {%- endif -%}
+                    <div class="transcript--text content">
+                        {%- for paragraph in paragraphs -%}
+                            <p>{{ paragraph }}</p>
+                        {%- endfor -%}
+                    </div>
+                </div>
+            </article>
+        {%- endif -%}
+    {%- endfor -%}
+</div>

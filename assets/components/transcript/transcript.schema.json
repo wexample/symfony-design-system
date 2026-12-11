@@ -1,0 +1,6 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "transcript.schema.json",
+    "description": "The contract of the component: the schema of a record of words read turn by turn, copied from the json-schema norm (design-system:schemas:sync).",
+    "$ref": "../../schemas/web/transcript.schema.json"
+}
