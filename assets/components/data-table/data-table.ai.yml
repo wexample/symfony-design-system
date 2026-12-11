@@ -16,7 +16,7 @@ errors:
   no_filters: "`no_filters`: the page narrows the rows, not the table."
 actions:
   rows:
-    description: "The rows shown now, each with its `row` key, its text by column key, as the user sees them, and what may be done to it (`actions`, the names `run_row_action` takes), and how many (`count`). `where` keeps the rows whose cell in a column (its key or label) holds some words (`contains`), or shows a number within bounds (`at_least`, `at_most`)."
+    description: "The rows shown now, each with its `row` key, its text by column — named as its header reads, its key when it reads nothing —, as the user sees them, and what may be done to it (`actions`, the names `run_row_action` takes), and how many (`count`). `where` keeps the rows whose cell in a column (its key or label) holds some words (`contains`), or shows a number within bounds (`at_least`, `at_most`)."
     answer:
       count: "`count`: how many rows these are. To tell how many match something — a date, a state, a name, a number above or below another —, call `rows` again with `where` (its `column`, and the words it `contains`, or `at_least` / `at_most`) and give its `count`: never count rows yourself, never type a filter in the table's search field."
       partial: "`partial`: these are only the rows shown (`shown` of `total`) — one page. What you say of them is said of these: say so, or reach the others through the pagination."

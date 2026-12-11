@@ -157,7 +157,7 @@ export default class extends Component {
       rows: ({ where }: Record<string, any> = {}) => agentTableRows(
         this.agentRows(),
         where,
-        (column) => this.findColumnHeader(column).dataset.columnKey,
+        (column) => this.columnName(this.findColumnHeader(column).dataset.columnKey as string),
       ),
       // The next order is a page: followed as the header's link is, which
       // cycles as a click does. A direction asked for is reached by following
@@ -243,7 +243,7 @@ export default class extends Component {
         row: tr.dataset.rowKey,
         ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
           .filter((td) => !td.querySelector('.table--actions'))
-          .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
+          .map((td) => [this.columnName(td.dataset.columnKey as string), td.textContent?.trim() ?? ''])),
         ...(actions.length ? { actions } : {}),
       };
     });
@@ -305,6 +305,14 @@ export default class extends Component {
 
   private headers(): HTMLElement[] {
     return Array.from(this.el.querySelectorAll<HTMLElement>('thead th[data-column-key]'));
+  }
+
+  // A column as an agent reads it: by the words its header shows — what the
+  // user calls it —, by its key when it shows none.
+  private columnName(key: string): string {
+    const th = this.headers().find((candidate) => candidate.dataset.columnKey === key);
+
+    return (th ? this.headerLabel(th) : '') || key;
   }
 
   private headerLabel(th: HTMLElement): string {

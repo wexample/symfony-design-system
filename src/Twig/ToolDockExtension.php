@@ -75,13 +75,15 @@ class ToolDockExtension extends AbstractTemplateExtension
                         }
                     }
 
+                    $arranged = self::arrangeTools($id, $tools, $states);
+
                     return $this->renderComponent(
                         $twig,
                         $context,
                         '@WexampleSymfonyDesignSystemBundle/components/tool-dock',
                         [
                             'id' => $id,
-                            'tools' => self::arrangeTools($id, $tools, $states),
+                            'tools' => $arranged,
                             'orientation' => $orientation,
                             // A bar a notch smaller, part of a panel rather
                             // than of the page (zone--toolbar--compact).
@@ -91,7 +93,14 @@ class ToolDockExtension extends AbstractTemplateExtension
                             // reading the page (`data-agent-zone`): the
                             // layout's dock, `dock`.
                             'zone' => $options['zone'] ?? null,
-                        ]
+                        ],
+                        // Named by its panels, as tabs are by their tabs: a
+                        // panel not opened yet, drawn nowhere in the page's
+                        // frame, still named there — never guessed.
+                        ['agent_said' => ['label' => TabExtension::agentTabsLabel('Panels', array_map(
+                            static fn (array $tool): string => (string) ($tool['label'] ?? ''),
+                            array_filter($arranged, static fn (array $tool): bool => self::TYPE_TOOL === ($tool['type'] ?? self::TYPE_TOOL))
+                        ))]]
                     );
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS

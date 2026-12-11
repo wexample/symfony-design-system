@@ -970,7 +970,7 @@ export default {
           (column) => {
             const found = this.findAgentColumn(column);
 
-            return this.getColumnKey(found, this.columns.indexOf(found));
+            return this.agentColumnName(found, this.columns.indexOf(found));
           },
           { total: this.totalCount, page: this.page + 1, pages: this.pageSize > 0 ? this.pagesCount : 1 }
         ),
@@ -1016,10 +1016,16 @@ export default {
             ...Object.fromEntries(this.columns
               .map((column, index) => [column, index])
               .filter(([column]) => !['actions', 'select'].includes(column?.cell))
-              .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)])),
+              .map(([column, index]) => [this.agentColumnName(column, index), this.readCellText(row, column)])),
             ...(actions.length ? { actions } : {})
           };
         });
+    },
+
+    // A column as an agent reads it: by the words its header shows — what
+    // the user calls it —, by its key when it shows none.
+    agentColumnName(column, index) {
+      return String(this.getColumnLabel(column) ?? '').trim() || this.getColumnKey(column, index);
     },
 
     // The rows a search names (find_components by texts): those whose words
