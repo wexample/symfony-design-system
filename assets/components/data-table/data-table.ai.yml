@@ -26,7 +26,9 @@ actions:
     input_schema:
       properties:
         where:
-          type: object
+          type: [object, 'null']
+          default: null
+          description: "Left out, every row shown."
           properties:
             column:
               type: string
@@ -49,8 +51,10 @@ actions:
         column:
           type: string
         direction:
-          type: string
-          enum: [asc, desc]
+          type: [string, 'null']
+          enum: [asc, desc, null]
+          default: null
+          description: "Left out, the next order as a click on the header gives it."
       required: [column]
   reset_sort:
     intent: view
