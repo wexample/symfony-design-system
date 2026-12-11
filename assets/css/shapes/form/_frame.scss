@@ -81,9 +81,12 @@
   min-width: 0;
 
   // A control made of a box holding its trigger — a select —: the trigger
-  // as tall as the line.
+  // as tall as the line, and no wider than it — its words cut short, never
+  // running under what stands at the control's end.
   > :is(.select, .select--search) {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
   }
 
   // A stepped number takes the line, its buttons at the ends.
