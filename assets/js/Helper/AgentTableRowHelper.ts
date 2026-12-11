@@ -1,5 +1,5 @@
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
-import { agentMatchAny, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
+import { agentMatchAny } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
 import { agentPartText } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import type { AgentTableRow } from './AgentTableRowsHelper';
 
@@ -58,15 +58,6 @@ const COLUMN_PART = 'column:';
 // The column a column's part names, null for another part.
 export function agentTableColumnPartName(part: string): string | null {
   return part.startsWith(COLUMN_PART) ? part.slice(COLUMN_PART.length) : null;
-}
-
-// What a link a cell holds is named, as the row's actions are: by what it
-// does, never by the data it shows — « Open » when it is the row's one
-// way in, « Open <its column> » beside others (`open_project`).
-export function agentTableCellLinkNames(columns: string[], taken: string[]): string[] {
-  const open = columns.length === 1 && !taken.some((name) => agentNormalize(name) === 'open');
-
-  return columns.map((column) => (open ? 'Open' : `Open ${column}`));
 }
 
 // The key of the row asked for, among those shown.

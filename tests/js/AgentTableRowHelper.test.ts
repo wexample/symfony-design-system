@@ -70,12 +70,3 @@ test('a row as a part of its table', async () => {
   assert.equal(agentTableRowPartAction('column:title', 'open'), null);
   assert.equal(agentTableRowFind(rows, 'table:content-types/row:k3'), 'k3');
 });
-
-// A cell's link named by what it does, never by the data it shows.
-test('a cell link named after its column', async () => {
-  const { agentTableCellLinkNames } = await import('../../assets/js/Helper/AgentTableRowHelper.ts');
-
-  assert.deepEqual(agentTableCellLinkNames(['Project'], ['Edit']), ['Open']);
-  assert.deepEqual(agentTableCellLinkNames(['Project'], ['Open', 'Edit']), ['Open Project']);
-  assert.deepEqual(agentTableCellLinkNames(['Project', 'Scenario'], []), ['Open Project', 'Open Scenario']);
-});
