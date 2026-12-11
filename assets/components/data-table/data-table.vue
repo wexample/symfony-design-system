@@ -10,7 +10,7 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableRowFind } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableRowActionName, agentTableRowFind, agentTableRowPartAction, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { agentMatch, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
@@ -1033,9 +1033,14 @@ export default {
       return String(this.getColumnLabel(column) ?? '').trim() || this.getColumnKey(column, index);
     },
 
-    // What it shows to be read (find_text): its rows, as `rows` gives them.
+    // What it shows to be read (find_text): its rows, each acted on by its own id.
     getAgentText() {
-      return this.agentRows();
+      return agentTableRowText(this.agentRows());
+    },
+
+    // A row acted on by its own id (`table/row:<key>`): its action pressed.
+    getAgentPartAction(part, action) {
+      return agentTableRowPartAction(part, action);
     },
 
     // A row as an agent asks for it: its key, or the words of its cells
@@ -1116,7 +1121,7 @@ export default {
         // Those a slip off the name asked: named, never pressed in its stead.
         const near = read.map((entry) => entry.name).filter((candidate) => agentMatch(candidate, name)?.near !== undefined);
 
-        throw new AgentToolError('unknown_row_action', { action: name, ...(near.length ? { near } : {}) });
+        throw new AgentToolError('unknown_row_action', { action: name, actions: read.filter((entry) => entry.kind !== 'none').map((entry) => agentTableRowActionName(entry.name)), ...(near.length ? { near } : {}) });
       }
 
       const { action, kind, el } = found;

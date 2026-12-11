@@ -13,7 +13,7 @@ errors:
   unknown_column: "`unknown_column`: the table has no column of that key or label — its state lists them (`columns`)."
   column_not_sortable: "`column_not_sortable`: this column keeps the order it has."
   unknown_direction: "`unknown_direction`: nothing was sorted — `direction` is `asc` or `desc` (`directions`), or left out to sort as a click on the header does."
-  unknown_row_action: "`unknown_row_action`: the row has no action of that name — `row_actions` lists its own."
+  unknown_row_action: "`unknown_row_action`: the row has no action of that name — `actions` lists its own."
   row_action_inert: "`row_action_inert`: this action does nothing on that row now."
   order_is_the_pages: "`order_is_the_pages`: the page keeps its own order."
   no_filters: "`no_filters`: the page narrows the rows, not the table."
@@ -62,7 +62,7 @@ actions:
     input_schema:
       properties:
         row:
-          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          description: "The row: the `row` key `rows` gives, or its id `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
           oneOf:
             - type: string
             - type: object
@@ -83,7 +83,7 @@ actions:
     input_schema:
       properties:
         row:
-          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          description: "The row: the `row` key `rows` gives, or its id `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
           oneOf:
             - type: string
             - type: object
@@ -121,7 +121,7 @@ actions:
     input_schema:
       properties:
         row:
-          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          description: "The row: the `row` key `rows` gives, or its id `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
           oneOf:
             - type: string
             - type: object
@@ -141,7 +141,7 @@ actions:
     input_schema:
       properties:
         row:
-          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          description: "The row: the `row` key `rows` gives, or its id `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
           oneOf:
             - type: string
             - type: object

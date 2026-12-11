@@ -1,5 +1,5 @@
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
-import { agentMatchAny } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
+import { agentMatchAny, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
 import type { AgentTableRow } from './AgentTableRowsHelper';
 
 // A row an agent acts on (`row`, data-table.ai.yml), found the same way by
@@ -26,6 +26,30 @@ function cellsOf(row: AgentTableRow): string[] {
 
 function said(rows: AgentTableRow[]): Record<string, unknown>[] {
   return rows.slice(0, SAID_MAX).map(({ actions, ...row }) => row);
+}
+
+// A row as a part of its table (getAgentPartAction): `row:<key>`, acted on
+// by the id find_text gives it — `table/row:<key>`.
+const PART = 'row:';
+
+// An action of a row as `act` names actions: « Copy link », `copy_link`.
+export function agentTableRowActionName(name: unknown): string {
+  return agentNormalize(name).replace(/ /g, '_');
+}
+
+// The rows as find_text reads them: each a part of the table, acted on by its
+// own id, its actions named as `act` takes them.
+export function agentTableRowText(rows: AgentTableRow[]): Record<string, unknown>[] {
+  return rows.map(({ row, actions, ...cells }) => ({
+    part: `${PART}${row}`,
+    ...cells,
+    ...(Array.isArray(actions) && actions.length ? { actions: actions.map(agentTableRowActionName) } : {}),
+  }));
+}
+
+// An action asked of a row by its id: the table's run_row_action, on that row.
+export function agentTableRowPartAction(part: string, action: string): { action: string; arguments: Record<string, unknown> } | null {
+  return part.startsWith(PART) ? { action: 'run_row_action', arguments: { row: part.slice(PART.length), action } } : null;
 }
 
 // The key of the row asked for, among those shown.
@@ -79,7 +103,10 @@ export function agentTableRowFind(rows: AgentTableRow[], asked: unknown): string
     throw new AgentToolError('row_not_found', { search: queries });
   }
 
-  const key = String(asked ?? '').trim();
+  // The key, or the row's id as find_text gives it (`table/row:<key>`).
+  const given = String(asked ?? '').trim();
+  const at = given.indexOf(`/${PART}`);
+  const key = at >= 0 ? given.slice(at + PART.length + 1) : given;
 
   if (rows.some((row) => row.row === key)) {
     return key;

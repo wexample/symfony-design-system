@@ -57,3 +57,16 @@ test('a search holding no words', () => {
   assert.equal(code(() => agentTableRowFind(rows, { search: [] }))?.code, 'row_search_empty');
   assert.equal(code(() => agentTableRowFind(rows, { search: ['Nothing here'] }))?.code, 'row_not_found');
 });
+
+// A row read by find_text is a part of its table, acted on by its own id.
+test('a row as a part of its table', async () => {
+  const { agentTableRowText, agentTableRowPartAction } = await import('../../assets/js/Helper/AgentTableRowHelper.ts');
+
+  assert.deepEqual(agentTableRowText([{ row: 'k1', title: 'Project cover', actions: ['Open', 'Copy link'] }, { row: 'k2', title: 'Other' }]), [
+    { part: 'row:k1', title: 'Project cover', actions: ['open', 'copy_link'] },
+    { part: 'row:k2', title: 'Other' },
+  ]);
+  assert.deepEqual(agentTableRowPartAction('row:k1', 'open'), { action: 'run_row_action', arguments: { row: 'k1', action: 'open' } });
+  assert.equal(agentTableRowPartAction('column:title', 'open'), null);
+  assert.equal(agentTableRowFind(rows, 'table:content-types/row:k3'), 'k3');
+});

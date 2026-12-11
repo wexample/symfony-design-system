@@ -4,7 +4,7 @@ import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Int
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows, type AgentTableRow } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableRowFind } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableRowActionName, agentTableRowFind, agentTableRowPartAction, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
@@ -251,9 +251,14 @@ export default class extends Component {
     });
   }
 
-  // What it shows to be read (find_text): its rows, as `rows` gives them.
+  // What it shows to be read (find_text): its rows, each acted on by its own id.
   public getAgentText(): Record<string, any>[] {
-    return this.agentRows();
+    return agentTableRowText(this.agentRows() as AgentTableRow[]);
+  }
+
+  // A row acted on by its own id (`table/row:<key>`): its action pressed.
+  public getAgentPartAction(part: string, action: string): { action: string; arguments: Record<string, any> } | null {
+    return agentTableRowPartAction(part, action);
   }
 
   private async runRowAction(tr: HTMLElement, name: unknown): Promise<any> {
@@ -264,7 +269,7 @@ export default class extends Component {
       // Those a slip off the name asked: named, never pressed in its stead.
       const near = read.map((entry) => entry.name).filter((candidate) => agentMatch(candidate, name)?.near !== undefined);
 
-      throw new AgentToolError('unknown_row_action', { action: name, ...(near.length ? { near } : {}) });
+      throw new AgentToolError('unknown_row_action', { action: name, actions: read.filter((entry) => entry.kind !== 'none').map((entry) => agentTableRowActionName(entry.name)), ...(near.length ? { near } : {}) });
     }
 
     const { kind, el } = found;
