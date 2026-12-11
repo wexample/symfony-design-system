@@ -38,10 +38,10 @@
 
 // The component an agent's call acts on (AgentToolsService::componentFrames;
 // the develop tools' Flash too): framed as a focus is — still, a little off
-// the element, its corners following —, in the agent's colour, softer than
-// what its hand points at.
+// the element, its corners following —, in the agent's colour, a thin dotted
+// line, lighter than what its hand points at.
 .agent-frame--component {
-  outline: var(--border-focus-width) solid var(--agent-7);
+  outline: 1px dotted var(--agent-7);
   outline-offset: 4px;
   animation: none;
 }
