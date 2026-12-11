@@ -51,6 +51,15 @@ export function agentTableRowPartKey(part: string): string | null {
   return part.startsWith(PART) ? part.slice(PART.length) : null;
 }
 
+// A column as a part of its table, shown by its header: `column:<its key or
+// label>` — never acted on, its actions being the table's.
+const COLUMN_PART = 'column:';
+
+// The column a column's part names, null for another part.
+export function agentTableColumnPartName(part: string): string | null {
+  return part.startsWith(COLUMN_PART) ? part.slice(COLUMN_PART.length) : null;
+}
+
 // The key of the row asked for, among those shown.
 export function agentTableRowFind(rows: AgentTableRow[], asked: unknown): string {
   if (asked && typeof asked === 'object' && !Array.isArray(asked)) {

@@ -4,7 +4,7 @@ import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Int
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows, type AgentTableRow } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableColumnPartName, agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { agentPartActionName } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
@@ -262,8 +262,15 @@ export default class extends Component {
     return agentTableRowPartAction(part, action);
   }
 
-  // Where a row stands, for `show`: null for one not shown.
+  // Where a row stands, for `show`, null for one not shown; a column, by its
+  // header.
   public getAgentPartElement(part: string): HTMLElement | null {
+    const column = agentTableColumnPartName(part);
+
+    if (column !== null) {
+      return this.findColumnHeader(column);
+    }
+
     const key = agentTableRowPartKey(part);
 
     return key === null ? null : this.el.querySelector<HTMLElement>(`tbody tr[data-row-key="${CSS.escape(key)}"]`);

@@ -10,7 +10,7 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableColumnPartName, agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { agentPartActionName } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
@@ -1044,8 +1044,15 @@ export default {
       return agentTableRowPartAction(part, action);
     },
 
-    // Where a row stands, for `show`: null for one not shown.
+    // Where a row stands, for `show`, null for one not shown; a column, by
+    // its header.
     getAgentPartElement(part) {
+      const column = agentTableColumnPartName(part);
+
+      if (column !== null) {
+        return this.findColumnHeader(this.findAgentColumn(column));
+      }
+
       const key = agentTableRowPartKey(part);
 
       return key === null ? null : this.$el.querySelector(`tr[data-row-key="${CSS.escape(key)}"]`);
