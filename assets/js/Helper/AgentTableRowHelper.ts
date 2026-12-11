@@ -40,19 +40,10 @@ export function agentTableRowText(rows: AgentTableRow[]): Record<string, unknown
   return rows.map(({ row, actions, ...cells }) => agentPartText(KIND, row, cells, Array.isArray(actions) ? actions : []));
 }
 
-// The table's own actions taking a row: asked of a row by its id, run on it.
-const ROW_TAKING = ['point_row', 'point_cell', 'row_actions', 'run_row_action'];
-
-// An action asked of a row by its id: one of the table's taking a row, on
-// that row; any other, the row's own action of that name (run_row_action).
+// An action asked of a row by its id: the row's own action of that name,
+// pressed through the table (run_row_action).
 export function agentTableRowPartAction(part: string, action: string): { action: string; arguments: Record<string, unknown> } | null {
-  if (!part.startsWith(PART)) {
-    return null;
-  }
-
-  const row = part.slice(PART.length);
-
-  return ROW_TAKING.includes(action) ? { action, arguments: { row } } : { action: 'run_row_action', arguments: { row, action } };
+  return part.startsWith(PART) ? { action: 'run_row_action', arguments: { row: part.slice(PART.length), action } } : null;
 }
 
 // The key a row's part names, null for another part.

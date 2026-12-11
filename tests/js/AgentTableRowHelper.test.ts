@@ -67,9 +67,6 @@ test('a row as a part of its table', async () => {
     { part: 'row:k2', title: 'Other' },
   ]);
   assert.deepEqual(agentTableRowPartAction('row:k1', 'open'), { action: 'run_row_action', arguments: { row: 'k1', action: 'open' } });
-  // The table's own actions taking a row run on it as they are.
-  assert.deepEqual(agentTableRowPartAction('row:k1', 'point_row'), { action: 'point_row', arguments: { row: 'k1' } });
-  assert.deepEqual(agentTableRowPartAction('row:k1', 'point_cell'), { action: 'point_cell', arguments: { row: 'k1' } });
   assert.equal(agentTableRowPartAction('column:title', 'open'), null);
   assert.equal(agentTableRowFind(rows, 'table:content-types/row:k3'), 'k3');
 });
