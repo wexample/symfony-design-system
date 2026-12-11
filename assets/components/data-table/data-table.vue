@@ -13,6 +13,7 @@ import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
 import { agentTabsLabel } from '../../js/Helper/AgentTabsHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
+import { agentMatch, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
 import { filterMatches, filterTextMatches } from '../../js/Helper/FilterHelper';
 import { sortAgentDirection, sortApply, sortAria, sortNext, sortValueAt } from '../../js/Helper/SortHelper';
 import { filterSelected } from '../../js/Helper/FilterHelper';
@@ -1126,11 +1127,14 @@ export default {
     // Pressed as the reader presses it: a form posted — asked first when it
     // says so —, a link followed or opened where it says, a script run.
     async runRowAction(row, name) {
-      const wanted = String(name ?? '').toLowerCase();
-      const found = this.readRowActions(row).find((entry) => entry.name.toLowerCase() === wanted);
+      const read = this.readRowActions(row);
+      const found = read.find((entry) => agentNormalize(entry.name) === agentNormalize(name));
 
       if (!found || !found.el) {
-        throw new AgentToolError('unknown_row_action', { action: name });
+        // Those a slip off the name asked: named, never pressed in its stead.
+        const near = read.map((entry) => entry.name).filter((candidate) => agentMatch(candidate, name)?.near !== undefined);
+
+        throw new AgentToolError('unknown_row_action', { action: name, ...(near.length ? { near } : {}) });
       }
 
       const { action, kind, el } = found;

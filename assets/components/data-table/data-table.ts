@@ -8,6 +8,7 @@ import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 import { sortAgentDirection } from '../../js/Helper/SortHelper';
+import { agentMatch, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
 
 // What the server table needs of the browser once its rows can be ticked: the
 // box in the header ticks them all, the count says how many, and an action
@@ -262,11 +263,14 @@ export default class extends Component {
   }
 
   private async runRowAction(tr: HTMLElement, name: unknown): Promise<any> {
-    const wanted = String(name ?? '').toLowerCase();
-    const found = this.readRowActions(tr).find((entry) => entry.name.toLowerCase() === wanted);
+    const read = this.readRowActions(tr);
+    const found = read.find((entry) => agentNormalize(entry.name) === agentNormalize(name));
 
     if (!found || found.kind === 'none') {
-      throw new AgentToolError('unknown_row_action', { action: name });
+      // Those a slip off the name asked: named, never pressed in its stead.
+      const near = read.map((entry) => entry.name).filter((candidate) => agentMatch(candidate, name)?.near !== undefined);
+
+      throw new AgentToolError('unknown_row_action', { action: name, ...(near.length ? { near } : {}) });
     }
 
     const { kind, el } = found;
