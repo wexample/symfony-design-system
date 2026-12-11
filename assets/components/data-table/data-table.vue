@@ -10,7 +10,7 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableColumnPartName, agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableCellLinkNames, agentTableColumnPartName, agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { agentPartActionName } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
@@ -1095,21 +1095,21 @@ export default {
       });
 
       // A cell leading somewhere of its own — not one of the row's actions,
-      // already read —: pressed as its link, named by its words.
+      // already read —: pressed as its link, named by what it does, after
+      // its column (agentTableCellLinkNames), never by the data it shows.
       const hrefs = new Set(read.map((entry) => entry.action?.href).filter(Boolean));
+      const links = this.columns
+        .map((column, columnIndex) => ({ column, columnIndex, href: ['actions', 'select'].includes(column?.cell) || this.getCellRelAction(row, column) ? '' : this.getCellHref(row, column) }))
+        .filter(({ href }) => href && !hrefs.has(href));
+      const names = agentTableCellLinkNames(links.map(({ column, columnIndex }) => this.agentColumnName(column, columnIndex)), [...read.map((entry) => entry.name), ...(this.getRowLink(row) ? [this.getRowLink(row).label] : [])]);
 
-      this.columns.forEach((column, columnIndex) => {
-        const href = ['actions', 'select'].includes(column?.cell) || this.getCellRelAction(row, column) ? '' : this.getCellHref(row, column);
-        const name = href && !hrefs.has(href) ? this.readCellText(row, column).trim() : '';
-
-        if (name) {
-          read.push({
-            action: { href, confirm: null },
-            name,
-            kind: 'link',
-            el: tr.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(column, columnIndex))}"] a`)
-          });
-        }
+      links.forEach(({ column, columnIndex, href }, index) => {
+        read.push({
+          action: { href, confirm: null },
+          name: names[index],
+          kind: 'link',
+          el: tr.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(column, columnIndex))}"] a`)
+        });
       });
 
       const link = this.getRowLink(row);

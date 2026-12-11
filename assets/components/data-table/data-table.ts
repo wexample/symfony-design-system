@@ -4,7 +4,7 @@ import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Int
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows, type AgentTableRow } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableColumnPartName, agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableCellLinkNames, agentTableColumnPartName, agentTableRowFind, agentTableRowPartAction, agentTableRowPartKey, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
 import { agentPartActionName } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
@@ -222,15 +222,17 @@ export default class extends Component {
 
       return { name, kind, el };
     }).filter((entry) => entry.name);
+    // A cell leading somewhere of its own: named by what it does, after its
+    // column (agentTableCellLinkNames), never by the data it shows.
     const hrefs = new Set(read.map((entry) => entry.el.getAttribute('href')).filter(Boolean));
+    const links = Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key] a.table--link'))
+      .filter((el) => (el.textContent?.trim() ?? '') && !hrefs.has(el.getAttribute('href')));
+    const names = agentTableCellLinkNames(
+      links.map((el) => this.columnName(el.closest<HTMLElement>('td[data-column-key]')!.dataset.columnKey as string)),
+      read.map((entry) => entry.name)
+    );
 
-    tr.querySelectorAll<HTMLElement>('td[data-column-key] a.table--link').forEach((el) => {
-      const name = el.textContent?.trim() ?? '';
-
-      if (name && !hrefs.has(el.getAttribute('href'))) {
-        read.push({ name, kind: 'link', el });
-      }
-    });
+    links.forEach((el, index) => read.push({ name: names[index], kind: 'link', el }));
 
     return read;
   }
