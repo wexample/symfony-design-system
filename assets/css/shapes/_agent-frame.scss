@@ -36,10 +36,11 @@
   @include assisted.assisted-outline;
 }
 
-// The component an action runs on (Flash, in the develop tools): framed as a
-// focus is — still, a little off the element, its corners following —, in
-// the agent's colour, softer than what the agent itself points at.
-.agent-frame--flash {
+// The component an agent's call acts on (AgentToolsService::componentFrames;
+// the develop tools' Flash too): framed as a focus is — still, a little off
+// the element, its corners following —, in the agent's colour, softer than
+// what its hand points at.
+.agent-frame--component {
   outline: var(--border-focus-width) solid var(--agent-7);
   outline-offset: 4px;
   animation: none;
