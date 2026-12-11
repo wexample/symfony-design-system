@@ -58,7 +58,7 @@ export default class extends Component {
     return agentPartAction(part, action, 'item', ['open']);
   }
 
-  // Where a row stands, for `point`.
+  // Where a row stands, for `show`.
   public getAgentPartElement(part: string): HTMLElement | null {
     return this.rows().find((row) => `item:${row.title}` === part)?.el ?? null;
   }

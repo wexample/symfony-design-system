@@ -238,7 +238,7 @@ export default {
       return agentPartAction(part, action, 'item', ['select', 'open', 'remove'].filter((name) => this.getAgentActions()[name]));
     },
 
-    // Where an item stands, for `point`: its row, in the order of the items.
+    // Where an item stands, for `show`: its row, in the order of the items.
     getAgentPartElement(part) {
       const index = this.items.findIndex((item) => `item:${this.agentPartKeyOf(item)}` === part);
 
