@@ -4,6 +4,7 @@ import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { domReadText } from '@wexample/js-helpers/Helper/Dom';
 import { agentNamed } from '../../js/Helper/AgentNamedHelper';
+import { agentPartAction, agentPartText } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 
 type ListDetailRow = { el: HTMLElement; title: string; subtitle: string; end: string; href: string | null; current: boolean };
@@ -41,9 +42,20 @@ export default class extends Component {
     return { items: rows.map((row) => row.title), ...(current ? { selected: current.title } : {}) };
   }
 
-  // What it shows to be read (find_text): its rows, as `items` gives them.
+  // What it shows to be read (find_text): its rows, as `items` gives them,
+  // each acted on by its own id (`list/item:<title>`).
   public getAgentText(): Record<string, any>[] {
-    return this.rows().map((row) => ({ item: row.title, ...(row.subtitle ? { subtitle: row.subtitle } : {}), ...(row.end ? { end: row.end } : {}), ...(row.current ? { selected: true } : {}) }));
+    return this.rows().map((row) => agentPartText('item', row.title, {
+      item: row.title,
+      ...(row.subtitle ? { subtitle: row.subtitle } : {}),
+      ...(row.end ? { end: row.end } : {}),
+      ...(row.current ? { selected: true } : {}),
+    }, row.href ? ['open'] : []));
+  }
+
+  // A row acted on by its own id: opened, as its link opens it.
+  public getAgentPartAction(part: string, action: string): { action: string; arguments: Record<string, any> } | null {
+    return agentPartAction(part, action, 'item', ['open']);
   }
 
   public getAgentActions(): AgentActionsImplementation {

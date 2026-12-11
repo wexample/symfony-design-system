@@ -1,5 +1,6 @@
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
-import { agentMatchAny, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
+import { agentMatchAny } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
+import { agentPartText } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import type { AgentTableRow } from './AgentTableRowsHelper';
 
 // A row an agent acts on (`row`, data-table.ai.yml), found the same way by
@@ -30,21 +31,13 @@ function said(rows: AgentTableRow[]): Record<string, unknown>[] {
 
 // A row as a part of its table (getAgentPartAction): `row:<key>`, acted on
 // by the id find_text gives it — `table/row:<key>`.
-const PART = 'row:';
-
-// An action of a row as `act` names actions: « Copy link », `copy_link`.
-export function agentTableRowActionName(name: unknown): string {
-  return agentNormalize(name).replace(/ /g, '_');
-}
+const KIND = 'row';
+const PART = `${KIND}:`;
 
 // The rows as find_text reads them: each a part of the table, acted on by its
-// own id, its actions named as `act` takes them.
+// own id, its actions named as `act` takes them (AgentPartHelper).
 export function agentTableRowText(rows: AgentTableRow[]): Record<string, unknown>[] {
-  return rows.map(({ row, actions, ...cells }) => ({
-    part: `${PART}${row}`,
-    ...cells,
-    ...(Array.isArray(actions) && actions.length ? { actions: actions.map(agentTableRowActionName) } : {}),
-  }));
+  return rows.map(({ row, actions, ...cells }) => agentPartText(KIND, row, cells, Array.isArray(actions) ? actions : []));
 }
 
 // An action asked of a row by its id: the table's run_row_action, on that row.

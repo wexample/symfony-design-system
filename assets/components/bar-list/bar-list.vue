@@ -7,6 +7,7 @@ import Bar from '../bar/bar.vue';
 import DsButton from '../button/button.vue';
 import ButtonTarget from '../button-target/button-target.vue';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import { agentPartAction, agentPartText } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.components.bar-list.bar-list::';
@@ -226,9 +227,29 @@ export default {
       };
     },
 
-    // What it shows to be read (find_text): its items, as `items` gives them.
+    // What it shows to be read (find_text): its items, as `items` gives them,
+    // each acted on by its own id (`list/item:<key>`).
     getAgentText() {
-      return this.items.map(this.agentLineOf);
+      return this.items.map((item) => agentPartText('item', this.agentPartKeyOf(item), this.agentLineOf(item), this.agentItemActions(item)));
+    },
+
+    // An item acted on by its own id: the list's action of that name, on it.
+    getAgentPartAction(part, action) {
+      return agentPartAction(part, action, 'item', ['select', 'open', 'remove'].filter((name) => this.getAgentActions()[name]));
+    },
+
+    // What names an item as a part: its id, its name when it has none.
+    agentPartKeyOf(item) {
+      return this.keyOf(item) || this.titleOf(item);
+    },
+
+    // What may be done to this item, of the list's gestures.
+    agentItemActions(item) {
+      return [
+        ...(this.selectable ? ['select'] : []),
+        ...(this.hrefOf && this.hrefFor(item) ? ['open'] : []),
+        ...(this.canRemove(item) ? ['remove'] : [])
+      ];
     },
 
     getAgentActions() {

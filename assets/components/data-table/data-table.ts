@@ -4,7 +4,8 @@ import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Int
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows, type AgentTableRow } from '../../js/Helper/AgentTableRowsHelper';
-import { agentTableRowActionName, agentTableRowFind, agentTableRowPartAction, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentTableRowFind, agentTableRowPartAction, agentTableRowText } from '../../js/Helper/AgentTableRowHelper';
+import { agentPartActionName } from '@wexample/symfony-loader/js/Helper/AgentPartHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
@@ -269,7 +270,7 @@ export default class extends Component {
       // Those a slip off the name asked: named, never pressed in its stead.
       const near = read.map((entry) => entry.name).filter((candidate) => agentMatch(candidate, name)?.near !== undefined);
 
-      throw new AgentToolError('unknown_row_action', { action: name, actions: read.filter((entry) => entry.kind !== 'none').map((entry) => agentTableRowActionName(entry.name)), ...(near.length ? { near } : {}) });
+      throw new AgentToolError('unknown_row_action', { action: name, actions: read.filter((entry) => entry.kind !== 'none').map((entry) => agentPartActionName(entry.name)), ...(near.length ? { near } : {}) });
     }
 
     const { kind, el } = found;
