@@ -128,8 +128,16 @@ class BreadcrumbExtension extends AbstractTemplateExtension
     {
         $call = static fn (string $name, ...$arguments): mixed => $twig->getFunction($name)->getCallable()(...$arguments);
         $last = count($items) - 1;
+        // The way back draws the page above alone: the others are not named —
+        // a page reached under a route of its own need give itself no title —
+        // unless the whole trail is told to the engines.
+        $drawnOnly = ($options['back'] ?? false) && ! ($options['structured_data'] ?? false);
 
         foreach (array_values($items) as $index => $item) {
+            if ($drawnOnly && $index !== $last - 1) {
+                continue;
+            }
+
             $isCurrent = ($item['current'] ?? false) || $index === $last;
             $label = $item['label'] ?? null;
 

@@ -5,6 +5,11 @@
   "description": "The earlier versions of what the field holds, read at `url` — the record's id where the form's action has it (`__id__`) —, answering `[{ label, content, date, author }]`, the latest first, without the current one: read, compared with the draft, taken back.",
   "type": "object",
   "properties": {
+    "target": {
+      "type": ["string", "null"],
+      "description": "The control it is attached to, by its id in the page, when it is drawn beside the field rather than given in its definition.",
+      "default": null
+    },
     "url": {
       "type": "string",
       "minLength": 1

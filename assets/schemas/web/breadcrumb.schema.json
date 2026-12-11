@@ -12,9 +12,9 @@
         "type": "object",
         "properties": {
           "label": {
-            "type": "string",
+            "type": ["string", "null"],
             "minLength": 1,
-            "description": "The page, in words: its name in the trail."
+            "description": "The page, in words: its name in the trail — left out for a page the trail does not draw (the way back draws the page above alone)."
           },
           "route": {
             "type": ["string", "null"],
@@ -37,7 +37,6 @@
             "default": false
           }
         },
-        "required": ["label"],
         "additionalProperties": false
       }
     },

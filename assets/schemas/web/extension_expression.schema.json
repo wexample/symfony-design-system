@@ -5,6 +5,11 @@
   "description": "An expression in place of the value — a template computing it on each run —: the field switched to an editor of `language`, and back; it starts as an expression when its value matches `pattern`. The value is sent under the field's name, as text, whichever it is.",
   "type": "object",
   "properties": {
+    "target": {
+      "type": ["string", "null"],
+      "description": "The control it is attached to, by its id in the page, when it is drawn beside the field rather than given in its definition.",
+      "default": null
+    },
     "language": {
       "type": "string",
       "minLength": 1,

@@ -5,6 +5,11 @@
   "description": "What the value designates, opened from the field: a button at the end of its frame, there only while the field holds a value, leading to `url` — the value where it says `__value__`, the record's id where it says `__id__` — in a new tab, a modal or a panel (`in`).",
   "type": "object",
   "properties": {
+    "target": {
+      "type": ["string", "null"],
+      "description": "The control it is attached to, by its id in the page, when it is drawn beside the field rather than given in its definition.",
+      "default": null
+    },
     "url": {
       "type": "string",
       "minLength": 1,
