@@ -3,7 +3,8 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import type { AgentCallContext } from '@wexample/symfony-loader/js/Interfaces/AgentToolInterface';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
-import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
+import { agentTableRows, type AgentTableRow } from '../../js/Helper/AgentTableRowsHelper';
+import { agentTableRowFind } from '../../js/Helper/AgentTableRowHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
@@ -255,13 +256,6 @@ export default class extends Component {
     return this.agentRows();
   }
 
-  // Its name: the words of its first cell holding data.
-  private rowName(tr: HTMLElement): string {
-    const td = Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]')).find((cell) => !cell.querySelector('.table--actions'));
-
-    return td?.textContent?.trim() ?? '';
-  }
-
   private async runRowAction(tr: HTMLElement, name: unknown): Promise<any> {
     const read = this.readRowActions(tr);
     const found = read.find((entry) => agentNormalize(entry.name) === agentNormalize(name));
@@ -336,27 +330,12 @@ export default class extends Component {
     return th;
   }
 
-  // A row as an agent names it: by the key `rows` gave it, or by its name —
-  // the words of its first cell, as the reader names it —, whole, else the
-  // one row whose name holds them.
-  private findRow(key: unknown): HTMLElement {
-    const wanted = String(key ?? '').trim();
-    const tr = this.el.querySelector<HTMLElement>(`tbody tr[data-row-key="${CSS.escape(wanted)}"]`);
+  // A row as an agent asks for it: its key, or the words of its cells
+  // (`{ search }`) — AgentTableRowHelper.
+  private findRow(asked: unknown): HTMLElement {
+    const key = agentTableRowFind(this.agentRows() as AgentTableRow[], asked);
 
-    if (tr) {
-      return tr;
-    }
-
-    const asked = wanted.toLowerCase();
-    const rows = this.rows();
-    const named = rows.filter((row) => this.rowName(row).toLowerCase() === asked);
-    const holding = named.length ? named : rows.filter((row) => asked !== '' && this.rowName(row).toLowerCase().includes(asked));
-
-    if (holding.length === 1) {
-      return holding[0];
-    }
-
-    throw new AgentToolError(holding.length > 1 ? 'row_name_shared' : 'row_not_shown', { row: key, ...(holding.length > 1 ? { count: holding.length } : {}) });
+    return this.el.querySelector<HTMLElement>(`tbody tr[data-row-key="${CSS.escape(key)}"]`) as HTMLElement;
   }
 
   private pointAt(elements: (HTMLElement | null)[], context?: AgentCallContext): Record<string, any> {

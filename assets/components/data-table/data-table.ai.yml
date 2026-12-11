@@ -5,8 +5,11 @@ description: "A table of rows, searched, filtered, sorted and paged. Only the ro
 # What its actions answer when something cannot be done: said with the answer
 # holding the code (AgentToolNoticeService), never ahead.
 errors:
-  row_not_shown: "`row_not_shown`: no row shown has that key or that name — it may be on another page: reach it through the pagination."
-  row_name_shared: "`row_name_shared`: several rows bear that name (`count`) — name it whole, or by the `row` key `rows` gives; nothing was done."
+  row_not_shown: "`row_not_shown`: no row shown has that key — a string is only a key; to find a row by its words, give `{search: [words]}`. It may also be on another page: reach it through the pagination."
+  row_not_found: "`row_not_found`: no row shown holds these words — it may be on another page: reach it through the pagination."
+  row_search_shared: "`row_search_shared`: several rows hold these words (`count`, `rows`) — nothing was done: give the `row` key of the one meant, or ask the user which."
+  row_search_near: "`row_search_near`: no row holds these words as written; these hold words a letter or two off (`near`) — nothing was done: tell the user which you would take, or give its `row` key."
+  row_search_empty: "`row_search_empty`: `search` holds no words."
   unknown_column: "`unknown_column`: the table has no column of that key or label — its state lists them (`columns`)."
   column_not_sortable: "`column_not_sortable`: this column keeps the order it has."
   unknown_direction: "`unknown_direction`: nothing was sorted — `direction` is `asc` or `desc` (`directions`), or left out to sort as a click on the header does."
@@ -55,23 +58,43 @@ actions:
     annotations:
       idempotentHint: true
   point_row:
-    description: Shows the user a row, by the `row` key rows returned.
+    description: Shows the user a row.
     input_schema:
       properties:
         row:
-          type: string
-          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
+          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          oneOf:
+            - type: string
+            - type: object
+              properties:
+                search:
+                  type: array
+                  items:
+                    type: string
+                strict:
+                  type: boolean
+              required: [search]
       required: [row]
     annotations:
       idempotentHint: true
       readOnlyHint: true
   point_cell:
-    description: Shows the user one cell, by its row key and its column.
+    description: Shows the user one cell, by its row and its column.
     input_schema:
       properties:
         row:
-          type: string
-          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
+          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          oneOf:
+            - type: string
+            - type: object
+              properties:
+                search:
+                  type: array
+                  items:
+                    type: string
+                strict:
+                  type: boolean
+              required: [search]
         column:
           type: string
       required: [row, column]
@@ -94,12 +117,22 @@ actions:
     annotations:
       idempotentHint: true
   row_actions:
-    description: "What may be done to a row, by its `row` key: each action named as the user reads it, saying whether it posts, asks for confirmation (`confirms`), opens beside the page (`opens`) or leaves it (`leaves`)."
+    description: "What may be done to a row: each action named as the user reads it, saying whether it posts, asks for confirmation (`confirms`), opens beside the page (`opens`) or leaves it (`leaves`)."
     input_schema:
       properties:
         row:
-          type: string
-          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
+          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          oneOf:
+            - type: string
+            - type: object
+              properties:
+                search:
+                  type: array
+                  items:
+                    type: string
+                strict:
+                  type: boolean
+              required: [search]
       required: [row]
     annotations:
       readOnlyHint: true
@@ -108,8 +141,18 @@ actions:
     input_schema:
       properties:
         row:
-          type: string
-          description: "The row: the `row` key `rows` gives, or its name — the words of its first column."
+          description: "The row: the `row` key `rows` or `find_text` gives, as a string — or `{search: [words], strict}`, the words one of its cells holds, as `find_text` takes them: acted on only when a single row holds them."
+          oneOf:
+            - type: string
+            - type: object
+              properties:
+                search:
+                  type: array
+                  items:
+                    type: string
+                strict:
+                  type: boolean
+              required: [search]
         action:
           type: string
       required: [row, action]

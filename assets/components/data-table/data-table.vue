@@ -10,6 +10,7 @@ import FilterBar from '../filter-bar/filter-bar.vue';
 import SearchInput from '../search-input/search-input.vue';
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import { agentTableRows } from '../../js/Helper/AgentTableRowsHelper';
+import { agentTableRowFind } from '../../js/Helper/AgentTableRowHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { agentMatch, agentNormalize } from '@wexample/symfony-loader/js/Helper/AgentMatchHelper';
@@ -978,9 +979,9 @@ export default {
           },
           { total: this.totalCount, page: this.page + 1, pages: this.pageSize > 0 ? this.pagesCount : 1 }
         ),
-        point_row: (args, context) => this.pointAt([this.findRowElement(args.row)], context),
+        point_row: (args, context) => this.pointAt([this.findRowElement(this.getRowKey(this.findAgentRow(args.row)))], context),
         point_cell: (args, context) => this.pointAt(
-          [this.findRowElement(args.row)?.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(this.findAgentColumn(args.column)))}"]`)],
+          [this.findRowElement(this.getRowKey(this.findAgentRow(args.row)))?.querySelector(`[data-column-key="${CSS.escape(this.getColumnKey(this.findAgentColumn(args.column)))}"]`)],
           context
         ),
         point_column: (args, context) => {
@@ -1037,34 +1038,12 @@ export default {
       return this.agentRows();
     },
 
-    // A row as an agent names it: by the key `rows` gave it, or by its name —
-    // the words of its first column, as the reader names it —, whole, else
-    // the one row whose name holds them.
-    findAgentRow(key) {
-      const wanted = String(key ?? '').trim();
-      const rows = this.visibleRows.filter((entry) => !this.isGroupRow(entry));
-      const byKey = rows.find((entry) => String(this.getRowKey(entry)) === wanted);
+    // A row as an agent asks for it: its key, or the words of its cells
+    // (`{ search }`) — AgentTableRowHelper.
+    findAgentRow(asked) {
+      const key = agentTableRowFind(this.agentRows(), asked);
 
-      if (byKey) {
-        return byKey;
-      }
-
-      const asked = wanted.toLowerCase();
-      const named = rows.filter((entry) => this.agentRowName(entry).toLowerCase() === asked);
-      const holding = named.length ? named : rows.filter((entry) => asked && this.agentRowName(entry).toLowerCase().includes(asked));
-
-      if (holding.length === 1) {
-        return holding[0];
-      }
-
-      throw new AgentToolError(holding.length > 1 ? 'row_name_shared' : 'row_not_shown', { row: key, ...(holding.length > 1 ? { count: holding.length } : {}) });
-    },
-
-    // Its name: the words of its first column holding data.
-    agentRowName(row) {
-      const column = this.columns.find((entry) => !['actions', 'select'].includes(entry?.cell));
-
-      return column ? this.readCellText(row, column).trim() : '';
+      return this.visibleRows.find((entry) => !this.isGroupRow(entry) && String(this.getRowKey(entry)) === key);
     },
 
     // What may be done to a row: the actions of its action columns, each with
