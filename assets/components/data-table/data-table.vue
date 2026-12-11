@@ -1028,12 +1028,9 @@ export default {
       return String(this.getColumnLabel(column) ?? '').trim() || this.getColumnKey(column, index);
     },
 
-    // The rows a search names (find_components by texts): those whose words
-    // hold one looked for — a project found by its name, its owner with it.
-    findAgentMatches(words) {
-      return this.agentRows().filter((row) => Object.entries(row)
-        .some(([key, value]) => key !== 'row' && key !== 'actions' && typeof value === 'string'
-          && words.some((word) => value.toLowerCase().includes(word))));
+    // What it shows to be read (find_text): its rows, as `rows` gives them.
+    getAgentText() {
+      return this.agentRows();
     },
 
     // A row as an agent names it: by the key `rows` gave it, or by its name —

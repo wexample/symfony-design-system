@@ -7,4 +7,9 @@ export default class extends Component {
   public getAgentState(): Record<string, any> {
     return { rows: this.agentSaid.rows ?? [] };
   }
+
+  // What it shows to be read (find_text): a key and its value a passage.
+  public getAgentText(): Record<string, any>[] {
+    return this.agentSaid.rows ?? [];
+  }
 }

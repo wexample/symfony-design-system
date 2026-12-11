@@ -226,11 +226,9 @@ export default {
       };
     },
 
-    // The items a search names (find_components by texts): those whose name,
-    // or what is said under or after it, holds one looked for.
-    findAgentMatches(words) {
-      return this.items.map(this.agentLineOf).filter((line) => [line.item, line.subtitle, line.end]
-        .some((text) => typeof text === 'string' && words.some((word) => text.toLowerCase().includes(word))));
+    // What it shows to be read (find_text): its items, as `items` gives them.
+    getAgentText() {
+      return this.items.map(this.agentLineOf);
     },
 
     getAgentActions() {

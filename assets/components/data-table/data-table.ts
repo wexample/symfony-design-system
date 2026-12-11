@@ -249,12 +249,9 @@ export default class extends Component {
     });
   }
 
-  // The rows a search names (find_components by texts): those whose words
-  // hold one looked for — a model found by its name, its state with it.
-  public findAgentMatches(words: string[]): Record<string, any>[] {
-    return this.agentRows().filter((row) => Object.entries(row)
-      .some(([key, value]) => key !== 'row' && key !== 'actions' && typeof value === 'string'
-        && words.some((word) => value.toLowerCase().includes(word))));
+  // What it shows to be read (find_text): its rows, as `rows` gives them.
+  public getAgentText(): Record<string, any>[] {
+    return this.agentRows();
   }
 
   // Its name: the words of its first cell holding data.

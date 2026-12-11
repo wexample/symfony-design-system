@@ -41,12 +41,9 @@ export default class extends Component {
     return { items: rows.map((row) => row.title), ...(current ? { selected: current.title } : {}) };
   }
 
-  // The rows a search names (find_components by texts): those whose title,
-  // or what is said under or after it, holds one looked for.
-  public findAgentMatches(words: string[]): Record<string, any>[] {
-    return this.rows()
-      .filter((row) => [row.title, row.subtitle, row.end].some((text) => words.some((word) => text.toLowerCase().includes(word))))
-      .map((row) => ({ item: row.title, ...(row.subtitle ? { subtitle: row.subtitle } : {}), ...(row.end ? { end: row.end } : {}), ...(row.current ? { selected: true } : {}) }));
+  // What it shows to be read (find_text): its rows, as `items` gives them.
+  public getAgentText(): Record<string, any>[] {
+    return this.rows().map((row) => ({ item: row.title, ...(row.subtitle ? { subtitle: row.subtitle } : {}), ...(row.end ? { end: row.end } : {}), ...(row.current ? { selected: true } : {}) }));
   }
 
   public getAgentActions(): AgentActionsImplementation {

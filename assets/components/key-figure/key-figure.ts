@@ -9,4 +9,9 @@ export default class extends Component {
 
     return said;
   }
+
+  // What it shows to be read (find_text): the figure, its label with it.
+  public getAgentText(): Record<string, any>[] {
+    return [this.agentSaid];
+  }
 }
