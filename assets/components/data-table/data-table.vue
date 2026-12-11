@@ -965,21 +965,7 @@ export default {
         // What each row holds, by column: the data — never its actions' cell,
         // links and their tokens, read and run through row_actions.
         rows: ({ where } = {}) => agentTableRows(
-          this.visibleRows
-            .filter((row) => !this.isGroupRow(row))
-            .map((row) => {
-              // What may be done to it, by name: run_row_action takes them as they are.
-              const actions = this.readRowActions(row).filter((entry) => entry.kind !== 'none').map((entry) => entry.name);
-
-              return {
-                row: String(this.getRowKey(row)),
-                ...Object.fromEntries(this.columns
-                  .map((column, index) => [column, index])
-                  .filter(([column]) => !['actions', 'select'].includes(column?.cell))
-                  .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)])),
-                ...(actions.length ? { actions } : {})
-              };
-            }),
+          this.agentRows(),
           where,
           (column) => {
             const found = this.findAgentColumn(column);
@@ -1016,6 +1002,34 @@ export default {
     },
 
     // The row of the rows shown, by the key `rows` returned.
+    // The rows shown, as an agent reads them: each by its key, its words by
+    // column, and what may be done to it by name — run_row_action takes
+    // them as they are.
+    agentRows() {
+      return this.visibleRows
+        .filter((row) => !this.isGroupRow(row))
+        .map((row) => {
+          const actions = this.readRowActions(row).filter((entry) => entry.kind !== 'none').map((entry) => entry.name);
+
+          return {
+            row: String(this.getRowKey(row)),
+            ...Object.fromEntries(this.columns
+              .map((column, index) => [column, index])
+              .filter(([column]) => !['actions', 'select'].includes(column?.cell))
+              .map(([column, index]) => [this.getColumnKey(column, index), this.readCellText(row, column)])),
+            ...(actions.length ? { actions } : {})
+          };
+        });
+    },
+
+    // The rows a search names (find_components by texts): those whose words
+    // hold one looked for — a project found by its name, its owner with it.
+    findAgentMatches(words) {
+      return this.agentRows().filter((row) => Object.entries(row)
+        .some(([key, value]) => key !== 'row' && key !== 'actions' && typeof value === 'string'
+          && words.some((word) => value.toLowerCase().includes(word))));
+    },
+
     // A row as an agent names it: by the key `rows` gave it, or by its name —
     // the words of its first column, as the reader names it —, whole, else
     // the one row whose name holds them.

@@ -1,7 +1,10 @@
-# What an agent is told about a search field; the vue runs the actions.
-# In english, never translated: see AgentContractService.
-type: search
-description: A field narrowing what is listed beside it to what matches the text typed in.
+# What an agent is told about a field narrowing a list; the vue runs the
+# actions. In english, never translated: see AgentContractService. Its kind
+# is `filter`, not `search`: the search box of an application (symfony-search,
+# `search`) looks things up and goes to them — an agent taking one for the
+# other asked this field to search.
+type: filter
+description: "A field narrowing what is listed beside it to what matches the text typed in — the list's own, never a search of the application. To read rows holding something, a table's `rows` with `where` is the way: nothing typed here."
 actions:
   get:
     description: Tells the text in the field.

@@ -155,18 +155,7 @@ export default class extends Component {
       // What each row holds, by column: the data — never its actions' cell,
       // read and run through row_actions.
       rows: ({ where }: Record<string, any> = {}) => agentTableRows(
-        this.rows().map((tr) => {
-          // What may be done to it, by name: run_row_action takes them as they are.
-          const actions = this.readRowActions(tr).filter((entry) => entry.kind !== 'none').map((entry) => entry.name);
-
-          return {
-            row: tr.dataset.rowKey,
-            ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
-              .filter((td) => !td.querySelector('.table--actions'))
-              .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
-            ...(actions.length ? { actions } : {}),
-          };
-        }),
+        this.agentRows(),
         where,
         (column) => this.findColumnHeader(column).dataset.columnKey,
       ),
@@ -241,6 +230,31 @@ export default class extends Component {
     });
 
     return read;
+  }
+
+  // The rows shown, as an agent reads them: each by its key, its words by
+  // column, and what may be done to it by name — run_row_action takes them
+  // as they are.
+  private agentRows(): Record<string, any>[] {
+    return this.rows().map((tr) => {
+      const actions = this.readRowActions(tr).filter((entry) => entry.kind !== 'none').map((entry) => entry.name);
+
+      return {
+        row: tr.dataset.rowKey,
+        ...Object.fromEntries(Array.from(tr.querySelectorAll<HTMLElement>('td[data-column-key]'))
+          .filter((td) => !td.querySelector('.table--actions'))
+          .map((td) => [td.dataset.columnKey, td.textContent?.trim() ?? ''])),
+        ...(actions.length ? { actions } : {}),
+      };
+    });
+  }
+
+  // The rows a search names (find_components by texts): those whose words
+  // hold one looked for — a model found by its name, its state with it.
+  public findAgentMatches(words: string[]): Record<string, any>[] {
+    return this.agentRows().filter((row) => Object.entries(row)
+      .some(([key, value]) => key !== 'row' && key !== 'actions' && typeof value === 'string'
+        && words.some((word) => value.toLowerCase().includes(word))));
   }
 
   // Its name: the words of its first cell holding data.
