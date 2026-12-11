@@ -40,13 +40,28 @@
 // the develop tools' Flash too): framed as a focus is — still, a little off
 // the element, its corners following —, in the agent's colour, a thin dotted
 // line, lighter than what its hand points at. Where the agent works
-// (`focus`, AgentToolsService::focusFrames) wears it too, for now: a class
-// of its own, to be told apart once its look is chosen.
+// (`focus`, AgentToolsService::focusFrames) wears it too, still: the one a
+// call draws flashes from white as it appears, a frame that comes and goes
+// told apart from the one that stays.
 .agent-frame--component,
 .agent-frame--focus {
   outline: 1px dotted var(--agent-7);
   outline-offset: 4px;
   animation: none;
+}
+
+.agent-frame--component {
+  animation: agent-frame-flash 600ms ease-out;
+}
+
+@keyframes agent-frame-flash {
+  from {
+    outline-color: #fff;
+  }
+
+  to {
+    outline-color: var(--agent-7);
+  }
 }
 
 // Taken back: fading, still following its element (AgentFrameLayer::fade).
