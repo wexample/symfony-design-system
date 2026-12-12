@@ -14,22 +14,22 @@ hi:
   load_more: 'और दिखाएँ'
 
 he:
-  load_more: 'הצג יותר'
+  load_more: 'להראות עוד'
 
 fa:
-  load_more: 'نمایش بیشتر'
+  load_more: 'بیشتر نشان دادن'
 
 ur:
-  load_more: 'مزید دکھائیں'
+  load_more: 'زیادہ دکھائیں'
 
 ja:
-  load_more: さらに表示
+  load_more: もっと表示
 
 ko:
   load_more: '더 보기'
 
 bn:
-  load_more: 'আরো দেখান'
+  load_more: 'আরও দেখান'
 
 th:
   load_more: แสดงเพิ่มเติม
@@ -47,22 +47,22 @@ pl:
   load_more: 'Pokaż więcej'
 
 es:
-  load_more: 'Mostrar más'
+  load_more: 'Cargar más'
 
 it:
-  load_more: 'Mostra di più'
+  load_more: 'Carica di più'
 
 pt_BR:
-  load_more: 'Mostrar mais'
+  load_more: 'Carregar mais'
 
 tr:
   load_more: 'Daha fazla göster'
 
 vi:
-  load_more: 'Hiển thị thêm'
+  load_more: 'Tải thêm'
 
 id:
   load_more: 'Tampilkan lebih banyak'
 
 nl:
-  load_more: 'Toon meer'
+  load_more: 'Meer weergeven'

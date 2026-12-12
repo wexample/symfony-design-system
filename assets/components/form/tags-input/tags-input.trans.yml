@@ -20,11 +20,11 @@ hi:
 
 he:
   label:
-    remove: הסר
+    remove: להסיר
 
 fa:
   label:
-    remove: حذف
+    remove: 'حذف کردن'
 
 ur:
   label:
@@ -32,15 +32,15 @@ ur:
 
 ja:
   label:
-    remove: 削除
+    remove: 削除する
 
 ko:
   label:
-    remove: 제거
+    remove: 제거하기
 
 bn:
   label:
-    remove: 'মুছে ফেলুন'
+    remove: 'অপসারণ করুন'
 
 th:
   label:
@@ -68,7 +68,7 @@ es:
 
 it:
   label:
-    remove: Rimuovi
+    remove: Rimuovere
 
 pt_BR:
   label:
@@ -80,7 +80,7 @@ tr:
 
 vi:
   label:
-    remove: Xóa
+    remove: 'Gỡ bỏ'
 
 id:
   label:

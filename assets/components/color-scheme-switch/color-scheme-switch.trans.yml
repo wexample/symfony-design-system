@@ -4,10 +4,10 @@ en:
   label: Light mode
 
 ar:
-  label: 'الوضع الفاتح'
+  label: 'الوضع الواضح'
 
 bn:
-  label: 'লাইট মোড'
+  label: 'উজ্জ্বল মোড'
 
 de:
   label: Heller Modus
@@ -28,7 +28,7 @@ he:
   label: 'מצב בהיר'
 
 hi:
-  label: 'लाइट मोड'
+  label: 'प्रकाश मोड'
 
 id:
   label: 'Mode terang'
@@ -52,19 +52,19 @@ pt_BR:
   label: 'Modo claro'
 
 ru:
-  label: 'Светлая тема'
+  label: 'Светлый режим'
 
 th:
   label: โหมดสว่าง
 
 tr:
-  label: 'Açık mod'
+  label: 'Aydınlık mod'
 
 ur:
-  label: 'لائٹ موڈ'
+  label: 'ہلکا موڈ'
 
 vi:
   label: 'Chế độ sáng'
 
 zh:
-  label: 浅色模式
+  label: 明亮模式

@@ -4,7 +4,7 @@ en:
 
 ar:
   label:
-    open_picker: 'افتح قائمة الرموز التعبيرية'
+    open_picker: 'فتح مُحدد الرموز التعبيرية'
 
 bn:
   label:
@@ -16,15 +16,15 @@ de:
 
 es:
   label:
-    open_picker: 'Abrir selector de emojis'
+    open_picker: 'Abrir el selector de emoji'
 
 fa:
   label:
-    open_picker: 'باز کردن انتخابگر اموجی'
+    open_picker: 'انتخاب‌کننده ایموجی را باز کن'
 
 fi:
   label:
-    open_picker: 'Avaa emoji-valitsin'
+    open_picker: 'Avaa emoji-valinta'
 
 fr:
   label:
@@ -32,11 +32,11 @@ fr:
 
 he:
   label:
-    open_picker: "פתח את בורר האימוג'י"
+    open_picker: "פתח את בוחר האימוג'י"
 
 hi:
   label:
-    open_picker: 'Open emoji picker'
+    open_picker: 'इमोजी चयनकर्ता खोलें'
 
 id:
   label:
@@ -48,7 +48,7 @@ it:
 
 ja:
   label:
-    open_picker: 絵文字ピッカーを開く
+    open_picker: 絵文字選択ツールを開く
 
 ko:
   label:
@@ -56,15 +56,15 @@ ko:
 
 nl:
   label:
-    open_picker: 'Open emoji-picker'
+    open_picker: 'Emoji-selector openen'
 
 pl:
   label:
-    open_picker: 'Otwórz wybór emotikonów'
+    open_picker: 'Otwórz wybieracz emoji'
 
 pt_BR:
   label:
-    open_picker: 'Abrir seletor de emojis'
+    open_picker: 'Abrir o seletor de emoji'
 
 ru:
   label:
@@ -76,7 +76,7 @@ th:
 
 tr:
   label:
-    open_picker: 'Emoji seçim aracını aç'
+    open_picker: 'Emoji seçiciyi aç'
 
 ur:
   label:
@@ -88,4 +88,4 @@ vi:
 
 zh:
   label:
-    open_picker: 打开表情符号选择器
+    open_picker: 打开表情选择器

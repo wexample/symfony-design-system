@@ -8,7 +8,7 @@ en:
 
 ar:
   search:
-    placeholder: 'تصفية القائمة...'
+    placeholder: 'قم بتصفية القائمة...'
   filter:
     label: تصفية
   empty:
@@ -16,9 +16,9 @@ ar:
 
 bn:
   search:
-    placeholder: 'তালিকাটি ফিল্টার করুন...'
+    placeholder: 'তালিকা ফিল্টার করুন...'
   filter:
-    label: ফিল্টার
+    label: 'ফিল্টার করুন'
   empty:
     label: '~ খালি ~'
 
@@ -40,15 +40,15 @@ es:
 
 fa:
   search:
-    placeholder: 'فهرست را فیلتر کنید...'
+    placeholder: 'لیست را فیلتر کنید...'
   filter:
-    label: فیلتر
+    label: 'فیلتر کردن'
   empty:
     label: '~ خالی ~'
 
 fi:
   search:
-    placeholder: 'Suodata lista...'
+    placeholder: 'Suodata luetteloa...'
   filter:
     label: Suodata
   empty:
@@ -64,7 +64,7 @@ fr:
 
 he:
   search:
-    placeholder: 'מסנן את הרשימה...'
+    placeholder: 'סנן את הרשימה...'
   filter:
     label: סנן
   empty:
@@ -72,9 +72,9 @@ he:
 
 hi:
   search:
-    placeholder: 'सूची को फ़िल्टर करें...'
+    placeholder: 'सूची को छानें...'
   filter:
-    label: फ़िल्टर
+    label: छानें
   empty:
     label: '~ खाली ~'
 
@@ -88,7 +88,7 @@ id:
 
 it:
   search:
-    placeholder: "Filtra l'elenco..."
+    placeholder: 'Filtra la lista...'
   filter:
     label: Filtra
   empty:
@@ -100,7 +100,7 @@ ja:
   filter:
     label: フィルタ
   empty:
-    label: '~ 空 ~'
+    label: '~ 空です ~'
 
 ko:
   search:
@@ -122,9 +122,9 @@ pl:
   search:
     placeholder: 'Filtruj listę...'
   filter:
-    label: Filtr
+    label: Filtruj
   empty:
-    label: '~ Puste ~'
+    label: '~ Pusty ~'
 
 pt_BR:
   search:
@@ -136,7 +136,7 @@ pt_BR:
 
 ru:
   search:
-    placeholder: 'Отфильтровать список...'
+    placeholder: 'Фильтровать список...'
   filter:
     label: Фильтр
   empty:
@@ -148,13 +148,13 @@ th:
   filter:
     label: กรอง
   empty:
-    label: '~ ว่าง ~'
+    label: '~ ว่างเปล่า ~'
 
 tr:
   search:
     placeholder: 'Listeyi filtrele...'
   filter:
-    label: Filtre
+    label: Filtrele
   empty:
     label: '~ Boş ~'
 
@@ -176,7 +176,7 @@ vi:
 
 zh:
   search:
-    placeholder: 筛选列表...
+    placeholder: 过滤列表...
   filter:
     label: 筛选
   empty:

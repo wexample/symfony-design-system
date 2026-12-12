@@ -234,23 +234,22 @@ ar:
       offline: 'غير متصل'
     placeholder:
       pending: 'جارٍ الإنشاء…'
-    loading: 'جار التحميل...'
-    environment: '%env% بيئة: ما هو معروض هنا ليس بيئة الإنتاج'
+    environment: 'البيئة %env% : ما يُعرض هنا ليس الإنتاج'
     dev_menu: 'أدوات التطوير'
-    develop_toolbar: 'شريط أدوات التطوير'
+    develop_toolbar: 'شريط التطوير'
     diff:
       none: '(لا شيء)'
     number_stepper:
-      less: 'أقل بواحدة'
-      more: 'أكثر بواحدة'
+      less: 'واحد أقل'
+      more: 'واحد أكثر'
     period:
       label: الفترة
       unit: 'نوع الفترة'
       unit_month: شهر
       unit_year: سنة
       unit_days: '%days% أيام'
-      last_days: 'آخر %days% أيام'
-      previous: السابق
+      last_days: '%days% الأيام الأخيرة'
+      previous: سابق
       next: التالي
       today: اليوم
     file_input:
@@ -260,23 +259,24 @@ ar:
       count: '%count% ملفات'
       remove: إزالة
     theme:
-      label: الثيم
+      label: السمة
       custom: مخصص
+    loading: 'جارٍ التحميل...'
     no_data: 'لا توجد بيانات'
     explorer:
       root: الملفات
-      back: رجوع
+      back: عودة
       forward: التالي
-      up: 'مجلد واحد للأعلى'
+      up: 'الارتفاع بمجلد واحد'
       path: الموقع
       filter: 'تصفية هذا المجلد'
       view_list: 'عرض كقائمة'
       view_grid: 'عرض كشبكة'
-      refresh: 'إعادة القراءة'
-      loading: 'جار التحميل'
-      failed: 'لا يمكن قراءة هذا المجلد.'
+      refresh: 'إعادة تحميل'
+      loading: 'جارٍ التحميل'
+      failed: 'لم يتمكن من قراءة هذا المجلد.'
       empty: 'هذا المجلد فارغ.'
-      empty_filtered: 'لا شيء هنا يتطابق مع الفلتر.'
+      empty_filtered: 'لا يوجد شيء هنا يتوافق مع الفلتر.'
       more: 'عرض %count% المزيد'
       count: '%count% عنصر'
       selected: '%count% محدد، %size%'
@@ -286,7 +286,7 @@ ar:
         name: الاسم
         kind: النوع
         size: الحجم
-        modifiedAt: 'تاريخ التعديل'
+        modifiedAt: معدل
     filter:
       clear: مسح
       summary: '%label%: %value%'
@@ -306,21 +306,21 @@ ar:
       filter: تصفية…
       filter_empty: 'لا شيء يطابق.'
     tags_input:
-      add: 'أضف علامة…'
+      add: 'إضافة علامة…'
       remove: إزالة
-      suggest: 'أضف %tag%'
+      suggest: 'إضافة %tag%'
       suggestions: اقتراحات
     diff_text:
-      same: 'لا شيء تغير.'
+      same: 'لم يتغير شيء.'
       folded: '%count% سطور غير متغيرة'
     color_input:
-      pick: 'اختر لوناً'
-      swatches: 'الألوان المعروضة'
+      pick: 'اختر لونًا'
+      swatches: 'ألوان مقترحة'
     field_versions:
       version: الإصدار
-      current: 'الإصدار الحالي'
+      current: 'النسخة الحالية'
       draft: مسودة
-      take: 'استرجع هذا الإصدار'
+      take: 'استعادة هذه النسخة'
     field_expression:
       to_expression: التعبير
       to_value: القيمة
@@ -336,7 +336,7 @@ ar:
       value: القيمة
       add: 'مفتاح جديد…'
       remove: إزالة
-      duplicate: 'هذا المفتاح مكتوب مرتين.'
+      duplicate: 'هذا المفتاح مدرج مرتين.'
     collection:
       add: إضافة
       remove: إزالة
@@ -344,22 +344,6 @@ ar:
       down: 'نقل لأسفل'
     stepper:
       label: الخطوات
-    table:
-      select_all: 'تحديد جميع الصفوف'
-      select_row: 'تحديد هذه الصف'
-      selected: '%count% محدد'
-      total: '%count% إجمالي'
-      actions: الإجراءات
-      apply: تطبيق
-      sorted_asc: 'مرتبة بواسطة %column%، تصاعديًا'
-      sorted_desc: 'مرتبة بواسطة %column%، تنازليًا'
-      sort_reset: 'العودة إلى الترتيب الأصلي'
-      empty_filtered: 'لا يوجد تطابق.'
-      clear_filters: 'عرض كل شيء'
-      retry: 'حاول مرة أخرى'
-      search: بحث
-      results: '%count% تم العثور عليها'
-      open: 'فتح التفاصيل'
     grid:
       add: 'إضافة هذا الصف'
       delete: 'حذف هذا الصف'
@@ -368,13 +352,29 @@ ar:
       error: 'لم يتم الحفظ'
       import:
         file: 'استيراد ملف'
-        no_table: 'لم يتم العثور على جدول في هذا الملف.'
-        header: 'الصف الأول يحدد أسماء الأعمدة'
-        missing: 'لا يوجد عمود يحمل: %columns%'
-        column: 'العمود %index%'
+        no_table: 'لا توجد جدول في هذا الملف.'
+        header: 'السطر الأول يحدد أسماء الأعمدة'
+        missing: 'لا يوجد عمود يحتوي على: %columns%'
+        column: 'عمود %index%'
         skip: تجاهل
         submit: 'إضافة %count% صفوف'
         cancel: إلغاء
+    table:
+      select_all: 'تحديد جميع الصفوف'
+      select_row: 'تحديد هذا الصف'
+      selected: '%count% محددين'
+      total: '%count% الإجمالي'
+      actions: الإجراءات
+      apply: تطبيق
+      sorted_asc: 'مرتبة حسب %column%، تصاعدي'
+      sorted_desc: 'مرتبة حسب %column%، تنازلي'
+      sort_reset: 'العودة إلى الترتيب الأصلي'
+      empty_filtered: 'لا توجد نتائج.'
+      clear_filters: 'عرض الكل'
+      retry: 'إعادة المحاولة'
+      search: بحث
+      results: '%count% موجودة'
+      open: 'فتح التفاصيل'
     confirm:
       accept: تأكيد
       cancel: إلغاء
@@ -389,24 +389,24 @@ ar:
       close: 'إغلاق الجولة'
       progress: '%current% / %total%'
     upload:
-      hint: 'اسحب الملفات هنا، أو اخترها'
-      pick: رفع
+      hint: 'اسحب ملفات هنا، أو اخترها'
+      pick: تحميل
       title: التحميلات
       progress: 'التحميلات — %done% / %count%'
       cancel: 'إلغاء هذا التحميل'
-      cancelled: 'تم الإلغاء'
+      cancelled: ملغى
       failed: 'فشل التحميل'
-      refused_size: '%name% أكبر من %max%، الحد الأقصى الذي يمكن أن يستوعبه هذا المكان'
-      refused_type: '%name% ليس نوع الملف الذي يقبله هذا المكان (%accept%)'
+      refused_size: '%name% يتجاوز %max%، الحجم الأقصى المقبول هنا'
+      refused_type: '%name% ليس نوع ملف مقبول هنا (%accept%)'
       status:
-        queued: 'في الانتظار'
-        uploading: 'جارٍ الإرسال'
+        queued: 'قيد الانتظار'
+        uploading: 'جارٍ التحميل'
         success: تم
         error: فشل
     embed:
       close: إغلاق
     document:
-      open: 'افتح في نافذة جديدة'
+      open: 'فتح في نافذة جديدة'
       download: تحميل
     form:
       optional: (اختياري)
@@ -418,16 +418,16 @@ ar:
       close_left: 'إغلاق القائمة'
       open_right: 'فتح اللوحة الجانبية'
       close_right: 'إغلاق اللوحة الجانبية'
-      more: 'خيارات أكثر'
+      more: 'المزيد من الخيارات'
       filter: تصفية
-      filter_empty: 'لا يوجد ما يتطابق'
+      filter_empty: 'لا توجد نتائج مطابقة'
     zone:
       split_h: 'تقسيم جنبًا إلى جنب'
       split_v: 'تقسيم واحدة فوق الأخرى'
       close: إغلاق
       empty: 'منطقة فارغة'
       collapse: طي
-      expand: توسيع
+      expand: فتح
       resize: 'تغيير الحجم'
       lock_width: 'تثبيت عرضها'
       lock_height: 'تثبيت ارتفاعها'
@@ -438,7 +438,7 @@ ar:
     copy:
       copy: نسخ
       copied: 'تم النسخ'
-      failed: 'لم يتمكن من النسخ، اختر النص بدلاً من ذلك'
+      failed: 'لا يمكن النسخ، يرجى تحديد النص'
 
 bn:
   frontend:
@@ -455,59 +455,59 @@ bn:
       offline: অফলাইন
     placeholder:
       pending: 'তৈরি হচ্ছে…'
-    loading: 'লোড হচ্ছে...'
-    environment: '%env% পরিবেশ: এখানে যা দেখানো হয়েছে তা উৎপাদন নয়'
+    environment: 'পরিবেশ %env% : এখানে যা প্রদর্শিত হচ্ছে তা উৎপাদন নয়'
     dev_menu: 'ডেভেলপমেন্ট টুলস'
-    develop_toolbar: 'ডেভেলপ টুলবার'
+    develop_toolbar: 'ডেভেলপমেন্ট টুলবার'
     diff:
-      none: '(কিছুই না)'
+      none: '(কিছুই নয়)'
     number_stepper:
       less: 'একটি কম'
       more: 'একটি বেশি'
     period:
-      label: পর্ব
-      unit: 'পর্বের প্রকার'
+      label: পর্যায়
+      unit: 'পর্যায়ের ধরন'
       unit_month: মাস
       unit_year: বছর
       unit_days: '%days% দিন'
-      last_days: 'গত %days% দিন'
+      last_days: '%days% শেষের দিন'
       previous: পূর্ববর্তী
       next: পরবর্তী
       today: আজ
     file_input:
-      hint_one: 'এখানে একটি ফাইল ড্রপ করুন, অথবা নির্বাচন করুন'
-      hint_many: 'এখানে ফাইল ড্রপ করুন, অথবা নির্বাচন করুন'
+      hint_one: 'এখানে একটি ফাইল ফেলুন, অথবা নির্বাচন করুন'
+      hint_many: 'এখানে ফাইল ফেলুন, অথবা নির্বাচন করুন'
       pick: 'নির্বাচন করুন'
       count: '%count% ফাইল'
       remove: 'অপসারণ করুন'
     theme:
       label: থিম
       custom: কাস্টম
-    no_data: 'কোন তথ্য নেই'
+    loading: 'লোড হচ্ছে...'
+    no_data: 'কোন ডেটা নেই'
     explorer:
       root: ফাইল
       back: পিছনে
       forward: সামনে
-      up: 'একটি ফোল্ডার উপরে'
+      up: 'একটি ফোল্ডারে উপরে উঠুন'
       path: অবস্থান
-      filter: 'এই ফোল্ডারটিকে ফিল্টার করুন'
-      view_list: 'তালিকা হিসাবে'
-      view_grid: 'গ্রিড হিসাবে'
-      refresh: 'পুনরায় পড়ুন'
+      filter: 'এই ফোল্ডারটি ফিল্টার করুন'
+      view_list: 'তালিকা আকারে'
+      view_grid: 'গ্রিড আকারে'
+      refresh: 'পুনরায় লোড করুন'
       loading: 'লোড হচ্ছে'
-      failed: 'এই ফোল্ডারটি পড়া যায়নি।'
+      failed: 'এই ফোল্ডারটি পড়া সম্ভব হয়নি।'
       empty: 'এই ফোল্ডারটি খালি।'
-      empty_filtered: 'এখানে কিছুই ফিল্টারের সাথে মেলে না।'
-      more: 'আরো %count% দেখান'
-      count: '%count% আইটেম'
+      empty_filtered: 'এখানে ফিল্টারের সাথে মেলানো কিছুই নেই।'
+      more: 'আরও %count% দেখান'
+      count: '%count% উপাদান'
       selected: '%count% নির্বাচিত, %size%'
       folder: ফোল্ডার
       file: ফাইল
       column:
         name: নাম
-        kind: প্রকার
+        kind: ধরন
         size: আকার
-        modifiedAt: সংশোধিত
+        modifiedAt: পরিবর্তিত
     filter:
       clear: 'পরিষ্কার করুন'
       summary: '%label%: %value%'
@@ -527,29 +527,29 @@ bn:
       filter: ফিল্টার…
       filter_empty: 'কিছুই মেলে না।'
     tags_input:
-      add: 'ট্যাগ যোগ করুন…'
+      add: 'একটি ট্যাগ যোগ করুন…'
       remove: 'অপসারণ করুন'
-      suggest: '%tag% যোগ করুন'
+      suggest: 'যোগ করুন %tag%'
       suggestions: পরামর্শ
     diff_text:
-      same: 'কিছুই পরিবর্তন হয়নি।'
+      same: 'কিছুই পরিবর্তিত হয়নি।'
       folded: '%count% লাইন অপরিবর্তিত'
     color_input:
-      pick: 'একটি রঙ বাছুন'
+      pick: 'একটি রঙ নির্বাচন করুন'
       swatches: 'প্রস্তাবিত রঙ'
     field_versions:
       version: সংস্করণ
       current: 'বর্তমান সংস্করণ'
       draft: খসড়া
-      take: 'এই সংস্করণটি ফিরিয়ে নিন'
+      take: 'এই সংস্করণটি পুনরায় নিন'
     field_expression:
       to_expression: অভিব্যক্তি
       to_value: মান
     field_open:
-      label: খুলুন
+      label: 'খোলার জন্য'
     search_select:
       search: 'অনুসন্ধান করুন…'
-      loading: 'অনুসন্ধান হচ্ছে…'
+      loading: 'অনুসন্ধান করা হচ্ছে…'
       empty: 'কোন ফলাফল নেই'
       none: —
     key_value:
@@ -557,52 +557,52 @@ bn:
       value: মান
       add: 'নতুন কী…'
       remove: 'অপসারণ করুন'
-      duplicate: 'এই কীটি দুবার লেখা হয়েছে।'
+      duplicate: 'এই কীটি দুইবার লেখা হয়েছে।'
     collection:
       add: 'যোগ করুন'
       remove: সরান
       up: 'উপরে সরান'
       down: 'নিচে সরান'
     stepper:
-      label: ধাপ
+      label: পর্যায়
+    grid:
+      add: 'এই সারিটি যোগ করুন'
+      delete: 'এই সারিটি মুছে ফেলুন'
+      saving: 'সংরক্ষণ করা হচ্ছে…'
+      saved: সংরক্ষিত
+      error: 'সংরক্ষণ করা হয়নি'
+      import:
+        file: 'একটি ফাইল আমদানি করুন'
+        no_table: 'এই ফাইলে কোন টেবিল পাওয়া যায়নি।'
+        header: 'প্রথম সারিটি কলামগুলির নাম দেয়'
+        missing: 'কোন কলাম নেই যা ধারণ করে: %columns%'
+        column: 'কলাম %index%'
+        skip: 'অগ্রাহ্য করুন'
+        submit: '%count% সারি যোগ করুন'
+        cancel: 'বাতিল করুন'
     table:
-      select_all: 'সকল সারি নির্বাচন করুন'
+      select_all: 'সব সারি নির্বাচন করুন'
       select_row: 'এই সারিটি নির্বাচন করুন'
       selected: '%count% নির্বাচিত'
       total: 'মোট %count%'
       actions: কর্ম
-      apply: 'প্রযোজ্য করুন'
-      sorted_asc: '%column% দ্বারা সাজানো, বৃদ্ধি'
-      sorted_desc: '%column% দ্বারা সাজানো, হ্রাস'
-      sort_reset: 'মৌলিক অবস্থায় ফিরে যান'
-      empty_filtered: 'কিছুই মেলে না।'
-      clear_filters: 'সবকিছু দেখান'
-      retry: 'আবার চেষ্টা করুন'
+      apply: 'প্রয়োগ করুন'
+      sorted_asc: '%column% দ্বারা সাজানো, সদৃশ'
+      sorted_desc: '%column% দ্বারা সাজানো, অবরোহ'
+      sort_reset: 'মূল ক্রমে ফিরে যান'
+      empty_filtered: 'কোন ফলাফল নেই।'
+      clear_filters: 'সব কিছু দেখান'
+      retry: 'পুনরায় চেষ্টা করুন'
       search: 'অনুসন্ধান করুন'
       results: '%count% পাওয়া গেছে'
-      open: 'বিস্তারিত খুলুন'
-    grid:
-      add: 'এই সারিটি যোগ করুন'
-      delete: 'এই সারিটি মুছুন'
-      saving: 'সংরক্ষণ হচ্ছে…'
-      saved: সংরক্ষিত
-      error: 'সংরক্ষিত হয়নি'
-      import:
-        file: 'একটি ফাইল আমদানি করুন'
-        no_table: 'এই ফাইলে কোনো টেবিল পাওয়া যায়নি।'
-        header: 'প্রথম সারিটি কলামগুলির নাম দেয়'
-        missing: 'কোনও কলাম ধারণ করে না: %columns%'
-        column: 'কলাম %index%'
-        skip: 'ছেড়ে দিন'
-        submit: '%count% সারি যোগ করুন'
-        cancel: 'বাতিল করুন'
+      open: 'বিস্তার খুলুন'
     confirm:
       accept: 'নিশ্চিত করুন'
       cancel: 'বাতিল করুন'
     switch:
       cancel: 'বাতিল করুন'
-      checked: চালু
-      unchecked: বন্ধ
+      checked: সক্রিয়
+      unchecked: নিষ্ক্রিয়
     tour:
       previous: পূর্ববর্তী
       next: পরবর্তী
@@ -610,18 +610,18 @@ bn:
       close: 'ভ্রমণ বন্ধ করুন'
       progress: '%current% / %total%'
     upload:
-      hint: 'এখানে ফাইল ড্রপ করুন, বা নির্বাচন করুন'
+      hint: 'এখানে ফাইল ফেলুন, অথবা নির্বাচন করুন'
       pick: 'আপলোড করুন'
-      title: আপলোডস
+      title: আপলোড
       progress: 'আপলোড — %done% / %count%'
       cancel: 'এই আপলোড বাতিল করুন'
       cancelled: 'বাতিল করা হয়েছে'
       failed: 'আপলোড ব্যর্থ হয়েছে'
-      refused_size: '%name% %max% এর চেয়ে বড়, এই জায়গায় সর্বাধিক যা গ্রহণ করে'
-      refused_type: '%name% এই জায়গায় গ্রহণযোগ্য ফাইলের একটি প্রকার নয় (%accept%)'
+      refused_size: '%name% %max% অতিক্রম করে, এখানে সর্বাধিক গ্রহণযোগ্য আকার'
+      refused_type: '%name% এখানে একটি গ্রহণযোগ্য ফাইলের ধরন নয় (%accept%)'
       status:
-        queued: 'অপেক্ষা করছে'
-        uploading: 'পাঠানো হচ্ছে'
+        queued: অপেক্ষমাণ
+        uploading: 'আপলোড হচ্ছে'
         success: সম্পন্ন
         error: ব্যর্থ
     embed:
@@ -639,27 +639,27 @@ bn:
       close_left: 'মেনু বন্ধ করুন'
       open_right: 'সাইড প্যানেল খুলুন'
       close_right: 'সাইড প্যানেল বন্ধ করুন'
-      more: 'আরও বিকল্প'
-      filter: ফিল্টার
-      filter_empty: 'কিছুই মেলে না'
+      more: 'আরো বিকল্প'
+      filter: 'ফিল্টার করুন'
+      filter_empty: 'মেলানো কোন ফলাফল নেই'
     zone:
       split_h: 'পাশাপাশি ভাগ করুন'
       split_v: 'উপর-নিচে ভাগ করুন'
       close: 'বন্ধ করুন'
       empty: 'খালি অংশ'
-      collapse: 'সংকুচিত করুন'
-      expand: 'বিস্তৃত করুন'
+      collapse: 'সঙ্কুচিত করুন'
+      expand: 'পড়ে যান'
       resize: 'আকার পরিবর্তন করুন'
       lock_width: 'প্রস্থ স্থির রাখুন'
       lock_height: 'উচ্চতা স্থির রাখুন'
       sized_by_content: 'এর বিষয়বস্তু আকার ঠিক করে'
     crop:
-      area: 'কাটা এলাকা'
-      handle: 'কাটা এলাকার আকার পরিবর্তন করুন'
+      area: 'কাটার এলাকা'
+      handle: 'কাটার এলাকা পরিবর্তন করুন'
     copy:
-      copy: কপি
+      copy: 'কপি করুন'
       copied: 'কপি করা হয়েছে'
-      failed: 'কপি করা যায়নি, বরং টেক্সটটি নির্বাচন করুন'
+      failed: 'কপি করা সম্ভব নয়, টেক্সট নির্বাচন করুন'
 
 de:
   frontend:
@@ -676,49 +676,49 @@ de:
       offline: Offline
     placeholder:
       pending: 'Wird erstellt…'
-    loading: Laden...
-    environment: '%env% Umgebung: das hier angezeigte ist nicht die Produktion'
-    dev_menu: Entwicklungstools
-    develop_toolbar: Entwicklungswerkzeugleiste
+    environment: 'Umgebung %env% : Das, was hier angezeigt wird, ist nicht die Produktion'
+    dev_menu: Entwicklertools
+    develop_toolbar: Entwicklungsleiste
     diff:
       none: (nichts)
     number_stepper:
-      less: 'Eine weniger'
-      more: 'Eine mehr'
+      less: 'Einen weniger'
+      more: 'Einen mehr'
     period:
-      label: Periode
-      unit: 'Art der Periode'
+      label: Zeitraum
+      unit: 'Art des Zeitraums'
       unit_month: Monat
       unit_year: Jahr
       unit_days: '%days% Tage'
-      last_days: 'Letzte %days% Tage'
+      last_days: 'Die letzten %days% Tage'
       previous: Vorherige
       next: Nächste
       today: Heute
     file_input:
       hint_one: 'Eine Datei hier ablegen oder auswählen'
       hint_many: 'Dateien hier ablegen oder auswählen'
-      pick: Wählen
+      pick: Auswählen
       count: '%count% Dateien'
       remove: Entfernen
     theme:
       label: Thema
       custom: Benutzerdefiniert
+    loading: Laden...
     no_data: 'Keine Daten'
     explorer:
       root: Dateien
       back: Zurück
       forward: Weiter
-      up: 'Eine Ebene nach oben'
+      up: 'In das übergeordnete Verzeichnis wechseln'
       path: Standort
       filter: 'Diesen Ordner filtern'
       view_list: 'Als Liste'
       view_grid: 'Als Raster'
-      refresh: 'Neu laden'
+      refresh: Aktualisieren
       loading: Laden
       failed: 'Dieser Ordner konnte nicht gelesen werden.'
       empty: 'Dieser Ordner ist leer.'
-      empty_filtered: 'Hier entspricht nichts dem Filter.'
+      empty_filtered: 'Nichts hier entspricht dem Filter.'
       more: 'Weitere %count% anzeigen'
       count: '%count% Elemente'
       selected: '%count% ausgewählt, %size%'
@@ -726,11 +726,11 @@ de:
       file: Datei
       column:
         name: Name
-        kind: Art
+        kind: Typ
         size: Größe
         modifiedAt: Ändert
     filter:
-      clear: Zurücksetzen
+      clear: Löschen
       summary: '%label%: %value%'
       summary_more: '%label%: %value% +%more%'
     pagination:
@@ -750,35 +750,35 @@ de:
     tags_input:
       add: 'Tag hinzufügen…'
       remove: Entfernen
-      suggest: 'Füge %tag% hinzu'
+      suggest: 'Hinzufügen %tag%'
       suggestions: Vorschläge
     diff_text:
-      same: 'Nichts geändert.'
-      folded: '%count% Zeilen unverändert'
+      same: 'Es hat sich nichts geändert.'
+      folded: '%count% unveränderte Zeilen'
     color_input:
       pick: 'Farbe auswählen'
-      swatches: 'Angebotene Farben'
+      swatches: 'Vorgeschlagene Farben'
     field_versions:
       version: Version
       current: 'Aktuelle Version'
       draft: Entwurf
-      take: 'Diese Version zurücknehmen'
+      take: 'Diese Version übernehmen'
     field_expression:
       to_expression: Ausdruck
       to_value: Wert
     field_open:
       label: Öffnen
     search_select:
-      search: Suche…
+      search: Suchen…
       loading: Suche…
-      empty: 'Kein Ergebnis'
+      empty: 'Keine Ergebnisse'
       none: —
     key_value:
       key: Schlüssel
       value: Wert
       add: 'Neuer Schlüssel…'
       remove: Entfernen
-      duplicate: 'Dieser Schlüssel ist doppelt vorhanden.'
+      duplicate: 'Dieser Schlüssel ist doppelt eingetragen.'
     collection:
       add: Hinzufügen
       remove: Entfernen
@@ -786,6 +786,21 @@ de:
       down: 'Nach unten'
     stepper:
       label: Schritte
+    grid:
+      add: 'Diese Zeile hinzufügen'
+      delete: 'Diese Zeile löschen'
+      saving: Speichern…
+      saved: Gespeichert
+      error: 'Nicht gespeichert'
+      import:
+        file: 'Datei importieren'
+        no_table: 'Keine Tabelle in dieser Datei gefunden.'
+        header: 'Die erste Zeile benennt die Spalten'
+        missing: 'Keine Spalte enthält: %columns%'
+        column: 'Spalte %index%'
+        skip: Überspringen
+        submit: 'Hinzufügen %count% Zeilen'
+        cancel: Abbrechen
     table:
       select_all: 'Alle Zeilen auswählen'
       select_row: 'Diese Zeile auswählen'
@@ -796,34 +811,19 @@ de:
       sorted_asc: 'Sortiert nach %column%, aufsteigend'
       sorted_desc: 'Sortiert nach %column%, absteigend'
       sort_reset: 'Zurück zur ursprünglichen Reihenfolge'
-      empty_filtered: 'Nichts passt.'
+      empty_filtered: 'Keine Ergebnisse.'
       clear_filters: 'Alles anzeigen'
       retry: 'Erneut versuchen'
       search: Suchen
       results: '%count% gefunden'
       open: 'Details öffnen'
-    grid:
-      add: 'Diese Zeile hinzufügen'
-      delete: 'Diese Zeile löschen'
-      saving: Speichern…
-      saved: Gespeichert
-      error: 'Nicht gespeichert'
-      import:
-        file: 'Eine Datei importieren'
-        no_table: 'Keine Tabelle in dieser Datei gefunden.'
-        header: 'Die erste Zeile benennt die Spalten'
-        missing: 'Keine Spalte enthält: %columns%'
-        column: 'Spalte %index%'
-        skip: Auslassen
-        submit: '%count% Zeilen hinzufügen'
-        cancel: Abbrechen
     confirm:
       accept: Bestätigen
       cancel: Abbrechen
     switch:
       cancel: Abbrechen
-      checked: Ein
-      unchecked: Aus
+      checked: Aktiviert
+      unchecked: Deaktiviert
     tour:
       previous: Vorherige
       next: Nächste
@@ -835,16 +835,16 @@ de:
       pick: Hochladen
       title: Uploads
       progress: 'Uploads — %done% / %count%'
-      cancel: 'Dieses Hochladen abbrechen'
+      cancel: 'Dieses Upload abbrechen'
       cancelled: Abgebrochen
-      failed: 'Der Upload ist fehlgeschlagen'
-      refused_size: '%name% ist größer als %max%, das Maximum für diesen Ort'
-      refused_type: '%name% ist keine Art von Datei, die dieser Ort akzeptiert (%accept%)'
+      failed: 'Upload fehlgeschlagen'
+      refused_size: '%name% überschreitet %max%, die maximal hier akzeptierte Größe'
+      refused_type: '%name% ist kein hier akzeptierter Dateityp (%accept%)'
       status:
-        queued: Warten
-        uploading: Senden
+        queued: 'In Warteschlange'
+        uploading: 'Upload läuft'
         success: Fertig
-        error: Fehlgeschlagen
+        error: Fehler
     embed:
       close: Schließen
     document:
@@ -858,11 +858,11 @@ de:
       navigation: Navigation
       open_left: 'Menü öffnen'
       close_left: 'Menü schließen'
-      open_right: 'Seitenbereich öffnen'
-      close_right: 'Seitenbereich schließen'
-      more: 'Mehr Optionen'
+      open_right: 'Seitenpanel öffnen'
+      close_right: 'Seitenpanel schließen'
+      more: 'Weitere Optionen'
       filter: Filtern
-      filter_empty: 'Nichts entspricht'
+      filter_empty: 'Keine übereinstimmenden Ergebnisse'
     zone:
       split_h: 'Nebeneinander teilen'
       split_v: 'Untereinander teilen'
@@ -876,11 +876,11 @@ de:
       sized_by_content: 'Vom Inhalt bemessen'
     crop:
       area: Zuschneidebereich
-      handle: 'Zuschneidebereich anpassen'
+      handle: 'Zuschneidebereich ändern'
     copy:
       copy: Kopieren
       copied: Kopiert
-      failed: 'Konnte nicht kopiert werden, wähle stattdessen den Text aus'
+      failed: 'Kopieren fehlgeschlagen, bitte Text auswählen'
 
 es:
   frontend:
@@ -897,10 +897,9 @@ es:
       offline: Desconectado
     placeholder:
       pending: Generando…
-    loading: Cargando...
-    environment: '%env% entorno: lo que se muestra aquí no es producción'
+    environment: 'Entorno %env% : lo que se muestra aquí no es producción'
     dev_menu: 'Herramientas de desarrollo'
-    develop_toolbar: 'Barra de herramientas de desarrollo'
+    develop_toolbar: 'Barra de desarrollo'
     diff:
       none: (nada)
     number_stepper:
@@ -912,7 +911,7 @@ es:
       unit_month: Mes
       unit_year: Año
       unit_days: '%days% días'
-      last_days: 'Últimos %days% días'
+      last_days: '%days% últimos días'
       previous: Anterior
       next: Siguiente
       today: Hoy
@@ -925,17 +924,18 @@ es:
     theme:
       label: Tema
       custom: Personalizado
+    loading: Cargando...
     no_data: 'Sin datos'
     explorer:
       root: Archivos
       back: Atrás
-      forward: Adelante
-      up: 'Subir una carpeta'
+      forward: Siguiente
+      up: 'Subir un nivel'
       path: Ubicación
       filter: 'Filtrar esta carpeta'
-      view_list: 'Como lista'
-      view_grid: 'Como cuadrícula'
-      refresh: 'Leer de nuevo'
+      view_list: 'Ver como lista'
+      view_grid: 'Ver como cuadrícula'
+      refresh: Recargar
       loading: Cargando
       failed: 'No se pudo leer esta carpeta.'
       empty: 'Esta carpeta está vacía.'
@@ -951,7 +951,7 @@ es:
         size: Tamaño
         modifiedAt: Modificado
     filter:
-      clear: Borrar
+      clear: Limpiar
       summary: '%label%: %value%'
       summary_more: '%label%: %value% +%more%'
     pagination:
@@ -978,12 +978,12 @@ es:
       folded: '%count% líneas sin cambios'
     color_input:
       pick: 'Elegir un color'
-      swatches: 'Colores ofrecidos'
+      swatches: 'Colores sugeridos'
     field_versions:
       version: Versión
       current: 'Versión actual'
       draft: Borrador
-      take: 'Recuperar esta versión'
+      take: 'Reanudar esta versión'
     field_expression:
       to_expression: Expresión
       to_value: Valor
@@ -1007,6 +1007,21 @@ es:
       down: Bajar
     stepper:
       label: Pasos
+    grid:
+      add: 'Agregar esta fila'
+      delete: 'Eliminar esta fila'
+      saving: Guardando…
+      saved: Guardado
+      error: 'No guardado'
+      import:
+        file: 'Importar un archivo'
+        no_table: 'No se encontró ninguna tabla en este archivo.'
+        header: 'La primera línea nombra las columnas'
+        missing: 'Ninguna columna contiene: %columns%'
+        column: 'Columna %index%'
+        skip: Omitir
+        submit: 'Agregar %count% filas'
+        cancel: Cancelar
     table:
       select_all: 'Seleccionar todas las filas'
       select_row: 'Seleccionar esta fila'
@@ -1017,27 +1032,12 @@ es:
       sorted_asc: 'Ordenado por %column%, ascendente'
       sorted_desc: 'Ordenado por %column%, descendente'
       sort_reset: 'Volver al orden original'
-      empty_filtered: 'Nada coincide.'
+      empty_filtered: 'Sin resultados.'
       clear_filters: 'Mostrar todo'
-      retry: 'Inténtalo de nuevo'
+      retry: Reintentar
       search: Buscar
       results: '%count% encontrados'
-      open: 'Abrir el detalle'
-    grid:
-      add: 'Agregar esta fila'
-      delete: 'Eliminar esta fila'
-      saving: Guardando…
-      saved: Guardado
-      error: 'No guardado'
-      import:
-        file: 'Importar un archivo'
-        no_table: 'No se encontró ninguna tabla en este archivo.'
-        header: 'La primera fila nombra las columnas'
-        missing: 'Ninguna columna contiene: %columns%'
-        column: 'Columna %index%'
-        skip: Omitir
-        submit: 'Agregar %count% filas'
-        cancel: Cancelar
+      open: 'Abrir detalles'
     confirm:
       accept: Confirmar
       cancel: Cancelar
@@ -1048,24 +1048,24 @@ es:
     tour:
       previous: Anterior
       next: Siguiente
-      done: Hecho
+      done: Terminado
       close: 'Cerrar el tour'
       progress: '%current% / %total%'
     upload:
-      hint: 'Suelta archivos aquí, o selecciónalos'
+      hint: 'Suelta archivos aquí, o elígelo'
       pick: Subir
       title: Subidas
       progress: 'Subidas — %done% / %count%'
       cancel: 'Cancelar esta subida'
       cancelled: Cancelado
       failed: 'La subida falló'
-      refused_size: '%name% es más grande que %max%, lo máximo que este lugar acepta'
-      refused_type: '%name% no es un tipo de archivo que este lugar acepta (%accept%)'
+      refused_size: '%name% excede %max%, el tamaño máximo aceptado aquí'
+      refused_type: '%name% no es un tipo de archivo aceptado aquí (%accept%)'
       status:
-        queued: Esperando
-        uploading: Enviando
-        success: Hecho
-        error: Fallido
+        queued: 'En espera'
+        uploading: Subiendo
+        success: Terminado
+        error: Error
     embed:
       close: Cerrar
     document:
@@ -1083,7 +1083,7 @@ es:
       close_right: 'Cerrar el panel lateral'
       more: 'Más opciones'
       filter: Filtrar
-      filter_empty: 'Nada coincide'
+      filter_empty: 'Sin resultados coincidentes'
     zone:
       split_h: 'Dividir lado a lado'
       split_v: 'Dividir una sobre otra'
@@ -1101,7 +1101,7 @@ es:
     copy:
       copy: Copiar
       copied: Copiado
-      failed: 'No se pudo copiar, selecciona el texto en su lugar'
+      failed: 'No se pudo copiar, selecciona el texto'
 
 fa:
   frontend:
@@ -1118,12 +1118,11 @@ fa:
       offline: آفلاین
     placeholder:
       pending: 'در حال ساخت…'
-    loading: 'در حال بارگذاری...'
-    environment: '%env% محیط: آنچه در اینجا نشان داده می‌شود تولید نیست'
+    environment: 'محیط %env% : آنچه در اینجا نمایش داده می‌شود تولید نیست'
     dev_menu: 'ابزارهای توسعه'
-    develop_toolbar: 'نوار ابزار توسعه'
+    develop_toolbar: 'نوار توسعه'
     diff:
-      none: (هیچ‌چیز)
+      none: '(هیچ چیزی)'
     number_stepper:
       less: 'یک کمتر'
       more: 'یک بیشتر'
@@ -1133,30 +1132,31 @@ fa:
       unit_month: ماه
       unit_year: سال
       unit_days: '%days% روز'
-      last_days: 'آخرین %days% روز'
+      last_days: '%days% روز آخر'
       previous: قبلی
       next: بعدی
       today: امروز
     file_input:
-      hint_one: 'یک فایل را اینجا رها کنید یا انتخاب کنید'
+      hint_one: 'فایلی را اینجا رها کنید یا انتخاب کنید'
       hint_many: 'فایل‌ها را اینجا رها کنید یا انتخاب کنید'
-      pick: 'انتخاب کنید'
+      pick: انتخاب
       count: '%count% فایل'
       remove: حذف
     theme:
-      label: تم
+      label: موضوع
       custom: سفارشی
+    loading: 'در حال بارگذاری...'
     no_data: 'هیچ داده‌ای وجود ندارد'
     explorer:
       root: فایل‌ها
       back: بازگشت
-      forward: جلو
-      up: 'بالا یک پوشه'
+      forward: بعدی
+      up: 'بالا رفتن از یک پوشه'
       path: محل
-      filter: 'فیلتر این پوشه'
+      filter: 'فیلتر کردن این پوشه'
       view_list: 'به صورت لیست'
       view_grid: 'به صورت شبکه'
-      refresh: 'دوباره بخوان'
+      refresh: به‌روزرسانی
       loading: 'در حال بارگذاری'
       failed: 'این پوشه قابل خواندن نیست.'
       empty: 'این پوشه خالی است.'
@@ -1170,7 +1170,7 @@ fa:
         name: نام
         kind: نوع
         size: اندازه
-        modifiedAt: 'ویرایش شده'
+        modifiedAt: 'تاریخ ویرایش'
     filter:
       clear: 'پاک کردن'
       summary: '%label%: %value%'
@@ -1190,21 +1190,21 @@ fa:
       filter: فیلتر…
       filter_empty: 'چیزی مطابقت ندارد.'
     tags_input:
-      add: 'یک برچسب اضافه کنید…'
+      add: 'اضافه کردن برچسب…'
       remove: حذف
-      suggest: '%tag% را اضافه کنید'
+      suggest: 'اضافه کردن %tag%'
       suggestions: پیشنهادات
     diff_text:
-      same: 'هیچ تغییری ایجاد نشده است.'
-      folded: '%count% خط تغییر نکرده'
+      same: 'هیچ چیز تغییر نکرده است.'
+      folded: '%count% خط بدون تغییر'
     color_input:
-      pick: 'رنگی انتخاب کنید'
-      swatches: 'رنگ‌های ارائه شده'
+      pick: 'انتخاب رنگ'
+      swatches: 'رنگ‌های پیشنهادی'
     field_versions:
       version: نسخه
       current: 'نسخه فعلی'
       draft: پیش‌نویس
-      take: 'این نسخه را بازپس بگیرید'
+      take: 'این نسخه را بردارید'
     field_expression:
       to_expression: عبارت
       to_value: مقدار
@@ -1220,7 +1220,7 @@ fa:
       value: مقدار
       add: 'کلید جدید…'
       remove: حذف
-      duplicate: 'این کلید دوبار نوشته شده است.'
+      duplicate: 'این کلید دو بار نوشته شده است.'
     collection:
       add: افزودن
       remove: حذف
@@ -1228,6 +1228,21 @@ fa:
       down: 'انتقال به پایین'
     stepper:
       label: مراحل
+    grid:
+      add: 'اضافه کردن این ردیف'
+      delete: 'حذف این ردیف'
+      saving: 'در حال ذخیره…'
+      saved: 'ذخیره شده'
+      error: 'ذخیره نشد'
+      import:
+        file: 'وارد کردن فایل'
+        no_table: 'هیچ جدولی در این فایل پیدا نشد.'
+        header: 'خط اول نام ستون‌ها را مشخص می‌کند'
+        missing: 'هیچ ستونی شامل: %columns% نیست'
+        column: 'ستون %index%'
+        skip: 'رد کردن'
+        submit: 'اضافه کردن %count% ردیف'
+        cancel: لغو
     table:
       select_all: 'انتخاب همه ردیف‌ها'
       select_row: 'انتخاب این ردیف'
@@ -1235,62 +1250,47 @@ fa:
       total: '%count% در مجموع'
       actions: عملیات
       apply: اعمال
-      sorted_asc: 'مرتب‌شده بر اساس %column%، صعودی'
-      sorted_desc: 'مرتب‌شده بر اساس %column%، نزولی'
-      sort_reset: 'بازگشت به ترتیب اصلی'
-      empty_filtered: 'هیچ چیزی مطابق نیست.'
-      clear_filters: 'همه چیز را نمایش بده'
-      retry: 'دوباره تلاش کنید'
+      sorted_asc: 'مرتب شده بر اساس %column%، صعودی'
+      sorted_desc: 'مرتب شده بر اساس %column%، نزولی'
+      sort_reset: 'برگشت به ترتیب اولیه'
+      empty_filtered: 'هیچ نتیجه‌ای.'
+      clear_filters: 'همه را نمایش دهید'
+      retry: 'دوباره امتحان کنید'
       search: جستجو
-      results: '%count% پیدا شد'
+      results: '%count% پیدا شده'
       open: 'باز کردن جزئیات'
-    grid:
-      add: 'این ردیف را اضافه کنید'
-      delete: 'این ردیف را حذف کنید'
-      saving: 'در حال ذخیره…'
-      saved: 'ذخیره شد'
-      error: 'ذخیره نشد'
-      import:
-        file: 'وارد کردن یک فایل'
-        no_table: 'هیچ جدولی در این فایل پیدا نشد.'
-        header: 'ردیف اول نام ستون‌ها را مشخص می‌کند'
-        missing: 'هیچ ستونی شامل: %columns% نیست'
-        column: 'ستون %index%'
-        skip: 'رد کردن'
-        submit: 'اضافه کردن %count% ردیف'
-        cancel: لغو
     confirm:
       accept: تأیید
       cancel: لغو
     switch:
       cancel: لغو
-      checked: روشن
-      unchecked: خاموش
+      checked: فعال
+      unchecked: غیرفعال
     tour:
       previous: قبلی
       next: بعدی
-      done: 'تمام شد'
-      close: 'بستن تور'
+      done: پایان
+      close: 'بستن بازدید'
       progress: '%current% / %total%'
     upload:
       hint: 'فایل‌ها را اینجا رها کنید یا انتخاب کنید'
-      pick: آپلود
-      title: آپلودها
-      progress: 'آپلودها — %done% / %count%'
-      cancel: 'این آپلود را لغو کنید'
+      pick: بارگذاری
+      title: بارگذاری‌ها
+      progress: 'بارگذاری — %done% / %count%'
+      cancel: 'لغو این بارگذاری'
       cancelled: 'لغو شد'
-      failed: 'آپلود ناموفق بود'
-      refused_size: '%name% بزرگ‌تر از %max% است، حداکثر اندازه‌ای که اینجا پذیرفته می‌شود'
-      refused_type: '%name% نوع فایل مورد قبول اینجا نیست (%accept%)'
+      failed: 'بارگذاری ناموفق بود'
+      refused_size: '%name% بیشتر از %max% است، اندازه حداکثر مجاز در اینجا'
+      refused_type: '%name% نوع فایل پذیرفته شده در اینجا نیست (%accept%)'
       status:
-        queued: 'در انتظار'
-        uploading: 'در حال ارسال'
-        success: 'انجام شد'
-        error: ناموفق
+        queued: 'در صف انتظار'
+        uploading: 'در حال بارگذاری'
+        success: 'تمام شده'
+        error: خطا
     embed:
       close: بستن
     document:
-      open: 'در یک پنجره جدید باز کنید'
+      open: 'باز کردن در یک پنجره جدید'
       download: دانلود
     form:
       optional: (اختیاری)
@@ -1300,11 +1300,11 @@ fa:
       navigation: ناوبری
       open_left: 'باز کردن منو'
       close_left: 'بستن منو'
-      open_right: 'باز کردن پنل جانبی'
-      close_right: 'بستن پنل جانبی'
+      open_right: 'باز کردن پنل کناری'
+      close_right: 'بستن پنل کناری'
       more: 'گزینه‌های بیشتر'
-      filter: فیلتر
-      filter_empty: 'هیچ موردی مطابقت ندارد'
+      filter: 'فیلتر کردن'
+      filter_empty: 'هیچ نتیجه‌ای مطابق نیست'
     zone:
       split_h: 'تقسیم کنار هم'
       split_v: 'تقسیم روی هم'
@@ -1322,7 +1322,7 @@ fa:
     copy:
       copy: کپی
       copied: 'کپی شد'
-      failed: 'نتوانست کپی کند، متن را به جای آن انتخاب کنید'
+      failed: 'کپی ممکن نیست، متن را انتخاب کنید'
 
 fi:
   frontend:
@@ -1339,10 +1339,9 @@ fi:
       offline: 'Ei paikalla'
     placeholder:
       pending: Luodaan…
-    loading: Ladataan...
-    environment: '%env% ympäristö: täällä näkyvä ei ole tuotanto'
+    environment: 'Ympäristö %env% : täällä näkyvä ei ole tuotanto'
     dev_menu: Kehitystyökalut
-    develop_toolbar: Kehitystyökalupalkki
+    develop_toolbar: Kehityspalkki
     diff:
       none: '(ei mitään)'
     number_stepper:
@@ -1354,7 +1353,7 @@ fi:
       unit_month: Kuukausi
       unit_year: Vuosi
       unit_days: '%days% päivää'
-      last_days: 'Viimeiset %days% päivää'
+      last_days: '%days% viimeistä päivää'
       previous: Edellinen
       next: Seuraava
       today: Tänään
@@ -1367,24 +1366,25 @@ fi:
     theme:
       label: Teema
       custom: Mukautettu
+    loading: Ladataan...
     no_data: 'Ei tietoja'
     explorer:
       root: Tiedostot
       back: Takaisin
-      forward: Eteenpäin
-      up: 'Ylös yksi kansio'
+      forward: Seuraava
+      up: 'Siirry ylös kansiosta'
       path: Sijainti
       filter: 'Suodata tämä kansio'
-      view_list: Listana
-      view_grid: Ruudukossa
-      refresh: 'Lue uudelleen'
+      view_list: Luettelomuodossa
+      view_grid: Ruudukkona
+      refresh: Päivitä
       loading: Ladataan
       failed: 'Tätä kansiota ei voitu lukea.'
       empty: 'Tämä kansio on tyhjö.'
-      empty_filtered: 'Täällä ei ole mitään, joka vastaa suodatusta.'
+      empty_filtered: 'Täällä ei ole mitään, joka vastaa suodatinta.'
       more: 'Näytä %count% lisää'
       count: '%count% kohdetta'
-      selected: '%count% valittua, %size%'
+      selected: '%count% valittuna, %size%'
       folder: Kansio
       file: Tiedosto
       column:
@@ -1411,21 +1411,21 @@ fi:
       filter: Suodata…
       filter_empty: 'Mikään ei vastaa.'
     tags_input:
-      add: 'Lisää avainsana…'
+      add: 'Lisää tagi…'
       remove: Poista
       suggest: 'Lisää %tag%'
       suggestions: Ehdotukset
     diff_text:
-      same: 'Ei muutoksia.'
+      same: 'Mikään ei ole muuttunut.'
       folded: '%count% riviä muuttumattomana'
     color_input:
       pick: 'Valitse väri'
-      swatches: 'Tarjotut värit'
+      swatches: 'Ehdotetut värit'
     field_versions:
       version: Versio
       current: 'Nykyinen versio'
       draft: Luonnos
-      take: 'Palauta tämä versio'
+      take: 'Ota tämä versio'
     field_expression:
       to_expression: Ilmaisu
       to_value: Arvo
@@ -1433,7 +1433,7 @@ fi:
       label: Avaa
     search_select:
       search: Hae…
-      loading: Hakeminen…
+      loading: Haetaan…
       empty: 'Ei tuloksia'
       none: —
     key_value:
@@ -1449,22 +1449,6 @@ fi:
       down: 'Siirrä alas'
     stepper:
       label: Vaiheet
-    table:
-      select_all: 'Valitse kaikki rivit'
-      select_row: 'Valitse tämä rivi'
-      selected: '%count% valittua'
-      total: '%count% yhteensä'
-      actions: Toiminnot
-      apply: Käytä
-      sorted_asc: 'Lajiteltu %column% mukaan, nouseva'
-      sorted_desc: 'Lajiteltu %column% mukaan, laskeva'
-      sort_reset: 'Palaa alkuperäiseen järjestykseen'
-      empty_filtered: 'Mikään ei vastaa.'
-      clear_filters: 'Näytä kaikki'
-      retry: 'Yritä uudelleen'
-      search: Hae
-      results: '%count% löytyi'
-      open: 'Avaa yksityiskohdat'
     grid:
       add: 'Lisää tämä rivi'
       delete: 'Poista tämä rivi'
@@ -1472,14 +1456,30 @@ fi:
       saved: Tallennettu
       error: 'Ei tallennettu'
       import:
-        file: 'Tuo tiedosto'
-        no_table: 'Tässä tiedostossa ei löytynyt taulukkoa.'
+        file: 'Tuoda tiedosto'
+        no_table: 'Tiedostosta ei löytynyt taulukkoa.'
         header: 'Ensimmäinen rivi nimeää sarakkeet'
         missing: 'Yksikään sarake ei sisällä: %columns%'
-        column: 'Sarake %index%'
-        skip: 'Jätä pois'
+        column: 'Sarakkeessa %index%'
+        skip: Ohita
         submit: 'Lisää %count% riviä'
         cancel: Peruuta
+    table:
+      select_all: 'Valitse kaikki rivit'
+      select_row: 'Valitse tämä rivi'
+      selected: '%count% valittuna'
+      total: '%count% yhteensä'
+      actions: Toiminnot
+      apply: Käytä
+      sorted_asc: 'Lajiteltu %column% mukaan, nouseva'
+      sorted_desc: 'Lajiteltu %column% mukaan, laskeva'
+      sort_reset: 'Palauta alkuperäiseen järjestykseen'
+      empty_filtered: 'Ei tuloksia.'
+      clear_filters: 'Näytä kaikki'
+      retry: 'Yritä uudelleen'
+      search: Hae
+      results: '%count% löydetty'
+      open: 'Avaa yksityiskohdat'
     confirm:
       accept: Vahvista
       cancel: Peruuta
@@ -1495,19 +1495,19 @@ fi:
       progress: '%current% / %total%'
     upload:
       hint: 'Vedä tiedostoja tänne tai valitse ne'
-      pick: Lataa
-      title: Lataukset
-      progress: 'Lataukset — %done% / %count%'
-      cancel: 'Peruuta tämä lataus'
-      cancelled: Peruttu
-      failed: 'Lataus epäonnistui'
-      refused_size: '%name% on suurempi kuin %max%, enintään mitä tämä paikka ottaa'
-      refused_type: '%name% ei ole tämän paikan hyväksymä tiedostotyyppi (%accept%)'
+      pick: Lähetä
+      title: Lähetykset
+      progress: 'Lähetykset — %done% / %count%'
+      cancel: 'Peruuta tämä lähetys'
+      cancelled: Peruutettu
+      failed: 'Lähetys epäonnistui'
+      refused_size: '%name% ylittää %max%, maksimi hyväksyttävä koko täällä'
+      refused_type: '%name% ei ole hyväksyttävä tiedostotyyppi täällä (%accept%)'
       status:
-        queued: Odottaa
+        queued: Jonossa
         uploading: Lähetetään
         success: Valmis
-        error: Epäonnistui
+        error: Virhe
     embed:
       close: Sulje
     document:
@@ -1525,13 +1525,13 @@ fi:
       close_right: 'Sulje sivupaneeli'
       more: 'Lisää vaihtoehtoja'
       filter: Suodata
-      filter_empty: 'Ei mitään vastaa'
+      filter_empty: 'Ei vastaavia tuloksia'
     zone:
       split_h: 'Jaa vierekkäin'
       split_v: 'Jaa päällekkäin'
       close: Sulje
       empty: 'Tyhjä alue'
-      collapse: Pienennä
+      collapse: Käytä
       expand: Laajenna
       resize: 'Muuta kokoa'
       lock_width: 'Lukitse leveys'
@@ -1539,11 +1539,11 @@ fi:
       sized_by_content: 'Sisältö määrää koon'
     crop:
       area: Rajausalue
-      handle: 'Muuta rajausaluetta'
+      handle: 'Muuta rajausalueen kokoa'
     copy:
       copy: Kopioi
       copied: Kopioitu
-      failed: 'Kopiointi ei onnistunut, valitse teksti sen sijaan'
+      failed: 'Kopiointi epäonnistui, valitse teksti'
 
 fr:
   frontend:
@@ -1781,52 +1781,52 @@ he:
       offline: 'לא מחובר'
     placeholder:
       pending: נוצר…
-    loading: טוען...
-    environment: '%env% סביבה: מה שמוצג כאן אינו סביבה של ייצור'
+    environment: 'סביבה %env% : מה שמוצג כאן אינו הפקה'
     dev_menu: 'כלי פיתוח'
-    develop_toolbar: 'סרגל הכלים לפיתוח'
+    develop_toolbar: 'סרגל פיתוח'
     diff:
-      none: '(אין כלום)'
+      none: (כלום)
     number_stepper:
-      less: 'פחות אחד'
-      more: 'עוד אחד'
+      less: 'אחד פחות'
+      more: 'אחד יותר'
     period:
       label: תקופה
       unit: 'סוג תקופה'
       unit_month: חודש
       unit_year: שנה
       unit_days: '%days% ימים'
-      last_days: 'הימים האחרונים %days%'
+      last_days: '%days% הימים האחרונים'
       previous: קודם
       next: הבא
       today: היום
     file_input:
-      hint_one: 'שחרר כאן קובץ, או בחר אותו'
-      hint_many: 'שחרר קבצים כאן, או בחר אותם'
+      hint_one: 'שחררו קובץ כאן, או בחרו אותו'
+      hint_many: 'שחררו קבצים כאן, או בחרו אותם'
       pick: בחר
       count: '%count% קבצים'
       remove: הסר
     theme:
-      label: עיצוב
+      label: נושא
       custom: 'מותאם אישית'
+    loading: טוען...
     no_data: 'אין נתונים'
     explorer:
       root: קבצים
-      back: חזרה
-      forward: קדימה
-      up: 'מעלה תיקייה אחת'
+      back: חזור
+      forward: הבא
+      up: 'לעלות תיקייה אחת למעלה'
       path: מיקום
-      filter: 'סנן את התיקייה הזו'
-      view_list: 'כמ список'
-      view_grid: 'כמו רשת'
-      refresh: 'קרא שוב'
+      filter: 'סנן תיקייה זו'
+      view_list: 'בצורת רשימה'
+      view_grid: 'בצורת רשת'
+      refresh: רענן
       loading: טוען
-      failed: 'לא ניתן לקרוא את התיקייה הזו.'
-      empty: 'התיקייה הזו ריקה.'
-      empty_filtered: 'אין כאן תוצאות שמתאימות לסינון.'
+      failed: 'לא ניתן לקרוא תיקייה זו.'
+      empty: 'תיקייה זו ריקה.'
+      empty_filtered: 'אין כאן דבר התואם לסינון.'
       more: 'הראה %count% נוספים'
       count: '%count% פריטים'
-      selected: '%count% שנבחרו, %size%'
+      selected: '%count% נבחרו, %size%'
       folder: תיקייה
       file: קובץ
       column:
@@ -1841,7 +1841,7 @@ he:
     pagination:
       label: דפים
       previous: קודם
-      next: אחרון
+      next: הבא
       page: עמוד
       ellipsis: …
     inline_edit:
@@ -1853,13 +1853,13 @@ he:
       filter: סינון…
       filter_empty: 'אין התאמה.'
     tags_input:
-      add: 'הוסף תג…'
+      add: 'הוסף תו…'
       remove: הסר
       suggest: 'הוסף %tag%'
       suggestions: הצעות
     diff_text:
       same: 'לא השתנה דבר.'
-      folded: '%count% שורות ללא שינוי'
+      folded: '%count% שורות לא השתנו'
     color_input:
       pick: 'בחר צבע'
       swatches: 'צבעים מוצעים'
@@ -1876,7 +1876,7 @@ he:
     search_select:
       search: חפש…
       loading: מחפש…
-      empty: 'אין תוצאה'
+      empty: 'אין תוצאות'
       none: —
     key_value:
       key: מפתח
@@ -1891,65 +1891,65 @@ he:
       down: 'הזזה למטה'
     stepper:
       label: שלבים
-    table:
-      select_all: 'בחר את כל השורות'
-      select_row: 'בחר שורה זו'
-      selected: '%count% נבחרו'
-      total: '%count% סך הכל'
-      actions: פעולות
-      apply: החלה
-      sorted_asc: 'ממויין לפי %column%, בסדר עולה'
-      sorted_desc: 'ממויין לפי %column%, בסדר יורד'
-      sort_reset: 'חזרה לסדר המקורי'
-      empty_filtered: 'אין תוצאות תואמות.'
-      clear_filters: 'הצג הכל'
-      retry: 'נסה שוב'
-      search: חפש
-      results: '%count% נמצאו'
-      open: 'פתח את הפרטים'
     grid:
       add: 'הוסף שורה זו'
       delete: 'מחק שורה זו'
-      saving: שמור…
+      saving: שומר…
       saved: נשמר
       error: 'לא נשמר'
       import:
         file: 'ייבא קובץ'
-        no_table: 'לא נמצאה טבלה בקובץ הזה.'
-        header: 'השורה הראשונה קובעת את שמות העמודות'
-        missing: 'לא נמצאה עמודה: %columns%'
+        no_table: 'לא נמצא טבלה בקובץ הזה.'
+        header: 'שורה ראשונה קובעת את שמות העמודות'
+        missing: 'אף עמודה אינה מכילה: %columns%'
         column: 'עמודה %index%'
         skip: דלג
         submit: 'הוסף %count% שורות'
-        cancel: ביטול
+        cancel: בטל
+    table:
+      select_all: 'בחר את כל השורות'
+      select_row: 'בחר שורה זו'
+      selected: '%count% נבחרו'
+      total: '%count% בסך הכל'
+      actions: פעולות
+      apply: החל
+      sorted_asc: 'ממויין לפי %column%, בסדר עולה'
+      sorted_desc: 'ממויין לפי %column%, בסדר יורד'
+      sort_reset: 'חזור לסדר המקורי'
+      empty_filtered: 'אין תוצאות.'
+      clear_filters: 'הצג הכל'
+      retry: 'ניסיון מחדש'
+      search: חפש
+      results: '%count% נמצאו'
+      open: 'פתח את הפרטים'
     confirm:
       accept: אשר
-      cancel: ביטול
+      cancel: בטל
     switch:
-      cancel: ביטול
-      checked: פעיל
-      unchecked: 'לא פעיל'
+      cancel: בטל
+      checked: הופעל
+      unchecked: בוטל
     tour:
       previous: קודם
-      next: אחרון
-      done: גמר
+      next: הבא
+      done: הושלם
       close: 'סגור את הסיור'
       progress: '%current% / %total%'
     upload:
-      hint: 'שחרר קבצים כאן, או בחר אותם'
+      hint: 'שחררו קבצים כאן, או בחרו אותם'
       pick: העלה
       title: העלאות
       progress: 'העלאות — %done% / %count%'
-      cancel: 'ביטול ההעלאה הזאת'
+      cancel: 'בטל את ההעלאה הזו'
       cancelled: בוטל
       failed: 'ההעלאה נכשלה'
-      refused_size: '%name% גדול מ-%max%, המקסימום שהמקום הזה מקבל'
-      refused_type: '%name% אינו סוג הקובץ שהמקום הזה מקבל (%accept%)'
+      refused_size: '%name% חורג מ-%max%, הגודל המקסימלי המותר כאן'
+      refused_type: '%name% אינו סוג קובץ מותר כאן (%accept%)'
       status:
         queued: ממתין
-        uploading: שולח
+        uploading: 'העלאה מתבצעת'
         success: הושלם
-        error: נכשל
+        error: שגיאה
     embed:
       close: סגור
     document:
@@ -1973,7 +1973,7 @@ he:
       split_v: 'פיצול זה מעל זה'
       close: סגירה
       empty: 'אזור ריק'
-      collapse: כווץ
+      collapse: מזער
       expand: הרחב
       resize: 'שנה גודל'
       lock_width: 'נעילת הרוחב'
@@ -1985,7 +1985,7 @@ he:
     copy:
       copy: העתק
       copied: הועתק
-      failed: 'לא ניתן להעתיק, בחר את הטקסט במקום'
+      failed: 'לא ניתן להעתיק, בחר את הטקסט'
 
 hi:
   frontend:
@@ -2002,10 +2002,9 @@ hi:
       offline: ऑफ़लाइन
     placeholder:
       pending: 'बनाया जा रहा है…'
-    loading: 'लोड हो रहा है...'
-    environment: '%env% वातावरण: यहाँ प्रदर्शित किया गया है कि यह उत्पादन नहीं है'
+    environment: 'पर्यावरण %env% : यहाँ जो दिखाया गया है वह उत्पादन नहीं है'
     dev_menu: 'विकास उपकरण'
-    develop_toolbar: 'विकास टूलबार'
+    develop_toolbar: 'विकास बार'
     diff:
       none: '(कुछ नहीं)'
     number_stepper:
@@ -2014,39 +2013,40 @@ hi:
     period:
       label: अवधि
       unit: 'अवधि का प्रकार'
-      unit_month: महिना
+      unit_month: महीना
       unit_year: साल
       unit_days: '%days% दिन'
-      last_days: 'पिछले %days% दिन'
+      last_days: '%days% पिछले दिन'
       previous: पिछला
       next: अगला
       today: आज
     file_input:
-      hint_one: 'यहाँ एक फ़ाइल छोड़ें, या इसे चुनें'
-      hint_many: 'यहाँ फ़ाइलें छोड़ें, या उन्हें चुनें'
+      hint_one: 'यहाँ एक फ़ाइल गिराएँ, या चुनें'
+      hint_many: 'यहाँ फ़ाइलें गिराएँ, या चुनें'
       pick: चुनें
       count: '%count% फ़ाइलें'
-      remove: हटाएं
+      remove: निकालें
     theme:
       label: थीम
       custom: कस्टम
+    loading: 'लोड हो रहा है...'
     no_data: 'कोई डेटा नहीं'
     explorer:
-      root: फाइलें
-      back: पीछे
+      root: फ़ाइलें
+      back: वापस
       forward: आगे
-      up: 'एक फ़ोल्डर ऊपर'
+      up: 'एक फ़ोल्डर ऊपर जाएँ'
       path: स्थान
       filter: 'इस फ़ोल्डर को फ़िल्टर करें'
       view_list: 'सूची के रूप में'
       view_grid: 'ग्रिड के रूप में'
-      refresh: 'फिर से पढ़ें'
+      refresh: 'ताज़ा करें'
       loading: 'लोड हो रहा है'
-      failed: 'इस फ़ोल्डर को नहीं पढ़ा जा सका।'
+      failed: 'इस फ़ोल्डर को पढ़ा नहीं जा सका।'
       empty: 'यह फ़ोल्डर खाली है।'
-      empty_filtered: 'यहां फ़िल्टर से मेल खाने के लिए कुछ भी नहीं है।'
-      more: '%count% और दिखाएं'
-      count: '%count% आइटम'
+      empty_filtered: 'यहाँ फ़िल्टर से मेल खाने वाला कुछ नहीं है।'
+      more: 'और %count% दिखाएँ'
+      count: '%count% तत्व'
       selected: '%count% चयनित, %size%'
       folder: फ़ोल्डर
       file: फ़ाइल
@@ -2056,7 +2056,7 @@ hi:
         size: आकार
         modifiedAt: संशोधित
     filter:
-      clear: 'साफ करें'
+      clear: 'स्पष्ट करें'
       summary: '%label%: %value%'
       summary_more: '%label%: %value% +%more%'
     pagination:
@@ -2074,13 +2074,13 @@ hi:
       filter: 'फ़िल्टर करें…'
       filter_empty: 'कुछ भी मेल नहीं खाता।'
     tags_input:
-      add: 'टैग जोड़ें…'
-      remove: हटाएँ
+      add: 'एक टैग जोड़ें…'
+      remove: निकालें
       suggest: '%tag% जोड़ें'
       suggestions: सुझाव
     diff_text:
       same: 'कुछ भी नहीं बदला।'
-      folded: '%count% पंक्तियाँ अपरिवर्तित'
+      folded: '%count% पंक्तियाँ अपरिवर्तित हैं'
     color_input:
       pick: 'एक रंग चुनें'
       swatches: 'प्रस्तावित रंग'
@@ -2088,7 +2088,7 @@ hi:
       version: संस्करण
       current: 'वर्तमान संस्करण'
       draft: खाका
-      take: 'इस संस्करण को वापस लें'
+      take: 'इस संस्करण को फिर से लें'
     field_expression:
       to_expression: व्यंजना
       to_value: मान
@@ -2096,14 +2096,14 @@ hi:
       label: खोलें
     search_select:
       search: खोजें…
-      loading: 'खोज कर रहे हैं…'
+      loading: 'खोज रहा है…'
       empty: 'कोई परिणाम नहीं'
       none: —
     key_value:
       key: कुंजी
       value: मान
-      add: 'नई कुंजी…'
-      remove: हटाएँ
+      add: 'नया कुंजी…'
+      remove: निकालें
       duplicate: 'यह कुंजी दो बार लिखी गई है।'
     collection:
       add: जोड़ें
@@ -2112,64 +2112,64 @@ hi:
       down: 'नीचे ले जाएँ'
     stepper:
       label: चरण
-    table:
-      select_all: 'सभी पंक्तियाँ चुनें'
-      select_row: 'इस पंक्ति को चुनें'
-      selected: '%count% चयनित'
-      total: 'कुल %count%'
-      actions: कार्य
-      apply: 'लागू करें'
-      sorted_asc: '%column% द्वारा क्रमबद्ध, आरोही'
-      sorted_desc: '%column% द्वारा क्रमबद्ध, अवरोही'
-      sort_reset: 'मूल क्रम में वापस'
-      empty_filtered: 'कुछ भी मेल नहीं खाता।'
-      clear_filters: 'सब कुछ दिखाएं'
-      retry: 'फिर से कोशिश करें'
-      search: खोजें
-      results: '%count% पाए गए'
-      open: 'विवरण खोलें'
     grid:
       add: 'इस पंक्ति को जोड़ें'
-      delete: 'इस पंक्ति को हटाएं'
-      saving: 'सहेज रहा है…'
+      delete: 'इस पंक्ति को हटाएँ'
+      saving: सहेजना…
       saved: 'सहेजा गया'
       error: 'सहेजा नहीं गया'
       import:
         file: 'एक फ़ाइल आयात करें'
         no_table: 'इस फ़ाइल में कोई तालिका नहीं मिली।'
-        header: 'पहली पंक्ति कॉलम का नाम देती है'
-        missing: 'कोई कॉलम नहीं है: %columns%'
-        column: 'कॉलम %index%'
-        skip: छोड़ें
+        header: 'पहली पंक्ति स्तंभों का नाम देती है'
+        missing: 'कोई स्तंभ नहीं है जिसमें हो: %columns%'
+        column: 'स्तंभ %index%'
+        skip: 'अनदेखा करें'
         submit: '%count% पंक्तियाँ जोड़ें'
         cancel: 'रद्द करें'
+    table:
+      select_all: 'सभी पंक्तियों का चयन करें'
+      select_row: 'इस पंक्ति का चयन करें'
+      selected: '%count% चयनित'
+      total: '%count% कुल'
+      actions: कार्य
+      apply: 'लागू करें'
+      sorted_asc: '%column% द्वारा क्रमबद्ध, आरोही'
+      sorted_desc: '%column% द्वारा क्रमबद्ध, अवरोही'
+      sort_reset: 'मूल क्रम पर वापस जाएँ'
+      empty_filtered: 'कोई परिणाम नहीं।'
+      clear_filters: 'सब कुछ दिखाएँ'
+      retry: 'फिर से प्रयास करें'
+      search: खोजें
+      results: '%count% पाए गए'
+      open: 'विवरण खोलें'
     confirm:
       accept: 'पुष्टि करें'
       cancel: 'रद्द करें'
     switch:
       cancel: 'रद्द करें'
-      checked: चालू
-      unchecked: बंद
+      checked: सक्रिय
+      unchecked: निष्क्रिय
     tour:
       previous: पिछला
       next: अगला
       done: पूर्ण
-      close: 'टूर बंद करें'
+      close: 'दौरे को बंद करें'
       progress: '%current% / %total%'
     upload:
-      hint: 'यहाँ फ़ाइलें छोड़ें, या उन्हें चुनें'
+      hint: 'यहाँ फ़ाइलें गिराएँ, या चुनें'
       pick: 'अपलोड करें'
       title: अपलोड
       progress: 'अपलोड — %done% / %count%'
       cancel: 'इस अपलोड को रद्द करें'
       cancelled: 'रद्द किया गया'
-      failed: 'अपलोड विफल हुआ'
-      refused_size: '%name% %max% से बड़ा है, जो इस स्थान का अधिकतम है'
-      refused_type: '%name% इस स्थान के लिए फ़ाइल का प्रकार नहीं है (%accept%)'
+      failed: 'अपलोड विफल रहा'
+      refused_size: '%name% %max% से अधिक है, यहाँ अधिकतम आकार स्वीकार किया गया है'
+      refused_type: '%name% एक स्वीकार्य फ़ाइल प्रकार नहीं है (%accept%)'
       status:
-        queued: 'प्रतीक्षा कर रहा है'
-        uploading: 'भेज रहा है'
-        success: 'पूरा हुआ'
+        queued: लंबित
+        uploading: 'अपलोड हो रहा है'
+        success: पूर्ण
         error: विफल
     embed:
       close: 'बंद करें'
@@ -2187,15 +2187,15 @@ hi:
       open_right: 'साइड पैनल खोलें'
       close_right: 'साइड पैनल बंद करें'
       more: 'अधिक विकल्प'
-      filter: फिल्टर
-      filter_empty: 'कोई मेल नहीं खाता'
+      filter: 'फ़िल्टर करें'
+      filter_empty: 'कोई मेल खाने वाला परिणाम नहीं'
     zone:
       split_h: 'अगल-बगल बाँटें'
       split_v: 'ऊपर-नीचे बाँटें'
       close: 'बंद करें'
       empty: 'खाली क्षेत्र'
       collapse: 'संकुचित करें'
-      expand: 'विस्तारित करें'
+      expand: 'विस्तार करें'
       resize: 'आकार बदलें'
       lock_width: 'चौड़ाई स्थिर रखें'
       lock_height: 'ऊँचाई स्थिर रखें'
@@ -2206,7 +2206,7 @@ hi:
     copy:
       copy: 'कॉपी करें'
       copied: 'कॉपी किया गया'
-      failed: 'कॉपी नहीं कर सका, इसके बजाय टेक्स्ट चुनें'
+      failed: 'कॉपी करना असंभव है, पाठ का चयन करें'
 
 id:
   frontend:
@@ -2223,10 +2223,9 @@ id:
       offline: Luring
     placeholder:
       pending: 'Sedang dibuat…'
-    loading: Memuat...
-    environment: '%env% lingkungan: apa yang ditampilkan di sini bukan produksi'
+    environment: 'Lingkungan %env% : apa yang ditampilkan di sini bukan produksi'
     dev_menu: 'Alat pengembangan'
-    develop_toolbar: 'Toolbar pengembang'
+    develop_toolbar: 'Toolbar pengembangan'
     diff:
       none: '(tidak ada)'
     number_stepper:
@@ -2234,11 +2233,11 @@ id:
       more: 'Satu lebih'
     period:
       label: Periode
-      unit: 'Jenis periode'
+      unit: 'Tipe periode'
       unit_month: Bulan
       unit_year: Tahun
       unit_days: '%days% hari'
-      last_days: 'Hari terakhir %days%'
+      last_days: '%days% hari terakhir'
       previous: Sebelumnya
       next: Selanjutnya
       today: 'Hari ini'
@@ -2251,29 +2250,30 @@ id:
     theme:
       label: Tema
       custom: Kustom
+    loading: Memuat...
     no_data: 'Tidak ada data'
     explorer:
-      root: Berkas
+      root: File
       back: Kembali
-      forward: Maju
+      forward: Selanjutnya
       up: 'Naik satu folder'
       path: Lokasi
       filter: 'Saring folder ini'
-      view_list: 'Sebagai daftar'
-      view_grid: 'Sebagai grid'
-      refresh: 'Muat ulang'
+      view_list: 'Dalam bentuk daftar'
+      view_grid: 'Dalam bentuk grid'
+      refresh: Segarkan
       loading: Memuat
       failed: 'Folder ini tidak dapat dibaca.'
       empty: 'Folder ini kosong.'
       empty_filtered: 'Tidak ada yang cocok dengan filter.'
-      more: 'Tampilkan %count% lebih banyak'
+      more: 'Tampilkan %count% lagi'
       count: '%count% item'
       selected: '%count% terpilih, %size%'
       folder: Folder
-      file: Berkas
+      file: File
       column:
         name: Nama
-        kind: Jenis
+        kind: Tipe
         size: Ukuran
         modifiedAt: Diubah
     filter:
@@ -2283,7 +2283,7 @@ id:
     pagination:
       label: Pagination
       previous: Sebelumnya
-      next: Berikutnya
+      next: Selanjutnya
       page: Halaman
       ellipsis: …
     inline_edit:
@@ -2295,7 +2295,7 @@ id:
       filter: Saring…
       filter_empty: 'Tidak ada yang cocok.'
     tags_input:
-      add: 'Tambah tag…'
+      add: 'Tambahkan tag…'
       remove: Hapus
       suggest: 'Tambahkan %tag%'
       suggestions: Saran
@@ -2304,12 +2304,12 @@ id:
       folded: '%count% baris tidak berubah'
     color_input:
       pick: 'Pilih warna'
-      swatches: 'Warna yang ditawarkan'
+      swatches: 'Warna yang disarankan'
     field_versions:
       version: Versi
       current: 'Versi saat ini'
       draft: Draf
-      take: 'Ambil versi ini kembali'
+      take: 'Ambil versi ini'
     field_expression:
       to_expression: Ekspresi
       to_value: Nilai
@@ -2333,6 +2333,21 @@ id:
       down: 'Pindah ke bawah'
     stepper:
       label: Langkah
+    grid:
+      add: 'Tambahkan baris ini'
+      delete: 'Hapus baris ini'
+      saving: Menyimpan…
+      saved: Disimpan
+      error: 'Tidak disimpan'
+      import:
+        file: 'Impor file'
+        no_table: 'Tidak ada tabel ditemukan dalam file ini.'
+        header: 'Baris pertama menamai kolom'
+        missing: 'Tidak ada kolom yang berisi: %columns%'
+        column: 'Kolom %index%'
+        skip: Lewati
+        submit: 'Tambahkan %count% baris'
+        cancel: Batalkan
     table:
       select_all: 'Pilih semua baris'
       select_row: 'Pilih baris ini'
@@ -2340,56 +2355,41 @@ id:
       total: '%count% total'
       actions: Aksi
       apply: Terapkan
-      sorted_asc: 'Diurutkan berdasarkan %column%, naik'
-      sorted_desc: 'Diurutkan berdasarkan %column%, turun'
-      sort_reset: 'Kembali ke urutan asli'
-      empty_filtered: 'Tidak ada yang cocok.'
-      clear_filters: 'Tampilkan semuanya'
+      sorted_asc: 'Diurutkan berdasarkan %column%, menaik'
+      sorted_desc: 'Diurutkan berdasarkan %column%, menurun'
+      sort_reset: 'Kembali ke urutan semula'
+      empty_filtered: 'Tidak ada hasil.'
+      clear_filters: 'Tampilkan semua'
       retry: 'Coba lagi'
       search: Cari
       results: '%count% ditemukan'
       open: 'Buka detail'
-    grid:
-      add: 'Tambahkan baris ini'
-      delete: 'Hapus baris ini'
-      saving: Menyimpan…
-      saved: Tersimpan
-      error: 'Tidak tersimpan'
-      import:
-        file: 'Impor file'
-        no_table: 'Tidak ada tabel yang ditemukan di file ini.'
-        header: 'Baris pertama menamai kolom-kolomnya'
-        missing: 'Tidak ada kolom yang memuat: %columns%'
-        column: 'Kolom %index%'
-        skip: Lewati
-        submit: 'Tambahkan %count% baris'
-        cancel: Batal
     confirm:
       accept: Konfirmasi
-      cancel: Batal
+      cancel: Batalkan
     switch:
-      cancel: Batal
-      checked: Hidup
-      unchecked: Mati
+      cancel: Batalkan
+      checked: Diaktifkan
+      unchecked: Dinonaktifkan
     tour:
       previous: Sebelumnya
-      next: Berikutnya
+      next: Selanjutnya
       done: Selesai
       close: 'Tutup tur'
       progress: '%current% / %total%'
     upload:
       hint: 'Seret file ke sini, atau pilih'
       pick: Unggah
-      title: Unggahan
-      progress: 'Unggahan — %done% / %count%'
-      cancel: 'Batalkan unggahan ini'
+      title: Pengiriman
+      progress: 'Pengiriman — %done% / %count%'
+      cancel: 'Batalkan pengiriman ini'
       cancelled: Dibatalkan
-      failed: 'Unggahan gagal'
-      refused_size: '%name% lebih besar dari %max%, yang paling banyak dapat ditampung tempat ini'
-      refused_type: '%name% bukan jenis file yang diterima tempat ini (%accept%)'
+      failed: 'Pengiriman gagal'
+      refused_size: '%name% melebihi %max%, ukuran maksimum yang diterima di sini'
+      refused_type: '%name% bukan tipe file yang diterima di sini (%accept%)'
       status:
         queued: Menunggu
-        uploading: Mengirim
+        uploading: 'Sedang mengunggah'
         success: Selesai
         error: Gagal
     embed:
@@ -2407,16 +2407,16 @@ id:
       close_left: 'Tutup menu'
       open_right: 'Buka panel samping'
       close_right: 'Tutup panel samping'
-      more: 'Opsi lainnya'
+      more: 'Lebih banyak opsi'
       filter: Saring
-      filter_empty: 'Tidak ada yang cocok'
+      filter_empty: 'Tidak ada hasil yang cocok'
     zone:
       split_h: 'Bagi berdampingan'
       split_v: 'Bagi atas bawah'
       close: Tutup
       empty: 'Zona kosong'
-      collapse: Kecilkan
-      expand: Perbesar
+      collapse: Lipat
+      expand: Perluas
       resize: 'Ubah ukuran'
       lock_width: 'Kunci lebarnya'
       lock_height: 'Kunci tingginya'
@@ -2427,7 +2427,7 @@ id:
     copy:
       copy: Salin
       copied: Disalin
-      failed: 'Tidak dapat menyalin, pilih teks sebagai gantinya'
+      failed: 'Salin gagal, pilih teks'
 
 it:
   frontend:
@@ -2444,10 +2444,9 @@ it:
       offline: Offline
     placeholder:
       pending: 'Generazione in corso…'
-    loading: Caricamento...
-    environment: '%env% ambiente: quello che è mostrato qui non è produzione'
+    environment: 'Ambiente %env% : ciò che è visualizzato qui non è la produzione'
     dev_menu: 'Strumenti di sviluppo'
-    develop_toolbar: 'Barra degli strumenti di sviluppo'
+    develop_toolbar: 'Barra di sviluppo'
     diff:
       none: (niente)
     number_stepper:
@@ -2464,30 +2463,31 @@ it:
       next: Successivo
       today: Oggi
     file_input:
-      hint_one: 'Trascina un file qui, oppure scegli'
-      hint_many: 'Trascina file qui, oppure scegli'
+      hint_one: 'Trascina un file qui, o selezionalo'
+      hint_many: 'Trascina file qui, o selezionali'
       pick: Scegli
       count: '%count% file'
       remove: Rimuovi
     theme:
       label: Tema
       custom: Personalizzato
+    loading: Caricamento...
     no_data: 'Nessun dato'
     explorer:
       root: File
       back: Indietro
       forward: Avanti
-      up: 'Su una cartella'
+      up: 'Sali di una cartella'
       path: Posizione
       filter: 'Filtra questa cartella'
-      view_list: 'Come elenco'
-      view_grid: 'Come griglia'
+      view_list: 'Visualizza come lista'
+      view_grid: 'Visualizza come griglia'
       refresh: Ricarica
       loading: Caricamento
-      failed: 'Non è stato possibile leggere questa cartella.'
+      failed: 'Questa cartella non può essere letta.'
       empty: 'Questa cartella è vuota.'
       empty_filtered: 'Niente qui corrisponde al filtro.'
-      more: 'Mostra %count% di più'
+      more: 'Mostra %count% in più'
       count: '%count% elementi'
       selected: '%count% selezionati, %size%'
       folder: Cartella
@@ -2525,10 +2525,10 @@ it:
       folded: '%count% righe invariati'
     color_input:
       pick: 'Scegli un colore'
-      swatches: 'Colori offerti'
+      swatches: 'Colori proposti'
     field_versions:
       version: Versione
-      current: 'Versione attuale'
+      current: 'Versione corrente'
       draft: Bozza
       take: 'Riprendi questa versione'
     field_expression:
@@ -2538,7 +2538,7 @@ it:
       label: Apri
     search_select:
       search: Cerca…
-      loading: 'Ricerca in corso…'
+      loading: Ricerca…
       empty: 'Nessun risultato'
       none: —
     key_value:
@@ -2553,23 +2553,7 @@ it:
       up: 'Sposta su'
       down: 'Sposta giù'
     stepper:
-      label: Passi
-    table:
-      select_all: 'Seleziona tutte le righe'
-      select_row: 'Seleziona questa riga'
-      selected: '%count% selezionati'
-      total: '%count% in totale'
-      actions: Azioni
-      apply: Applica
-      sorted_asc: 'Ordinato per %column%, crescente'
-      sorted_desc: 'Ordinato per %column%, decrescente'
-      sort_reset: "Torna all'ordine originale"
-      empty_filtered: 'Niente corrisponde.'
-      clear_filters: 'Mostra tutto'
-      retry: Riprova
-      search: Cerca
-      results: '%count% trovati'
-      open: 'Apri il dettaglio'
+      label: Passaggi
     grid:
       add: 'Aggiungi questa riga'
       delete: 'Elimina questa riga'
@@ -2580,18 +2564,34 @@ it:
         file: 'Importa un file'
         no_table: 'Nessuna tabella trovata in questo file.'
         header: 'La prima riga nomina le colonne'
-        missing: 'Nessuna colonna contiene: %columns%'
+        missing: 'Nessuna colonna contiene : %columns%'
         column: 'Colonna %index%'
-        skip: Ometti
+        skip: Ignora
         submit: 'Aggiungi %count% righe'
         cancel: Annulla
+    table:
+      select_all: 'Seleziona tutte le righe'
+      select_row: 'Seleziona questa riga'
+      selected: '%count% selezionati'
+      total: '%count% in totale'
+      actions: Azioni
+      apply: Applica
+      sorted_asc: 'Ordinato per %column%, crescente'
+      sorted_desc: 'Ordinato per %column%, decrescente'
+      sort_reset: "Torna all'ordine originale"
+      empty_filtered: 'Nessun risultato.'
+      clear_filters: 'Mostra tutto'
+      retry: Riprova
+      search: Cerca
+      results: '%count% trovati'
+      open: 'Apri i dettagli'
     confirm:
       accept: Conferma
       cancel: Annulla
     switch:
       cancel: Annulla
-      checked: Attivo
-      unchecked: Disattivo
+      checked: Attivato
+      unchecked: Disattivato
     tour:
       previous: Precedente
       next: Successivo
@@ -2599,20 +2599,20 @@ it:
       close: 'Chiudi il tour'
       progress: '%current% / %total%'
     upload:
-      hint: 'Trascina file qui, oppure scegli'
+      hint: 'Trascina file qui, o selezionali'
       pick: Carica
       title: Caricamenti
       progress: 'Caricamenti — %done% / %count%'
       cancel: 'Annulla questo caricamento'
       cancelled: Annullato
       failed: 'Il caricamento è fallito'
-      refused_size: '%name% è più grande di %max%, il massimo che questo luogo accetta'
-      refused_type: '%name% non è un tipo di file che questo luogo accetta (%accept%)'
+      refused_size: '%name% supera %max%, la dimensione massima accettata qui'
+      refused_type: '%name% non è un tipo di file accettato qui (%accept%)'
       status:
         queued: 'In attesa'
-        uploading: Invio
-        success: Fatto
-        error: Fallito
+        uploading: 'Caricamento in corso'
+        success: Completato
+        error: Errore
     embed:
       close: Chiudi
     document:
@@ -2628,9 +2628,9 @@ it:
       close_left: 'Chiudi il menu'
       open_right: 'Apri il pannello laterale'
       close_right: 'Chiudi il pannello laterale'
-      more: 'Altre opzioni'
+      more: 'Ulteriori opzioni'
       filter: Filtra
-      filter_empty: 'Nessun risultato'
+      filter_empty: 'Nessun risultato corrispondente'
     zone:
       split_h: 'Dividi affiancate'
       split_v: 'Dividi una sopra l’altra'
@@ -2648,7 +2648,7 @@ it:
     copy:
       copy: Copia
       copied: Copiato
-      failed: 'Impossibile copiare, seleziona il testo invece'
+      failed: 'Copia impossibile, seleziona il testo'
 
 ja:
   frontend:
@@ -2665,22 +2665,21 @@ ja:
       offline: オフライン
     placeholder:
       pending: 生成中…
-    loading: 読み込み中...
-    environment: '%env% 環境: ここに表示されているのは本番環境ではありません'
+    environment: '環境 %env% : ここに表示されているのは本番環境ではありません'
     dev_menu: 開発ツール
-    develop_toolbar: 開発ツールバー
+    develop_toolbar: 開発バー
     diff:
-      none: (何もありません)
+      none: (なし)
     number_stepper:
-      less: 1つ少ない
-      more: 1つ多い
+      less: 1つ減らす
+      more: 1つ増やす
     period:
       label: 期間
       unit: 期間の種類
       unit_month: 月
       unit_year: 年
       unit_days: '%days% 日'
-      last_days: '過去 %days% 日間'
+      last_days: '直近 %days% 日'
       previous: 前
       next: 次
       today: 今日
@@ -2693,38 +2692,39 @@ ja:
     theme:
       label: テーマ
       custom: カスタム
+    loading: 読み込み中…
     no_data: データがありません
     explorer:
       root: ファイル
       back: 戻る
-      forward: 進む
-      up: 一つ上のフォルダー
+      forward: 次へ
+      up: 1つ上のフォルダに移動
       path: 場所
-      filter: このフォルダーをフィルター
+      filter: このフォルダをフィルタリング
       view_list: リスト表示
       view_grid: グリッド表示
       refresh: 再読み込み
       loading: 読み込み中
-      failed: このフォルダーは読み取れませんでした。
-      empty: このフォルダーは空です。
-      empty_filtered: フィルターに一致するものはありません。
-      more: さらに%count%件表示
-      count: '%count% 件'
-      selected: '%count%選択中、%size%'
-      folder: フォルダー
+      failed: このフォルダを読み取れませんでした。
+      empty: このフォルダは空です。
+      empty_filtered: フィルタに一致するものはありません。
+      more: 'さらに %count% を表示'
+      count: '%count% アイテム'
+      selected: '%count% 選択中、 %size%'
+      folder: フォルダ
       file: ファイル
       column:
         name: 名前
         kind: 種類
         size: サイズ
-        modifiedAt: 最終更新
+        modifiedAt: 更新日
     filter:
       clear: クリア
       summary: '%label%: %value%'
       summary_more: '%label%: %value% +%more%'
     pagination:
       label: ページネーション
-      previous: 前へ
+      previous: 前
       next: 次へ
       page: ページ
       ellipsis: …
@@ -2739,19 +2739,19 @@ ja:
     tags_input:
       add: タグを追加…
       remove: 削除
-      suggest: '%tag%を追加'
+      suggest: '%tag% を追加'
       suggestions: 提案
     diff_text:
       same: 変更はありません。
-      folded: '%count%行は未変更'
+      folded: '%count% 行は変更されていません'
     color_input:
       pick: 色を選択
-      swatches: 提供されている色
+      swatches: 提案された色
     field_versions:
       version: バージョン
       current: 現在のバージョン
       draft: ドラフト
-      take: このバージョンを戻す
+      take: このバージョンを再開する
     field_expression:
       to_expression: 式
       to_value: 値
@@ -2767,7 +2767,7 @@ ja:
       value: 値
       add: 新しいキー…
       remove: 削除
-      duplicate: このキーは二重に書かれています。
+      duplicate: このキーは重複しています。
     collection:
       add: 追加
       remove: 削除
@@ -2775,46 +2775,46 @@ ja:
       down: 下へ移動
     stepper:
       label: ステップ
-    table:
-      select_all: すべての行を選択
-      select_row: この行を選択
-      selected: '%count%選択中'
-      total: 合計%count%
-      actions: アクション
-      apply: 適用
-      sorted_asc: '%column% で昇順にソート'
-      sorted_desc: '%column% で降順にソート'
-      sort_reset: 元の順序に戻す
-      empty_filtered: 一致するものはありません。
-      clear_filters: すべて表示
-      retry: 再試行
-      search: 検索
-      results: '%count% 件見つかりました'
-      open: 詳細を開く
     grid:
       add: この行を追加
       delete: この行を削除
       saving: 保存中…
-      saved: 保存完了
+      saved: 保存されました
       error: 保存できませんでした
       import:
         file: ファイルをインポート
         no_table: このファイルにテーブルが見つかりませんでした。
-        header: 最初の行が列名です
-        missing: '列に %columns% が含まれていません'
+        header: 最初の行が列を名前付けします
+        missing: 'いずれの列にも : %columns% が含まれていません'
         column: '列 %index%'
-        skip: 省略
+        skip: スキップ
         submit: '%count% 行を追加'
         cancel: キャンセル
+    table:
+      select_all: すべての行を選択
+      select_row: この行を選択
+      selected: '%count% 選択中'
+      total: '合計 %count%'
+      actions: アクション
+      apply: 適用
+      sorted_asc: '%column% によって昇順にソート'
+      sorted_desc: '%column% によって降順にソート'
+      sort_reset: 元の順序に戻す
+      empty_filtered: 結果はありません。
+      clear_filters: すべて表示
+      retry: 再試行
+      search: 検索
+      results: '%count% 件が見つかりました'
+      open: 詳細を開く
     confirm:
-      accept: 確認
+      accept: 確認する
       cancel: キャンセル
     switch:
       cancel: キャンセル
-      checked: オン
-      unchecked: オフ
+      checked: 有効
+      unchecked: 無効
     tour:
-      previous: 前へ
+      previous: 前
       next: 次へ
       done: 完了
       close: ツアーを閉じる
@@ -2827,20 +2827,20 @@ ja:
       cancel: このアップロードをキャンセル
       cancelled: キャンセルされました
       failed: アップロードに失敗しました
-      refused_size: '%name% は %max% より大きく、この場所が受け入れる最大サイズです'
-      refused_type: '%name% はこの場所が受け入れるファイルの種類ではありません (%accept%)'
+      refused_size: '%name% は %max% を超えています。ここで許可されている最大サイズです。'
+      refused_type: '%name% はここで許可されているファイルタイプではありません (%accept%)'
       status:
-        queued: 待機中
-        uploading: 送信中
+        queued: 保留中
+        uploading: アップロード中
         success: 完了
-        error: 失敗
+        error: エラー
     embed:
       close: 閉じる
     document:
       open: 新しいウィンドウで開く
       download: ダウンロード
     form:
-      optional: (任意)
+      optional: （任意）
       save: 保存
       failed: 保存されませんでした。もう一度お試しください。
     menu:
@@ -2849,9 +2849,9 @@ ja:
       close_left: メニューを閉じる
       open_right: サイドパネルを開く
       close_right: サイドパネルを閉じる
-      more: その他のオプション
-      filter: フィルター
-      filter_empty: 一致するものはありません
+      more: オプションをもっと見る
+      filter: フィルタ
+      filter_empty: 一致する結果はありません
     zone:
       split_h: 左右に分割
       split_v: 上下に分割
@@ -2859,17 +2859,17 @@ ja:
       empty: 空の領域
       collapse: 折りたたむ
       expand: 展開する
-      resize: サイズ変更
+      resize: サイズを変更
       lock_width: 幅を固定
       lock_height: 高さを固定
       sized_by_content: 内容に合わせたサイズ
     crop:
       area: トリミングエリア
-      handle: トリミングエリアのサイズ変更
+      handle: トリミングエリアのサイズを変更
     copy:
       copy: コピー
       copied: コピーしました
-      failed: コピーできませんでした。テキストを選択してください。
+      failed: コピーに失敗しました。テキストを選択してください。
 
 ko:
   frontend:
@@ -2886,57 +2886,57 @@ ko:
       offline: 오프라인
     placeholder:
       pending: '생성 중…'
-    loading: '로딩 중...'
-    environment: '%env% 환경: 여기 표시된 것은 운영 환경이 아닙니다'
+    environment: '환경 %env% : 여기 표시된 내용은 실제 운영 환경이 아닙니다.'
     dev_menu: '개발 도구'
     develop_toolbar: '개발 도구 모음'
     diff:
       none: (없음)
     number_stepper:
-      less: '하나 적게'
-      more: '하나 더'
+      less: '하나 줄이기'
+      more: '하나 더하기'
     period:
       label: 기간
-      unit: '기간 종류'
-      unit_month: 월
+      unit: '기간 유형'
+      unit_month: 개월
       unit_year: 년
       unit_days: '%days% 일'
-      last_days: '지난 %days% 일'
+      last_days: '%days% 지난 일'
       previous: 이전
       next: 다음
       today: 오늘
     file_input:
-      hint_one: '여기에 파일을 드롭하거나 선택하세요'
-      hint_many: '여기에 파일을 드롭하거나 선택하세요'
+      hint_one: '여기에 파일을 드래그하거나 선택하세요.'
+      hint_many: '여기에 파일을 드래그하거나 선택하세요.'
       pick: 선택
       count: '%count% 파일'
       remove: 제거
     theme:
       label: 테마
       custom: '사용자 정의'
-    no_data: '데이터가 없습니다'
+    loading: '로딩 중...'
+    no_data: '데이터 없음'
     explorer:
       root: 파일
       back: 뒤로
       forward: 앞으로
-      up: '상위 폴더로 가기'
+      up: '상위 폴더로 이동'
       path: 위치
       filter: '이 폴더 필터링'
       view_list: '목록 보기'
       view_grid: '그리드 보기'
-      refresh: '다시 읽기'
+      refresh: '새로 고침'
       loading: '로딩 중'
       failed: '이 폴더를 읽을 수 없습니다.'
       empty: '이 폴더는 비어 있습니다.'
-      empty_filtered: '여기 필터에 맞는 항목이 없습니다.'
-      more: '%count%개 더 보기'
+      empty_filtered: '필터와 일치하는 항목이 없습니다.'
+      more: '%count% 더 보기'
       count: '%count% 항목'
       selected: '%count% 선택됨, %size%'
       folder: 폴더
       file: 파일
       column:
         name: 이름
-        kind: 종류
+        kind: 유형
         size: 크기
         modifiedAt: 수정됨
     filter:
@@ -2963,16 +2963,16 @@ ko:
       suggest: '%tag% 추가'
       suggestions: 제안
     diff_text:
-      same: '변경된 사항이 없습니다.'
+      same: '변경 사항이 없습니다.'
       folded: '%count% 줄이 변경되지 않음'
     color_input:
       pick: '색상 선택'
-      swatches: '제공된 색상'
+      swatches: '추천 색상'
     field_versions:
       version: 버전
       current: '현재 버전'
       draft: 초안
-      take: '이 버전으로 복원'
+      take: '이 버전으로 되돌리기'
     field_expression:
       to_expression: 표현식
       to_value: 값
@@ -2996,22 +2996,6 @@ ko:
       down: '아래로 이동'
     stepper:
       label: 단계
-    table:
-      select_all: '모든 행 선택'
-      select_row: '이 행 선택'
-      selected: '%count% 선택됨'
-      total: '총 %count%'
-      actions: 작업
-      apply: 적용
-      sorted_asc: '%column% 기준으로 오름차순 정렬됨'
-      sorted_desc: '%column% 기준으로 내림차순 정렬됨'
-      sort_reset: '원래 순서로 돌아가기'
-      empty_filtered: '일치하는 항목이 없습니다.'
-      clear_filters: '모두 표시'
-      retry: '다시 시도'
-      search: 검색
-      results: '%count% 발견됨'
-      open: '상세 정보 열기'
     grid:
       add: '이 행 추가'
       delete: '이 행 삭제'
@@ -3021,19 +3005,35 @@ ko:
       import:
         file: '파일 가져오기'
         no_table: '이 파일에서 테이블을 찾을 수 없습니다.'
-        header: '첫 번째 행이 열 이름을 지정합니다'
-        missing: '열이 없습니다: %columns%'
+        header: '첫 번째 행이 열 이름을 지정합니다.'
+        missing: '어떤 열도 다음을 포함하지 않습니다: %columns%'
         column: '열 %index%'
-        skip: 생략
+        skip: 건너뛰기
         submit: '%count% 행 추가'
         cancel: 취소
+    table:
+      select_all: '모든 행 선택'
+      select_row: '이 행 선택'
+      selected: '%count% 선택됨'
+      total: '총 %count%'
+      actions: 작업
+      apply: 적용
+      sorted_asc: '%column% 기준으로 오름차순 정렬'
+      sorted_desc: '%column% 기준으로 내림차순 정렬'
+      sort_reset: '원래 순서로 되돌리기'
+      empty_filtered: '결과 없음.'
+      clear_filters: '모두 보기'
+      retry: 재시도
+      search: 검색
+      results: '%count% 발견됨'
+      open: '세부 사항 열기'
     confirm:
       accept: 확인
       cancel: 취소
     switch:
       cancel: 취소
-      checked: 켜짐
-      unchecked: 꺼짐
+      checked: 활성화됨
+      unchecked: 비활성화됨
     tour:
       previous: 이전
       next: 다음
@@ -3041,18 +3041,18 @@ ko:
       close: '투어 닫기'
       progress: '%current% / %total%'
     upload:
-      hint: '여기에 파일을 드롭하거나 선택하세요'
+      hint: '여기에 파일을 드래그하거나 선택하세요.'
       pick: 업로드
       title: 업로드
-      progress: '업로드 — %done% / %count%'
+      progress: '업로드 중 — %done% / %count%'
       cancel: '이 업로드 취소'
       cancelled: 취소됨
       failed: '업로드 실패'
-      refused_size: '%name%는 %max%보다 큽니다, 이 공간이 허용하는 최대 크기입니다'
-      refused_type: '%name%는 이 공간에서 허용되는 파일 종류가 아닙니다 (%accept%)'
+      refused_size: '%name%가 %max%을 초과하여 여기서 허용되는 최대 크기입니다.'
+      refused_type: '%name%는 여기서 허용되지 않는 파일 유형입니다 (%accept%)'
       status:
         queued: '대기 중'
-        uploading: '전송 중'
+        uploading: '업로드 중'
         success: 완료
         error: 실패
     embed:
@@ -3066,13 +3066,13 @@ ko:
       failed: '저장되지 않았습니다. 다시 시도하세요.'
     menu:
       navigation: 탐색
-      open_left: '메뉴 열기'
-      close_left: '메뉴 닫기'
-      open_right: '사이드 패널 열기'
-      close_right: '사이드 패널 닫기'
+      open_left: '왼쪽 메뉴 열기'
+      close_left: '왼쪽 메뉴 닫기'
+      open_right: '오른쪽 패널 열기'
+      close_right: '오른쪽 패널 닫기'
       more: '더 많은 옵션'
-      filter: 필터
-      filter_empty: '일치하는 항목이 없습니다'
+      filter: 필터링
+      filter_empty: '일치하는 결과 없음'
     zone:
       split_h: '좌우로 분할'
       split_v: '상하로 분할'
@@ -3085,12 +3085,12 @@ ko:
       lock_height: '높이 고정'
       sized_by_content: '내용에 맞춘 크기'
     crop:
-      area: '자르기 영역'
-      handle: '자르기 영역 크기 조정'
+      area: '크롭 영역'
+      handle: '크롭 영역 크기 조정'
     copy:
       copy: 복사
       copied: 복사됨
-      failed: '복사할 수 없습니다. 대신 텍스트를 선택하세요.'
+      failed: '복사할 수 없습니다. 텍스트를 선택하세요.'
 
 nl:
   frontend:
@@ -3107,10 +3107,9 @@ nl:
       offline: Offline
     placeholder:
       pending: 'Wordt gemaakt…'
-    loading: Laden...
-    environment: '%env% omgeving: wat hier wordt weergegeven is niet productie'
-    dev_menu: Ontwikkelingstools
-    develop_toolbar: Ontwikkelwerkbalk
+    environment: 'Omgeving %env% : wat hier wordt weergegeven is niet de productie'
+    dev_menu: Ontwikkeltools
+    develop_toolbar: Ontwikkelbalk
     diff:
       none: (niets)
     number_stepper:
@@ -3118,11 +3117,11 @@ nl:
       more: 'Één meer'
     period:
       label: Periode
-      unit: 'Soort periode'
+      unit: 'Type periode'
       unit_month: Maand
       unit_year: Jaar
       unit_days: '%days% dagen'
-      last_days: 'Laatste %days% dagen'
+      last_days: '%days% laatste dagen'
       previous: Vorige
       next: Volgende
       today: Vandaag
@@ -3135,21 +3134,22 @@ nl:
     theme:
       label: Thema
       custom: Aangepast
+    loading: Laden...
     no_data: 'Geen gegevens'
     explorer:
       root: Bestanden
       back: Terug
-      forward: Vooruit
-      up: 'Één map omhoog'
+      forward: Volgende
+      up: 'Een map omhoog'
       path: Locatie
       filter: 'Filter deze map'
-      view_list: 'Als lijst'
-      view_grid: 'Als raster'
-      refresh: 'Opnieuw lezen'
+      view_list: 'Als lijst weergeven'
+      view_grid: 'Als raster weergeven'
+      refresh: Vernieuwen
       loading: Laden
       failed: 'Deze map kon niet worden gelezen.'
       empty: 'Deze map is leeg.'
-      empty_filtered: 'Niets hier voldoet aan de filter.'
+      empty_filtered: 'Er is hier niets dat aan de filter voldoet.'
       more: 'Toon %count% meer'
       count: '%count% items'
       selected: '%count% geselecteerd, %size%'
@@ -3157,7 +3157,7 @@ nl:
       file: Bestand
       column:
         name: Naam
-        kind: Soort
+        kind: Type
         size: Grootte
         modifiedAt: Gewijzigd
     filter:
@@ -3179,36 +3179,36 @@ nl:
       filter: Filteren…
       filter_empty: 'Niets komt overeen.'
     tags_input:
-      add: 'Voeg een label toe…'
-      remove: Verwijder
+      add: 'Tag toevoegen…'
+      remove: Verwijderen
       suggest: 'Voeg %tag% toe'
       suggestions: Suggesties
     diff_text:
       same: 'Er is niets veranderd.'
-      folded: '%count% regels ongewijzigd'
+      folded: '%count% onveranderde regels'
     color_input:
       pick: 'Kies een kleur'
-      swatches: 'Aangeboden kleuren'
+      swatches: Voorstelkleuren
     field_versions:
       version: Versie
       current: 'Huidige versie'
       draft: Concept
-      take: 'Neem deze versie terug'
+      take: 'Neem deze versie over'
     field_expression:
       to_expression: Expressie
       to_value: Waarde
     field_open:
-      label: Open
+      label: Openen
     search_select:
       search: Zoeken…
       loading: Zoeken…
-      empty: 'Geen resultaat'
+      empty: 'Geen resultaten'
       none: —
     key_value:
       key: Sleutel
       value: Waarde
       add: 'Nieuwe sleutel…'
-      remove: Verwijder
+      remove: Verwijderen
       duplicate: 'Deze sleutel is twee keer geschreven.'
     collection:
       add: Toevoegen
@@ -3217,6 +3217,21 @@ nl:
       down: Omlaag
     stepper:
       label: Stappen
+    grid:
+      add: 'Voeg deze rij toe'
+      delete: 'Verwijder deze rij'
+      saving: Opslaan…
+      saved: Opgeslagen
+      error: 'Niet opgeslagen'
+      import:
+        file: 'Bestand importeren'
+        no_table: 'Geen tabel gevonden in dit bestand.'
+        header: 'De eerste regel benoemt de kolommen'
+        missing: 'Geen kolom bevat: %columns%'
+        column: 'Kolom %index%'
+        skip: Overslaan
+        submit: 'Voeg %count% rijen toe'
+        cancel: Annuleren
     table:
       select_all: 'Selecteer alle rijen'
       select_row: 'Selecteer deze rij'
@@ -3226,35 +3241,20 @@ nl:
       apply: Toepassen
       sorted_asc: 'Gesorteerd op %column%, oplopend'
       sorted_desc: 'Gesorteerd op %column%, aflopend'
-      sort_reset: 'Terug naar de originele volgorde'
-      empty_filtered: 'Niets komt overeen.'
-      clear_filters: 'Toon alles'
-      retry: 'Probeer opnieuw'
+      sort_reset: 'Terug naar de oorspronkelijke volgorde'
+      empty_filtered: 'Geen resultaten.'
+      clear_filters: 'Alles weergeven'
+      retry: 'Opnieuw proberen'
       search: Zoeken
       results: '%count% gevonden'
-      open: 'Open de details'
-    grid:
-      add: 'Deze rij toevoegen'
-      delete: 'Deze rij verwijderen'
-      saving: Opslaan…
-      saved: Opgeslagen
-      error: 'Niet opgeslagen'
-      import:
-        file: 'Een bestand importeren'
-        no_table: 'Er is geen tabel gevonden in dit bestand.'
-        header: 'De eerste rij benoemt de kolommen'
-        missing: 'Geen kolom bevat: %columns%'
-        column: 'Kolom %index%'
-        skip: Overslaan
-        submit: 'Voeg %count% rijen toe'
-        cancel: Annuleren
+      open: 'Open details'
     confirm:
       accept: Bevestigen
       cancel: Annuleren
     switch:
       cancel: Annuleren
-      checked: Aan
-      unchecked: Uit
+      checked: Geactiveerd
+      unchecked: Deactiveerd
     tour:
       previous: Vorige
       next: Volgende
@@ -3269,17 +3269,17 @@ nl:
       cancel: 'Annuleer deze upload'
       cancelled: Geannuleerd
       failed: 'De upload is mislukt'
-      refused_size: '%name% is groter dan %max%, het maximale dat deze plaats aanneemt'
-      refused_type: '%name% is geen soort bestand die deze plaats aanneemt (%accept%)'
+      refused_size: '%name% overschrijdt %max%, de maximale toegestane grootte hier'
+      refused_type: '%name% is geen geaccepteerd bestandstype hier (%accept%)'
       status:
-        queued: Wachten
-        uploading: Verzenden
+        queued: 'In wachtrij'
+        uploading: Uploading
         success: Klaar
-        error: Mislukt
+        error: Fout
     embed:
       close: Sluiten
     document:
-      open: 'Open in een nieuw venster'
+      open: 'Openen in een nieuw venster'
       download: Downloaden
     form:
       optional: (optioneel)
@@ -3287,13 +3287,13 @@ nl:
       failed: 'Niet opgeslagen. Probeer opnieuw.'
     menu:
       navigation: Navigatie
-      open_left: 'Open het menu'
-      close_left: 'Sluit het menu'
-      open_right: 'Open het zijpaneel'
-      close_right: 'Sluit het zijpaneel'
+      open_left: 'Menu openen'
+      close_left: 'Menu sluiten'
+      open_right: 'Zijpaneel openen'
+      close_right: 'Zijpaneel sluiten'
       more: 'Meer opties'
-      filter: Filter
-      filter_empty: 'Niets komt overeen'
+      filter: Filteren
+      filter_empty: 'Geen overeenkomende resultaten'
     zone:
       split_h: 'Naast elkaar splitsen'
       split_v: 'Onder elkaar splitsen'
@@ -3301,17 +3301,17 @@ nl:
       empty: 'Lege zone'
       collapse: Samenvouwen
       expand: Uitvouwen
-      resize: 'Grootte wijzigen'
+      resize: 'Formaat wijzigen'
       lock_width: 'Breedte vastzetten'
       lock_height: 'Hoogte vastzetten'
       sized_by_content: 'Grootte volgt de inhoud'
     crop:
       area: Bijsnijdgebied
-      handle: 'Bijsnijdgebied aanpassen'
+      handle: 'Formaat bijsnijdgebied wijzigen'
     copy:
       copy: Kopiëren
       copied: Gekopieerd
-      failed: 'Kon niet kopiëren, selecteer de tekst in plaats daarvan'
+      failed: 'Kopiëren niet mogelijk, selecteer de tekst'
 
 pl:
   frontend:
@@ -3328,22 +3328,21 @@ pl:
       offline: Niedostępny
     placeholder:
       pending: Generowanie…
-    loading: Ładowanie...
-    environment: '%env% środowisko: to co jest tutaj pokazane, to nie produkcja'
-    dev_menu: 'Narzędzia deweloperskie'
-    develop_toolbar: 'Pasek narzędzi dewelopera'
+    environment: 'Środowisko %env% : to, co jest tutaj wyświetlane, nie jest produkcją'
+    dev_menu: 'Narzędzia dewelopera'
+    develop_toolbar: 'Pasek dewelopera'
     diff:
       none: (nic)
     number_stepper:
-      less: 'Jedna mniej'
-      more: 'Jedna więcej'
+      less: 'O jeden mniej'
+      more: 'O jeden więcej'
     period:
       label: Okres
-      unit: 'Rodzaj okresu'
+      unit: 'Typ okresu'
       unit_month: Miesiąc
       unit_year: Rok
       unit_days: '%days% dni'
-      last_days: 'Ostatnie %days% dni'
+      last_days: '%days% ostatnich dni'
       previous: Poprzedni
       next: Następny
       today: Dziś
@@ -3355,18 +3354,19 @@ pl:
       remove: Usuń
     theme:
       label: Motyw
-      custom: Niestandardowy
+      custom: Dostosowany
+    loading: Ładowanie...
     no_data: 'Brak danych'
     explorer:
       root: Pliki
       back: Wstecz
       forward: Dalej
-      up: 'Do góry o jeden folder'
+      up: 'Przejdź wyżej'
       path: Lokalizacja
       filter: 'Filtruj ten folder'
-      view_list: 'Jako lista'
-      view_grid: 'Jako siatka'
-      refresh: 'Przeczytaj ponownie'
+      view_list: 'W formie listy'
+      view_grid: 'W formie siatki'
+      refresh: Odśwież
       loading: Ładowanie
       failed: 'Nie można odczytać tego folderu.'
       empty: 'Ten folder jest pusty.'
@@ -3378,7 +3378,7 @@ pl:
       file: Plik
       column:
         name: Nazwa
-        kind: Rodzaj
+        kind: Typ
         size: Rozmiar
         modifiedAt: Zmodyfikowany
     filter:
@@ -3387,8 +3387,8 @@ pl:
       summary_more: '%label%: %value% +%more%'
     pagination:
       label: Pagowanie
-      previous: Poprzednia
-      next: Następna
+      previous: Poprzedni
+      next: Następny
       page: Strona
       ellipsis: …
     inline_edit:
@@ -3406,15 +3406,15 @@ pl:
       suggestions: Sugestie
     diff_text:
       same: 'Nic się nie zmieniło.'
-      folded: '%count% wierszy bez zmian'
+      folded: '%count% wierszy niezmienionych'
     color_input:
       pick: 'Wybierz kolor'
-      swatches: 'Dostępne kolory'
+      swatches: 'Proponowane kolory'
     field_versions:
       version: Wersja
       current: 'Bieżąca wersja'
-      draft: 'Wersja robocza'
-      take: 'Przywróć tę wersję'
+      draft: Robocza
+      take: 'Wróć do tej wersji'
     field_expression:
       to_expression: Wyrażenie
       to_value: Wartość
@@ -3422,7 +3422,7 @@ pl:
       label: Otwórz
     search_select:
       search: Szukaj…
-      loading: Wyszukiwanie…
+      loading: Szukam…
       empty: 'Brak wyników'
       none: —
     key_value:
@@ -3430,7 +3430,7 @@ pl:
       value: Wartość
       add: 'Nowy klucz…'
       remove: Usuń
-      duplicate: 'Ten klucz jest zapisany dwukrotnie.'
+      duplicate: 'Ten klucz jest zapisany dwa razy.'
     collection:
       add: Dodaj
       remove: Usuń
@@ -3438,22 +3438,6 @@ pl:
       down: 'Przenieś w dół'
     stepper:
       label: Kroki
-    table:
-      select_all: 'Wybierz wszystkie wiersze'
-      select_row: 'Wybierz ten wiersz'
-      selected: '%count% wybranych'
-      total: '%count% łącznie'
-      actions: Akcje
-      apply: Zastosuj
-      sorted_asc: 'Posortowane według %column%, rosnąco'
-      sorted_desc: 'Posortowane według %column%, malejąco'
-      sort_reset: 'Powrót do pierwotnej kolejności'
-      empty_filtered: 'Nic nie pasuje.'
-      clear_filters: 'Pokaż wszystko'
-      retry: 'Spróbuj ponownie'
-      search: Szukaj
-      results: 'Znaleziono %count%'
-      open: 'Otwórz szczegóły'
     grid:
       add: 'Dodaj ten wiersz'
       delete: 'Usuń ten wiersz'
@@ -3462,25 +3446,41 @@ pl:
       error: 'Nie zapisano'
       import:
         file: 'Importuj plik'
-        no_table: 'Nie znaleziono tabeli w tym pliku.'
-        header: 'Pierwszy wiersz nazywa kolumny'
-        missing: 'Brak kolumny: %columns%'
+        no_table: 'Brak tabeli w tym pliku.'
+        header: 'Pierwszy wiersz nazwie kolumny'
+        missing: 'Brak kolumny zawierającej: %columns%'
         column: 'Kolumna %index%'
         skip: Pomiń
         submit: 'Dodaj %count% wierszy'
         cancel: Anuluj
+    table:
+      select_all: 'Zaznacz wszystkie wiersze'
+      select_row: 'Zaznacz ten wiersz'
+      selected: '%count% wybranych'
+      total: '%count% łącznie'
+      actions: Akcje
+      apply: Zastosuj
+      sorted_asc: 'Posortowane według %column%, rosnąco'
+      sorted_desc: 'Posortowane według %column%, malejąco'
+      sort_reset: 'Przywróć pierwotną kolejność'
+      empty_filtered: 'Brak wyników.'
+      clear_filters: 'Pokaż wszystko'
+      retry: 'Spróbuj ponownie'
+      search: Szukaj
+      results: '%count% znalezionych'
+      open: 'Otwórz szczegóły'
     confirm:
       accept: Potwierdź
       cancel: Anuluj
     switch:
       cancel: Anuluj
-      checked: Włączony
-      unchecked: Wyłączony
+      checked: Włączone
+      unchecked: Wyłączone
     tour:
       previous: Poprzedni
       next: Następny
-      done: Zrobione
-      close: 'Zamknij wycieczkę'
+      done: Zakończono
+      close: 'Zamknij wizytę'
       progress: '%current% / %total%'
     upload:
       hint: 'Przeciągnij pliki tutaj lub wybierz je'
@@ -3490,20 +3490,20 @@ pl:
       cancel: 'Anuluj to przesyłanie'
       cancelled: Anulowane
       failed: 'Przesyłanie nie powiodło się'
-      refused_size: '%name% jest większy niż %max%, maksymalnie to miejsce przyjmuje'
-      refused_type: '%name% nie jest rodzajem pliku, który to miejsce przyjmuje (%accept%)'
+      refused_size: '%name% przekracza %max%, maksymalny dozwolony rozmiar tutaj'
+      refused_type: '%name% nie jest akceptowanym typem pliku tutaj (%accept%)'
       status:
-        queued: Oczekiwanie
-        uploading: Wysyłanie
-        success: Zrobione
-        error: Niepowodzenie
+        queued: 'W kolejce'
+        uploading: 'Przesyłanie w toku'
+        success: Zakończono
+        error: Błąd
     embed:
       close: Zamknij
     document:
       open: 'Otwórz w nowym oknie'
       download: Pobierz
     form:
-      optional: (opcjonalne)
+      optional: (opcjonalnie)
       save: Zapisz
       failed: 'Nie zapisano. Spróbuj ponownie.'
     menu:
@@ -3514,7 +3514,7 @@ pl:
       close_right: 'Zamknij panel boczny'
       more: 'Więcej opcji'
       filter: Filtruj
-      filter_empty: 'Nic nie pasuje'
+      filter_empty: 'Brak pasujących wyników'
     zone:
       split_h: 'Podziel obok siebie'
       split_v: 'Podziel jeden nad drugim'
@@ -3532,7 +3532,7 @@ pl:
     copy:
       copy: Kopiuj
       copied: Skopiowano
-      failed: 'Nie można skopiować, wybierz tekst zamiast tego'
+      failed: 'Nie można skopiować, zaznacz tekst'
 
 pt_BR:
   frontend:
@@ -3549,10 +3549,9 @@ pt_BR:
       offline: Offline
     placeholder:
       pending: Gerando…
-    loading: Carregando...
-    environment: '%env% ambiente: o que está mostrado aqui não é produção'
+    environment: 'Ambiente %env% : o que está exibido aqui não é a produção'
     dev_menu: 'Ferramentas de desenvolvimento'
-    develop_toolbar: 'Barra de ferramentas de desenvolvimento'
+    develop_toolbar: 'Barra de desenvolvimento'
     diff:
       none: (nada)
     number_stepper:
@@ -3564,35 +3563,36 @@ pt_BR:
       unit_month: Mês
       unit_year: Ano
       unit_days: '%days% dias'
-      last_days: 'Últimos %days% dias'
+      last_days: '%days% últimos dias'
       previous: Anterior
       next: Próximo
       today: Hoje
     file_input:
-      hint_one: 'Solte um arquivo aqui ou escolha-o'
-      hint_many: 'Solte arquivos aqui ou escolha-os'
+      hint_one: 'Solte um arquivo aqui, ou escolha-o'
+      hint_many: 'Solte arquivos aqui, ou escolha-os'
       pick: Escolher
       count: '%count% arquivos'
       remove: Remover
     theme:
       label: Tema
       custom: Personalizado
-    no_data: 'Nenhum dado'
+    loading: Carregando...
+    no_data: 'Sem dados'
     explorer:
       root: Arquivos
       back: Voltar
       forward: Avançar
-      up: 'Subir uma pasta'
+      up: 'Subir um diretório'
       path: Localização
-      filter: 'Filtrar esta pasta'
-      view_list: 'Como uma lista'
-      view_grid: 'Como uma grade'
-      refresh: 'Ler novamente'
+      filter: 'Filtrar este diretório'
+      view_list: 'Modo lista'
+      view_grid: 'Modo grade'
+      refresh: Recarregar
       loading: Carregando
-      failed: 'Esta pasta não pôde ser lida.'
-      empty: 'Esta pasta está vazia.'
+      failed: 'Não foi possível ler este diretório.'
+      empty: 'Este diretório está vazio.'
       empty_filtered: 'Nada aqui corresponde ao filtro.'
-      more: 'Mostrar %count% mais'
+      more: 'Mostrar %count% a mais'
       count: '%count% itens'
       selected: '%count% selecionados, %size%'
       folder: Pasta
@@ -3630,12 +3630,12 @@ pt_BR:
       folded: '%count% linhas inalteradas'
     color_input:
       pick: 'Escolher uma cor'
-      swatches: 'Cores oferecidas'
+      swatches: 'Cores sugeridas'
     field_versions:
       version: Versão
       current: 'Versão atual'
       draft: Rascunho
-      take: 'Reverter para esta versão'
+      take: 'Retomar esta versão'
     field_expression:
       to_expression: Expressão
       to_value: Valor
@@ -3644,7 +3644,7 @@ pt_BR:
     search_select:
       search: Pesquisar…
       loading: Pesquisando…
-      empty: 'Sem resultado'
+      empty: 'Nenhum resultado'
       none: —
     key_value:
       key: Chave
@@ -3658,23 +3658,7 @@ pt_BR:
       up: 'Mover para cima'
       down: 'Mover para baixo'
     stepper:
-      label: Passos
-    table:
-      select_all: 'Selecionar todas as linhas'
-      select_row: 'Selecionar esta linha'
-      selected: '%count% selecionados'
-      total: '%count% no total'
-      actions: Ações
-      apply: Aplicar
-      sorted_asc: 'Ordenado por %column%, em ordem crescente'
-      sorted_desc: 'Ordenado por %column%, em ordem decrescente'
-      sort_reset: 'Voltar à ordem original'
-      empty_filtered: 'Nada corresponde.'
-      clear_filters: 'Mostrar tudo'
-      retry: 'Tente novamente'
-      search: Pesquisar
-      results: '%count% encontrados'
-      open: 'Abrir os detalhes'
+      label: Etapas
     grid:
       add: 'Adicionar esta linha'
       delete: 'Excluir esta linha'
@@ -3683,20 +3667,36 @@ pt_BR:
       error: 'Não salvo'
       import:
         file: 'Importar um arquivo'
-        no_table: 'Nenhuma tabela foi encontrada neste arquivo.'
+        no_table: 'Nenhuma tabela encontrada neste arquivo.'
         header: 'A primeira linha nomeia as colunas'
         missing: 'Nenhuma coluna contém: %columns%'
         column: 'Coluna %index%'
-        skip: 'Deixar de fora'
+        skip: Ignorar
         submit: 'Adicionar %count% linhas'
         cancel: Cancelar
+    table:
+      select_all: 'Selecionar todas as linhas'
+      select_row: 'Selecionar esta linha'
+      selected: '%count% selecionados'
+      total: '%count% no total'
+      actions: Ações
+      apply: Aplicar
+      sorted_asc: 'Classificado por %column%, crescente'
+      sorted_desc: 'Classificado por %column%, decrescente'
+      sort_reset: 'Voltar à ordem original'
+      empty_filtered: 'Nenhum resultado.'
+      clear_filters: 'Mostrar tudo'
+      retry: 'Tentar novamente'
+      search: Pesquisar
+      results: '%count% encontrados'
+      open: 'Abrir detalhes'
     confirm:
       accept: Confirmar
       cancel: Cancelar
     switch:
       cancel: Cancelar
-      checked: Ligado
-      unchecked: Desligado
+      checked: Ativado
+      unchecked: Desativado
     tour:
       previous: Anterior
       next: Próximo
@@ -3704,20 +3704,20 @@ pt_BR:
       close: 'Fechar o tour'
       progress: '%current% / %total%'
     upload:
-      hint: 'Solte arquivos aqui ou escolha-os'
+      hint: 'Solte arquivos aqui, ou escolha-os'
       pick: Enviar
       title: Envios
       progress: 'Envios — %done% / %count%'
       cancel: 'Cancelar este envio'
       cancelled: Cancelado
       failed: 'O envio falhou'
-      refused_size: '%name% é maior que %max%, o máximo que este local aceita'
-      refused_type: '%name% não é um tipo de arquivo que este local aceita (%accept%)'
+      refused_size: '%name% excede %max%, o tamanho máximo aceito aqui'
+      refused_type: '%name% não é um tipo de arquivo aceito aqui (%accept%)'
       status:
-        queued: Aguardando
+        queued: 'Em espera'
         uploading: Enviando
-        success: Feito
-        error: Falhou
+        success: Concluído
+        error: Erro
     embed:
       close: Fechar
     document:
@@ -3729,13 +3729,13 @@ pt_BR:
       failed: 'Não salvo. Tente novamente.'
     menu:
       navigation: Navegação
-      open_left: 'Abrir o menu'
-      close_left: 'Fechar o menu'
-      open_right: 'Abrir o painel lateral'
-      close_right: 'Fechar o painel lateral'
+      open_left: 'Abrir menu'
+      close_left: 'Fechar menu'
+      open_right: 'Abrir painel lateral'
+      close_right: 'Fechar painel lateral'
       more: 'Mais opções'
       filter: Filtrar
-      filter_empty: 'Nada corresponde'
+      filter_empty: 'Nenhum resultado correspondente'
     zone:
       split_h: 'Dividir lado a lado'
       split_v: 'Dividir uma acima da outra'
@@ -3753,7 +3753,7 @@ pt_BR:
     copy:
       copy: Copiar
       copied: Copiado
-      failed: 'Não foi possível copiar, selecione o texto em vez disso'
+      failed: 'Cópia falhou, selecione o texto'
 
 ru:
   frontend:
@@ -3770,10 +3770,9 @@ ru:
       offline: 'Не в сети'
     placeholder:
       pending: Создаётся…
-    loading: Загрузка...
-    environment: '%env% окружение: то, что показано здесь, не является производственным'
+    environment: 'Среда %env% : отображаемое здесь не является продукцией'
     dev_menu: 'Инструменты разработки'
-    develop_toolbar: 'Панель разработчика'
+    develop_toolbar: 'Панель разработки'
     diff:
       none: (ничего)
     number_stepper:
@@ -3790,32 +3789,33 @@ ru:
       next: Следующий
       today: Сегодня
     file_input:
-      hint_one: 'Переместите файл сюда или выберите его'
-      hint_many: 'Переместите файлы сюда или выберите их'
+      hint_one: 'Перетащите файл сюда или выберите его'
+      hint_many: 'Перетащите файлы сюда или выберите их'
       pick: Выбрать
       count: '%count% файлов'
       remove: Удалить
     theme:
       label: Тема
       custom: Пользовательская
+    loading: Загрузка...
     no_data: 'Нет данных'
     explorer:
       root: Файлы
       back: Назад
       forward: Вперед
-      up: 'На уровень выше'
+      up: 'Подняться на уровень выше'
       path: Местоположение
-      filter: 'Фильтровать эту папку'
+      filter: 'Отфильтровать эту папку'
       view_list: 'В виде списка'
       view_grid: 'В виде сетки'
       refresh: Обновить
       loading: Загрузка
       failed: 'Эту папку не удалось прочитать.'
       empty: 'Эта папка пуста.'
-      empty_filtered: 'Здесь нет элементов, соответствующих фильтру.'
+      empty_filtered: 'Здесь ничего не соответствует фильтру.'
       more: 'Показать еще %count%'
       count: '%count% элементов'
-      selected: 'Выбрано %count%, %size%'
+      selected: '%count% выбрано, %size%'
       folder: Папка
       file: Файл
       column:
@@ -3829,8 +3829,8 @@ ru:
       summary_more: '%label%: %value% +%more%'
     pagination:
       label: Пагинация
-      previous: Предыдущая
-      next: Следующая
+      previous: Предыдущий
+      next: Следующий
       page: Страница
       ellipsis: …
     inline_edit:
@@ -3851,12 +3851,12 @@ ru:
       folded: '%count% строк без изменений'
     color_input:
       pick: 'Выбрать цвет'
-      swatches: 'Предлагаемые цвета'
+      swatches: 'Предложенные цвета'
     field_versions:
       version: Версия
       current: 'Текущая версия'
       draft: Черновик
-      take: 'Вернуть эту версию'
+      take: 'Вернуться к этой версии'
     field_expression:
       to_expression: Выражение
       to_value: Значение
@@ -3864,8 +3864,8 @@ ru:
       label: Открыть
     search_select:
       search: Поиск…
-      loading: 'Идет поиск…'
-      empty: 'Нет результата'
+      loading: Поиск…
+      empty: 'Нет результатов'
       none: —
     key_value:
       key: Ключ
@@ -3879,23 +3879,7 @@ ru:
       up: 'Переместить вверх'
       down: 'Переместить вниз'
     stepper:
-      label: Этапы
-    table:
-      select_all: 'Выбрать все строки'
-      select_row: 'Выбрать эту строку'
-      selected: 'Выбрано %count%'
-      total: 'Всего %count%'
-      actions: Действия
-      apply: Применить
-      sorted_asc: 'Сортировка по %column%, по возрастанию'
-      sorted_desc: 'Сортировка по %column%, по убыванию'
-      sort_reset: 'Вернуться к исходному порядку'
-      empty_filtered: 'Ничего не найдено.'
-      clear_filters: 'Показать все'
-      retry: 'Попробовать снова'
-      search: Поиск
-      results: '%count% найдено'
-      open: 'Открыть детали'
+      label: Шаги
     grid:
       add: 'Добавить эту строку'
       delete: 'Удалить эту строку'
@@ -3904,40 +3888,56 @@ ru:
       error: 'Не сохранено'
       import:
         file: 'Импортировать файл'
-        no_table: 'В этом файле не найдена ни одна таблица.'
+        no_table: 'В этом файле не найдено таблицы.'
         header: 'Первая строка называет столбцы'
         missing: 'Нет столбца с: %columns%'
         column: 'Столбец %index%'
-        skip: Пропустить
+        skip: Игнорировать
         submit: 'Добавить %count% строк'
-        cancel: Отмена
+        cancel: Отменить
+    table:
+      select_all: 'Выбрать все строки'
+      select_row: 'Выбрать эту строку'
+      selected: '%count% выбрано'
+      total: 'Всего %count%'
+      actions: Действия
+      apply: Применить
+      sorted_asc: 'Отсортировано по %column%, по возрастанию'
+      sorted_desc: 'Отсортировано по %column%, по убыванию'
+      sort_reset: 'Вернуться к исходному порядку'
+      empty_filtered: 'Нет результатов.'
+      clear_filters: 'Показать все'
+      retry: 'Попробовать снова'
+      search: Поиск
+      results: 'Найдено %count%'
+      open: 'Открыть детали'
     confirm:
       accept: Подтвердить
       cancel: Отменить
     switch:
-      cancel: Отмена
+      cancel: Отменить
       checked: Включено
       unchecked: Выключено
     tour:
       previous: Предыдущий
       next: Следующий
-      done: Готово
+      done: Завершено
       close: 'Закрыть тур'
       progress: '%current% / %total%'
     upload:
-      hint: 'Переместите файлы сюда или выберите их'
+      hint: 'Перетащите файлы сюда или выберите их'
       pick: Загрузить
       title: Загрузки
       progress: 'Загрузки — %done% / %count%'
       cancel: 'Отменить эту загрузку'
       cancelled: Отменено
-      failed: 'Загрузка не удалась'
-      refused_size: '%name% больше чем %max%, максимум, что может принять это место'
-      refused_type: '%name% не является тем типом файла, который может принять это место (%accept%)'
+      failed: 'Загрузка завершилась неудачей'
+      refused_size: '%name% превышает %max%, максимальный допустимый размер здесь'
+      refused_type: '%name% не является допустимым типом файла здесь (%accept%)'
       status:
-        queued: Ожидание
-        uploading: Отправка
-        success: Готово
+        queued: 'В очереди'
+        uploading: Загрузка
+        success: Завершено
         error: Ошибка
     embed:
       close: Закрыть
@@ -3945,7 +3945,7 @@ ru:
       open: 'Открыть в новом окне'
       download: Скачать
     form:
-      optional: '(по желанию)'
+      optional: (необязательно)
       save: Сохранить
       failed: 'Не сохранено. Попробуйте ещё раз.'
     menu:
@@ -3954,9 +3954,9 @@ ru:
       close_left: 'Закрыть меню'
       open_right: 'Открыть боковую панель'
       close_right: 'Закрыть боковую панель'
-      more: 'Дополнительные опции'
-      filter: Фильтр
-      filter_empty: 'Ничего не найдено'
+      more: 'Больше опций'
+      filter: Фильтровать
+      filter_empty: 'Нет соответствующих результатов'
     zone:
       split_h: 'Разделить по горизонтали'
       split_v: 'Разделить по вертикали'
@@ -3972,9 +3972,9 @@ ru:
       area: 'Область обрезки'
       handle: 'Изменить размер области обрезки'
     copy:
-      copy: Копировать
+      copy: Скопировать
       copied: Скопировано
-      failed: 'Не удалось скопировать, выберите текст вместо этого'
+      failed: 'Невозможно скопировать, выберите текст'
 
 th:
   frontend:
@@ -3991,59 +3991,59 @@ th:
       offline: ออฟไลน์
     placeholder:
       pending: กำลังสร้าง…
-    loading: กำลังโหลด...
-    environment: '%env% สภาพแวดล้อม: สิ่งที่แสดงที่นี่ไม่ใช่การผลิต'
+    environment: 'สภาพแวดล้อม %env% : สิ่งที่แสดงที่นี่ไม่ใช่การผลิต'
     dev_menu: เครื่องมือพัฒนา
     develop_toolbar: แถบเครื่องมือพัฒนา
     diff:
-      none: (ไม่มีอะไร)
+      none: (ไม่มี)
     number_stepper:
       less: น้อยลงหนึ่ง
       more: เพิ่มอีกหนึ่ง
     period:
       label: ช่วงเวลา
-      unit: ประเภทของช่วงเวลา
+      unit: ประเภทช่วงเวลา
       unit_month: เดือน
       unit_year: ปี
       unit_days: '%days% วัน'
-      last_days: 'ช่วงเวลา %days% วันที่ผ่านมา'
+      last_days: '%days% วันที่ผ่านมา'
       previous: ก่อนหน้า
       next: ถัดไป
       today: วันนี้
     file_input:
-      hint_one: 'วางไฟล์ที่นี่ หรือเลือกไฟล์'
-      hint_many: 'วางไฟล์ที่นี่ หรือเลือกไฟล์'
+      hint_one: 'ลากไฟล์มาที่นี่ หรือเลือกไฟล์'
+      hint_many: 'ลากไฟล์มาที่นี่ หรือเลือกไฟล์หลายไฟล์'
       pick: เลือก
       count: '%count% ไฟล์'
-      remove: ลบ
+      remove: นำออก
     theme:
       label: ธีม
       custom: กำหนดเอง
+    loading: กำลังโหลด...
     no_data: ไม่มีข้อมูล
     explorer:
       root: ไฟล์
       back: ย้อนกลับ
-      forward: ไปข้างหน้า
-      up: ขึ้นไปยังโฟลเดอร์หนึ่งระดับ
+      forward: ถัดไป
+      up: ขึ้นไปยังโฟลเดอร์ก่อนหน้า
       path: ที่ตั้ง
       filter: กรองโฟลเดอร์นี้
-      view_list: ดูเป็นรายการ
-      view_grid: ดูเป็นตาราง
-      refresh: อ่านอีกครั้ง
+      view_list: แสดงเป็นรายการ
+      view_grid: แสดงเป็นตาราง
+      refresh: โหลดใหม่
       loading: กำลังโหลด
       failed: ไม่สามารถอ่านโฟลเดอร์นี้ได้
       empty: โฟลเดอร์นี้ว่างเปล่า
-      empty_filtered: ไม่มีสิ่งใดตรงกับตัวกรองที่ตั้งไว้
+      empty_filtered: ไม่มีอะไรที่ตรงกับการกรองที่นี่
       more: 'แสดงเพิ่มอีก %count%'
       count: '%count% รายการ'
-      selected: 'เลือกแล้ว %count% รายการ, %size%'
+      selected: '%count% ที่เลือก, %size%'
       folder: โฟลเดอร์
       file: ไฟล์
       column:
         name: ชื่อ
         kind: ประเภท
         size: ขนาด
-        modifiedAt: แก้ไขล่าสุด
+        modifiedAt: แก้ไขเมื่อ
     filter:
       clear: ล้าง
       summary: '%label%: %value%'
@@ -4064,7 +4064,7 @@ th:
       filter_empty: ไม่มีรายการที่ตรงกัน
     tags_input:
       add: เพิ่มแท็ก…
-      remove: ลบ
+      remove: นำออก
       suggest: 'เพิ่ม %tag%'
       suggestions: คำแนะนำ
     diff_text:
@@ -4072,12 +4072,12 @@ th:
       folded: '%count% บรรทัดไม่เปลี่ยนแปลง'
     color_input:
       pick: เลือกสี
-      swatches: สีที่เสนอ
+      swatches: สีที่แนะนำ
     field_versions:
       version: เวอร์ชัน
       current: เวอร์ชันปัจจุบัน
       draft: ร่าง
-      take: นำเวอร์ชันนี้กลับมา
+      take: กลับไปยังเวอร์ชันนี้
     field_expression:
       to_expression: นิพจน์
       to_value: ค่า
@@ -4089,11 +4089,11 @@ th:
       empty: ไม่มีผลลัพธ์
       none: —
     key_value:
-      key: กุญแจ
+      key: คีย์
       value: ค่า
-      add: กุญแจใหม่…
-      remove: ลบ
-      duplicate: กุญแจนี้เขียนซ้ำสองครั้ง.
+      add: คีย์ใหม่…
+      remove: นำออก
+      duplicate: คีย์นี้ถูกเขียนซ้ำสองครั้ง
     collection:
       add: เพิ่ม
       remove: ลบ
@@ -4101,22 +4101,6 @@ th:
       down: ย้ายลง
     stepper:
       label: ขั้นตอน
-    table:
-      select_all: เลือกทุกแถว
-      select_row: เลือกแถวนี้
-      selected: 'เลือกแล้ว %count% รายการ'
-      total: 'ทั้งหมด %count%'
-      actions: การดำเนินการ
-      apply: ใช้
-      sorted_asc: 'เรียงโดย %column%, จากน้อยไปมาก'
-      sorted_desc: 'เรียงโดย %column%, จากมากไปน้อย'
-      sort_reset: กลับไปยังลำดับเดิม
-      empty_filtered: ไม่มีสิ่งที่ตรงกันเลย.
-      clear_filters: แสดงทุกอย่าง
-      retry: ลองอีกครั้ง
-      search: ค้นหา
-      results: '%count% พบแล้ว'
-      open: เปิดรายละเอียด
     grid:
       add: เพิ่มแถวนี้
       delete: ลบแถวนี้
@@ -4125,39 +4109,55 @@ th:
       error: ไม่สามารถบันทึกได้
       import:
         file: นำเข้าไฟล์
-        no_table: ไม่พบตารางในไฟล์นี้.
+        no_table: ไม่พบตารางในไฟล์นี้
         header: แถวแรกตั้งชื่อคอลัมน์
-        missing: 'ไม่มีคอลัมน์ที่ถือ: %columns%'
+        missing: 'ไม่มีคอลัมน์ใดที่มี: %columns%'
         column: 'คอลัมน์ %index%'
-        skip: ข้ามไป
-        submit: 'เพิ่มแถว %count%'
+        skip: ข้าม
+        submit: 'เพิ่ม %count% แถว'
         cancel: ยกเลิก
+    table:
+      select_all: เลือกทุกแถว
+      select_row: เลือกแถวนี้
+      selected: '%count% ที่เลือก'
+      total: '%count% รวม'
+      actions: การดำเนินการ
+      apply: ใช้
+      sorted_asc: 'เรียงตาม %column% จากน้อยไปมาก'
+      sorted_desc: 'เรียงตาม %column% จากมากไปน้อย'
+      sort_reset: กลับไปยังลำดับเดิม
+      empty_filtered: ไม่มีผลลัพธ์.
+      clear_filters: แสดงทั้งหมด
+      retry: ลองอีกครั้ง
+      search: ค้นหา
+      results: '%count% ที่พบ'
+      open: เปิดรายละเอียด
     confirm:
       accept: ยืนยัน
       cancel: ยกเลิก
     switch:
       cancel: ยกเลิก
-      checked: เปิด
-      unchecked: ปิด
+      checked: เปิดใช้งาน
+      unchecked: ปิดใช้งาน
     tour:
       previous: ก่อนหน้า
       next: ถัดไป
       done: เสร็จสิ้น
-      close: ปิดทัวร์
+      close: ปิดการเดินทาง
       progress: '%current% / %total%'
     upload:
-      hint: 'วางไฟล์ที่นี่ หรือเลือกไฟล์'
+      hint: 'ลากไฟล์มาที่นี่ หรือเลือกไฟล์'
       pick: อัปโหลด
       title: การอัปโหลด
       progress: 'การอัปโหลด — %done% / %count%'
       cancel: ยกเลิกการอัปโหลดนี้
       cancelled: ถูกยกเลิก
       failed: การอัปโหลดล้มเหลว
-      refused_size: '%name% ใหญ่เกินไปสำหรับ %max% ขนาดสูงสุดที่พื้นที่นี้รับได้'
-      refused_type: '%name% ไม่ใช่ประเภทไฟล์ที่พื้นที่นี้รับได้ (%accept%)'
+      refused_size: '%name% เกิน %max% ขนาดสูงสุดที่ยอมรับที่นี่'
+      refused_type: '%name% ไม่ใช่ประเภทไฟล์ที่ยอมรับที่นี่ (%accept%)'
       status:
-        queued: กำลังรอ
-        uploading: กำลังส่ง
+        queued: รออยู่
+        uploading: กำลังอัปโหลด
         success: เสร็จสิ้น
         error: ล้มเหลว
     embed:
@@ -4177,7 +4177,7 @@ th:
       close_right: ปิดแผงด้านข้าง
       more: ตัวเลือกเพิ่มเติม
       filter: กรอง
-      filter_empty: ไม่มีรายการที่ตรงกัน
+      filter_empty: ไม่มีผลลัพธ์ที่ตรงกัน
     zone:
       split_h: แบ่งซ้ายขวา
       split_v: แบ่งบนล่าง
@@ -4195,7 +4195,7 @@ th:
     copy:
       copy: คัดลอก
       copied: คัดลอกแล้ว
-      failed: 'ไม่สามารถคัดลอกได้ กรุณาเลือกข้อความแทน'
+      failed: 'ไม่สามารถคัดลอกได้ กรุณาเลือกข้อความ'
 
 tr:
   frontend:
@@ -4212,15 +4212,14 @@ tr:
       offline: Çevrimdışı
     placeholder:
       pending: Oluşturuluyor…
-    loading: Yükleniyor...
-    environment: '%env% ortam: buradaki görüntü üretim değil'
-    dev_menu: 'Geliştirme araçları'
-    develop_toolbar: 'Geliştirme araç çubuğu'
+    environment: 'Ortam %env% : burada görüntülenen üretim değil'
+    dev_menu: 'Geliştirme Araçları'
+    develop_toolbar: 'Geliştirme Çubuğu'
     diff:
-      none: '(hiçbir şey)'
+      none: (hiçbiri)
     number_stepper:
-      less: 'Biraz az'
-      more: 'Biraz fazla'
+      less: 'Biraz azalt'
+      more: 'Biraz artır'
     period:
       label: Dönem
       unit: 'Dönem türü'
@@ -4232,14 +4231,15 @@ tr:
       next: Sonraki
       today: Bugün
     file_input:
-      hint_one: 'Bir dosyayı buraya bırakın veya seçin'
-      hint_many: 'Dosyaları buraya bırakın veya seçin'
+      hint_one: 'Buraya bir dosya bırakın veya seçin'
+      hint_many: 'Buraya dosyalar bırakın veya seçin'
       pick: Seç
       count: '%count% dosya'
       remove: Kaldır
     theme:
       label: Tema
       custom: Özel
+    loading: Yükleniyor...
     no_data: 'Veri yok'
     explorer:
       root: Dosyalar
@@ -4248,15 +4248,15 @@ tr:
       up: 'Bir üst klasöre çık'
       path: Konum
       filter: 'Bu klasörü filtrele'
-      view_list: 'Liste olarak'
-      view_grid: 'Izgara olarak'
-      refresh: 'Yeniden oku'
+      view_list: 'Liste görünümü'
+      view_grid: 'Izgara görünümü'
+      refresh: Yenile
       loading: Yükleniyor
       failed: 'Bu klasör okunamadı.'
       empty: 'Bu klasör boş.'
-      empty_filtered: 'Burada filtreye uyan hiçbir şey yok.'
-      more: '%count% daha göster'
-      count: '%count% öge'
+      empty_filtered: 'Filtreye uyan hiçbir şey yok.'
+      more: 'Daha fazla %count% göster'
+      count: '%count% öğe'
       selected: '%count% seçildi, %size%'
       folder: Klasör
       file: Dosya
@@ -4264,7 +4264,7 @@ tr:
         name: İsim
         kind: Tür
         size: Boyut
-        modifiedAt: Değiştirilmiş
+        modifiedAt: Değiştirildi
     filter:
       clear: Temizle
       summary: '%label%: %value%'
@@ -4284,21 +4284,21 @@ tr:
       filter: Filtrele…
       filter_empty: 'Eşleşen bir şey yok.'
     tags_input:
-      add: 'Bir etiket ekle…'
+      add: 'Etiket ekle…'
       remove: Kaldır
-      suggest: 'Ekle %tag%'
+      suggest: '%tag% ekle'
       suggestions: Öneriler
     diff_text:
-      same: 'Hiçbir değişiklik yok.'
+      same: 'Hiçbir şey değişmedi.'
       folded: '%count% satır değişmedi'
     color_input:
       pick: 'Bir renk seç'
-      swatches: 'Sunulan renkler'
+      swatches: 'Önerilen renkler'
     field_versions:
       version: Sürüm
       current: 'Geçerli sürüm'
       draft: Taslak
-      take: 'Bu sürümü geri al'
+      take: 'Bu sürümü al'
     field_expression:
       to_expression: İfade
       to_value: Değer
@@ -4307,7 +4307,7 @@ tr:
     search_select:
       search: Ara…
       loading: Aranıyor…
-      empty: 'Sonuç yok'
+      empty: 'Hiçbir sonuç yok'
       none: —
     key_value:
       key: Anahtar
@@ -4322,22 +4322,6 @@ tr:
       down: 'Aşağı taşı'
     stepper:
       label: Adımlar
-    table:
-      select_all: 'Tüm satırları seç'
-      select_row: 'Bu satırı seç'
-      selected: '%count% seçildi'
-      total: 'Toplam %count%'
-      actions: Eylemler
-      apply: Uygula
-      sorted_asc: '%column% göre sıralı, artan'
-      sorted_desc: '%column% göre sıralı, azalan'
-      sort_reset: 'Orijinal sıraya dön'
-      empty_filtered: 'Hiçbir şey eşleşmiyor.'
-      clear_filters: 'Her şeyi göster'
-      retry: 'Tekrar dene'
-      search: Ara
-      results: '%count% bulundu'
-      open: 'Detayı aç'
     grid:
       add: 'Bu satırı ekle'
       delete: 'Bu satırı sil'
@@ -4346,18 +4330,34 @@ tr:
       error: Kaydedilemedi
       import:
         file: 'Bir dosya içe aktar'
-        no_table: 'Bu dosyada tablo bulunamadı.'
+        no_table: 'Bu dosyada hiçbir tablo bulunamadı.'
         header: 'İlk satır sütunları adlandırır'
         missing: 'Hiçbir sütun şunu içermiyor: %columns%'
         column: 'Sütun %index%'
         skip: Atla
         submit: '%count% satır ekle'
         cancel: 'İptal et'
+    table:
+      select_all: 'Tüm satırları seç'
+      select_row: 'Bu satırı seç'
+      selected: '%count% seçildi'
+      total: '%count% toplam'
+      actions: Eylemler
+      apply: Uygula
+      sorted_asc: '%column% göre sıralandı, artan'
+      sorted_desc: '%column% göre sıralandı, azalan'
+      sort_reset: 'Orijinal sıraya dön'
+      empty_filtered: 'Hiçbir sonuç yok.'
+      clear_filters: 'Hepsini göster'
+      retry: 'Yeniden dene'
+      search: Ara
+      results: '%count% bulundu'
+      open: 'Detayı aç'
     confirm:
       accept: Onayla
       cancel: 'İptal et'
     switch:
-      cancel: İptal
+      cancel: 'İptal et'
       checked: Açık
       unchecked: Kapalı
     tour:
@@ -4367,24 +4367,24 @@ tr:
       close: 'Turu kapat'
       progress: '%current% / %total%'
     upload:
-      hint: 'Dosyaları buraya bırakın veya seçin'
+      hint: 'Buraya dosyalar bırakın veya seçin'
       pick: Yükle
       title: Yüklemeler
       progress: 'Yüklemeler — %done% / %count%'
       cancel: 'Bu yüklemeyi iptal et'
       cancelled: 'İptal edildi'
       failed: 'Yükleme başarısız oldu'
-      refused_size: "%name% %max%'den büyük, bu alanın alabileceği en fazla boyut"
-      refused_type: '%name% bu alanın alabileceği bir dosya türü değil (%accept%)'
+      refused_size: '%name%, burada kabul edilen maksimum boyutu %max% aşar'
+      refused_type: '%name%, burada kabul edilen dosya türü değil (%accept%)'
       status:
-        queued: Bekliyor
-        uploading: Gönderiliyor
+        queued: Beklemede
+        uploading: Yükleniyor
         success: Tamamlandı
-        error: Başarısız
+        error: Hata
     embed:
       close: Kapat
     document:
-      open: 'Yeni bir pencerede aç'
+      open: 'Yeni pencerede aç'
       download: İndir
     form:
       optional: '(isteğe bağlı)'
@@ -4398,7 +4398,7 @@ tr:
       close_right: 'Yan paneli kapat'
       more: 'Daha fazla seçenek'
       filter: Filtrele
-      filter_empty: 'Hiçbiri uymuyor'
+      filter_empty: 'Eşleşen sonuç yok'
     zone:
       split_h: 'Yan yana böl'
       split_v: 'Üst üste böl'
@@ -4412,11 +4412,11 @@ tr:
       sized_by_content: 'Boyutu içeriğe göre'
     crop:
       area: 'Kırpma alanı'
-      handle: 'Kırpma alanını yeniden boyutlandır'
+      handle: 'Kırpma alanını boyutlandır'
     copy:
       copy: Kopyala
       copied: Kopyalandı
-      failed: 'Kopyalanamadı, bunun yerine metni seçin'
+      failed: 'Kopyalama başarısız, metni seçin'
 
 ur:
   frontend:
@@ -4433,12 +4433,11 @@ ur:
       offline: 'آف لائن'
     placeholder:
       pending: 'بنایا جا رہا ہے…'
-    loading: 'لوڈ ہورہا ہے...'
-    environment: '%env% ماحول: جو یہاں دکھایا گیا ہے وہ پروڈکشن نہیں ہے'
-    dev_menu: 'ترقیاتی ٹولز'
-    develop_toolbar: 'ترقیاتی ٹول بار'
+    environment: 'ماحول %env% : یہاں دکھائی دینے والا پروڈکشن نہیں ہے'
+    dev_menu: 'ترقی کے ٹولز'
+    develop_toolbar: 'ترقی کی بار'
     diff:
-      none: '(کچھ بھی نہیں)'
+      none: '(کچھ نہیں)'
     number_stepper:
       less: 'ایک کم'
       more: 'ایک زیادہ'
@@ -4448,37 +4447,38 @@ ur:
       unit_month: مہینہ
       unit_year: سال
       unit_days: '%days% دن'
-      last_days: 'آخری %days% دن'
+      last_days: '%days% پچھلے دن'
       previous: پچھلا
       next: اگلا
       today: آج
     file_input:
-      hint_one: 'یہاں ایک فائل چھوڑیں، یا منتخب کریں'
-      hint_many: 'یہاں فائلیں چھوڑیں، یا منتخب کریں'
+      hint_one: 'ایک فائل یہاں چھوڑیں، یا منتخب کریں'
+      hint_many: 'فائلیں یہاں چھوڑیں، یا منتخب کریں'
       pick: 'منتخب کریں'
       count: '%count% فائلیں'
       remove: ہٹائیں
     theme:
       label: تھیم
       custom: 'حسب ضرورت'
+    loading: 'لوڈ ہو رہا ہے...'
     no_data: 'کوئی ڈیٹا نہیں'
     explorer:
       root: فائلیں
       back: پیچھے
       forward: آگے
-      up: 'ایک فولڈر اوپر'
+      up: 'ایک فولڈر اوپر جائیں'
       path: مقام
       filter: 'اس فولڈر کو فلٹر کریں'
       view_list: 'فہرست کی شکل میں'
-      view_grid: 'گریڈ کی شکل میں'
-      refresh: 'دوبارہ پڑھیں'
-      loading: 'لوڈ ہورہا ہے'
-      failed: 'یہ فولڈر نہیں پڑھا جا سکا۔'
+      view_grid: 'گرڈ کی شکل میں'
+      refresh: 'تازہ کریں'
+      loading: 'لوڈ ہو رہا ہے'
+      failed: 'اس فولڈر کو پڑھا نہیں جا سکا۔'
       empty: 'یہ فولڈر خالی ہے۔'
-      empty_filtered: 'یہاں فلٹر کے مطابق کچھ نہیں ہے۔'
-      more: '%count% مزید دکھائیں'
-      count: '%count% اشیاء'
-      selected: '%count% منتخب، %size%'
+      empty_filtered: 'فلٹر کے مطابق یہاں کچھ بھی نہیں ہے۔'
+      more: 'مزید %count% دکھائیں'
+      count: '%count% عناصر'
+      selected: '%count% منتخب کردہ، %size%'
       folder: فولڈر
       file: فائل
       column:
@@ -4505,24 +4505,24 @@ ur:
       filter: 'فلٹر کریں…'
       filter_empty: 'کچھ بھی مماثل نہیں۔'
     tags_input:
-      add: 'ٹیگ شامل کریں…'
-      remove: 'ہٹا دیں'
+      add: 'ایک ٹیگ شامل کریں…'
+      remove: ہٹائیں
       suggest: '%tag% شامل کریں'
       suggestions: تجاویز
     diff_text:
       same: 'کچھ بھی تبدیل نہیں ہوا۔'
-      folded: '%count% لائنیں بغیر تبدیلی کے'
+      folded: '%count% خطوط میں کوئی تبدیلی نہیں'
     color_input:
       pick: 'ایک رنگ منتخب کریں'
       swatches: 'پیش کردہ رنگ'
     field_versions:
       version: ورژن
       current: 'موجودہ ورژن'
-      draft: مسودہ
-      take: 'اس ورژن کو واپس لیں'
+      draft: ڈرافٹ
+      take: 'اس ورژن کو دوبارہ لیں'
     field_expression:
       to_expression: اظہار
-      to_value: قدر
+      to_value: قدرت
     field_open:
       label: کھولیں
     search_select:
@@ -4532,10 +4532,10 @@ ur:
       none: —
     key_value:
       key: چابی
-      value: قدر
+      value: قدرت
       add: 'نئی چابی…'
-      remove: 'ہٹا دیں'
-      duplicate: 'یہ چابی دو بار لکھی گئی ہے۔'
+      remove: ہٹائیں
+      duplicate: 'یہ چابی دوبارہ لکھی گئی ہے۔'
     collection:
       add: 'شامل کریں'
       remove: ہٹائیں
@@ -4543,69 +4543,69 @@ ur:
       down: 'نیچے منتقل کریں'
     stepper:
       label: اقدامات
-    table:
-      select_all: 'تمام قطاریں منتخب کریں'
-      select_row: 'اس قطار کو منتخب کریں'
-      selected: '%count% منتخب'
-      total: 'مجموعی طور پر %count%'
-      actions: عملیات
-      apply: لگائیں
-      sorted_asc: 'ترتیب دیا گیا %column% کے مطابق، بڑھتا ہوا'
-      sorted_desc: 'ترتیب دیا گیا %column% کے مطابق، گھٹتا ہوا'
-      sort_reset: 'ابتدائی ترتیب پر واپس جائیں'
-      empty_filtered: 'کچھ بھی نہیں ملتا۔'
-      clear_filters: 'سب کچھ دکھائیں'
-      retry: 'پھر سے کوشش کریں'
-      search: 'تلاش کریں'
-      results: '%count% ملے'
-      open: 'تفصیل کھولیں'
     grid:
       add: 'اس قطار کو شامل کریں'
       delete: 'اس قطار کو حذف کریں'
-      saving: 'محفوظ کیا جا رہا ہے…'
-      saved: 'محفوظ ہو گیا'
+      saving: 'محفوظ کر رہا ہے…'
+      saved: 'محفوظ کر لیا گیا'
       error: 'محفوظ نہیں ہوا'
       import:
-        file: 'ایک فائل درآمد کریں'
-        no_table: 'اس فائل میں کوئی میز نہیں ملی۔'
-        header: 'پہلی قطار کالموں کے نام دیتی ہے'
-        missing: 'کوئی کالم نہیں رکھتا: %columns%'
+        file: 'ایک فائل درامد کریں'
+        no_table: 'اس فائل میں کوئی جدول نہیں ملا۔'
+        header: 'پہلی لائن کالموں کے نام دیتی ہے'
+        missing: 'کوئی کالم نہیں ہے جس میں : %columns% ہو'
         column: 'کالم %index%'
-        skip: 'چھوڑ دیں'
+        skip: 'نظر انداز کریں'
         submit: '%count% قطاریں شامل کریں'
         cancel: 'منسوخ کریں'
+    table:
+      select_all: 'تمام قطاریں منتخب کریں'
+      select_row: 'اس قطار کو منتخب کریں'
+      selected: '%count% منتخب کردہ'
+      total: '%count% کل'
+      actions: عملیات
+      apply: 'لاگو کریں'
+      sorted_asc: '%column% کے مطابق ترتیب دیا گیا، بڑھتا ہوا'
+      sorted_desc: '%column% کے مطابق ترتیب دیا گیا، گھٹتا ہوا'
+      sort_reset: 'اصل ترتیب میں واپس آئیں'
+      empty_filtered: 'کوئی نتیجہ نہیں۔'
+      clear_filters: 'سب کچھ دکھائیں'
+      retry: 'دوبارہ کوشش کریں'
+      search: 'تلاش کریں'
+      results: '%count% ملے'
+      open: 'تفصیل کھولیں'
     confirm:
       accept: 'تصدیق کریں'
       cancel: 'منسوخ کریں'
     switch:
-      cancel: 'کینسل کریں'
-      checked: آن
-      unchecked: آف
+      cancel: 'منسوخ کریں'
+      checked: فعال
+      unchecked: 'غیر فعال'
     tour:
       previous: پچھلا
       next: اگلا
-      done: 'ہو گیا'
+      done: مکمل
       close: 'سیر بند کریں'
       progress: '%current% / %total%'
     upload:
-      hint: 'یہاں فائلیں چھوڑیں، یا منتخب کریں'
+      hint: 'فائلیں یہاں چھوڑیں، یا منتخب کریں'
       pick: 'اپ لوڈ کریں'
-      title: 'اپ لوڈ'
-      progress: 'اپ لوڈ — %done% / %count%'
+      title: 'اپ لوڈز'
+      progress: 'اپ لوڈز — %done% / %count%'
       cancel: 'اس اپ لوڈ کو منسوخ کریں'
-      cancelled: 'منسوخ کر دیا گیا'
+      cancelled: منسوخ
       failed: 'اپ لوڈ ناکام ہو گیا'
-      refused_size: '%name% %max% سے بڑا ہے، اس جگہ کی زیادہ سے زیادہ گنجائش'
-      refused_type: '%name% اس جگہ کی قبول کردہ فائل کی قسم نہیں ہے (%accept%)'
+      refused_size: '%name% %max% سے زیادہ ہے، یہاں زیادہ سے زیادہ قبول کردہ سائز'
+      refused_type: '%name% یہاں قبول کردہ فائل کی قسم نہیں ہے (%accept%)'
       status:
-        queued: 'انتظار کر رہا ہے'
-        uploading: بھیجنا
-        success: 'ہو گیا'
-        error: ناکام
+        queued: منتظر
+        uploading: 'اپ لوڈ ہو رہا ہے'
+        success: مکمل
+        error: ناکامی
     embed:
       close: 'بند کریں'
     document:
-      open: 'ایک نئے ونڈو میں کھولیں'
+      open: 'نئی کھڑکی میں کھولیں'
       download: 'ڈاؤن لوڈ کریں'
     form:
       optional: (اختیاری)
@@ -4613,31 +4613,31 @@ ur:
       failed: 'محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔'
     menu:
       navigation: نیویگیشن
-      open_left: 'مینوں کھولیں'
-      close_left: 'مینوں بند کریں'
+      open_left: 'میو کھولیں'
+      close_left: 'میو بند کریں'
       open_right: 'سائیڈ پینل کھولیں'
       close_right: 'سائیڈ پینل بند کریں'
       more: 'مزید اختیارات'
       filter: 'فلٹر کریں'
-      filter_empty: 'کوئی چیز میل نہیں کھاتی'
+      filter_empty: 'کوئی مطابقت رکھنے والا نتیجہ نہیں'
     zone:
       split_h: 'ساتھ ساتھ تقسیم کریں'
       split_v: 'اوپر نیچے تقسیم کریں'
       close: 'بند کریں'
       empty: 'خالی حصہ'
       collapse: 'کم کریں'
-      expand: کھولیں
+      expand: پھیلائیں
       resize: 'سائز تبدیل کریں'
       lock_width: 'چوڑائی مقرر رکھیں'
       lock_height: 'اونچائی مقرر رکھیں'
       sized_by_content: 'اس کا مواد سائز طے کرتا ہے'
     crop:
-      area: 'کٹائی کا علاقہ'
-      handle: 'کٹائی کے علاقے کا سائز تبدیل کریں'
+      area: 'کروپ کرنے کا علاقہ'
+      handle: 'کروپ کرنے کے علاقے کا سائز تبدیل کریں'
     copy:
       copy: 'کاپی کریں'
-      copied: 'کاپی ہو گیا'
-      failed: 'کاپی نہیں کر سکا، اس کے بجائے متن منتخب کریں'
+      copied: 'کاپی کر لیا گیا'
+      failed: 'کاپی ناکام، متن منتخب کریں'
 
 vi:
   frontend:
@@ -4654,50 +4654,50 @@ vi:
       offline: 'Ngoại tuyến'
     placeholder:
       pending: 'Đang tạo…'
-    loading: 'Đang tải...'
-    environment: '%env% môi trường: những gì hiển thị ở đây không phải là sản xuất'
+    environment: 'Môi trường %env% : những gì hiển thị ở đây không phải là sản xuất'
     dev_menu: 'Công cụ phát triển'
-    develop_toolbar: 'Thanh công cụ phát triển'
+    develop_toolbar: 'Thanh phát triển'
     diff:
       none: '(không có gì)'
     number_stepper:
-      less: 'Giảm một'
-      more: 'Tăng một'
+      less: 'Ít hơn một'
+      more: 'Nhiều hơn một'
     period:
       label: 'Thời gian'
       unit: 'Loại thời gian'
       unit_month: Tháng
       unit_year: Năm
       unit_days: '%days% ngày'
-      last_days: '%days% ngày qua'
-      previous: Trước
+      last_days: '%days% ngày cuối'
+      previous: 'Trước đó'
       next: 'Tiếp theo'
       today: 'Hôm nay'
     file_input:
-      hint_one: 'Kéo thả một tệp ở đây, hoặc chọn nó'
-      hint_many: 'Kéo thả các tệp ở đây, hoặc chọn chúng'
+      hint_one: 'Kéo và thả một tệp vào đây, hoặc chọn nó'
+      hint_many: 'Kéo và thả các tệp vào đây, hoặc chọn chúng'
       pick: Chọn
       count: '%count% tệp'
-      remove: Xóa
+      remove: 'Gỡ bỏ'
     theme:
       label: 'Chủ đề'
       custom: 'Tùy chỉnh'
+    loading: 'Đang tải...'
     no_data: 'Không có dữ liệu'
     explorer:
       root: Tệp
       back: 'Quay lại'
       forward: 'Tiến tới'
       up: 'Lên một thư mục'
-      path: 'Đường dẫn'
+      path: 'Vị trí'
       filter: 'Lọc thư mục này'
       view_list: 'Dưới dạng danh sách'
       view_grid: 'Dưới dạng lưới'
-      refresh: 'Đọc lại'
+      refresh: 'Tải lại'
       loading: 'Đang tải'
       failed: 'Không thể đọc thư mục này.'
       empty: 'Thư mục này trống.'
       empty_filtered: 'Không có gì ở đây phù hợp với bộ lọc.'
-      more: 'Hiện %count% mục nữa'
+      more: 'Hiện %count% cái nữa'
       count: '%count% mục'
       selected: '%count% đã chọn, %size%'
       folder: 'Thư mục'
@@ -4713,7 +4713,7 @@ vi:
       summary_more: '%label%: %value% +%more%'
     pagination:
       label: 'Phân trang'
-      previous: Trước
+      previous: 'Trước đó'
       next: 'Tiếp theo'
       page: Trang
       ellipsis: …
@@ -4727,15 +4727,15 @@ vi:
       filter_empty: 'Không có kết quả phù hợp.'
     tags_input:
       add: 'Thêm thẻ…'
-      remove: Xóa
+      remove: 'Gỡ bỏ'
       suggest: 'Thêm %tag%'
       suggestions: 'Gợi ý'
     diff_text:
       same: 'Không có gì thay đổi.'
       folded: '%count% dòng không thay đổi'
     color_input:
-      pick: 'Chọn một màu'
-      swatches: 'Màu sắc có sẵn'
+      pick: 'Chọn màu'
+      swatches: 'Màu sắc gợi ý'
     field_versions:
       version: 'Phiên bản'
       current: 'Phiên bản hiện tại'
@@ -4755,7 +4755,7 @@ vi:
       key: Khóa
       value: 'Giá trị'
       add: 'Khóa mới…'
-      remove: Xóa
+      remove: 'Gỡ bỏ'
       duplicate: 'Khóa này đã được viết hai lần.'
     collection:
       add: Thêm
@@ -4763,66 +4763,66 @@ vi:
       up: 'Di chuyển lên'
       down: 'Di chuyển xuống'
     stepper:
-      label: 'Các bước'
+      label: Bước
+    grid:
+      add: 'Thêm dòng này'
+      delete: 'Xóa dòng này'
+      saving: 'Đang lưu…'
+      saved: 'Đã lưu'
+      error: 'Không lưu được'
+      import:
+        file: 'Nhập tệp'
+        no_table: 'Không tìm thấy bảng nào trong tệp này.'
+        header: 'Dòng đầu tiên đặt tên cho các cột'
+        missing: 'Không có cột nào chứa: %columns%'
+        column: 'Cột %index%'
+        skip: 'Bỏ qua'
+        submit: 'Thêm %count% dòng'
+        cancel: Hủy
     table:
-      select_all: 'Chọn tất cả các hàng'
-      select_row: 'Chọn hàng này'
+      select_all: 'Chọn tất cả các dòng'
+      select_row: 'Chọn dòng này'
       selected: '%count% đã chọn'
       total: '%count% tổng cộng'
       actions: 'Hành động'
       apply: 'Áp dụng'
       sorted_asc: 'Sắp xếp theo %column%, tăng dần'
       sorted_desc: 'Sắp xếp theo %column%, giảm dần'
-      sort_reset: 'Quay lại thứ tự ban đầu'
-      empty_filtered: 'Không có gì phù hợp.'
+      sort_reset: 'Trở về thứ tự ban đầu'
+      empty_filtered: 'Không có kết quả.'
       clear_filters: 'Hiển thị tất cả'
       retry: 'Thử lại'
       search: 'Tìm kiếm'
       results: '%count% tìm thấy'
       open: 'Mở chi tiết'
-    grid:
-      add: 'Thêm hàng này'
-      delete: 'Xóa hàng này'
-      saving: 'Đang lưu…'
-      saved: 'Đã lưu'
-      error: 'Chưa lưu'
-      import:
-        file: 'Nhập một tệp'
-        no_table: 'Không tìm thấy bảng nào trong tệp này.'
-        header: 'Hàng đầu tiên đặt tên cho các cột'
-        missing: 'Không có cột nào chứa: %columns%'
-        column: 'Cột %index%'
-        skip: 'Bỏ qua'
-        submit: 'Thêm %count% hàng'
-        cancel: 'Hủy bỏ'
     confirm:
       accept: 'Xác nhận'
       cancel: Hủy
     switch:
       cancel: Hủy
-      checked: Bật
-      unchecked: Tắt
+      checked: 'Đã kích hoạt'
+      unchecked: 'Chưa kích hoạt'
     tour:
-      previous: Trước
+      previous: 'Trước đó'
       next: 'Tiếp theo'
       done: 'Hoàn thành'
       close: 'Đóng tour'
       progress: '%current% / %total%'
     upload:
-      hint: 'Kéo thả các tệp ở đây, hoặc chọn chúng'
+      hint: 'Kéo và thả các tệp vào đây, hoặc chọn chúng'
       pick: 'Tải lên'
       title: 'Tải lên'
       progress: 'Tải lên — %done% / %count%'
-      cancel: 'Hủy bỏ tải lên này'
+      cancel: 'Hủy tải lên này'
       cancelled: 'Đã hủy'
       failed: 'Tải lên không thành công'
-      refused_size: '%name% lớn hơn %max%, kích thước tối đa mà nơi này chấp nhận'
-      refused_type: '%name% không phải là loại tệp mà nơi này chấp nhận (%accept%)'
+      refused_size: '%name% vượt quá %max%, kích thước tối đa được chấp nhận ở đây'
+      refused_type: '%name% không phải là loại tệp được chấp nhận ở đây (%accept%)'
       status:
         queued: 'Đang chờ'
-        uploading: 'Đang gửi'
-        success: 'Hoàn tất'
-        error: 'Thất bại'
+        uploading: 'Đang tải lên'
+        success: 'Hoàn thành'
+        error: Lỗi
     embed:
       close: Đóng
     document:
@@ -4838,15 +4838,15 @@ vi:
       close_left: 'Đóng menu'
       open_right: 'Mở bảng bên'
       close_right: 'Đóng bảng bên'
-      more: 'Thêm tùy chọn'
+      more: 'Nhiều tùy chọn hơn'
       filter: Lọc
-      filter_empty: 'Không có kết quả phù hợp'
+      filter_empty: 'Không có kết quả tương ứng'
     zone:
       split_h: 'Chia cạnh nhau'
       split_v: 'Chia trên dưới'
       close: Đóng
       empty: 'Vùng trống'
-      collapse: 'Thu gọn'
+      collapse: 'Gấp lại'
       expand: 'Mở rộng'
       resize: 'Thay đổi kích thước'
       lock_width: 'Giữ cố định chiều rộng'
@@ -4858,7 +4858,7 @@ vi:
     copy:
       copy: 'Sao chép'
       copied: 'Đã sao chép'
-      failed: 'Không thể sao chép, hãy chọn văn bản thay thế'
+      failed: 'Không thể sao chép, hãy chọn văn bản'
 
 zh:
   frontend:
@@ -4875,8 +4875,7 @@ zh:
       offline: 离线
     placeholder:
       pending: 正在生成…
-    loading: 加载中...
-    environment: '%env% 环境：这里显示的不是生产环境'
+    environment: '环境 %env% : 此处显示的不是生产环境'
     dev_menu: 开发工具
     develop_toolbar: 开发工具栏
     diff:
@@ -4890,37 +4889,38 @@ zh:
       unit_month: 月
       unit_year: 年
       unit_days: '%days% 天'
-      last_days: '过去 %days% 天'
+      last_days: '过去的 %days% 天'
       previous: 上一个
       next: 下一个
       today: 今天
     file_input:
-      hint_one: 将文件拖到这里，或选择它
-      hint_many: 将文件拖到这里，或选择它们
+      hint_one: 将文件拖放到此处，或选择它
+      hint_many: 将文件拖放到此处，或选择它们
       pick: 选择
       count: '%count% 个文件'
       remove: 移除
     theme:
       label: 主题
       custom: 自定义
+    loading: 加载中...
     no_data: 没有数据
     explorer:
       root: 文件
       back: 返回
       forward: 前进
-      up: 上一级文件夹
+      up: 向上一个文件夹
       path: 位置
       filter: 过滤此文件夹
-      view_list: 以列表形式
-      view_grid: 以网格形式
-      refresh: 重新读取
+      view_list: 列表视图
+      view_grid: 网格视图
+      refresh: 刷新
       loading: 加载中
       failed: 无法读取此文件夹。
-      empty: 此文件夹是空的。
+      empty: 此文件夹为空。
       empty_filtered: 这里没有与过滤器匹配的内容。
-      more: 显示%count%更多
+      more: '显示更多 %count%'
       count: '%count% 项'
-      selected: '%count% 已选中，%size%'
+      selected: '%count% 已选择，%size%'
       folder: 文件夹
       file: 文件
       column:
@@ -4952,11 +4952,11 @@ zh:
       suggest: '添加 %tag%'
       suggestions: 建议
     diff_text:
-      same: 没有变化。
-      folded: '%count% 行未更改'
+      same: 没有改变。
+      folded: '%count% 行未改变'
     color_input:
       pick: 选择颜色
-      swatches: 提供的颜色
+      swatches: 推荐颜色
     field_versions:
       version: 版本
       current: 当前版本
@@ -4969,7 +4969,7 @@ zh:
       label: 打开
     search_select:
       search: 搜索…
-      loading: 正在搜索…
+      loading: 搜索中…
       empty: 没有结果
       none: —
     key_value:
@@ -4977,7 +4977,7 @@ zh:
       value: 值
       add: 新键…
       remove: 移除
-      duplicate: 此键被写了两次。
+      duplicate: 此键重复。
     collection:
       add: 添加
       remove: 移除
@@ -4985,22 +4985,6 @@ zh:
       down: 下移
     stepper:
       label: 步骤
-    table:
-      select_all: 选择所有行
-      select_row: 选择这一行
-      selected: '%count% 已选中'
-      total: '总计 %count%'
-      actions: 操作
-      apply: 应用
-      sorted_asc: '按 %column% 排序，升序'
-      sorted_desc: '按 %column% 排序，降序'
-      sort_reset: 返回原始顺序
-      empty_filtered: 没有匹配项。
-      clear_filters: 显示所有内容
-      retry: 再试一次
-      search: 搜索
-      results: '找到 %count% 个'
-      open: 打开详情
     grid:
       add: 添加此行
       delete: 删除此行
@@ -5009,20 +4993,36 @@ zh:
       error: 未保存
       import:
         file: 导入文件
-        no_table: 此文件中未找到表格。
+        no_table: 此文件中未找到任何表格。
         header: 第一行命名列
-        missing: '没有列包含： %columns%'
+        missing: '没有任何列包含: %columns%'
         column: '列 %index%'
         skip: 跳过
         submit: '添加 %count% 行'
         cancel: 取消
+    table:
+      select_all: 选择所有行
+      select_row: 选择此行
+      selected: '%count% 已选择'
+      total: '共计 %count%'
+      actions: 操作
+      apply: 应用
+      sorted_asc: '按 %column% 升序排序'
+      sorted_desc: '按 %column% 降序排序'
+      sort_reset: 恢复到原始顺序
+      empty_filtered: 没有结果。
+      clear_filters: 显示所有
+      retry: 重试
+      search: 搜索
+      results: '找到 %count% 个结果'
+      open: 打开详细信息
     confirm:
       accept: 确认
       cancel: 取消
     switch:
       cancel: 取消
-      checked: 开启
-      unchecked: 关闭
+      checked: 已启用
+      unchecked: 未启用
     tour:
       previous: 上一个
       next: 下一个
@@ -5030,18 +5030,18 @@ zh:
       close: 关闭导览
       progress: '%current% / %total%'
     upload:
-      hint: 将文件拖到这里，或选择它们
+      hint: 将文件拖放到此处，或选择它们
       pick: 上传
       title: 上传
-      progress: '上传中 — %done% / %count%'
-      cancel: 取消此次上传
+      progress: '上传 — %done% / %count%'
+      cancel: 取消此上传
       cancelled: 已取消
       failed: 上传失败
-      refused_size: '%name% 大于 %max%，此处最多接受的大小'
+      refused_size: '%name% 超过 %max%，此处接受的最大大小'
       refused_type: '%name% 不是此处接受的文件类型 (%accept%)'
       status:
         queued: 等待中
-        uploading: 发送中
+        uploading: 正在上传
         success: 完成
         error: 失败
     embed:
@@ -5050,18 +5050,18 @@ zh:
       open: 在新窗口中打开
       download: 下载
     form:
-      optional: (可选)
+      optional: （可选）
       save: 保存
       failed: 未保存，请重试。
     menu:
       navigation: 导航
       open_left: 打开菜单
       close_left: 关闭菜单
-      open_right: 打开侧边面板
-      close_right: 关闭侧边面板
+      open_right: 打开侧边栏
+      close_right: 关闭侧边栏
       more: 更多选项
-      filter: 筛选
-      filter_empty: 没有符合条件的结果
+      filter: 过滤
+      filter_empty: 没有匹配的结果
     zone:
       split_h: 左右拆分
       split_v: 上下拆分
@@ -5079,4 +5079,4 @@ zh:
     copy:
       copy: 复制
       copied: 已复制
-      failed: 无法复制，请选择文本
+      failed: 复制失败，请选择文本

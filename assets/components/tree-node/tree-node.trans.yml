@@ -4,7 +4,7 @@ en:
 
 ar:
   more:
-    label: 'أظهر %count% المزيد'
+    label: 'عرض %count% المزيد'
 
 bn:
   more:
@@ -12,7 +12,7 @@ bn:
 
 de:
   more:
-    label: 'Zeige %count% mehr'
+    label: 'Weitere %count% anzeigen'
 
 es:
   more:
@@ -48,15 +48,15 @@ it:
 
 ja:
   more:
-    label: '%count% もっと表示'
+    label: '[ #0 ] もっと表示'
 
 ko:
   more:
-    label: '%count%개 더 보기'
+    label: '더보기 %count%'
 
 nl:
   more:
-    label: 'Toon er %count% meer'
+    label: 'Toon %count% meer'
 
 pl:
   more:
@@ -64,7 +64,7 @@ pl:
 
 pt_BR:
   more:
-    label: 'Mostrar %count% mais'
+    label: 'Mostrar %count% a mais'
 
 ru:
   more:
@@ -72,11 +72,11 @@ ru:
 
 th:
   more:
-    label: 'แสดงเพิ่มเติม %count% รายการ'
+    label: 'แสดงอีก %count% รายการ'
 
 tr:
   more:
-    label: '%count% daha fazla göster'
+    label: 'Daha %count% göster'
 
 ur:
   more:
@@ -84,8 +84,8 @@ ur:
 
 vi:
   more:
-    label: 'Hiện %count% mục nữa'
+    label: 'Hiện %count% cái nữa'
 
 zh:
   more:
-    label: 显示%count%更多
+    label: '显示更多 %count%'
