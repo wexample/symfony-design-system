@@ -5,7 +5,7 @@
     A speech of a few words — one paragraph, short: the chair giving the
     floor — is drawn smaller, out of the way of the speeches around it. -#}
 {%- set brief_max = 200 -%}
-<div class="transcript{{ class|default(null) ? ' ' ~ class }}">
+<div class="transcript{{ class|default(null) ? ' ' ~ class }}"{% if lang|default(null) %} lang="{{ lang }}"{% endif %}>
     {%- for turn in turns -%}
         {%- set text = turn.text|default('') -%}
         {%- if turn.kind|default('speech') == 'reaction' -%}

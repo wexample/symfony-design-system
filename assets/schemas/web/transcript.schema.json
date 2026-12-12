@@ -46,6 +46,12 @@
         "required": ["text"],
         "additionalProperties": false
       }
+    },
+    "lang": {
+      "type": ["string", "null"],
+      "pattern": "^[a-zA-Z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "description": "The language the words were said in, as a BCP 47 tag (language/code.schema.json): `fr`, `pt-BR`. Named when it is not the page's — a record read as it was spoken, on a page in another language —, so that a browser and a search engine read it as such; left out, the words are in the page's language.",
+      "default": null
     }
   },
   "required": ["turns"],
