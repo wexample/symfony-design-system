@@ -56,6 +56,33 @@
   gap: var(--zone-gap, var(--space-2));
 }
 
+// Its last region goes down to the foot of the room, whatever it holds: a
+// short page ends on its own ground, not on the page's showing under it — as
+// a row of zones runs its ground to the window's edge (`zone--filler`).
+.zone--plain > .zone {
+  display: flex;
+  flex-direction: column;
+}
+
+.zone--plain > .zone > .zone--content {
+  flex: 1;
+
+  // Each region at its own height, never squeezed by the one that grows.
+  > * {
+    flex-shrink: 0;
+  }
+
+  // The height of what they hold, the last one growing from there: not
+  // the whole column's, as a zone standing alone takes (`.zone`).
+  > :where(.zone) {
+    height: auto;
+  }
+
+  > :where(.zone):last-child {
+    flex-grow: 1;
+  }
+}
+
 .zone--plain > .zone > .zone--content > .page--head {
   @include surface-layer.surface-layer;
   padding: var(--zone-padding, var(--space-4));
