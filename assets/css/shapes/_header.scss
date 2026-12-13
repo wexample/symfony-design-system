@@ -85,6 +85,17 @@
     justify-content: flex-start;
   }
 
+  // A search beside the title (`header_body`): at the end of the body, next
+  // to the controls; wide enough to read a result, never so wide it pushes the
+  // title out of the line. Kept on a phone, what one comes to do there: it
+  // takes the room the title and the folded controls (`header_menu_overflow`)
+  // leave, down to nothing before it runs under them.
+  .header--search {
+    flex: 0 1 24rem;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+
   .header--subtitle {
     font-size: var(--font-size-2);
     color: var(--text-color-muted);
