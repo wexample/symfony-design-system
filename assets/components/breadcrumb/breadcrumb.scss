@@ -42,7 +42,12 @@
   }
 }
 
+// The whole trail above a page's title (`page_trail: 'breadcrumb'`). Short of
+// room — a phone —, it goes on to a second line rather than cutting every
+// level to a letter: above the title there is room downwards, not sideways.
 .breadcrumb--page {
+  flex-wrap: wrap;
+  row-gap: 0;
   padding: var(--space-2) 0;
 
   .breadcrumb--item {

@@ -352,8 +352,10 @@
                         <footer class="footer footer--{{ layout_footer|default('fixed') }}" data-agent-zone="footer">
                             <div class="footer--body">
                                 {% block footer_body %}
-                                    {#- On top, the trail stands above the title instead. -#}
-                                    {%- if not (navigationTop ?? false) -%}
+                                    {#- On top, or when the page draws it above its title
+                                        (`page_trail: 'breadcrumb'`), the trail stands there
+                                        instead: once a page, for the reader and the engines. -#}
+                                    {%- if not (navigationTop ?? false) and page_trail|default(null) != 'breadcrumb' -%}
                                         {{ breadcrumb_render({ current_label: page_title|default(null), structured_data: true, root: layout_breadcrumb_root|default(null) }) }}
                                     {%- endif -%}
                                 {% endblock %}
