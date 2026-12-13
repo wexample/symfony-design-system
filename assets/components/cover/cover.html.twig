@@ -15,7 +15,9 @@
     height: the band's (--cover-height).
     portrait: a picture of whom — or what — the page is about, round, astride
     the band's foot (`cover--portrait`), its words moved beside it;
-    portrait_alt: what it shows. Block cover_portrait: what stands there
+    portrait_alt: what it shows. portrait_shape: `square` for a mark rather
+    than a face — an organisation's logo —, held whole on a plain ground.
+    Block cover_portrait: what stands there
     instead — an `avatar()`, the avatar component and its initials when
     there is no picture.
     Block cover_credit: what the picture or the portrait owes whoever made
@@ -48,7 +50,7 @@
             </div>
         {%- endif -%}
     </div>
-    <div class="cover--portrait">
+    <div class="cover--portrait{{ portrait_shape|default(null) == 'square' ? ' cover--portrait--square' }}">
         {%- block cover_portrait -%}
             {%- if portrait|default(null) -%}
                 <span class="avatar"><img src="{{ portrait }}" alt="{{ portrait_alt|default('') }}"></span>

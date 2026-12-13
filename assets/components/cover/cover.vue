@@ -48,6 +48,11 @@ export default {
       type: String,
       default: ''
     },
+    // `square` for a mark rather than a face: an organisation's logo.
+    portraitShape: {
+      type: String,
+      default: null
+    },
     height: {
       type: String,
       default: null

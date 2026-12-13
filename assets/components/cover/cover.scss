@@ -146,6 +146,23 @@
   }
 }
 
+// A mark rather than a face (`portrait_shape: 'square'`) — an organisation's
+// logo —: square, rounded as a box, the picture held whole on a plain
+// ground rather than cropped to fill a circle.
+.cover--portrait--square {
+  border-radius: var(--radius-box);
+
+  .avatar {
+    border-radius: inherit;
+    background: var(--surface-1);
+  }
+
+  .avatar img {
+    object-fit: contain;
+    padding: var(--space-3);
+  }
+}
+
 .cover:has(> .cover--portrait:not(:empty)) {
   margin-block-end: calc(var(--cover-portrait-size) / 2);
 

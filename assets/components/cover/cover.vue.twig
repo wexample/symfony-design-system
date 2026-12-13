@@ -20,7 +20,7 @@
                 <span class="placeholder--label">[[ pendingLabel ]]</span>
             </div>
         </div>
-        <div v-if="portrait || $slots.portrait" class="cover--portrait">
+        <div v-if="portrait || $slots.portrait" class="cover--portrait" :class="{ 'cover--portrait--square': portraitShape === 'square' }">
             <slot name="portrait">
                 <span class="avatar"><img :src="portrait" :alt="portraitAlt"></span>
             </slot>

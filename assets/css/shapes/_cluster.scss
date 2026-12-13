@@ -5,3 +5,8 @@
   gap: var(--space-3);
   align-items: center;
 }
+
+// Its things at the row's end: a page's action under its cover.
+.cluster--end {
+  justify-content: flex-end;
+}
