@@ -47,12 +47,13 @@
 // A page with no ground of its own (`page_zone_plain`) is made of regions, and
 // what heads it is one of them: its title stands in a region of its own, the
 // page showing round it as between the regions of its body.
-// Its parts follow each other with nothing between: the region heading it and
-// what its body holds are set apart by their own grounds, not by a gap.
+// Its parts are set apart as two regions of a split are — the gap of a zone,
+// not the wider one of a stack —: two grounds alike side by side would read
+// as one.
 // Its own content only, as the layout draws it: what is loaded inside it — an
 // embed's page, with regions of its own — keeps its rhythm.
 .zone--plain > .zone > .zone--content {
-  gap: 0;
+  gap: var(--zone-gap, var(--space-2));
 }
 
 .zone--plain > .zone > .zone--content > .page--head {
