@@ -8,7 +8,7 @@
             {% if item.value is null or item.value == '' %}
                 <dd class="properties--value properties--value--empty">&mdash;</dd>
             {% else %}
-                <dd class="properties--value{{ item.break ? ' properties--value--break' }}">
+                <dd class="properties--value{{ item.break ? ' properties--value--break' }}{{ item.tone|default(null) ? ' properties--value--' ~ item.tone }}">
                     {%- if item.code ?? false -%}
                         {{- identifier(item.value, { short: item.short, copy: item.copy }) -}}
                     {%- elseif item.html ?? false -%}

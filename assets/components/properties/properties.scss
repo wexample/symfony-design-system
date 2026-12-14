@@ -203,3 +203,14 @@ $tile-min-wide: 9rem;
 .properties--value--empty {
   color: var(--text-color-subtle);
 }
+
+// A value that went one way — a result, a change — (`tone`), in the trend
+// roles a table's signed figure and a key figure's trend read: its sign
+// says it as well, the colour is never alone.
+.properties--value--up {
+  color: var(--color-trend-up);
+}
+
+.properties--value--down {
+  color: var(--color-trend-down);
+}

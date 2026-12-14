@@ -57,6 +57,12 @@
             "description": "Where the value leads: a link.",
             "default": null
           },
+          "tone": {
+            "type": ["string", "null"],
+            "enum": ["up", "down", null],
+            "description": "A value that went one way — a result, a change —, coloured in the trend roles, its sign still saying it.",
+            "default": null
+          },
           "tooltip": {
             "type": ["string", "null"],
             "description": "What a value that acts says under the pointer — drawn in the browser, where a value may act.",

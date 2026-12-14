@@ -74,6 +74,8 @@ class PropertiesExtension extends AbstractTemplateExtension
                 'copy' => $item['copy'] ?? false,
                 // A value leading somewhere: a link.
                 'href' => $item['href'] ?? null,
+                // A value that went one way — a result, a change —: `up`, `down`.
+                'tone' => $item['tone'] ?? null,
             ];
         }
 
