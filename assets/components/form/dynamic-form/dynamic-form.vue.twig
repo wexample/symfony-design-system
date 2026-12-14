@@ -23,17 +23,36 @@
     controller. -#}
 {%- block form_body -%}
     <div class="dynamic-form" :class="layoutClass">
-        {#- A cell per field: what spans the line spans it whole. -#}
-        <div v-for="field in shownFields" :key="field.name" class="dynamic-form--cell" :class="{ 'form--span': field.span }">
-            <dynamic-field
-                    :field="field"
-                    v-model="draft[field.name]"
-                    :name="fullName(field)"
-                    :errors-of="getFieldErrors"
-                    :readonly="readonly"
-                    :draft="draft"
-            ></dynamic-field>
-        </div>
+        {#- A cell per field: what spans the line spans it whole. In parts
+            (`sections`), the fields of a part under its heading, parts side
+            by side — the form theme's `form--zones` of `form--section`. -#}
+        <template v-for="item in layout" :key="item.key">
+            <div v-if="item.zones" class="form--zones">
+                <fieldset v-for="zone in item.zones" :key="zone.name" class="form--section" :data-form-section="zone.name">
+                    <legend>[[ zone.label ]]</legend>
+                    <div v-for="field in zone.fields" :key="field.name" class="dynamic-form--cell" :class="{ 'form--span': field.span }">
+                        <dynamic-field
+                                :field="field"
+                                v-model="draft[field.name]"
+                                :name="fullName(field)"
+                                :errors-of="getFieldErrors"
+                                :readonly="readonly"
+                                :draft="draft"
+                        ></dynamic-field>
+                    </div>
+                </fieldset>
+            </div>
+            <div v-else class="dynamic-form--cell" :class="{ 'form--span': item.field.span }">
+                <dynamic-field
+                        :field="item.field"
+                        v-model="draft[item.field.name]"
+                        :name="fullName(item.field)"
+                        :errors-of="getFieldErrors"
+                        :readonly="readonly"
+                        :draft="draft"
+                ></dynamic-field>
+            </div>
+        </template>
         <div v-if="!readonly" class="form--actions">
             <button ref="submit" type="submit" class="button button--invert" :disabled="formIsSubmitting">
                 <span class="button--icon">{{ icon('ph:bold/check') }}</span>[[ submitText ]]

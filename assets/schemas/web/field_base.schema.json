@@ -53,6 +53,11 @@
       "description": "Among fields laid in columns, the whole line for this one: a long text, a choice of many options.",
       "default": false
     },
+    "section": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The part of the form it stands in, by its name among the form's `sections`: drawn with the fields of that part next to it under the part's heading."
+    },
     "visible_when": {
       "type": "object",
       "description": "Shown only while another field of the form — by its name — holds one of these values; shown and hidden as that one changes, without saving. Hidden, the field is sent empty.",

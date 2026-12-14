@@ -154,6 +154,21 @@ fieldset.form--fieldset {
   border-color: transparent;
 }
 
+// A row, a part, parts side by side, hidden (`hidden`, the loader's form for
+// `visible_when` and the parts it empties): their own `display` would
+// otherwise keep them drawn.
+.form--group[hidden],
+.form--section[hidden],
+.form--zones[hidden] {
+  display: none;
+}
+
+// Laid in columns, parts side by side take the whole line: their own grid
+// lays them.
+.form--columns > .form--zones {
+  grid-column: 1 / -1;
+}
+
 // Sections side by side when the room allows, one under the other otherwise:
 // a distribution of the fields and no frame — the form already stands in its
 // card, and a frame per section inside it is a frame in a frame. Each keeps

@@ -2,7 +2,7 @@
 import { markRaw } from 'vue';
 import Form from '../../_abstract/form/form.vue';
 import DynamicField from '../dynamic-field/dynamic-field.vue';
-import { formDefinitionExtensionValues, formDefinitionFullName, formDefinitionStartValue, formDefinitionVisible } from '../../../js/Helper/FormDefinitionHelper';
+import { formDefinitionExtensionValues, formDefinitionFullName, formDefinitionLayout, formDefinitionStartValue, formDefinitionVisible } from '../../../js/Helper/FormDefinitionHelper';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.form.';
 
@@ -112,7 +112,14 @@ export default {
     // What is drawn: a hidden field is sent and never shown; a field
     // following another (`visible_when`), while that one holds what it says.
     shownFields() {
-      return (this.form.fields ?? []).filter((field) => field.type !== 'hidden' && formDefinitionVisible(field, this.draft));
+      return (this.form.fields ?? []).filter((field) => this.isShown(field));
+    },
+
+    // The fields as they are laid — in parts when the form has some
+    // (`sections`), each under its heading, parts side by side —, the
+    // hidden ones out, a part with none hidden with them.
+    layout() {
+      return formDefinitionLayout(this.form, (field) => this.isShown(field));
     }
   },
 
@@ -142,6 +149,10 @@ export default {
   },
 
   methods: {
+    isShown(field) {
+      return field.type !== 'hidden' && formDefinitionVisible(field, this.draft);
+    },
+
     // Each field from the value given, or its own, as the form holds it.
     startDraft() {
       return Object.fromEntries((this.form.fields ?? []).map((field) => [

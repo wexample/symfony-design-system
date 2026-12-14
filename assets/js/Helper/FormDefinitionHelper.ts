@@ -92,6 +92,8 @@ export type FormDefinitionField = {
   extensions?: Record<string, Record<string, unknown>>;
   // Shown only while another field holds one of these values (`field_base.schema.json`).
   visible_when?: { field: string; in: string[] };
+  // The part of the form it stands in, by its name (`field_base.schema.json`).
+  section?: string;
   choices?: FormDefinitionChoice[];
   multiple?: boolean;
   // A key-value field's value: its pairs, in order (`key_value_input.schema.json`).
@@ -160,7 +162,55 @@ export type FormDefinition = {
   method?: string;
   token: { name: string; value: string } | null;
   fields: FormDefinitionField[];
+  // Its parts, each its name and heading (`form.schema.json`).
+  sections?: { name: string; label: string }[];
 };
+
+// How a form's fields are laid: one of no part where it stands, the fields
+// of a part that follow one another together under its heading, parts that
+// follow one another side by side (`zones`) — symfony-forms'
+// FormSectionHelper, which lays the form theme's rows the same. Laid on
+// every field, then the ones not shown taken out: a part left with none, and
+// parts side by side left with none, hidden with them — as the loader's form
+// hides them in a drawn form.
+export type FormDefinitionLayoutItem =
+  | { key: string; field: FormDefinitionField }
+  | { key: string; zones: { name: string; label: string; fields: FormDefinitionField[] }[] };
+
+export function formDefinitionLayout(form: FormDefinition, shown: (field: FormDefinitionField) => boolean): FormDefinitionLayoutItem[] {
+  const labels = Object.fromEntries((form.sections ?? []).map((section) => [section.name, section.label]));
+  const layout: FormDefinitionLayoutItem[] = [];
+
+  (form.fields ?? []).forEach((field) => {
+    const last = layout[layout.length - 1];
+
+    if (!field.section) {
+      layout.push({ key: `field:${field.name}`, field });
+
+      return;
+    }
+
+    const zones = last && 'zones' in last ? last : { key: `zones:${field.name}`, zones: [] };
+
+    if (zones !== last) {
+      layout.push(zones);
+    }
+
+    const zone = zones.zones[zones.zones.length - 1];
+
+    if (zone && zone.name === field.section) {
+      zone.fields.push(field);
+    } else {
+      zones.zones.push({ name: field.section, label: labels[field.section] ?? field.section, fields: [field] });
+    }
+  });
+
+  return layout
+    .map((item) => ('zones' in item
+      ? { ...item, zones: item.zones.map((zone) => ({ ...zone, fields: zone.fields.filter(shown) })).filter((zone) => zone.fields.length) }
+      : item))
+    .filter((item) => ('zones' in item ? item.zones.length > 0 : shown(item.field)));
+}
 
 // What the processor refused: each field's errors by the field's own name,
 // the form's own beside them.

@@ -41,6 +41,25 @@
       "description": "How many fields side by side, as many as the room holds up to this; one under the other at 1. A field may take the whole line (`span`).",
       "default": 1
     },
+    "sections": {
+      "type": "array",
+      "description": "The parts of the form, each the fields naming it (`section`) under its heading. The fields of a part that follow one another are drawn together; parts that follow one another stand side by side as the room allows, one under the other otherwise. A part whose fields are all hidden (`visible_when`) is hidden with them.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "description": "Its heading, in the reader's words."
+          }
+        },
+        "required": ["name", "label"],
+        "additionalProperties": false
+      }
+    },
     "fields": {
       "type": "array",
       "items": { "$ref": "field.schema.json" }
