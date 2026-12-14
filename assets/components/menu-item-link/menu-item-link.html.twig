@@ -7,7 +7,9 @@
     the page stands in — /dashboard stays lit on /dashboard/patients/12. The
     root leads to every page and is lit on itself only, and one opening
     another window (`new_window`) never: the page it opens is not this one.
-    A caller knowing better says so (`active`). -#}
+    An entry leading closer to the page, in the same menu, takes the light
+    from it once drawn (menu-item-link.ts). A caller knowing better says so
+    (`active`). -#}
 {% set path_info = app.request.pathInfo %}
 {% set active = options.active ?? (not new_window and (href == path_info or (href != '/' and path_info starts with href ~ '/'))) %}
 <li>

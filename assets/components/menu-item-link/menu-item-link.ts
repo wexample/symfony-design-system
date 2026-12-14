@@ -12,6 +12,32 @@ export default class extends Component {
   protected async activateListeners(): Promise<void> {
     await super.activateListeners();
     this.stopRipple = rippleOnPress(this.linkEl);
+    this.yieldToNarrower();
+  }
+
+  // Lit for the section the page stands in (menu-item-link.html.twig), it
+  // gives way to an entry of the same menu leading closer to the page —
+  // /strategies to /strategies/indicators —: one entry is the page read, the
+  // one saying it most precisely. Its own words cannot know its neighbours,
+  // so the menu settles it once drawn.
+  private yieldToNarrower(): void {
+    const link = this.linkEl;
+    const menu = link?.closest('nav, .menu, ul:not(ul ul)');
+    const href = link?.getAttribute('href');
+
+    if (!link || !menu || !href || !link.classList.contains('active')) {
+      return;
+    }
+
+    const narrower = [...menu.querySelectorAll<HTMLAnchorElement>('a.active[href]')].some((other) => {
+      const otherHref = other.getAttribute('href') ?? '';
+
+      return other !== link && otherHref.length > href.length && otherHref.startsWith(href.endsWith('/') ? href : `${href}/`);
+    });
+
+    if (narrower) {
+      link.classList.remove('active');
+    }
   }
 
   protected async deactivateListeners(): Promise<void> {
