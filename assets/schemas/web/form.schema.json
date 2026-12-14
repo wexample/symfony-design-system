@@ -60,6 +60,11 @@
         "additionalProperties": false
       }
     },
+    "sections_framed": {
+      "type": "boolean",
+      "description": "Each part on a ground and an edge of its own: a form standing on the page or in a zone, not in a card already framing it.",
+      "default": false
+    },
     "fields": {
       "type": "array",
       "items": { "$ref": "field.schema.json" }

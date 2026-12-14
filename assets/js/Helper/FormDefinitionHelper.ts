@@ -162,8 +162,9 @@ export type FormDefinition = {
   method?: string;
   token: { name: string; value: string } | null;
   fields: FormDefinitionField[];
-  // Its parts, each its name and heading (`form.schema.json`).
+  // Its parts, each its name and heading, each framed or not (`form.schema.json`).
   sections?: { name: string; label: string }[];
+  sections_framed?: boolean;
 };
 
 // How a form's fields are laid: one of no part where it stands, the fields
