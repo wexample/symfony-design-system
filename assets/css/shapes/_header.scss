@@ -94,6 +94,15 @@
     flex: 0 1 24rem;
     min-width: 0;
     margin-inline-start: auto;
+
+    // What it holds takes its width, whatever the zone is — a menu item is a
+    // row of flex, where a search box would keep the width of its words and
+    // leave the rest of the zone empty beside it.
+    > * {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+    }
   }
 
   .header--subtitle {
