@@ -9,12 +9,15 @@ import ColorInput from '../color-input/color-input.vue';
 import SwitchInput from '../switch-input/switch-input.vue';
 import CheckboxInput from '../checkbox-input/checkbox-input.vue';
 import NumberInput from '../number-input/number-input.vue';
+import RangeInput from '../range-input/range-input.vue';
+import RadioInput from '../radio-input/radio-input.vue';
 import CollectionInput from '../collection-input/collection-input.vue';
 import { formDefinitionCollectionTemplate, formDefinitionResolveUrl } from '../../../js/Helper/FormDefinitionHelper';
 
 // One field of a form's definition (`field.schema.json`), drawn by the field
 // of its kind: a text and what the browser checks the shape of, several
-// lines, a choice, words, pairs, a yes or no, a number, a collection — whose
+// lines, a choice — in a list or shown at once —, words, pairs, a yes or no,
+// a number — or one along a scale, on a slider —, a collection — whose
 // items are each this same field again, for its entry. A kind the norm adds
 // and no field here draws is drawn as a text; a kind the form was handed
 // (`dynamicFormContext.components`, code from symfony-coding) by its own.
@@ -35,6 +38,8 @@ export default {
     SwitchInput,
     CheckboxInput,
     NumberInput,
+    RangeInput,
+    RadioInput,
     CollectionInput
   },
 
@@ -88,6 +93,17 @@ export default {
       },
       set(value) {
         this.$emit('update:modelValue', value);
+      }
+    },
+
+    // A slider's value: a number to the slider, the text a form holds
+    // otherwise — nothing held, nothing given.
+    rangeValue: {
+      get() {
+        return this.modelValue === null || this.modelValue === undefined || this.modelValue === '' ? null : Number(this.modelValue);
+      },
+      set(value) {
+        this.$emit('update:modelValue', value === null || value === undefined ? '' : String(value));
       }
     },
 

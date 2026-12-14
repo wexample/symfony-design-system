@@ -11,6 +11,8 @@
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/switch-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/checkbox-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/number-input') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/range-input') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/radio-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/collection-input') -}}
 {%- endblock -%}
 
@@ -162,6 +164,38 @@
             :extensions="field.extensions || {}"
             :translate="false"
     ></number-input>
+    {#- A number along a scale, on a slider: from its least to its most, by
+        its step, said beside the label as it moves. -#}
+    <range-input
+            v-else-if="field.type === 'range'"
+            v-model="rangeValue"
+            :name="name"
+            :errors="errorsOf(name)"
+            :label="bare ? null : field.label"
+            :help="bare ? null : (field.help || null)"
+            :min="field.min ?? 0"
+            :max="field.max ?? 100"
+            :step="field.step ?? 1"
+            :suffix="field.suffix || ''"
+            :required="Boolean(field.required)"
+            :readonly="readonly"
+            :translate="false"
+    ></range-input>
+    {#- A few choices shown at once, one taken; a strip of segments when the
+        form says so. -#}
+    <radio-input
+            v-else-if="field.type === 'radio'"
+            v-model="value"
+            :name="name"
+            :errors="errorsOf(name)"
+            :label="bare ? null : field.label"
+            :help="bare ? null : (field.help || null)"
+            :options="optionsOf(field)"
+            :segmented="Boolean(field.segmented)"
+            :required="Boolean(field.required)"
+            :readonly="readonly"
+            :translate="false"
+    ></radio-input>
     {#- Several values of one kind: each item this same field, drawn for its
         entry, bare — the collection names them. -#}
     <collection-input
