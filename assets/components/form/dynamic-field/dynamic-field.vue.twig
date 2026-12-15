@@ -18,7 +18,8 @@
 
 {#- One field of a form's definition, by its kind, given what any field is
     given — its value, name, label, errors —; a collection's items each this
-    same field again. `bare`: no label, no help, for an item. -#}
+    same field again, a group's fields too. `bare`: no label, no help, for an
+    item. -#}
 {%- block vue_body -%}
     {#- A kind the caller hands over (the form's `fieldComponents`): drawn by its
         own component, given what any field is given. -#}
@@ -196,6 +197,23 @@
             :readonly="readonly"
             :translate="false"
     ></radio-input>
+    {#- Several fields held together as one value, an item of a collection:
+        each this same field, its label its own; what follows another field
+        (`visible_when`) reads the group's (`draft`), not the form's — the
+        form theme's `form--fields`, `data-form-group`. -#}
+    <div v-else-if="field.type === 'group'" class="form--fields" data-form-group>
+        <dynamic-field
+                v-for="inner in groupFields"
+                :key="inner.name"
+                :field="inner"
+                :model-value="groupRecord[inner.name]"
+                @update:model-value="setGroupValue(inner, $event)"
+                :name="groupName(inner)"
+                :errors-of="errorsOf"
+                :readonly="readonly"
+                :draft="groupRecord"
+        ></dynamic-field>
+    </div>
     {#- Several values of one kind: each item this same field, drawn for its
         entry, bare — the collection names them. -#}
     <collection-input

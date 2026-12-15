@@ -29,6 +29,14 @@
   align-items: start;
 }
 
+// An item of several fields — a group (`form--fields`) —: a frame of its
+// own, so each item is told from the next.
+.collection-input--item:has(> .collection-input--control > .form--fields) {
+  padding: var(--space-3);
+  border: var(--border-separator);
+  border-radius: var(--radius-box);
+}
+
 // Level with a control's first line, however tall the item grows.
 .collection-input--actions {
   display: inline-flex;

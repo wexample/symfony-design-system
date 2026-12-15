@@ -202,6 +202,22 @@ $builder->add('version', SelectInputType::class, [
 
 The choices a select is **built** with are still what Symfony accepts when it is sent: a value read from the address and not among them is refused. A form whose choices follow another field builds them from what is sent (`PRE_SUBMIT`), not only from what was saved.
 
+## A form in parts, an item of several fields
+
+Two shapes a form takes beyond a list of fields, each said once on the Symfony form (symfony-forms), carried by the definition and drawn the same by both faces — the twig theme with the loader's form, `dynamic-form` in the browser:
+
+- **In parts** — `'section' => 'left'` on a field (`section`, the form's `sections`): the fields of a part that follow one another stand together under its heading (`form--section`), parts that follow one another side by side as the room allows (`form--zones`), a field of no part where it stands. A part whose fields are all hidden (`visible_when`) is hidden with them. One rule, written twice and tested on both sides: symfony-forms' `FormSectionHelper` and `formDefinitionLayout()`.
+- **An item of several fields** — a collection whose `entry_type` is a `GroupInputType` (kind `group`, its `fields`): each item a record, its fields drawn in a frame of their own (`form--fields`, `data-form-group`), as many items as wanted, added, taken off and moved as any collection's. A field of a group following another (`visible_when`) follows a field of the same item. Posted `form[factors][0][kind]`; an error comes back under the field of the item it is about.
+
+```php
+$builder->add('factors', CollectionInputType::class, [
+    'entry_type' => FactorType::class,   // its parent: GroupInputType
+    'prototype_data' => ['kind' => 'schedule', 'weight' => 50],
+]);
+```
+
+A group holds single fields — no group, no collection in one —, and stands in a collection only: the norm knows no group as a form's own field.
+
 ## A field standardised
 
 A field of an application is a field of the design system with its defaults preset. Its vue face extends the generic component and sets the defaults of its props, its own template id over the generic markup — nothing drawn, nothing behaved of its own:

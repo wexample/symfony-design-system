@@ -60,7 +60,7 @@
     },
     "visible_when": {
       "type": "object",
-      "description": "Shown only while another field of the form — by its name — holds one of these values; shown and hidden as that one changes, without saving. Hidden, the field is sent empty.",
+      "description": "Shown only while another field of the form — by its name — holds one of these values; shown and hidden as that one changes, without saving. Hidden, the field is sent empty. In a group, the other field is one of the same group: of the same item, in a collection.",
       "properties": {
         "field": { "type": "string", "minLength": 1 },
         "in": { "type": "array", "items": { "type": "string" } }

@@ -12,13 +12,16 @@ import NumberInput from '../number-input/number-input.vue';
 import RangeInput from '../range-input/range-input.vue';
 import RadioInput from '../radio-input/radio-input.vue';
 import CollectionInput from '../collection-input/collection-input.vue';
-import { formDefinitionCollectionTemplate, formDefinitionResolveUrl } from '../../../js/Helper/FormDefinitionHelper';
+import { formDefinitionCollectionTemplate, formDefinitionResolveUrl, formDefinitionVisible } from '../../../js/Helper/FormDefinitionHelper';
 
 // One field of a form's definition (`field.schema.json`), drawn by the field
 // of its kind: a text and what the browser checks the shape of, several
 // lines, a choice — in a list or shown at once —, words, pairs, a yes or no,
 // a number — or one along a scale, on a slider —, a collection — whose
-// items are each this same field again, for its entry. A kind the norm adds
+// items are each this same field again, for its entry: one field, or
+// several held together — a group, each of its fields this same field, one
+// shown for some values of another following a field of the same group, of
+// the same item. A kind the norm adds
 // and no field here draws is drawn as a text; a kind the form was handed
 // (`dynamicFormContext.components`, code from symfony-coding) by its own.
 export default {
@@ -107,6 +110,18 @@ export default {
       }
     },
 
+    // A group's value: a record, each of its fields by its name.
+    groupRecord() {
+      return this.modelValue && typeof this.modelValue === 'object' && !Array.isArray(this.modelValue) ? this.modelValue : {};
+    },
+
+    // What a group draws: a hidden field is sent and never shown; one
+    // following another of the group (`visible_when`), while that one holds
+    // what it says — as the form's own fields are.
+    groupFields() {
+      return (this.field.fields ?? []).filter((inner) => inner.type !== 'hidden' && formDefinitionVisible(inner, this.groupRecord));
+    },
+
     // Where its options are read, the fields it follows put in (`__field:<name>__`).
     resolvedOptionsUrl() {
       return formDefinitionResolveUrl(this.field.options_url, this.draft);
@@ -118,6 +133,17 @@ export default {
   },
 
   methods: {
+    // A field of a group changed: the record with it, the others as they were.
+    setGroupValue(inner, value) {
+      this.$emit('update:modelValue', { ...this.groupRecord, [inner.name]: value });
+    },
+
+    // A group's field as it is sent, under the group's name: the name its
+    // errors come back by.
+    groupName(inner) {
+      return this.name ? `${this.name}[${inner.name}]` : null;
+    },
+
     // A field of a kind handed over by the caller, when it is one.
     customField(field) {
       const entry = this.dynamicFormContext?.components?.[field.type];

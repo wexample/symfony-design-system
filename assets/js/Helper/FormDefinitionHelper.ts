@@ -126,6 +126,8 @@ export type FormDefinitionField = {
   // starts from (`collection_input.schema.json`).
   entry?: FormDefinitionField;
   items?: unknown[];
+  // A group: its fields, each a single one (`group_input.schema.json`).
+  fields?: FormDefinitionField[];
   template?: unknown;
   allow_add?: boolean;
   allow_delete?: boolean;
@@ -138,6 +140,10 @@ export const FORM_DEFINITION_KIND_KEY_VALUE = 'key_value';
 export const FORM_DEFINITION_KIND_TAGS = 'tags';
 
 export const FORM_DEFINITION_KIND_COLLECTION = 'collection';
+
+// Several fields held together as one value, an item of a collection
+// (`group_input.schema.json`): a record, each of its fields by its name.
+export const FORM_DEFINITION_KIND_GROUP = 'group';
 
 // The kinds saying yes or no: held as a boolean, posted as a drawn checkbox is.
 export const FORM_DEFINITION_KINDS_TOGGLE = ['switch', 'checkbox'];
@@ -250,7 +256,7 @@ export function formDefinitionPairs(value: unknown): FormDefinitionPair[] {
 
 // A field's value as the form holds it: the one given, or the field's own —
 // pairs, words, a yes or no, a collection's items each as its entry holds
-// one, a text.
+// one, a group's record, a text.
 export function formDefinitionStartValue(field: FormDefinitionField, given: unknown = undefined): unknown {
   if (field.type === FORM_DEFINITION_KIND_KEY_VALUE) {
     return formDefinitionPairs(given !== undefined ? given : field.pairs);
@@ -272,6 +278,17 @@ export function formDefinitionStartValue(field: FormDefinitionField, given: unkn
     return (Array.isArray(items) ? items : []).map((item) => (field.entry ? formDefinitionStartValue(field.entry, item) : String(item ?? '')));
   }
 
+  // A record, each field of the group as it holds its own: from the record
+  // given, by the field's name, else the field's own value.
+  if (field.type === FORM_DEFINITION_KIND_GROUP) {
+    const record = given && typeof given === 'object' && !Array.isArray(given) ? given as Record<string, unknown> : {};
+
+    return Object.fromEntries((field.fields ?? []).map((inner) => [
+      inner.name,
+      formDefinitionStartValue(inner, inner.name in record ? record[inner.name] : undefined)
+    ]));
+  }
+
   return String((given !== undefined ? given : field.value) ?? '');
 }
 
@@ -286,8 +303,9 @@ export function formDefinitionCollectionTemplate(field: FormDefinitionField): un
 }
 
 // A field's value put in the data under its full name, as the drawn field
-// posts it: pairs and items each under its index, words joined, a yes only
-// while it is on, an expression as the text it is.
+// posts it: pairs and items each under its index, a group's fields each
+// under its name, words joined, a yes only while it is on, an expression as
+// the text it is.
 export function formDefinitionAppend(data: FormData, name: string, field: FormDefinitionField, value: unknown): void {
   if (field.type === FORM_DEFINITION_KIND_KEY_VALUE) {
     const pairs = formDefinitionPairs(value);
@@ -311,6 +329,19 @@ export function formDefinitionAppend(data: FormData, name: string, field: FormDe
     // None: nothing sent, which the form reads as a list emptied — a text
     // under the name would be refused, the collection taking a list.
     items.forEach((item, index) => formDefinitionAppend(data, `${name}[${index}]`, field.entry ?? { type: 'text', name: field.name }, item));
+
+    return;
+  }
+
+  // Each field of the group under the group's name, as it would be posted
+  // alone under the form's; one hidden by the field of the group it follows
+  // (`visible_when`) posted empty, what it held dropped.
+  if (field.type === FORM_DEFINITION_KIND_GROUP) {
+    const record = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
+
+    (field.fields ?? []).forEach((inner) => {
+      formDefinitionAppend(data, `${name}[${inner.name}]`, inner, formDefinitionVisible(inner, record) ? record[inner.name] : '');
+    });
 
     return;
   }

@@ -62,3 +62,70 @@ test('the field adds from its example, takes off and moves, each item keeping it
   assert.deepEqual(emitted.at(-1), ['update:modelValue', ['b']]);
   assert.equal(vm.itemName(1), 'node[property][1]');
 });
+
+// A collection of groups: each item several fields held together, a record.
+const DynamicField = (await import('../../assets/components/form/dynamic-field/dynamic-field.vue?script')).default;
+
+const factor = {
+  type: 'group',
+  name: 'factors',
+  label: 'Factors',
+  fields: [
+    { type: 'select', name: 'kind', label: 'Kind', choices: [{ label: 'Schedule', value: 'schedule' }, { label: 'Random', value: 'random' }] },
+    { type: 'range', name: 'weight', label: 'Weight', min: 1, max: 100, step: 1 },
+    { type: 'number', name: 'every', label: 'Every', visible_when: { field: 'kind', in: ['schedule'] } },
+    { type: 'switch', name: 'strict', label: 'Strict', value: '1' }
+  ]
+};
+const factors = {
+  type: 'collection',
+  name: 'factors',
+  label: 'Factors',
+  entry: factor,
+  items: [{ kind: 'schedule', weight: '40', every: '5', strict: true }],
+  template: { kind: 'random', weight: '50', every: '', strict: false }
+};
+const trigger = { name: 'trigger', action: '/trigger', token: null, fields: [factors] };
+
+test('a collection of groups is held as records, each field as it holds its own', () => {
+  assert.deepEqual(formDefinitionStartValue(factors), [{ kind: 'schedule', weight: '40', every: '5', strict: true }]);
+  // A record lacking a field: that field empty, as it holds nothing.
+  assert.deepEqual(formDefinitionStartValue(factors, [{ kind: 'random' }]), [{ kind: 'random', weight: '', every: '', strict: false }]);
+});
+
+test('a group added starts from the example, a record of its fields', () => {
+  assert.deepEqual(formDefinitionCollectionTemplate(factors), { kind: 'random', weight: '50', every: '', strict: false });
+  assert.deepEqual(formDefinitionCollectionTemplate({ ...factors, template: undefined }), { kind: '', weight: '', every: '', strict: false });
+});
+
+test('each field of a group is posted under its item; one hidden by a field of the same item, empty', () => {
+  const items = [
+    { kind: 'schedule', weight: '40', every: '5', strict: true },
+    // `every` follows this item's kind, not the first's: hidden here, posted empty.
+    { kind: 'random', weight: '70', every: '15', strict: false }
+  ];
+
+  assert.deepEqual(posted(formDefinitionData(trigger, { factors: items })), [
+    ['trigger[factors][0][kind]', 'schedule'],
+    ['trigger[factors][0][weight]', '40'],
+    ['trigger[factors][0][every]', '5'],
+    ['trigger[factors][0][strict]', '1'],
+    ['trigger[factors][1][kind]', 'random'],
+    ['trigger[factors][1][weight]', '70'],
+    ['trigger[factors][1][every]', '']
+  ]);
+  assert.deepEqual(posted(formDefinitionData(trigger, { factors: [] })), []);
+});
+
+test('a group draws the fields its own record shows, each named under it, and changes one of them', () => {
+  const { vm, emitted } = vueInstance(DynamicField, { field: factor, modelValue: { kind: 'random', weight: '70', every: '15' }, name: 'trigger[factors][1]' });
+
+  assert.deepEqual(vm.groupFields.map((inner) => inner.name), ['kind', 'weight', 'strict']);
+  assert.equal(vm.groupName(factor.fields[2]), 'trigger[factors][1][every]');
+
+  vm.setGroupValue(factor.fields[0], 'schedule');
+  assert.deepEqual(emitted.at(-1), ['update:modelValue', { kind: 'schedule', weight: '70', every: '15' }]);
+
+  vm.modelValue = { kind: 'schedule', weight: '70', every: '15' };
+  assert.deepEqual(vm.groupFields.map((inner) => inner.name), ['kind', 'weight', 'every', 'strict']);
+});

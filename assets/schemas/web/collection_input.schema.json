@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "collection_input.schema.json",
   "title": "Collection input field",
-  "description": "Several values of one kind, an item each, in their order: the field repeated (`entry`, any single field of the norm — a text, a number, a code —) once per value (`items`), one more added from `template`, any taken off, moved up and down. Its value is the list, not a text: `value` stays unset. Sent as a list, each item under its index as its entry would be sent alone — `form[field][0]`, `form[field][1]` —, nothing under the field's name when the list is empty, so the values it held are taken off.",
+  "description": "Several values of one kind, an item each, in their order: the field repeated (`entry`, any single field of the norm — a text, a number, a code —, or several fields held together, a group) once per value (`items`), one more added from `template`, any taken off, moved up and down. Its value is the list, not a text: `value` stays unset. Sent as a list, each item under its index as its entry would be sent alone — `form[field][0]`, `form[field][1]`, a group's fields each under its item, `form[field][0][kind]` —, nothing under the field's name when the list is empty, so the values it held are taken off.",
   "type": "object",
   "allOf": [
     { "$ref": "field_base.schema.json" }
@@ -12,16 +12,19 @@
       "const": "collection"
     },
     "entry": {
-      "$ref": "field_single.schema.json",
-      "description": "The field each item is, of any kind but a collection: its kind and what the kind takes. Its `name` and `label` stand for every item; its own value is not read."
+      "oneOf": [
+        { "$ref": "field_single.schema.json" },
+        { "$ref": "group_input.schema.json" }
+      ],
+      "description": "The field each item is, of any kind but a collection — one field, or a group of them: its kind and what the kind takes. Its `name` and `label` stand for every item; its own value is not read, nor those of a group's fields."
     },
     "items": {
       "type": "array",
-      "description": "Each item's value, as its entry holds one: a text, a yes or no, a list.",
+      "description": "Each item's value, as its entry holds one: a text, a yes or no, a list; for a group, a record of its fields' values by their names.",
       "default": []
     },
     "template": {
-      "description": "What an item added starts from: an example to fill in. Unset, the entry's empty value."
+      "description": "What an item added starts from: an example to fill in — for a group, a record of its fields' values. Unset, the entry's empty value."
     },
     "allow_add": {
       "type": "boolean",

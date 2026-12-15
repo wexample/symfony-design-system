@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "group_input.schema.json",
+  "title": "Group input field",
+  "description": "Several fields held together as one value — a factor's kind, weight and settings, a line's product and quantity —: what a collection repeats when each of its items is more than one field. Its value is a record, each of its `fields` by its name; `value` stays unset. Sent each field under the group's name, as it would be sent alone under the form's — `form[group][field]`, in a collection `form[collection][0][field]`. A field of a group shown only for some values of another (`visible_when`) follows a field of the same group, of the same item.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "group"
+    },
+    "fields": {
+      "type": "array",
+      "description": "Its fields, in the order they are shown, each any single field of the norm: a group in a group, or a collection in one, is not one the norm knows.",
+      "items": { "$ref": "field_single.schema.json" },
+      "minItems": 1
+    }
+  },
+  "required": ["type", "name", "label", "fields"],
+  "unevaluatedProperties": false
+}

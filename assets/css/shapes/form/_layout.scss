@@ -53,6 +53,16 @@ fieldset.form--fieldset {
   min-width: 0;
 }
 
+// Several fields held together as one value — a group, an item of a
+// collection (symfony-forms' GroupInputType, `dynamic-field`'s group) —:
+// laid as a form lays its fields, a step closer.
+.form--fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 // A part of a form gathering fields that belong together — identity, settings
 // — under a heading of its own. A fieldset in a form is one, whatever class it
 // was given: the browser's frame around it is never the design system's. Two
