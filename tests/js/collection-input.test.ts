@@ -48,7 +48,9 @@ test('the field adds from its example, takes off and moves, each item keeping it
   // A copy, not the example itself.
   assert.notEqual(emitted.at(-1)[1][2], vm.template);
 
+  // The list handed back by what holds it, as vue's watcher takes it.
   vm.modelValue = ['a', 'b'];
+  vm.pending = null;
   vm.keys = [keyA, keyB];
   vm.move(0, 'down');
   assert.deepEqual(emitted.at(-1), ['update:modelValue', ['b', 'a']]);
@@ -58,9 +60,28 @@ test('the field adds from its example, takes off and moves, each item keeping it
   vm.move(0, 'up');
   assert.equal(emitted.length, count);
 
+  vm.modelValue = ['b', 'a'];
+  vm.pending = null;
   vm.remove(0);
-  assert.deepEqual(emitted.at(-1), ['update:modelValue', ['b']]);
+  assert.deepEqual(emitted.at(-1), ['update:modelValue', ['a']]);
   assert.equal(vm.itemName(1), 'node[property][1]');
+});
+
+test('items changed in one tick each keep their change, the list not yet handed back', () => {
+  const { vm, emitted } = vueInstance(CollectionInput, { modelValue: [50, 30, 20], name: 'trigger[factors]' });
+
+  // Fields answering one another: each writes its own item before the one
+  // holding the list has handed the first change back.
+  vm.update(0, 60);
+  vm.update(1, 24);
+  vm.update(2, 16);
+  assert.deepEqual(emitted.at(-1), ['update:modelValue', [60, 24, 16]]);
+
+  // Handed back: the list held is the one read again.
+  vm.modelValue = [60, 24, 16];
+  vm.pending = null;
+  vm.update(1, 25);
+  assert.deepEqual(emitted.at(-1), ['update:modelValue', [60, 25, 16]]);
 });
 
 // A collection of groups: each item several fields held together, a record.
@@ -125,7 +146,11 @@ test('a group draws the fields its own record shows, each named under it, and ch
 
   vm.setGroupValue(factor.fields[0], 'schedule');
   assert.deepEqual(emitted.at(-1), ['update:modelValue', { kind: 'schedule', weight: '70', every: '15' }]);
+  // Another of its fields changed in the same tick: both kept.
+  vm.setGroupValue(factor.fields[1], '80');
+  assert.deepEqual(emitted.at(-1), ['update:modelValue', { kind: 'schedule', weight: '80', every: '15' }]);
 
   vm.modelValue = { kind: 'schedule', weight: '70', every: '15' };
+  vm.pendingRecord = null;
   assert.deepEqual(vm.groupFields.map((inner) => inner.name), ['kind', 'weight', 'every', 'strict']);
 });

@@ -12,6 +12,7 @@ import {
   FORM_FIELD_REGISTER,
   FORM_FIELD_UNREGISTER,
 } from '@wexample/symfony-loader/js/Constants/FormEvents';
+import { formFieldChangeTell, formFieldChangeWatch, type FormFieldChange } from '@wexample/symfony-loader/js/Helper/FormFieldChangeHelper';
 import { agentFieldState, agentFieldValue, agentFieldWritten, type AgentFieldFacts } from '../Helper/AgentFieldHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 
@@ -58,6 +59,7 @@ export default abstract class Field extends Component implements FieldController
   private assisted: boolean = false;
   private assistanceAbort: AbortController | null = null;
   private counterControl: HTMLInputElement | HTMLTextAreaElement | null = null;
+  private stopChangeWatch: (() => void) | null = null;
   private counterEl: HTMLElement | null = null;
   // Who follows the field's value: what extends it (onFieldChange).
   private changeListeners: Set<(value: unknown) => void> = new Set();
@@ -225,10 +227,23 @@ export default abstract class Field extends Component implements FieldController
     ['input', 'change', 'select:change'].forEach((type) => this.el.addEventListener(type, this.onControlChange));
     document.dispatchEvent(new CustomEvent(FORM_FIELD_READY, { detail: { field: this } }));
     this.counterActivate();
+    // Each change of its controls told to its form (`form-field:change`), as
+    // a vue's field tells it.
+    this.stopChangeWatch = formFieldChangeWatch(this.el, () => this.fieldName);
+  }
+
+  // A change the field made of itself, in answer to another's: told as such
+  // (`reaction`), so no field answers it in turn.
+  protected tellFieldReaction(value: string, change: Partial<FormFieldChange> = {}): void {
+    if (this.fieldName) {
+      formFieldChangeTell(this.el, { name: this.fieldName, value, settled: true, ...change, reaction: true });
+    }
   }
 
   protected async deactivateListeners(): Promise<void> {
     await super.deactivateListeners();
+    this.stopChangeWatch?.();
+    this.stopChangeWatch = null;
 
     this.formEl?.removeEventListener('loading:start', this.onFormLoadingStart);
     this.formEl?.removeEventListener('loading:end', this.onFormLoadingEnd);

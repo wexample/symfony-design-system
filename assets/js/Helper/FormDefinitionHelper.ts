@@ -81,6 +81,8 @@ export type FormDefinitionField = {
   type: string;
   name: string;
   label?: string;
+  // The name its application gives it, a field standardised (`field_base.schema.json`).
+  variant?: string;
   // Its label not shown, still its name (`field_base.schema.json`).
   label_hidden?: boolean;
   placeholder?: string | null;

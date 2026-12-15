@@ -5,6 +5,7 @@ import {
 } from '@wexample/js-api/Helper/Assistance';
 import { fieldExtensionsList } from '../../../js/Helper/FieldExtensionsHelper';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
+import { formFieldChangeTell, formFieldChangeWatch } from '@wexample/symfony-loader/js/Helper/FormFieldChangeHelper';
 
 export default {
   inject: {
@@ -165,9 +166,19 @@ export default {
       };
       this.formController.registerField(this._fieldProxy);
     }
+
+    // Each change of its controls told to its form (`form-field:change`), as
+    // a field drawn by the server tells it: what another field of the form,
+    // or what holds the form, listens for.
+    if (this.$el?.addEventListener) {
+      this._stopChangeWatch = formFieldChangeWatch(this.$el, () => this.name);
+    }
   },
 
   beforeUnmount() {
+    this._stopChangeWatch?.();
+    this._stopChangeWatch = null;
+
     if (this._fieldProxy) {
       this.formController?.unregisterField(this._fieldProxy);
       this._fieldProxy = null;
@@ -175,6 +186,14 @@ export default {
   },
 
   methods: {
+    // A change the field made of itself, in answer to another's: told as
+    // such (`reaction`), so no field answers it in turn.
+    tellFieldReaction(value, change = {}) {
+      if (this.name && this.$el) {
+        formFieldChangeTell(this.$el, { name: this.name, value: String(value ?? ''), settled: true, ...change, reaction: true });
+      }
+    },
+
     // Hands the field over. The group goes inert rather than each control being
     // locked one by one: what is being written is not to be argued with.
     assistanceActivate() {

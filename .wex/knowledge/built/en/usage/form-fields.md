@@ -202,6 +202,14 @@ $builder->add('version', SelectInputType::class, [
 
 The choices a select is **built** with are still what Symfony accepts when it is sent: a value read from the address and not among them is refused. A form whose choices follow another field builds them from what is sent (`PRE_SUBMIT`), not only from what was saved.
 
+## Fields that hear one another
+
+A field tells its form each time it changes: `form-field:change` (the loader's `FORM_FIELD_CHANGE`, `FormFieldChangeHelper`), bubbling from the field's own element with `{ name, value, previous, settled, reaction }` — its posted name, what it holds, what it held, whether the gesture is over (a slider dragged tells each step, then the last again, settled), whether it changed itself in answer to another. The same event from both faces: a field drawn by the server (`Field`) and a vue's (`form-field`) both watch their own controls and tell it; a collection tells it when its list changes — an item added, taken off, moved.
+
+Another field of the form listens on the form (`formFieldChangeListen`) and answers by changing **itself alone** — its own value, as if written in it —, then says so as a reaction (`tellFieldReaction`): what answers changes leaves reactions alone, so no change is answered twice. Nothing writes into the form from outside, and nothing is declared on the server: this is comfort in the browser, and a rule that must hold whatever the browser did is the form processor's to apply again on saving.
+
+Such a field is one its application standardised and named (`variant`, symfony-forms): `dynamic-form` draws it with the component handed under that name (`fieldComponents`), which extends the generic one and adds what it hears. Several fields answering in one tick each keep their change: a collection and a group hold what they last emitted until it is handed back.
+
 ## A label not shown
 
 `label_hidden` on a field (`'label_hidden' => true` on the Symfony form) draws its label and hides it from sight — what stands over the field already names it: the one field under a heading, the first of an item under its list's label. Never `label: false` for that: the label stays the field's name for whoever reads the page aloud, and for an agent. One class on the field's group, the same for both faces (`form--group--label-hidden`: the group itself in `dynamic-field`, its row in the form theme). A switch or a checkbox, worded by its own label, keeps it shown.

@@ -23,7 +23,9 @@ import { formDefinitionCollectionTemplate, formDefinitionResolveUrl, formDefinit
 // shown for some values of another following a field of the same group, of
 // the same item. A kind the norm adds
 // and no field here draws is drawn as a text; a kind the form was handed
-// (`dynamicFormContext.components`, code from symfony-coding) by its own.
+// (`dynamicFormContext.components`, code from symfony-coding) by its own, and
+// a field its application named (`variant`) by the component handed under
+// that name.
 export default {
   // Named, for a collection's items to draw themselves with it.
   name: 'DynamicField',
@@ -89,6 +91,20 @@ export default {
     }
   },
 
+  data() {
+    return {
+      // A group's record as last emitted, until the one holding it hands it
+      // back (`setGroupValue`).
+      pendingRecord: null
+    };
+  },
+
+  watch: {
+    modelValue() {
+      this.pendingRecord = null;
+    }
+  },
+
   computed: {
     value: {
       get() {
@@ -139,9 +155,12 @@ export default {
   },
 
   methods: {
-    // A field of a group changed: the record with it, the others as they were.
+    // A field of a group changed: the record with it, the others as they
+    // were — as last emitted, while it is on its way back: two fields
+    // changed in one tick each keep theirs.
     setGroupValue(inner, value) {
-      this.$emit('update:modelValue', { ...this.groupRecord, [inner.name]: value });
+      this.pendingRecord = { ...(this.pendingRecord ?? this.groupRecord), [inner.name]: value };
+      this.$emit('update:modelValue', this.pendingRecord);
     },
 
     // A group's field as it is sent, under the group's name: the name its
@@ -150,9 +169,12 @@ export default {
       return this.name ? `${this.name}[${inner.name}]` : null;
     },
 
-    // A field of a kind handed over by the caller, when it is one.
+    // A field the caller hands a component for, when it is one: by the name
+    // its application gives it (`variant`, a field standardised drawn its
+    // own way), else by its kind — one of a package of its own, code.
     customField(field) {
-      const entry = this.dynamicFormContext?.components?.[field.type];
+      const components = this.dynamicFormContext?.components ?? {};
+      const entry = (field.variant ? components[field.variant] : null) ?? components[field.type];
 
       return entry?.component ? entry : null;
     },

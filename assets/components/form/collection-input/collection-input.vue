@@ -1,6 +1,7 @@
 <script>
 import { agentFieldCollectionActions, agentFieldCollectionState } from '../../../js/Helper/AgentFieldHelper';
 import FormField from '../../_abstract/form-field/form-field.vue';
+import { formFieldChangeTell } from '@wexample/symfony-loader/js/Helper/FormFieldChangeHelper';
 
 const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.collection.';
 
@@ -49,13 +50,23 @@ export default {
     return {
       // Each item's key, kept with it as it moves: the field drawing it stays
       // the same element, its own state with it.
-      keys: this.modelValue.map(() => nextKey++)
+      keys: this.modelValue.map(() => nextKey++),
+      // The list as last emitted, until the one holding it hands it back:
+      // several items changed in one tick — fields answering one another —
+      // each start from the last, none undoing another's.
+      pending: null
     };
   },
 
   computed: {
     items() {
       return Array.isArray(this.modelValue) ? this.modelValue : [];
+    },
+
+    // The list as it stands now: the one last emitted while it is on its
+    // way back, the one held otherwise.
+    current() {
+      return this.pending ?? this.items;
     },
 
     editable() {
@@ -72,6 +83,8 @@ export default {
   watch: {
     // Another list from outside: as many keys as items.
     modelValue(items) {
+      this.pending = null;
+
       if (items.length !== this.keys.length) {
         this.keys = items.map((item, index) => this.keys[index] ?? nextKey++);
       }
@@ -87,15 +100,24 @@ export default {
       return this.name ? `${this.name}[${index}]` : null;
     },
 
+    // The list changed as a whole — an item added, taken off, moved —: held,
+    // and told to the form as the field's own change (`form-field:change`),
+    // its items' fields hearing that their list is no longer the same.
     emitItems(items, keys) {
       this.keys = keys;
+      this.pending = items;
       this.$emit('update:modelValue', items);
+
+      if (this.name && this.$el) {
+        formFieldChangeTell(this.$el, { name: this.name, value: String(items.length), settled: true, reaction: false });
+      }
     },
 
     update(index, value) {
-      const items = [...this.items];
+      const items = [...this.current];
 
       items[index] = value;
+      this.pending = items;
       this.$emit('update:modelValue', items);
     },
 
@@ -103,22 +125,22 @@ export default {
     add() {
       const value = this.template !== null && typeof this.template === 'object' ? JSON.parse(JSON.stringify(this.template)) : this.template;
 
-      this.emitItems([...this.items, value], [...this.keys, nextKey++]);
+      this.emitItems([...this.current, value], [...this.keys, nextKey++]);
     },
 
     remove(index) {
-      this.emitItems(this.items.filter((item, at) => at !== index), this.keys.filter((key, at) => at !== index));
+      this.emitItems(this.current.filter((item, at) => at !== index), this.keys.filter((key, at) => at !== index));
     },
 
     // One place up or down, never past either end.
     move(index, direction) {
       const to = direction === 'up' ? index - 1 : index + 1;
 
-      if (to < 0 || to >= this.items.length) {
+      if (to < 0 || to >= this.current.length) {
         return;
       }
 
-      const items = [...this.items];
+      const items = [...this.current];
       const keys = [...this.keys];
 
       [items[index], items[to]] = [items[to], items[index]];
