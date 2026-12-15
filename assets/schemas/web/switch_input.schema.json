@@ -19,6 +19,16 @@
       "type": "boolean",
       "description": "On or off.",
       "default": false
+    },
+    "checked_label": {
+      "type": ["string", "null"],
+      "description": "What it says of itself on, once frozen — a switch is seldom \"on\" and \"off\": \"Active\". Unset, \"On\".",
+      "default": null
+    },
+    "unchecked_label": {
+      "type": ["string", "null"],
+      "description": "What it says of itself off, once frozen: \"Deactivated\". Unset, \"Off\".",
+      "default": null
     }
   },
   "required": ["type", "name", "label"],

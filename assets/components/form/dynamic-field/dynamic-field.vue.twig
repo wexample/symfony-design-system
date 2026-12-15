@@ -143,6 +143,8 @@
             :label="bare ? null : field.label"
             :help="bare ? null : (field.help || null)"
             :readonly="readonly"
+            :checked-label="field.checked_label || ''"
+            :unchecked-label="field.unchecked_label || ''"
             :extensions="field.extensions || {}"
             :translate="false"
     ></switch-input>

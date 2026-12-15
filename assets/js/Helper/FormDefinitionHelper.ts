@@ -119,6 +119,9 @@ export type FormDefinitionField = {
   value_label?: string;
   // Yes or no: whether it is on (`switch_input.schema.json`, `checkbox_input.schema.json`).
   checked?: boolean;
+  // What a frozen switch says of its two states (`switch_input.schema.json`).
+  checked_label?: string | null;
+  unchecked_label?: string | null;
   // Where a knob's arc starts; a knob half its size, its ring alone
   // (`knob_input.schema.json`).
   origin?: number | null;

@@ -77,6 +77,9 @@ class TableExtension extends AbstractTemplateExtension
                     array $options = [],
                 ) {
                     $context = is_array($context) ? $context : [];
+                    // Its rows a list, whatever kept their keys on the way —
+                    // a twig `filter` leaves them as they were: Alpha, Gamma.
+                    $rows = array_values($rows);
 
                     if ($options['vue'] ?? false) {
                         return $this->renderVue($twig, $context, $columns, $rows, $options);

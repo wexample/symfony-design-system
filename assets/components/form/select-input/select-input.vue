@@ -17,6 +17,12 @@ export default {
       type: Array,
       default: () => []
     },
+    // The same options under the norm's name (`select_input.schema.json`),
+    // as the twig twin and a page's `vue()` hand them: either says them.
+    choices: {
+      type: Array,
+      default: () => []
+    },
     // Where the choices are read again as a field they follow changes — that
     // field's value already in it (dynamic-field) —, answering words or
     // `{ value, label }`. None, the choices are the ones given.
@@ -63,7 +69,7 @@ export default {
   computed: {
     // The choices shown: the source's once it answered, the ones given till then.
     shownOptions() {
-      return this.sourced ?? this.options;
+      return this.sourced ?? (this.options.length ? this.options : this.choices);
     },
 
     resolvedValue() {
