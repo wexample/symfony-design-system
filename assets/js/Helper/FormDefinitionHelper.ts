@@ -131,6 +131,8 @@ export type FormDefinitionField = {
   template?: unknown;
   allow_add?: boolean;
   allow_delete?: boolean;
+  // Each item a block of its own; unsaid, so for a group entry (`collection_input.schema.json`).
+  blocks?: boolean;
 };
 
 export type FormDefinitionPair = { key: string; value: string };

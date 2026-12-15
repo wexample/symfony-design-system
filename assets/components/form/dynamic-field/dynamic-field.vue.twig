@@ -226,6 +226,7 @@
             :template="collectionTemplate"
             :allow-add="field.allow_add !== false"
             :allow-delete="field.allow_delete !== false"
+            :blocks="field.blocks ?? (field.entry && field.entry.type === 'group')"
             :required="Boolean(field.required)"
             :readonly="readonly"
             :extensions="field.extensions || {}"

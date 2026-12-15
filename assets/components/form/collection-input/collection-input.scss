@@ -5,6 +5,7 @@
 @use '../../../css/shapes/form/field' as form-field;
 @use '../../../css/shapes/form/base';
 @use '../../../css/shapes/action-icon';
+@use '../../../css/shapes/block';
 @use '../../button/button';
 @use '../../../css/mixins/visually-hidden' as hidden;
 
@@ -29,12 +30,23 @@
   align-items: start;
 }
 
-// An item of several fields — a group (`form--fields`) —: a frame of its
-// own, so each item is told from the next.
-.collection-input--item:has(> .collection-input--control > .form--fields) {
-  padding: var(--space-3);
+// An item a block of its own (`blocks`, shapes/block): its field the
+// block's body, what is done to it the block's aside — a column at its side,
+// parted from the body by the block's own separator, off at its top, up and
+// down under it. Held by an edge rather than a shadow: it stands in a form,
+// itself in a block.
+.collection-input--item--block {
+  display: block;
   border: var(--border-separator);
-  border-radius: var(--radius-box);
+  box-shadow: none;
+
+  > .block--row > .collection-input--actions {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 0;
+  }
 }
 
 // Level with a control's first line, however tall the item grows.

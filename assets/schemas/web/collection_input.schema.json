@@ -34,6 +34,11 @@
       "type": "boolean",
       "default": true
     },
+    "blocks": {
+      "type": "boolean",
+      "description": "Each item a block of its own, what is done to it — off, up, down — in a column at its side: for items of several fields. Follows from a group `entry`; said by a server handing `drawn_items`.",
+      "default": false
+    },
     "drawn_items": {
       "type": "array",
       "items": { "type": "string" },

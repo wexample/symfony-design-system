@@ -15,22 +15,43 @@
 {%- block field_control -%}
     <div class="collection-input" :class="{ 'is-readonly': !editable }">
         <div v-if="items.length" class="collection-input--items" role="group" :aria-labelledby="hasLabel ? resolvedId + '_label' : null">
-            <div v-for="(item, index) in items" :key="keys[index]" class="collection-input--item">
-                <div class="collection-input--control">
-                    {#- Its sent name as `itemName`: `name` on a slot is the slot's own. -#}
-                    <slot name="entry" :value="item" :update="(value) => update(index, value)" :item-name="itemName(index)" :index="index">
-                        <input class="form--input" type="text" :value="item" :name="itemName(index)" :readonly="!editable ? true : null" @input="update(index, $event.target.value)">
-                    </slot>
+            <template v-for="(item, index) in items" :key="keys[index]">
+                {#- An item a block of its own (`blocks`): its field the
+                    block's body, what is done to it the block's aside — off
+                    first, at the top, then up and down under it. -#}
+                <section v-if="blocks" class="block block--compact collection-input--item collection-input--item--block">
+                    <div class="block--row">
+                        <div class="block--body collection-input--control">
+                            <slot name="entry" :value="item" :update="(value) => update(index, value)" :item-name="itemName(index)" :index="index">
+                                <input class="form--input" type="text" :value="item" :name="itemName(index)" :readonly="!editable ? true : null" @input="update(index, $event.target.value)">
+                            </slot>
+                        </div>
+                        <div v-if="actionable" class="block--aside collection-input--actions">
+                            <button v-if="allowDelete" type="button" class="action-icon" :aria-label="t('remove')" :title="t('remove')" @click="remove(index)">{{ icon('ph:bold/x') }}</button>
+                            <template v-if="items.length > 1">
+                                <button type="button" class="action-icon" :disabled="index === 0" :aria-label="t('up')" :title="t('up')" @click="move(index, 'up')">{{ icon('ph:bold/arrow-up') }}</button>
+                                <button type="button" class="action-icon" :disabled="index === items.length - 1" :aria-label="t('down')" :title="t('down')" @click="move(index, 'down')">{{ icon('ph:bold/arrow-down') }}</button>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+                <div v-else class="collection-input--item">
+                    <div class="collection-input--control">
+                        {#- Its sent name as `itemName`: `name` on a slot is the slot's own. -#}
+                        <slot name="entry" :value="item" :update="(value) => update(index, value)" :item-name="itemName(index)" :index="index">
+                            <input class="form--input" type="text" :value="item" :name="itemName(index)" :readonly="!editable ? true : null" @input="update(index, $event.target.value)">
+                        </slot>
+                    </div>
+                    <span v-if="editable" class="collection-input--actions">
+                        {#- Moving takes two items or more. -#}
+                        <template v-if="items.length > 1">
+                            <button type="button" class="action-icon" :disabled="index === 0" :aria-label="t('up')" :title="t('up')" @click="move(index, 'up')">{{ icon('ph:bold/arrow-up') }}</button>
+                            <button type="button" class="action-icon" :disabled="index === items.length - 1" :aria-label="t('down')" :title="t('down')" @click="move(index, 'down')">{{ icon('ph:bold/arrow-down') }}</button>
+                        </template>
+                        <button v-if="allowDelete" type="button" class="action-icon" :aria-label="t('remove')" :title="t('remove')" @click="remove(index)">{{ icon('ph:bold/x') }}</button>
+                    </span>
                 </div>
-                <span v-if="editable" class="collection-input--actions">
-                    {#- Moving takes two items or more. -#}
-                    <template v-if="items.length > 1">
-                        <button type="button" class="action-icon" :disabled="index === 0" :aria-label="t('up')" :title="t('up')" @click="move(index, 'up')">{{ icon('ph:bold/arrow-up') }}</button>
-                        <button type="button" class="action-icon" :disabled="index === items.length - 1" :aria-label="t('down')" :title="t('down')" @click="move(index, 'down')">{{ icon('ph:bold/arrow-down') }}</button>
-                    </template>
-                    <button v-if="allowDelete" type="button" class="action-icon" :aria-label="t('remove')" :title="t('remove')" @click="remove(index)">{{ icon('ph:bold/x') }}</button>
-                </span>
-            </div>
+            </template>
         </div>
         <div v-else-if="!editable" class="collection-input--empty">—</div>
         <button v-if="editable && allowAdd" type="button" class="button button--flat collection-input--add" @click="add">

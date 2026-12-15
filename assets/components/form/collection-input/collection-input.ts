@@ -110,8 +110,11 @@ export default class extends Field {
         item.dataset.index = String(index);
       }
 
-      const up = item.querySelector<HTMLButtonElement>(':scope > .collection-input--actions .collection-input--up');
-      const down = item.querySelector<HTMLButtonElement>(':scope > .collection-input--actions .collection-input--down');
+      // Its own actions, at its end or in its aside (`blocks`): never those
+      // of a collection one of its fields would hold.
+      const actions = item.querySelector<HTMLElement>(':scope > .collection-input--actions, :scope > .block--row > .collection-input--actions');
+      const up = actions?.querySelector<HTMLButtonElement>('.collection-input--up') ?? null;
+      const down = actions?.querySelector<HTMLButtonElement>('.collection-input--down') ?? null;
 
       [up, down].forEach((button) => button && (button.hidden = items.length < 2));
       up && (up.disabled = index === 0);

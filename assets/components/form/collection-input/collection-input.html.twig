@@ -10,16 +10,31 @@
 {%- set items = drawn_items|default([]) -%}
 {%- set allow_add = allow_add|default(true) -%}
 {%- set allow_delete = allow_delete|default(true) -%}
+{#- Each item a block of its own, what is done to it in the block's aside —
+    off first, then up and down under it —: for items of several fields. -#}
+{%- set blocks = blocks|default(false) -%}
 {%- set domain = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.collection.' -%}
-{%- set actions -%}
-    <span class="collection-input--actions">
-        <button type="button" class="action-icon collection-input--up" aria-label="{{ (domain ~ 'up')|trans }}" title="{{ (domain ~ 'up')|trans }}">{{ icon('ph:bold/arrow-up') }}</button>
-        <button type="button" class="action-icon collection-input--down" aria-label="{{ (domain ~ 'down')|trans }}" title="{{ (domain ~ 'down')|trans }}">{{ icon('ph:bold/arrow-down') }}</button>
-        {%- if allow_delete %}
-        <button type="button" class="action-icon collection-input--remove" aria-label="{{ (domain ~ 'remove')|trans }}" title="{{ (domain ~ 'remove')|trans }}">{{ icon('ph:bold/x') }}</button>
-        {%- endif %}
-    </span>
+{%- set up -%}<button type="button" class="action-icon collection-input--up" aria-label="{{ (domain ~ 'up')|trans }}" title="{{ (domain ~ 'up')|trans }}">{{ icon('ph:bold/arrow-up') }}</button>{%- endset -%}
+{%- set down -%}<button type="button" class="action-icon collection-input--down" aria-label="{{ (domain ~ 'down')|trans }}" title="{{ (domain ~ 'down')|trans }}">{{ icon('ph:bold/arrow-down') }}</button>{%- endset -%}
+{%- set remove -%}
+    {%- if allow_delete -%}<button type="button" class="action-icon collection-input--remove" aria-label="{{ (domain ~ 'remove')|trans }}" title="{{ (domain ~ 'remove')|trans }}">{{ icon('ph:bold/x') }}</button>{%- endif -%}
 {%- endset -%}
+{#- An item whole, the same for those drawn and for the prototype. -#}
+{%- macro item(control, index, blocks, up, down, remove) -%}
+    {%- if blocks -%}
+        <section class="block block--compact collection-input--item collection-input--item--block"{% if index is not null %} data-index="{{ index }}"{% endif %}>
+            <div class="block--row">
+                <div class="block--body collection-input--control">{{ control|raw }}</div>
+                <div class="block--aside collection-input--actions">{{ remove|raw }}{{ up|raw }}{{ down|raw }}</div>
+            </div>
+        </section>
+    {%- else -%}
+        <div class="collection-input--item"{% if index is not null %} data-index="{{ index }}"{% endif %}>
+            <div class="collection-input--control">{{ control|raw }}</div>
+            <span class="collection-input--actions">{{ up|raw }}{{ down|raw }}{{ remove|raw }}</span>
+        </div>
+    {%- endif -%}
+{%- endmacro -%}
 {%- block field_group_attributes -%}
     data-name="{{ name|default('') }}"
     data-id="{{ id }}"
@@ -34,10 +49,7 @@
     <div class="collection-input">
         <div class="collection-input--items" role="group" aria-labelledby="{{ id }}_label">
             {%- for item in items %}
-            <div class="collection-input--item" data-index="{{ loop.index0 }}">
-                <div class="collection-input--control">{{ item|raw }}</div>
-                {{ actions }}
-            </div>
+            {{ _self.item(item, loop.index0, blocks, up, down, remove) }}
             {%- endfor %}
         </div>
         {%- if allow_add and prototype|default(null) %}
@@ -45,10 +57,7 @@
             template's content is not —; never posted, a disabled fieldset's
             controls never are. -#}
         <fieldset class="collection-input--prototype" hidden disabled>
-            <div class="collection-input--item">
-                <div class="collection-input--control">{{ prototype|raw }}</div>
-                {{ actions }}
-            </div>
+            {{ _self.item(prototype, null, blocks, up, down, remove) }}
         </fieldset>
         <button type="button" class="button button--flat collection-input--add">
             <span class="button--icon">{{ icon('ph:bold/plus') }}</span>{{ (domain ~ 'add')|trans }}

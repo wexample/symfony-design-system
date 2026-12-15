@@ -11,6 +11,8 @@ let nextKey = 0;
 // is drawn by the `entry` slot — `{ value, update, itemName, index }` —, any
 // field: the collection knows the list, not what each item is. With no slot,
 // a text. Posted each under its index (`name[0]`, `name[1]`), by the form.
+// `blocks`: each item a block (shapes/block), its field the block's body,
+// what is done to it the block's aside — for items of several fields.
 export default {
   extends: FormField,
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-collection-input-collection-input',
@@ -33,6 +35,13 @@ export default {
     allowDelete: {
       type: Boolean,
       default: true
+    },
+    // Each item a block of its own, what is done to it — off, up, down —
+    // in a column at its side (the block's aside): for items of several
+    // fields.
+    blocks: {
+      type: Boolean,
+      default: false
     }
   },
 
@@ -51,6 +60,12 @@ export default {
 
     editable() {
       return !this.disabled && !this.readonly;
+    },
+
+    // Whether an item has anything done to it: taken off, or moved among
+    // several — its column at the side drawn only then.
+    actionable() {
+      return this.editable && (this.allowDelete || this.items.length > 1);
     }
   },
 
