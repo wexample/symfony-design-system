@@ -36,6 +36,13 @@
   height: 100%;
 }
 
+// The header and the footer put away (LayoutChromeHelper): the body takes
+// their room — a board asking for the whole window.
+.layout--chrome-hidden .layout--vertical > .header,
+.layout--chrome-hidden .layout--vertical > .footer {
+  display: none;
+}
+
 .layout--body,
 .layout--body--scrollable {
   @extend .gutters--body;
