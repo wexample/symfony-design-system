@@ -28,6 +28,7 @@
     { "$ref": "emoji_input.schema.json" },
     { "$ref": "file_input.schema.json" },
     { "$ref": "radio_input.schema.json" },
-    { "$ref": "range_input.schema.json" }
+    { "$ref": "range_input.schema.json" },
+    { "$ref": "knob_input.schema.json" }
   ]
 }

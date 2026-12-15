@@ -202,6 +202,10 @@ $builder->add('version', SelectInputType::class, [
 
 The choices a select is **built** with are still what Symfony accepts when it is sent: a value read from the address and not among them is refused. A form whose choices follow another field builds them from what is sent (`PRE_SUBMIT`), not only from what was saved.
 
+## A number on a knob
+
+`form/knob-input` turns a number on a knob, as a studio's console holds its settings — for a rich screen whose readers know what each setting does: small where a slider is long, several side by side in a `cluster`. Its label is a word under it, the value said in its place while it is turned, pointed at or focused; what it is for (`help`) is its tooltip's (`data-tooltip`, its label the tooltip's title). Dragged up and down — finer with Shift —, turned by the arrows, the page keys, Home and End, and by the wheel once it has the focus only: a page scrolled over a row of knobs changes none of them. Its arc is lit from its `origin` — its least, or the middle of its scale for a balance —, drawn from three angles (`--knob-angle`, `--knob-arc-start`, `--knob-arc-sweep`), straight proportions of the scale that the twig template, the vue twin and the script compute alike (`KnobHelper`). The value is held by a hidden control, told each step (`input`) and once let go (`change`): its form hears it as any field (`form-field:change`). From symfony-forms, `KnobInputType`, kind `knob` in a definition.
+
 ## Fields that hear one another
 
 A field tells its form each time it changes: `form-field:change` (the loader's `FORM_FIELD_CHANGE`, `FormFieldChangeHelper`), bubbling from the field's own element with `{ name, value, previous, settled, reaction }` — its posted name, what it holds, what it held, whether the gesture is over (a slider dragged tells each step, then the last again, settled), whether it changed itself in answer to another. The same event from both faces: a field drawn by the server (`Field`) and a vue's (`form-field`) both watch their own controls and tell it; a collection tells it when its list changes — an item added, taken off, moved.

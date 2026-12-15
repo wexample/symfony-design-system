@@ -10,6 +10,7 @@ import SwitchInput from '../switch-input/switch-input.vue';
 import CheckboxInput from '../checkbox-input/checkbox-input.vue';
 import NumberInput from '../number-input/number-input.vue';
 import RangeInput from '../range-input/range-input.vue';
+import KnobInput from '../knob-input/knob-input.vue';
 import RadioInput from '../radio-input/radio-input.vue';
 import CollectionInput from '../collection-input/collection-input.vue';
 import { formDefinitionCollectionTemplate, formDefinitionResolveUrl, formDefinitionVisible } from '../../../js/Helper/FormDefinitionHelper';
@@ -17,7 +18,7 @@ import { formDefinitionCollectionTemplate, formDefinitionResolveUrl, formDefinit
 // One field of a form's definition (`field.schema.json`), drawn by the field
 // of its kind: a text and what the browser checks the shape of, several
 // lines, a choice — in a list or shown at once —, words, pairs, a yes or no,
-// a number — or one along a scale, on a slider —, a collection — whose
+// a number — or one along a scale, on a slider or a knob —, a collection — whose
 // items are each this same field again, for its entry: one field, or
 // several held together — a group, each of its fields this same field, one
 // shown for some values of another following a field of the same group, of
@@ -44,6 +45,7 @@ export default {
     CheckboxInput,
     NumberInput,
     RangeInput,
+    KnobInput,
     RadioInput,
     CollectionInput
   },

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knob_input.schema.json",
+  "title": "Knob input field",
+  "description": "A number turned on a knob, as a studio's console holds its settings: from `min` to `max` by `step`, the arc round it lit from `origin` to the value — from the start of the scale, or from its middle for a balance. Small where a slider is long: its label a word under it, what it is for (`help`) said by its tooltip with its label and value. For a page whose readers know what each setting does. Held as its text (`value`), as a number field holds one; at `origin` while it holds none.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "field_base.schema.json" }
+  ],
+  "properties": {
+    "type": {
+      "const": "knob"
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 1
+    },
+    "origin": {
+      "type": ["number", "null"],
+      "description": "Where the arc starts, the value it is lit from: `min` when unset; the middle of the scale for a balance, `0` from -100 to 100. Where the knob rests while it holds none.",
+      "default": null
+    },
+    "suffix": {
+      "type": ["string", "null"],
+      "description": "A word after the value said — a unit, `%` —: said with it, never part of what is sent.",
+      "default": null
+    }
+  },
+  "required": ["type", "name", "label"],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,4 @@
+# What an agent is told about a number of a form turned on a knob; the
+# field's script runs the actions. In english, never translated.
+extends: '@WexampleSymfonyDesignSystemBundle/components/form/text-input/text-input'
+description: "A field of a form holding a number turned on a knob, between its bounds and by its steps; its label a short word, what it is for in its tooltip."

@@ -1,0 +1,17 @@
+# Declares `form/knob-input` to the design system registry.
+# Kept by hand.
+# formats, per format — whose move it is next:
+#   true            it is there, nothing is owed
+#   todo — a note   it is wanted and missing, someone should build it
+#   a sentence      it does without on purpose, and this is why
+#   left out        nobody has ruled yet, and the check will name it
+description: A number turned on a knob, as a studio's console holds its settings — small among others, its label a word under it, its arc lit from its origin.
+formats:
+  style: true
+  template: true
+  vue: true
+  script: true
+  schema: true
+  ai: true
+  react: todo
+  flutter: todo

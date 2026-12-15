@@ -12,6 +12,7 @@
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/checkbox-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/number-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/range-input') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/radio-input') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/collection-input') -}}
 {%- endblock -%}
@@ -194,6 +195,25 @@
             :readonly="readonly"
             :translate="false"
     ></range-input>
+    {#- A number turned on a knob: its label a word under it, what it is for
+        its tooltip's — no line of help under it. -#}
+    <knob-input
+            v-else-if="field.type === 'knob'"
+            :class="groupClass"
+            v-model="rangeValue"
+            :name="name"
+            :errors="errorsOf(name)"
+            :label="bare ? null : field.label"
+            :help="field.help || ''"
+            :min="field.min ?? 0"
+            :max="field.max ?? 100"
+            :step="field.step ?? 1"
+            :origin="field.origin ?? null"
+            :suffix="field.suffix || ''"
+            :required="Boolean(field.required)"
+            :readonly="readonly"
+            :translate="false"
+    ></knob-input>
     {#- A few choices shown at once, one taken; a strip of segments when the
         form says so. -#}
     <radio-input

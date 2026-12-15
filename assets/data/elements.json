@@ -75,6 +75,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/avatar-tabs/avatar-tabs.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/avatar-tabs/avatar-tabs.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/avatar-tabs/avatar-tabs.ai.yml"
                 ]
@@ -84,7 +87,7 @@
                 "template": "expected",
                 "vue": "todo",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -265,6 +268,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.ai.yml"
                 ]
@@ -274,7 +280,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -299,6 +305,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/button/button.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/button/button.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/button/button.ai.yml"
                 ]
@@ -308,7 +317,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -363,6 +372,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/button-menu/button-menu.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/button-menu/button-menu.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/button-menu/button-menu.ai.yml"
                 ]
@@ -372,7 +384,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -399,6 +411,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/button-target/button-target.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/button-target/button-target.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/button-target/button-target.ai.yml"
                 ]
@@ -408,7 +423,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -935,6 +950,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/copy-button/copy-button.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/copy-button/copy-button.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/copy-button/copy-button.ai.yml"
                 ]
@@ -944,7 +962,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -1059,6 +1077,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/data-table/data-table.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/data-table/data-table.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/data-table/data-table.ai.yml"
                 ]
@@ -1068,7 +1089,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -1413,6 +1434,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/empty/empty.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/empty/empty.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/empty/empty.ai.yml"
                 ]
@@ -1422,7 +1446,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -1705,6 +1729,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/date-input/date-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/date-input/date-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/date-input/date-input.ai.yml"
                 ]
@@ -1714,7 +1741,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -1739,6 +1766,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/datetime-input/datetime-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/datetime-input/datetime-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/datetime-input/datetime-input.ai.yml"
                 ]
@@ -1748,7 +1778,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -1868,6 +1898,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/emoji-picker/emoji-picker.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/emoji-picker/emoji-picker.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/emoji-picker/emoji-picker.ai.yml"
                 ]
@@ -1877,7 +1910,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2029,6 +2062,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/file-input/file-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/file-input/file-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/file-input/file-input.ai.yml"
                 ]
@@ -2038,7 +2074,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2134,6 +2170,43 @@
                 ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/key-value-input/key-value-input.ai.yml"
+                ]
+            },
+            "stances": {
+                "style": "expected",
+                "template": "expected",
+                "vue": "expected",
+                "script": "expected",
+                "schema": "expected",
+                "ai": "expected",
+                "react": "todo",
+                "flutter": "todo"
+            },
+            "notes": []
+        },
+        {
+            "key": "form/knob-input",
+            "source": "WexampleSymfonyDesignSystemBundle",
+            "description": "A number turned on a knob, as a studio's console holds its settings \u2014 small among others, its label a word under it, its arc lit from its origin.",
+            "formats": {
+                "style": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.scss"
+                ],
+                "template": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.html.twig"
+                ],
+                "vue": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.vue",
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.vue.twig"
+                ],
+                "script": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.ts"
+                ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.schema.json"
+                ],
+                "ai": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/knob-input/knob-input.ai.yml"
                 ]
             },
             "stances": {
@@ -2299,6 +2372,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/radio-input/radio-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/radio-input/radio-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/radio-input/radio-input.ai.yml"
                 ]
@@ -2308,7 +2384,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2333,6 +2409,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/range-input/range-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/range-input/range-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/range-input/range-input.ai.yml"
                 ]
@@ -2342,7 +2421,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2660,6 +2739,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/time-input/time-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/time-input/time-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/time-input/time-input.ai.yml"
                 ]
@@ -2669,7 +2751,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2731,6 +2813,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/week-input/week-input.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/form/week-input/week-input.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/form/week-input/week-input.ai.yml"
                 ]
@@ -2740,7 +2825,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2941,6 +3026,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/key-figure/key-figure.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/key-figure/key-figure.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/key-figure/key-figure.ai.yml"
                 ]
@@ -2950,7 +3038,7 @@
                 "template": "expected",
                 "vue": "todo",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -2997,6 +3085,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/list-detail/list-detail.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/list-detail/list-detail.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/list-detail/list-detail.ai.yml"
                 ]
@@ -3006,7 +3097,7 @@
                 "template": "expected",
                 "vue": "todo",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3115,6 +3206,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/marker/marker.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/marker/marker.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/marker/marker.ai.yml"
                 ]
@@ -3124,7 +3218,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3207,6 +3301,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/menu-item-collapsible/menu-item-collapsible.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/menu-item-collapsible/menu-item-collapsible.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/menu-item-collapsible/menu-item-collapsible.ai.yml"
                 ]
@@ -3216,7 +3313,7 @@
                 "template": "expected",
                 "vue": "todo",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3240,6 +3337,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/menu-item-link/menu-item-link.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/menu-item-link/menu-item-link.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/menu-item-link/menu-item-link.ai.yml"
                 ]
@@ -3249,7 +3349,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3481,6 +3581,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/page-tabs/page-tabs.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/page-tabs/page-tabs.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/page-tabs/page-tabs.ai.yml"
                 ]
@@ -3490,7 +3593,7 @@
                 "template": "expected",
                 "vue": "waived",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3663,7 +3766,7 @@
         {
             "key": "properties",
             "source": "WexampleSymfonyDesignSystemBundle",
-            "description": "Facts about something, each a name and its value, laid as a list, in columns or as tiles; a value nobody gave said with a dash.",
+            "description": "Facts about something, each a name and its value, laid as a list, in columns or as tiles; a value nobody gave said with a dash, one that went one way \u2014 a result \u2014 toned up or down.",
             "formats": {
                 "style": [
                     "@WexampleSymfonyDesignSystemBundle/components/properties/properties.scss"
@@ -3678,6 +3781,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/properties/properties.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/properties/properties.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/properties/properties.ai.yml"
                 ]
@@ -3687,7 +3793,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3889,6 +3995,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/switch/switch.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/switch/switch.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/switch/switch.ai.yml"
                 ]
@@ -3898,7 +4007,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -3923,6 +4032,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/tab/tab.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/tab/tab.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/tab/tab.ai.yml"
                 ]
@@ -3932,7 +4044,7 @@
                 "template": "expected",
                 "vue": "expected",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -4123,6 +4235,9 @@
                 "script": [
                     "@WexampleSymfonyDesignSystemBundle/components/tool-dock/tool-dock.ts"
                 ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/tool-dock/tool-dock.schema.json"
+                ],
                 "ai": [
                     "@WexampleSymfonyDesignSystemBundle/components/tool-dock/tool-dock.ai.yml"
                 ]
@@ -4132,7 +4247,7 @@
                 "template": "expected",
                 "vue": "waived",
                 "script": "expected",
-                "schema": "todo",
+                "schema": "expected",
                 "ai": "expected",
                 "react": "todo",
                 "flutter": "todo"
@@ -4197,6 +4312,37 @@
             },
             "notes": {
                 "vue": "the twig tour is placed by the page, a vue page has no twin yet"
+            }
+        },
+        {
+            "key": "transcript",
+            "source": "WexampleSymfonyDesignSystemBundle",
+            "description": "A record of words read back turn by turn \u2014 a debate, a meeting, an interview \u2014: each speaker's face in a column of its own beside their name and words, a turn of a few words drawn smaller, the room's reactions set apart between them.",
+            "formats": {
+                "style": [
+                    "@WexampleSymfonyDesignSystemBundle/components/transcript/transcript.scss"
+                ],
+                "template": [
+                    "@WexampleSymfonyDesignSystemBundle/components/transcript/transcript.html.twig"
+                ],
+                "schema": [
+                    "@WexampleSymfonyDesignSystemBundle/components/transcript/transcript.schema.json"
+                ]
+            },
+            "stances": {
+                "style": "expected",
+                "template": "expected",
+                "vue": "waived",
+                "script": "waived",
+                "schema": "expected",
+                "ai": "waived",
+                "react": "todo",
+                "flutter": "todo"
+            },
+            "notes": {
+                "vue": "drawn by the server: a record read whole, often found by a search engine, never changed in the page",
+                "script": "it is read and does nothing",
+                "ai": "its words are the page's text: an agent finds them with find_text"
             }
         },
         {
@@ -4553,6 +4699,9 @@
             "source": "WexampleSymfonyDesignSystemBundle",
             "description": null,
             "formats": {
+                "template": [
+                    "@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig"
+                ],
                 "vue": [
                     "@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.vue.twig",
                     "@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.vue"
@@ -4664,7 +4813,7 @@
             "key": "agent-cursor",
             "source": "WexampleSymfonyDesignSystemBundle",
             "path": "@WexampleSymfonyDesignSystemBundle/css/shapes/_agent-cursor.scss",
-            "description": "The agent's hand (AgentCursor, in the loader): a dot of the agent's colour going to what it is about to act on. Not an arrow \u2014 it is not the user's pointer and must never be taken for it. Over everything, the pointer passing through. Alive without being busy: a halo breathing out while it waits, a short trail while it moves, a settle on arriving, a pinch on a press. Its position is the script's (`translate`), its moods `scale` and the halo: `scale` applies before `transform`, so a position held there would be scaled with the dot."
+            "description": "The agent's hand (AgentCursor, symfony-loader), drawn by @wexample/js-pointer: what makes it work \u2014 where its pieces stand, the mouse going through them, its size changes' spring \u2014 comes with the library; its look is the design system's, from its tokens. The library's own theme is left out."
         },
         {
             "key": "agent-frame",
@@ -4853,6 +5002,12 @@
             "description": "A field narrowing what is shown beside it \u2014 a table's rows, a menu's items, a folder's files: a magnifier and what is typed, in one frame. Written on a field with a word beside it (`form--input-group`), the magnifier being that word:  <div class=\"form--input-group form--filter\"> <span class=\"form--input-addon\" aria-hidden=\"true\">{{ icon('ph:bold/magnifying-glass') }}</span> <input class=\"form--input\" type=\"search\"> </div>"
         },
         {
+            "key": "form/frame",
+            "source": "WexampleSymfonyDesignSystemBundle",
+            "path": "@WexampleSymfonyDesignSystemBundle/css/shapes/form/_frame.scss",
+            "description": "A field and what extends it, in one frame (`field-frame`): the control, a button at its end, the strips under it. The frame draws what a field draws round itself \u2014 the border, the corners, the ground, the ring while something in it is written in or pressed \u2014 and what stands in it draws none of its own: every field reads its frame through variables (mixins/field), set here to nothing. Inside, hairlines part the pieces.  Loaded with every field (shapes/form/field): a field extended stands right whatever extends it.  So the frame is the same whatever it holds \u2014 a strip or none, a button at the end or none, a control of any kind \u2014, and nothing is glued edge to edge by squaring corners piece by piece."
+        },
+        {
             "key": "form/inline",
             "source": "WexampleSymfonyDesignSystemBundle",
             "path": "@WexampleSymfonyDesignSystemBundle/css/shapes/form/_inline.scss",
@@ -5018,7 +5173,7 @@
             "key": "ripple",
             "source": "WexampleSymfonyDesignSystemBundle",
             "path": "@WexampleSymfonyDesignSystemBundle/css/shapes/_ripple.scss",
-            "description": "A press answered where it landed: a wave spreading from the point touched, inside the element pressed (RippleHelper). An agent's press wears the accent, as its outline does, so the reader sees who touched."
+            "description": "A press answered where it landed: a wave spreading from the point touched, inside the element pressed (RippleHelper). An agent's press wears the agent's colour, as its outline does, so the reader sees who touched."
         },
         {
             "key": "sentence",

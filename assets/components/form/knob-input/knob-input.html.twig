@@ -1,0 +1,56 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.html.twig' -%}
+
+{#- A number turned on a knob, as a studio's console holds its settings
+    (knob-input.ts turns it): `min`, `max`, `step`; `origin`, where its arc
+    starts and where it rests holding nothing — its least when unset, the
+    middle of the scale for a balance; `suffix`, a word after the value said,
+    never submitted; `help`, what it is for, its tooltip's. Its label is a
+    word under the knob, the value said in its place while it is turned or
+    pointed at. The arc and the pointer are drawn from three angles (CSS
+    variables), straight proportions of the scale, as the vue twin and the
+    script compute them (KnobHelper). -#}
+{%- set min = min|default(0) -%}
+{%- set max = max|default(100) -%}
+{%- set step = step|default(1) -%}
+{%- set suffix = suffix|default(null) -%}
+{%- set help = help|default(null) -%}
+{%- set rest = origin|default(null) is null ? min : origin -%}
+{%- set current = value is defined and value is not same as(null) and value is not same as('') ? value + 0 : rest -%}
+{%- set current = min(max(current, min), max) -%}
+{%- set span = max > min ? max - min : 1 -%}
+{%- set at = (current - min) / span -%}
+{%- set from = (min(max(rest, min), max) - min) / span -%}
+{%- set text = current ~ (suffix ? ' ' ~ suffix : '') -%}
+
+{%- block field_label -%}{%- endblock -%}
+
+{%- block field_control -%}
+    <div class="knob-input">
+        <div
+            class="knob-input--knob"
+            id="{{ id }}"
+            role="slider"
+            tabindex="0"
+            aria-labelledby="{{ id }}_label"
+            aria-valuemin="{{ min }}"
+            aria-valuemax="{{ max }}"
+            aria-valuenow="{{ current }}"
+            aria-valuetext="{{ text }}"
+            data-min="{{ min }}"
+            data-max="{{ max }}"
+            data-step="{{ step }}"
+            {% if origin|default(null) is not null %}data-origin="{{ origin }}"{% endif %}
+            {% if suffix %}data-suffix="{{ suffix }}"{% endif %}
+            data-tooltip="{{ help ?: label }}"
+            {% if help %}data-tooltip-title="{{ label }}"{% endif %}
+            style="--knob-angle: {{ -135 + 270 * at }}deg; --knob-arc-start: {{ -135 + 270 * min(at, from) }}deg; --knob-arc-sweep: {{ 270 * (at - from)|abs }}deg"
+        >
+            <span class="knob-input--body"></span>
+        </div>
+        <span class="knob-input--caption">
+            <span class="form--label knob-input--label" id="{{ id }}_label">{{ label }}</span>
+            <span class="knob-input--value" aria-hidden="true">{{ text }}</span>
+        </span>
+        <input type="hidden" {% if name is defined %}name="{{ name }}"{% endif %} value="{{ current }}">
+    </div>
+{%- endblock -%}

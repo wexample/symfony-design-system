@@ -119,6 +119,8 @@ export type FormDefinitionField = {
   value_label?: string;
   // Yes or no: whether it is on (`switch_input.schema.json`, `checkbox_input.schema.json`).
   checked?: boolean;
+  // Where a knob's arc starts (`knob_input.schema.json`).
+  origin?: number | null;
   // A number's bounds and step (`number_input.schema.json`).
   min?: number;
   max?: number;

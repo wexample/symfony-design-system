@@ -1,0 +1,40 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.vue.twig' -%}
+
+{#- Client-side twin of knob-input.html.twig: same classes, same order. A
+    change to either is a change to both. Its label is under the knob, part
+    of its control; what it is for is its tooltip's, never a line under it. -#}
+{%- block field_label -%}{%- endblock -%}
+{%- block field_help -%}{%- endblock -%}
+
+{%- block field_control -%}
+    <div class="knob-input" :class="{ 'is-turning': turning }">
+        <div
+                class="knob-input--knob"
+                :id="resolvedId"
+                role="slider"
+                :tabindex="editable ? 0 : -1"
+                :aria-labelledby="resolvedId + '_label'"
+                :aria-valuemin="min"
+                :aria-valuemax="max"
+                :aria-valuenow="currentValue"
+                :aria-valuetext="valueText"
+                :aria-disabled="editable ? null : 'true'"
+                :data-tooltip="tooltipText"
+                :data-tooltip-title="tooltipTitle"
+                :style="knobStyle"
+                @pointerdown="onPointerDown"
+                @pointermove="onPointerMove"
+                @pointerup="onPointerUp"
+                @pointercancel="onPointerUp"
+                @keydown="onKeyDown"
+                @wheel="onWheel"
+        >
+            <span class="knob-input--body"></span>
+        </div>
+        <span class="knob-input--caption">
+            <span class="form--label knob-input--label" :id="resolvedId + '_label'">[[ resolveLabel(label) ]]</span>
+            <span class="knob-input--value" aria-hidden="true">[[ valueText ]]</span>
+        </span>
+        <input ref="control" type="hidden" :name="name || null" :value="currentValue">
+    </div>
+{%- endblock -%}
