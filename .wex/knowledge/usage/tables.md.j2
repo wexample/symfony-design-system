@@ -210,6 +210,13 @@ The endpoint must declare all three (an undeclared parameter is a `400`) and all
 the sort keys it knows. A new order or a new search reads again from the first page. A
 collection adds its own parameters by overriding `getCollectionQuery()`.
 
+Its first read is `startCollection()`: the collection as it stands, or — overridden — once
+what it follows says so, the page's period at each change of it. `lazy` holds that first read
+until the table is seen: a dashboard's tables below the fold or in a closed tab ask nothing
+until they are looked at, as its charts do. What the api computes long answers "being
+computed" and is asked again by the client itself (symfony-api, `usage/computed-data`): the
+table only shows it loading the while.
+
 ## The other readings of a collection
 
 The same mixin, the same three ways of keeping up, and two shapes beside the table for

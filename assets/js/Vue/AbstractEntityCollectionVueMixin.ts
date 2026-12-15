@@ -3,10 +3,20 @@ import EventsService from '@wexample/symfony-loader/js/Services/EventsService';
 import LiveUpdatesService from '@wexample/symfony-loader/js/Services/LiveUpdatesService';
 import PollingService from '@wexample/symfony-loader/js/Services/PollingService';
 import { reconcileEntityCollection } from '@wexample/js-api-entity/Helper/ApiEntityCollectionHelper';
+import { visibilityWait } from '@wexample/symfony-loader/js/Helper/VisibilityHelper';
 import type AbstractApiEntity from '@wexample/js-api-entity/Common/AbstractApiEntity';
 
 const AbstractEntityCollectionVueMixin = {
   mixins: [AbstractEntityManipulatorVueMixin],
+
+  props: {
+    // Its first read once it is seen: a dashboard's tables below the fold, in
+    // a closed tab, compute nothing until they are looked at.
+    lazy: {
+      type: Boolean,
+      default: false,
+    },
+  },
 
   data() {
     return {
@@ -71,7 +81,9 @@ const AbstractEntityCollectionVueMixin = {
   },
 
   mounted() {
-    this.refreshEntitiesCollection();
+    this.stopWaitingToBeSeen = this.lazy
+      ? visibilityWait(this.$el, () => this.startCollection())
+      : (this.startCollection(), null);
     this.registerCollectionRefreshEvents();
     // The app has to be up before a subscription can be asked for, which is not
     // true of the two others.
@@ -90,6 +102,13 @@ const AbstractEntityCollectionVueMixin = {
   methods: {
     getEntitiesFetchParams() {
       return undefined;
+    },
+
+    // Its first read: the collection as it stands. One following something
+    // — the page's period — starts by following it instead, and reads at
+    // each change, the first one included.
+    startCollection() {
+      this.refreshEntitiesCollection();
     },
 
     // What the reader asked the collection for — a search, an order — as
@@ -430,6 +449,8 @@ const AbstractEntityCollectionVueMixin = {
     },
 
     stopWatchingCollection() {
+      this.stopWaitingToBeSeen?.();
+      this.stopWaitingToBeSeen = null;
       this.unregisterCollectionRefreshEvents();
       this.stopCollectionPolling();
       this.liveConnection?.close();
