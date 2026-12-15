@@ -1,6 +1,6 @@
 <script>
 import FormField from '../../_abstract/form-field/form-field.vue';
-import { knobDragged, knobKeyed, knobOrigin, knobSnap, knobStyle, knobText } from '../../../js/Helper/KnobHelper';
+import { knobCapture, knobDragged, knobKeyed, knobOrigin, knobParsed, knobSnap, knobStyle, knobText } from '../../../js/Helper/KnobHelper';
 
 // The twin of knob-input.html.twig: a number turned on a knob, as a studio's
 // console holds its settings — dragged up and down, turned by the arrows,
@@ -10,7 +10,12 @@ import { knobDragged, knobKeyed, knobOrigin, knobSnap, knobStyle, knobText } fro
 // at, what it is for its tooltip's (`help`). Emits a number on each step; the
 // form hears the field as any other's (`form-field:change`): the value is
 // held by a hidden control, told each step (`input`) and once the gesture is
-// over (`change`).
+// over (`change`). Double-clicked — its caption or itself —, or Enter
+// pressed on it: its value typed in, set by Enter or by leaving it, let be
+// by Escape. Its value its own as much as its caller's: drawn by a page
+// alone (`vue()`), no v-model hands it back, it turns all the same.
+// `mini`: half its size, its ring alone, its label and what it is for its
+// tooltip's, its value said under it while it is turned or pointed at.
 export default {
   extends: FormField,
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-knob-input-knob-input',
@@ -42,14 +47,28 @@ export default {
     suffix: {
       type: String,
       default: ''
+    },
+    mini: {
+      type: Boolean,
+      default: false
     }
   },
 
   data() {
     return {
       // The gesture under way: the pointer's height and the value it began on.
-      turning: null
+      turning: null,
+      // The value it holds: its caller's as it comes, its own as it turns.
+      held: this.modelValue,
+      // The value typed in, while its caption is an entry.
+      typed: null
     };
+  },
+
+  watch: {
+    modelValue(value) {
+      this.held = value;
+    }
   },
 
   computed: {
@@ -58,9 +77,9 @@ export default {
     },
 
     currentValue() {
-      const value = Number(this.modelValue);
+      const value = Number(this.held);
 
-      return this.modelValue === null || this.modelValue === '' || Number.isNaN(value) ? knobOrigin(this.scale) : knobSnap(value, this.scale);
+      return this.held === null || this.held === '' || Number.isNaN(value) ? knobOrigin(this.scale) : knobSnap(value, this.scale);
     },
 
     valueText() {
@@ -75,6 +94,10 @@ export default {
     // name alone.
     tooltipTitle() {
       return this.help ? this.resolveLabel(this.label) : null;
+    },
+
+    editing() {
+      return this.typed !== null;
     },
 
     tooltipText() {
@@ -98,6 +121,7 @@ export default {
       const changed = next !== this.currentValue;
 
       if (changed) {
+        this.held = next;
         this.$emit('update:modelValue', next);
       }
 
@@ -115,7 +139,7 @@ export default {
       }
 
       event.preventDefault();
-      event.currentTarget.setPointerCapture?.(event.pointerId);
+      knobCapture(event.currentTarget, event.pointerId, true);
       event.currentTarget.focus();
       this.turning = { y: event.clientY, value: this.currentValue };
     },
@@ -133,13 +157,20 @@ export default {
         return;
       }
 
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
+      knobCapture(event.currentTarget, event.pointerId, false);
       this.turning = null;
       this.turnTo(this.currentValue, true);
     },
 
     onKeyDown(event) {
       if (!this.editable) {
+        return;
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.edit();
+
         return;
       }
 
@@ -162,6 +193,41 @@ export default {
 
       event.preventDefault();
       this.turnTo(this.currentValue + (event.deltaY < 0 ? 1 : -1) * this.step, true);
+    },
+
+    // Its caption an entry, holding its value as a number is typed — no
+    // grouping, no word after it —, all of it chosen.
+    edit() {
+      if (!this.editable || this.editing) {
+        return;
+      }
+
+      this.typed = String(this.currentValue);
+      this.$nextTick(() => this.$refs.entry?.select());
+    },
+
+    // Enter or leaving it: the value typed set, on the scale; what is no
+    // number lets the value be. Escape: let be. The focus back on the knob,
+    // where it was, but when the person went elsewhere.
+    onEntryKeyDown(event) {
+      if (event.key === 'Enter' || event.key === 'Escape') {
+        event.preventDefault();
+        this.closeEntry(event.key === 'Enter');
+        this.$refs.knob?.focus();
+      }
+    },
+
+    closeEntry(keep) {
+      if (!this.editing) {
+        return;
+      }
+
+      const value = keep ? knobParsed(this.typed, this.scale) : null;
+      this.typed = null;
+
+      if (value !== null) {
+        this.turnTo(value, true);
+      }
     }
   }
 };

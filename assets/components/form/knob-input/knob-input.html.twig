@@ -6,7 +6,8 @@
     middle of the scale for a balance; `suffix`, a word after the value said,
     never submitted; `help`, what it is for, its tooltip's. Its label is a
     word under the knob, the value said in its place while it is turned or
-    pointed at. The arc and the pointer are drawn from three angles (CSS
+    pointed at; double-clicked, its value typed in. `mini`: half its size,
+    its ring alone, its label and what it is for its tooltip's. The arc and the pointer are drawn from three angles (CSS
     variables), straight proportions of the scale, as the vue twin and the
     script compute them (KnobHelper). -#}
 {%- set min = min|default(0) -%}
@@ -14,6 +15,7 @@
 {%- set step = step|default(1) -%}
 {%- set suffix = suffix|default(null) -%}
 {%- set help = help|default(null) -%}
+{%- set mini = mini|default(false) -%}
 {%- set rest = origin|default(null) is null ? min : origin -%}
 {%- set current = value is defined and value is not same as(null) and value is not same as('') ? value + 0 : rest -%}
 {%- set current = min(max(current, min), max) -%}
@@ -25,7 +27,7 @@
 {%- block field_label -%}{%- endblock -%}
 
 {%- block field_control -%}
-    <div class="knob-input">
+    <div class="knob-input{{ mini ? ' knob-input--mini' }}">
         <div
             class="knob-input--knob"
             id="{{ id }}"
@@ -45,11 +47,12 @@
             {% if help %}data-tooltip-title="{{ label }}"{% endif %}
             style="--knob-angle: {{ -135 + 270 * at }}deg; --knob-arc-start: {{ -135 + 270 * min(at, from) }}deg; --knob-arc-sweep: {{ 270 * (at - from)|abs }}deg"
         >
-            <span class="knob-input--body"></span>
+            {% if not mini %}<span class="knob-input--body"></span>{% endif %}
         </div>
         <span class="knob-input--caption">
             <span class="form--label knob-input--label" id="{{ id }}_label">{{ label }}</span>
             <span class="knob-input--value" aria-hidden="true">{{ text }}</span>
+            <input class="knob-input--entry" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="{{ id }}_label" hidden>
         </span>
         <input type="hidden" {% if name is defined %}name="{{ name }}"{% endif %} value="{{ current }}">
     </div>

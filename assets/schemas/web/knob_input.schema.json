@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "knob_input.schema.json",
   "title": "Knob input field",
-  "description": "A number turned on a knob, as a studio's console holds its settings: from `min` to `max` by `step`, the arc round it lit from `origin` to the value — from the start of the scale, or from its middle for a balance. Small where a slider is long: its label a word under it, what it is for (`help`) said by its tooltip with its label and value. For a page whose readers know what each setting does. Held as its text (`value`), as a number field holds one; at `origin` while it holds none.",
+  "description": "A number turned on a knob, as a studio's console holds its settings: from `min` to `max` by `step`, the arc round it lit from `origin` to the value — from the start of the scale, or from its middle for a balance. Small where a slider is long: its label a word under it, what it is for (`help`) said by its tooltip with its label and value; its value typed in once its caption is double-clicked. For a page whose readers know what each setting does. Held as its text (`value`), as a number field holds one; at `origin` while it holds none.",
   "type": "object",
   "allOf": [
     { "$ref": "field_base.schema.json" }
@@ -28,6 +28,11 @@
       "type": ["number", "null"],
       "description": "Where the arc starts, the value it is lit from: `min` when unset; the middle of the scale for a balance, `0` from -100 to 100. Where the knob rests while it holds none.",
       "default": null
+    },
+    "mini": {
+      "type": "boolean",
+      "description": "Half its size, its ring alone: no knob inside it, no word under it — its label, its value and what it is for said by its tooltip; still named for whoever reads the page aloud. For a dense row of settings.",
+      "default": false
     },
     "suffix": {
       "type": ["string", "null"],

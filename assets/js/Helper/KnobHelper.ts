@@ -93,3 +93,27 @@ export function knobText(value: number, scale: KnobScale, suffix: string | null 
 
   return suffix ? `${text} ${suffix}` : text;
 }
+
+// A value typed in: its decimal mark a point or a comma, the spaces and the
+// word after it let be — "1,5 dB" is 1.5 —, put on the scale; null for what
+// is no number, the value then left as it was.
+export function knobParsed(text: string, scale: KnobScale): number | null {
+  const match = text.replace(/\s/g, '').replace(',', '.').match(/^[-+]?(\d+\.?\d*|\.\d+)/);
+
+  return match ? knobSnap(Number(match[0]), scale) : null;
+}
+
+// The pointer kept by the knob through its gesture, or given back: a
+// pointer already gone — a gesture played by a script, a finger lifted —
+// is none to keep, the knob turned all the same.
+export function knobCapture(el: Element, pointerId: number, keep: boolean): void {
+  try {
+    if (keep) {
+      el.setPointerCapture?.(pointerId);
+    } else if (el.hasPointerCapture?.(pointerId)) {
+      el.releasePointerCapture(pointerId);
+    }
+  } catch {
+    // No such pointer: nothing to keep.
+  }
+}

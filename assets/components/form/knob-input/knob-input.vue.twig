@@ -2,13 +2,16 @@
 
 {#- Client-side twin of knob-input.html.twig: same classes, same order. A
     change to either is a change to both. Its label is under the knob, part
-    of its control; what it is for is its tooltip's, never a line under it. -#}
+    of its control; what it is for is its tooltip's, never a line under it.
+    Its value typed into its caption once double-clicked; the entry tells
+    nothing of its own — the knob's control tells the value set. -#}
 {%- block field_label -%}{%- endblock -%}
 {%- block field_help -%}{%- endblock -%}
 
 {%- block field_control -%}
-    <div class="knob-input" :class="{ 'is-turning': turning }">
+    <div class="knob-input" :class="{ 'knob-input--mini': mini, 'is-turning': turning, 'is-editing': editing }">
         <div
+                ref="knob"
                 class="knob-input--knob"
                 :id="resolvedId"
                 role="slider"
@@ -28,12 +31,27 @@
                 @pointercancel="onPointerUp"
                 @keydown="onKeyDown"
                 @wheel="onWheel"
+                @dblclick="edit"
         >
-            <span class="knob-input--body"></span>
+            <span v-if="!mini" class="knob-input--body"></span>
         </div>
-        <span class="knob-input--caption">
+        <span class="knob-input--caption" @dblclick="edit">
             <span class="form--label knob-input--label" :id="resolvedId + '_label'">[[ resolveLabel(label) ]]</span>
             <span class="knob-input--value" aria-hidden="true">[[ valueText ]]</span>
+            <input
+                    v-if="editing"
+                    ref="entry"
+                    class="knob-input--entry"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    :aria-labelledby="resolvedId + '_label'"
+                    :value="typed"
+                    @input.stop="typed = $event.target.value"
+                    @change.stop
+                    @keydown.stop="onEntryKeyDown"
+                    @blur="closeEntry(true)"
+            >
         </span>
         <input ref="control" type="hidden" :name="name || null" :value="currentValue">
     </div>

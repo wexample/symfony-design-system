@@ -196,7 +196,7 @@
             :translate="false"
     ></range-input>
     {#- A number turned on a knob: its label a word under it, what it is for
-        its tooltip's — no line of help under it. -#}
+        its tooltip's — no line of help under it; mini, its ring alone. -#}
     <knob-input
             v-else-if="field.type === 'knob'"
             :class="groupClass"
@@ -210,6 +210,7 @@
             :step="field.step ?? 1"
             :origin="field.origin ?? null"
             :suffix="field.suffix || ''"
+            :mini="Boolean(field.mini)"
             :required="Boolean(field.required)"
             :readonly="readonly"
             :translate="false"

@@ -9,7 +9,7 @@ import { vueInstance } from './vue-instance.ts';
 
 register('./hooks.mjs', import.meta.url);
 
-const { knobSnap, knobOrigin, knobStyle, knobDragged, knobKeyed, knobText } = await import('../../assets/js/Helper/KnobHelper.ts');
+const { knobSnap, knobOrigin, knobStyle, knobDragged, knobKeyed, knobText, knobParsed, knobCapture } = await import('../../assets/js/Helper/KnobHelper.ts');
 const FormField = (await import('../../assets/components/_abstract/form-field/form-field.vue?script')).default;
 const KnobInput = (await import('../../assets/components/form/knob-input/knob-input.vue?script')).default;
 
@@ -63,6 +63,58 @@ test('turned by the keys: a step, ten, its ends; another key turns nothing', () 
 test('the value said with the decimals its step asks for and its word', () => {
   assert.equal(knobText(1, gain), (1).toLocaleString(undefined, { minimumFractionDigits: 2 }));
   assert.match(knobText(30, volume, '%'), /^30 %$/);
+});
+
+test('a value typed in: a point or a comma, its word let be, put on the scale', () => {
+  assert.equal(knobParsed('42', volume), 42);
+  assert.equal(knobParsed(' 1,5 ', gain), 1.5);
+  assert.equal(knobParsed('30 %', volume), 30);
+  assert.equal(knobParsed('-250', balance), -100);
+  assert.equal(knobParsed('.33', gain), 0.35);
+  assert.equal(knobParsed('loud', volume), null);
+  assert.equal(knobParsed('', volume), null);
+});
+
+test('a pointer already gone is none to keep: the knob turns all the same', () => {
+  const gone = { setPointerCapture() { throw new Error('NotFoundError'); }, hasPointerCapture: () => false, releasePointerCapture() { throw new Error('never'); } };
+  assert.doesNotThrow(() => knobCapture(gone, 1, true));
+  assert.doesNotThrow(() => knobCapture(gone, 1, false));
+});
+
+test('drawn by a page alone, no v-model handing its value back, it turns all the same', () => {
+  const { vm, emitted } = vueInstance(KnobInput, { modelValue: '50' }, [FormField]);
+  vm.$refs = {};
+
+  vm.onKeyDown({ key: 'ArrowUp', preventDefault() {} });
+  assert.deepEqual([vm.currentValue, emitted.at(-1)], [51, ['update:modelValue', 51]]);
+});
+
+test('its value typed in: set by Enter, let be by Escape or by what is no number', () => {
+  const control = { value: '', events: [] as string[], dispatchEvent(event) { this.events.push(event.type); } };
+  const { vm } = vueInstance(KnobInput, { modelValue: 50, min: 0, max: 100 }, [FormField]);
+  vm.$refs = { control, knob: { focus() {} } };
+  vm.$nextTick = () => {};
+
+  vm.onKeyDown({ key: 'Enter', preventDefault() {} });
+  assert.deepEqual([vm.editing, vm.typed], [true, '50']);
+
+  vm.typed = '72,4';
+  vm.onEntryKeyDown({ key: 'Enter', preventDefault() {} });
+  assert.deepEqual([vm.editing, vm.currentValue, control.value, control.events.at(-1)], [false, 72, '72', 'change']);
+
+  vm.edit();
+  vm.typed = '10';
+  vm.onEntryKeyDown({ key: 'Escape', preventDefault() {} });
+  assert.equal(vm.currentValue, 72);
+
+  vm.edit();
+  vm.typed = 'loud';
+  vm.closeEntry(true);
+  assert.deepEqual([vm.editing, vm.currentValue], [false, 72]);
+
+  const { vm: frozen } = vueInstance(KnobInput, { modelValue: 50, readonly: true }, [FormField]);
+  frozen.edit();
+  assert.equal(frozen.editing, false);
 });
 
 test('the vue twin emits each step and tells its form through its hidden control', () => {

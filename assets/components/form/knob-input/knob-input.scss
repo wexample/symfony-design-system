@@ -3,7 +3,11 @@
 // value said in its place while it is turned, pointed at or focused. The arc
 // and the pointer are three angles (`--knob-angle`, `--knob-arc-start`,
 // `--knob-arc-sweep`), set by the template, the vue twin and the script alike.
+// Double-clicked, its caption an entry its value is typed into. Mini: half
+// its size, its ring alone, its label for whoever reads the page aloud only,
+// its value said under it, over what follows, while it is turned or pointed at.
 @use '../../../css/shapes/form/field' as form-field;
+@use '../../../css/mixins/visually-hidden' as hidden;
 
 // Its group as wide as the knob: knobs stand side by side in a row of their
 // own, not stretched to a column.
@@ -115,5 +119,70 @@
 
   .knob-input--value {
     visibility: visible;
+  }
+}
+
+// Its value typed in, in the caption's place: as small, its text centred,
+// a line under it to say it is written into.
+.knob-input--entry {
+  width: calc(var(--knob-size) * 1.5);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--accent-9);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+
+  &:focus {
+    outline: none;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.knob-input.is-editing {
+  .knob-input--label,
+  .knob-input--value {
+    visibility: hidden;
+  }
+}
+
+.knob-input--mini {
+  --knob-size: 1.375rem;
+  --knob-ring: 2.5px;
+  position: relative;
+
+  // Its caption out of the flow, under the ring and over what follows:
+  // shown while it says its value or is written into.
+  .knob-input--caption {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    left: 50%;
+    z-index: 1;
+    width: max-content;
+    max-width: none;
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-2);
+    background: var(--surface-1);
+    box-shadow: 0 0 0 1px var(--border-color-default);
+    transform: translateX(-50%);
+    visibility: hidden;
+  }
+
+  // Its label never shown, still its name for whoever reads the page aloud.
+  .knob-input--label {
+    @include hidden.visually-hidden;
+  }
+
+  &:is(.is-turning, :hover, :focus-within, .is-editing) .knob-input--caption {
+    visibility: visible;
+  }
+
+  .knob-input--entry {
+    width: calc(var(--knob-size) * 2.5);
   }
 }
