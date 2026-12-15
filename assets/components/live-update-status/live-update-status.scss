@@ -1,6 +1,7 @@
 // What the page exchanges with the server in the background: a dot for its
 // live connection — on while open, flashing as it hears, red while lost —,
-// a slash, a dot for its requests — on while one is on its way.
+// a slash, a dot for its requests — on while one is on its way —, both lit
+// in the one colour of activity.
 .live-update-status {
   display: inline-flex;
   align-items: center;
@@ -30,10 +31,6 @@
 
 .live-update-status--dot.is-offline {
   background-color: var(--error-9);
-}
-
-.live-update-status--dot--requests.is-on {
-  background-color: var(--color-activity-output);
 }
 
 @media (prefers-reduced-motion: reduce) {
