@@ -1,11 +1,13 @@
 {%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
 
 {%- block vue_body -%}
-    <span class="live-update-status">
-        <span
-                class="live-update-status--dot"
-                :class="liveActivityClass"
-        ></span>
-        <span class="live-update-status--count">/ [[ liveConnectionsCount ]]</span>
+    {#- Two dots, the live connection's then the requests', parted by a slash —
+        what the page exchanges with the server in the background —, said in
+        words to whoever reads it aloud and in its tooltip. -#}
+    <span class="live-update-status" role="status" :aria-label="statusLabel" :data-tooltip="statusLabel">
+        <span class="live-update-status--dot" :class="liveDotClass" aria-hidden="true"></span>
+        <span v-if="liveConnectionsExtra" class="live-update-status--count" aria-hidden="true">([[ liveConnectionsExtra ]])</span>
+        <span class="live-update-status--separator" aria-hidden="true">/</span>
+        <span class="live-update-status--dot live-update-status--dot--requests" :class="requestDotClass" aria-hidden="true"></span>
     </span>
 {%- endblock -%}

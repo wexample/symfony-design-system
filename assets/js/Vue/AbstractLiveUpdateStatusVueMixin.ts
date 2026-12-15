@@ -1,13 +1,15 @@
 import LiveUpdatesService from '@wexample/symfony-loader/js/Services/LiveUpdatesService';
+import RequestActivityService, { RequestActivityServiceEvents } from '@wexample/symfony-loader/js/Services/RequestActivityService';
 
-// Consumes the live-updates connection registry held by the loader's
-// LiveUpdatesService (js-api Common/LiveUpdates/LiveUpdatesConnectionRegistry),
-// which is where every live connection of an app is declared. The mixin maps
-// the registry's native contract to the widget's state and owns nothing.
+// What the page exchanges with the server in the background, read from the
+// loader and owning nothing: its live connections (LiveUpdatesService's
+// registry, js-api-entity's LiveUpdatesConnectionRegistry) — on while one is
+// open, flashing as it hears, off while lost —, and its requests on their way
+// (RequestActivityService) — on while there is one. A page holds a single live
+// stream as a rule: more than one is counted.
 const AbstractLiveUpdateStatusVueMixin = {
   data() {
     return {
-      liveConnectionsCount: 0,
       liveStatus: {
         total: 0,
         connecting: 0,
@@ -17,45 +19,28 @@ const AbstractLiveUpdateStatusVueMixin = {
         reconnectStopped: 0,
         hasActiveConnection: false,
       },
+      liveReceiving: false,
+      liveReceivingTimeout: null,
       liveRegistryUnsubscribe: null,
-      sendStartHandler: null,
-      liveActivityState: 'idle',
-      liveActivityTimeout: null,
+      requestsPending: 0,
+      // Lit a moment at least: a request answered at once is seen all the same.
+      requestsLit: false,
+      requestsLitTimeout: null,
+      requestActivityHandler: null,
     };
   },
 
   mounted() {
     this.registerLiveStatusListener();
-    this.registerLiveActivityListeners();
-  },
-
-  beforeDestroy() {
-    this.unregisterLiveStatusListener();
-    this.unregisterLiveActivityListeners();
+    this.registerRequestActivityListener();
   },
 
   beforeUnmount() {
     this.unregisterLiveStatusListener();
-    this.unregisterLiveActivityListeners();
+    this.unregisterRequestActivityListener();
   },
 
   computed: {
-    liveActivityClass() {
-      if (this.liveConnectionState === 'offline') {
-        return 'is-offline';
-      }
-
-      if (this.liveActivityState === 'sending') {
-        return 'is-sending';
-      }
-
-      if (this.liveActivityState === 'receiving') {
-        return 'is-receiving';
-      }
-
-      return 'is-idle';
-    },
-
     liveConnectionState() {
       if (this.liveStatus.reconnecting > 0) {
         return 'offline';
@@ -71,19 +56,47 @@ const AbstractLiveUpdateStatusVueMixin = {
 
       return 'idle';
     },
+
+    liveDotClass() {
+      if (this.liveConnectionState === 'offline') {
+        return 'is-offline';
+      }
+
+      if (this.liveReceiving) {
+        return 'is-receiving';
+      }
+
+      return this.liveConnectionState === 'online' ? 'is-on' : 'is-idle';
+    },
+
+    requestDotClass() {
+      return this.requestsLit ? 'is-on' : 'is-idle';
+    },
+
+    // Its one stream as a rule: a count only past it.
+    liveConnectionsExtra() {
+      return this.liveStatus.open > 1 ? this.liveStatus.open : null;
+    },
+
+    statusLabel() {
+      return [
+        this.trans(`@vue::live.${this.liveConnectionState}`, { '%count%': this.liveStatus.open }),
+        this.trans(this.requestsPending > 0 ? '@vue::requests.pending' : '@vue::requests.idle', { '%count%': this.requestsPending }),
+      ].join(' · ');
+    },
   },
 
   methods: {
-    getLiveUpdateSendStartEventName() {
-      return 'chat-message-composer:send-start';
-    },
-
-    getLiveUpdateActivityResetDelay() {
+    getLiveActivityResetDelay() {
       return 600;
     },
 
+    getRequestsLitDelay() {
+      return 300;
+    },
+
     // Feature-detected: an app not running the live updates service simply
-    // gets no registry, and the widget stays idle at 0.
+    // gets no registry, and its dot stays off.
     getLiveUpdatesRegistry() {
       const service = this.app.services[LiveUpdatesService.serviceName];
 
@@ -106,54 +119,54 @@ const AbstractLiveUpdateStatusVueMixin = {
         this.updateLiveStatus(event.aggregated);
 
         if (event.type === 'connection-message') {
-          this.setLiveActivityState('receiving');
+          this.flashLiveReceiving();
         }
       });
     },
 
     unregisterLiveStatusListener() {
-      if (this.liveRegistryUnsubscribe) {
-        this.liveRegistryUnsubscribe();
-        this.liveRegistryUnsubscribe = null;
-      }
+      this.liveRegistryUnsubscribe?.();
+      this.liveRegistryUnsubscribe = null;
+      clearTimeout(this.liveReceivingTimeout);
     },
 
-    registerLiveActivityListeners() {
-      if (this.sendStartHandler) {
+    registerRequestActivityListener() {
+      const service = this.app.services[RequestActivityService.serviceName];
+      this.requestsPending = service ? service.getPending() : 0;
+      this.requestsLit = this.requestsPending > 0;
+      this.requestActivityHandler = (event) => this.updateRequests(event.detail?.pending ?? 0);
+      this.app.services.events.listen(RequestActivityServiceEvents.CHANGED, this.requestActivityHandler);
+    },
+
+    unregisterRequestActivityListener() {
+      if (this.requestActivityHandler) {
+        this.app.services.events.forget(RequestActivityServiceEvents.CHANGED, this.requestActivityHandler);
+        this.requestActivityHandler = null;
+      }
+      clearTimeout(this.requestsLitTimeout);
+    },
+
+    updateRequests(pending) {
+      this.requestsPending = pending;
+      clearTimeout(this.requestsLitTimeout);
+
+      if (pending > 0) {
+        this.requestsLit = true;
+
         return;
       }
 
-      // 'sending' is a composer/UI signal, not a connection event.
-      this.sendStartHandler = () => {
-        this.setLiveActivityState('sending');
-      };
-
-      this.app.services.events.listen(this.getLiveUpdateSendStartEventName(), this.sendStartHandler);
+      this.requestsLitTimeout = setTimeout(() => {
+        this.requestsLit = false;
+      }, this.getRequestsLitDelay());
     },
 
-    unregisterLiveActivityListeners() {
-      if (this.sendStartHandler) {
-        this.app.services.events.forget(this.getLiveUpdateSendStartEventName(), this.sendStartHandler);
-        this.sendStartHandler = null;
-      }
-
-      if (this.liveActivityTimeout) {
-        clearTimeout(this.liveActivityTimeout);
-        this.liveActivityTimeout = null;
-      }
-    },
-
-    setLiveActivityState(state) {
-      this.liveActivityState = state;
-
-      if (this.liveActivityTimeout) {
-        clearTimeout(this.liveActivityTimeout);
-      }
-
-      this.liveActivityTimeout = setTimeout(() => {
-        this.liveActivityState = 'idle';
-        this.liveActivityTimeout = null;
-      }, this.getLiveUpdateActivityResetDelay());
+    flashLiveReceiving() {
+      this.liveReceiving = true;
+      clearTimeout(this.liveReceivingTimeout);
+      this.liveReceivingTimeout = setTimeout(() => {
+        this.liveReceiving = false;
+      }, this.getLiveActivityResetDelay());
     },
 
     updateLiveStatus(status) {
@@ -166,8 +179,6 @@ const AbstractLiveUpdateStatusVueMixin = {
         reconnectStopped: status?.reconnectStopped || 0,
         hasActiveConnection: !!status?.hasActiveConnection,
       };
-      // Expose only healthy active streams in the UI count.
-      this.liveConnectionsCount = this.liveStatus.open;
     },
   },
 };

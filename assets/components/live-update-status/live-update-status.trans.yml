@@ -1,0 +1,16 @@
+en:
+  live:
+    online: "Live updates: connected (%count%)"
+    idle: "Live updates: none"
+    offline: "Live updates: connection lost"
+  requests:
+    pending: "Requests to the server: %count% under way"
+    idle: "Requests to the server: none under way"
+fr:
+  live:
+    online: "Mises à jour en direct : connectées (%count%)"
+    idle: "Mises à jour en direct : aucune"
+    offline: "Mises à jour en direct : connexion perdue"
+  requests:
+    pending: "Requêtes au serveur : %count% en cours"
+    idle: "Requêtes au serveur : aucune en cours"

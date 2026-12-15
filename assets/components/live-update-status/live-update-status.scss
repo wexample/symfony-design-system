@@ -1,10 +1,11 @@
-// How many live connections the page holds, and whether anything is travelling
-// through them: a dot that takes the colour of the last thing that happened,
-// and the count of the streams currently open.
+// What the page exchanges with the server in the background: a dot for its
+// live connection — on while open, flashing as it hears, red while lost —,
+// a slash, a dot for its requests — on while one is on its way.
 .live-update-status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
 }
 
 .live-update-status--dot {
@@ -15,16 +16,28 @@
   flex: 0 0 var(--live-update-status-dot-size);
   border-radius: var(--radius-pill);
   background-color: var(--color-activity-default);
+  transition: background-color 120ms ease-out;
 }
 
-.live-update-status--dot.is-sending {
-  background-color: var(--color-activity-output);
+.live-update-status--dot.is-on {
+  background-color: var(--color-activity-input);
 }
 
 .live-update-status--dot.is-receiving {
   background-color: var(--color-activity-input);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-activity-input) 35%, transparent);
 }
 
 .live-update-status--dot.is-offline {
   background-color: var(--error-9);
+}
+
+.live-update-status--dot--requests.is-on {
+  background-color: var(--color-activity-output);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-update-status--dot {
+    transition: none;
+  }
 }
