@@ -110,6 +110,12 @@ export default {
       }
     },
 
+    // What the field's own group says of it: its label drawn and not shown
+    // (`label_hidden`) — still its name for whoever reads the page aloud.
+    groupClass() {
+      return { 'form--group--label-hidden': Boolean(this.field.label_hidden) };
+    },
+
     // A group's value: a record, each of its fields by its name.
     groupRecord() {
       return this.modelValue && typeof this.modelValue === 'object' && !Array.isArray(this.modelValue) ? this.modelValue : {};

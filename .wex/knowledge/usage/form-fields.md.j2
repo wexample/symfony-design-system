@@ -202,6 +202,10 @@ $builder->add('version', SelectInputType::class, [
 
 The choices a select is **built** with are still what Symfony accepts when it is sent: a value read from the address and not among them is refused. A form whose choices follow another field builds them from what is sent (`PRE_SUBMIT`), not only from what was saved.
 
+## A label not shown
+
+`label_hidden` on a field (`'label_hidden' => true` on the Symfony form) draws its label and hides it from sight — what stands over the field already names it: the one field under a heading, the first of an item under its list's label. Never `label: false` for that: the label stays the field's name for whoever reads the page aloud, and for an agent. One class on the field's group, the same for both faces (`form--group--label-hidden`: the group itself in `dynamic-field`, its row in the form theme). A switch or a checkbox, worded by its own label, keeps it shown.
+
 ## A form in parts, an item of several fields
 
 Two shapes a form takes beyond a list of fields, each said once on the Symfony form (symfony-forms), carried by the definition and drawn the same by both faces — the twig theme with the loader's form, `dynamic-form` in the browser:

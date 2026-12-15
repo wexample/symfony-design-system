@@ -81,6 +81,8 @@ export type FormDefinitionField = {
   type: string;
   name: string;
   label?: string;
+  // Its label not shown, still its name (`field_base.schema.json`).
+  label_hidden?: boolean;
   placeholder?: string | null;
   required?: boolean | null;
   min_length?: number;

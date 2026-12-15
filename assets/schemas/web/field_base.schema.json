@@ -14,6 +14,11 @@
       "minLength": 1,
       "description": "Label displayed to the user."
     },
+    "label_hidden": {
+      "type": "boolean",
+      "description": "Its label not shown: still the field's name for whoever reads the page aloud, and for a program. For a field what stands over it already names — the one field under a heading, an item's first under its list's. A yes or no worded by its own label — a switch, a checkbox — keeps it shown.",
+      "default": false
+    },
     "help": {
       "type": ["string", "null"],
       "description": "What the field is for, said under it: its use, the format it expects.",

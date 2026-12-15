@@ -1,6 +1,7 @@
 // The frame of a form: its groups, their labels, and how they follow one another.
 @use '../../mixins/assisted' as assisted;
 @use './assisted' as fields_assisted;
+@use '../../mixins/visually-hidden' as hidden;
 
 .form {
   display: grid;
@@ -29,6 +30,20 @@
   // help under it —, its rows stay at the top: the room left goes under the
   // field, not into its label, so the two inputs stand on one line.
   align-content: start;
+}
+
+// A field whose label is not shown (`label_hidden`): what stands over it
+// already names it — the one field under a heading, an item's first under its
+// list's. Drawn all the same, for whoever reads the page aloud. On the
+// field's own group in a vue, on its row in a drawn form, the field's group
+// in it: the label the group's own, or one step in — beside a value, on its
+// line —, never a label of a field the group holds.
+.form--group--label-hidden {
+  > .form--label,
+  > * > .form--label,
+  > .form--group > * > .form--label {
+    @include hidden.visually-hidden;
+  }
 }
 
 // The one thing asked on its step — a name, an address —, set large: the

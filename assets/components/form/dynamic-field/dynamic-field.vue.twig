@@ -19,12 +19,14 @@
 {#- One field of a form's definition, by its kind, given what any field is
     given — its value, name, label, errors —; a collection's items each this
     same field again, a group's fields too. `bare`: no label, no help, for an
-    item. -#}
+    item. Its label drawn and not shown when the form says so (`label_hidden`,
+    `groupClass` on the field's group). -#}
 {%- block vue_body -%}
     {#- A kind the caller hands over (the form's `fieldComponents`): drawn by its
         own component, given what any field is given. -#}
     <component
             v-if="customField(field)"
+            :class="groupClass"
             :is="customField(field).component"
             v-model="value"
             :name="name"
@@ -40,6 +42,7 @@
     ></component>
     <textarea-input
             v-else-if="field.type === 'textarea' || field.type === 'code'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -54,6 +57,7 @@
     ></textarea-input>
     <select-input
             v-else-if="field.type === 'select'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -68,6 +72,7 @@
     ></select-input>
     <key-value-input
             v-else-if="field.type === 'key_value'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -80,6 +85,7 @@
     ></key-value-input>
     <tags-input
             v-else-if="field.type === 'tags'"
+            :class="groupClass"
             v-model="value"
             :errors="errorsOf(name)"
             :label="bare ? null : field.label"
@@ -97,6 +103,7 @@
     ></tags-input>
     <search-select-input
             v-else-if="field.type === 'search_select'"
+            :class="groupClass"
             v-model="value"
             :errors="errorsOf(name)"
             :label="bare ? null : field.label"
@@ -113,6 +120,7 @@
     ></search-select-input>
     <color-input
             v-else-if="field.type === 'color'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -127,6 +135,7 @@
     {#- Yes or no, its label beside it. -#}
     <switch-input
             v-else-if="field.type === 'switch'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -138,6 +147,7 @@
     ></switch-input>
     <checkbox-input
             v-else-if="field.type === 'checkbox'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -150,6 +160,7 @@
     {#- A number between its bounds, by its step. -#}
     <number-input
             v-else-if="field.type === 'number'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -169,6 +180,7 @@
         its step, said beside the label as it moves. -#}
     <range-input
             v-else-if="field.type === 'range'"
+            :class="groupClass"
             v-model="rangeValue"
             :name="name"
             :errors="errorsOf(name)"
@@ -186,6 +198,7 @@
         form says so. -#}
     <radio-input
             v-else-if="field.type === 'radio'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -218,6 +231,7 @@
         entry, bare — the collection names them. -#}
     <collection-input
             v-else-if="field.type === 'collection'"
+            :class="groupClass"
             v-model="value"
             :name="name"
             :errors="errorsOf(name)"
@@ -247,6 +261,7 @@
     </collection-input>
     <text-input
             v-else
+            :class="groupClass"
             v-model="value"
             :type="inputType(field)"
             :name="name"
