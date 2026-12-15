@@ -6,7 +6,7 @@ git:
 global:
   name: symfony_design_system
   type: app
-  version: 60.0.8
+  version: 61.0.0
 wex:
   migration: 1
   version: 6.0.179
