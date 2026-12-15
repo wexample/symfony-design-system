@@ -37,9 +37,11 @@
 }
 
 // The header and the footer put away (LayoutChromeHelper): the body takes
-// their room — a board asking for the whole window.
+// their room — a board asking for the whole window. A wide body holds its
+// footer itself.
 .layout--chrome-hidden .layout--vertical > .header,
-.layout--chrome-hidden .layout--vertical > .footer {
+.layout--chrome-hidden .layout--vertical > .footer,
+.layout--chrome-hidden .layout--body > .footer {
   display: none;
 }
 
