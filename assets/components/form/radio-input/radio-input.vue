@@ -22,6 +22,12 @@ export default {
       type: Array,
       default: () => []
     },
+    // The same options under the norm's name (`radio_input.schema.json`), as
+    // the twig twin and a page's `vue()` hand them: either says them.
+    choices: {
+      type: Array,
+      default: () => []
+    },
     // The options as a strip of segments, for a few short ones.
     segmented: {
       type: Boolean,
@@ -30,8 +36,12 @@ export default {
   },
 
   computed: {
+    resolvedOptions() {
+      return this.options.length ? this.options : this.choices;
+    },
+
     frozenText() {
-      const option = this.options.find((entry) => this.resolveOptionValue(entry) === this.modelValue);
+      const option = this.resolvedOptions.find((entry) => this.resolveOptionValue(entry) === this.modelValue);
 
       return option ? this.resolveOptionLabel(option) : '';
     }
@@ -59,7 +69,7 @@ export default {
     // What an agent reads and does (`radio-input.ai.yml`): a select's, the
     // choices all shown — as the server's radios say them (AgentFieldHelper).
     agentFieldChoices() {
-      return this.options.map((option) => ({ value: this.resolveOptionValue(option), label: String(this.resolveOptionLabel(option)) }));
+      return this.resolvedOptions.map((option) => ({ value: this.resolveOptionValue(option), label: String(this.resolveOptionLabel(option)) }));
     },
 
     getAgentState() {

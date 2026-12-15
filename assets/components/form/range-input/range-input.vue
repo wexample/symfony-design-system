@@ -8,8 +8,9 @@ export default {
   emits: ['update:modelValue'],
 
   props: {
+    // A number, or its text as a form holds it (`range_input.schema.json`).
     modelValue: {
-      type: Number,
+      type: [Number, String],
       default: null
     },
     min: {
@@ -33,7 +34,9 @@ export default {
 
   computed: {
     currentValue() {
-      return this.modelValue === null || this.modelValue === undefined ? this.min : this.modelValue;
+      const value = Number(this.modelValue);
+
+      return this.modelValue === null || this.modelValue === undefined || this.modelValue === '' || Number.isNaN(value) ? this.min : value;
     },
 
     // The value as it is read, in the page's locale and with the decimals its
