@@ -2,6 +2,7 @@ import Component from '@wexample/symfony-loader/js/Class/Component';
 import type { AgentActionsImplementation, AgentComponentProviderInterface } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import KeyboardService from '@wexample/symfony-loader/js/Services/KeyboardService';
 import { focusTrapCanReturn, focusTrapFocusables, focusTrapNext } from '../../js/Helper/FocusTrapHelper';
+import { LAYOUT_MENU_CLOSE_EVENT } from '../../js/Helper/LayoutChromeHelper';
 
 // A side menu of the layout, folded and unfolded by its two toggles — the one
 // in its own bar, the one the header keeps for it. Wide, folding is a choice
@@ -9,7 +10,8 @@ import { focusTrapCanReturn, focusTrapFocusables, focusTrapNext } from '../../js
 // itself (`data-menu-transient`, `menu_left_folded`). In a window the stylesheet makes
 // it a drawer (`--menu-drawer`), the toggles slide it over the page instead,
 // for the moment only: it holds the keyboard as a dialog does, and Escape, a
-// press outside or a link followed close it.
+// press outside or a link followed close it. Folded as well when the page's
+// header is put away (`LAYOUT_MENU_CLOSE_EVENT`, a board taking the window).
 //
 // To an agent it is the side menu, folded or not (`menu-collapsible-panel.ai.yml`);
 // its entries are components of their own, and pointing at one unfolds it.
@@ -30,6 +32,7 @@ export default class extends Component {
     this.openEl?.addEventListener('click', this.onOpen);
     this.el.addEventListener('click', this.onClickDrawer);
     window.addEventListener('resize', this.onResize);
+    document.addEventListener(LAYOUT_MENU_CLOSE_EVENT, this.onLayoutMenuClose);
 
     const keyboard = this.app.getServiceOrFail(KeyboardService) as KeyboardService;
     const whileOpen = { priority: 90, enabled: () => this.isDrawerOpen() };
@@ -50,6 +53,7 @@ export default class extends Component {
     this.openEl?.removeEventListener('click', this.onOpen);
     this.el.removeEventListener('click', this.onClickDrawer);
     window.removeEventListener('resize', this.onResize);
+    document.removeEventListener(LAYOUT_MENU_CLOSE_EVENT, this.onLayoutMenuClose);
     (this.app.getServiceOrFail(KeyboardService) as KeyboardService).unregisterOwner(this);
   }
 
@@ -122,6 +126,13 @@ export default class extends Component {
   private onClose = (e: Event): void => {
     e.preventDefault();
     this.close();
+  };
+
+  // The header put away: folded as its own toggle folds it, when open.
+  private onLayoutMenuClose = (): void => {
+    if (this.isOpen()) {
+      this.close();
+    }
   };
 
   private onOpen = (e: Event): void => {
