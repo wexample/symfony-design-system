@@ -2,6 +2,7 @@
 import { rippleAgentPress } from '../../js/Helper/RippleHelper';
 import AgentNavigation from '@wexample/symfony-loader/js/Class/AgentNavigation';
 import { loadIntoTarget } from '../../js/Helper/TargetHelper';
+import { actionItemPost } from '../../js/Helper/ActionItemHelper';
 import IconService from '@wexample/symfony-loader/js/Services/IconService';
 import { filterTextMatches } from '../../js/Helper/FilterHelper';
 import { floatingBounds } from '../../js/Helper/FloatingHelper';
@@ -482,38 +483,7 @@ export default {
     },
 
     submitItem(item) {
-      const form = document.createElement('form');
-      form.method = 'post';
-      form.action = this.itemHref(item);
-      form.hidden = true;
-
-      if (item.token) {
-        const token = document.createElement('input');
-        token.type = 'hidden';
-        token.name = '_token';
-        token.value = item.token;
-        form.append(token);
-      }
-
-      if (item.confirm?.message) {
-        form.dataset.confirmMessage = item.confirm.message;
-        if (item.confirm.title) form.dataset.confirmTitle = item.confirm.title;
-        if (item.confirm.accept) form.dataset.confirmAccept = item.confirm.accept;
-      }
-
-      // `busy`: the answer is a whole new page, slow to come — the page is held
-      // under the overlay's spinner meanwhile, once the form really goes (a
-      // question asked first holds it back).
-      if (item.busy) {
-        form.addEventListener('submit', (event) => {
-          if (!event.defaultPrevented) {
-            this.app.services.overlay?.waitWhileLoading();
-          }
-        });
-      }
-
-      document.body.append(form);
-      form.requestSubmit();
+      actionItemPost(this.app, { ...item, href: this.itemHref(item) });
     },
 
     // A branch opens to the right of the panel unless the window ends there.
