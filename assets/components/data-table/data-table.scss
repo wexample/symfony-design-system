@@ -314,11 +314,13 @@
   overflow-wrap: anywhere;
 }
 
-// Its column given the room of a few words a line: squeezed by its
-// neighbours, two lines of three words each would say nothing and make every
-// row tall.
+// Its column given the room the others leave — they keep their words whole —,
+// never its whole text on one line (`max-width: 0`, as a truncated cell), and
+// at least the room of a few words a line: squeezed by its neighbours, two
+// lines of three words each would say nothing and make every row tall.
 .table--cell:has(> .table--clamp) {
   min-width: 16rem;
+  max-width: 0;
 }
 
 // The column a `row_link` adds: as narrow as its arrow, at the row's end.
