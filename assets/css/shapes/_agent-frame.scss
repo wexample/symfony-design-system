@@ -39,12 +39,12 @@
 // The component an agent's call acts on (AgentToolsService::componentFrames;
 // the develop tools' Flash too): framed as a focus is — still, a little off
 // the element, its corners following —, in the agent's colour, a thin dotted
-// line, lighter than what its hand points at. Where the agent works
-// (`focus`, AgentToolsService::focusFrames) wears it too, still: the one a
+// line, lighter than what its hand points at. What the agent zoomed on
+// (`zoom`, AgentToolsService::zoomFrames) wears it too, still: the one a
 // call draws flashes from white as it appears, a frame that comes and goes
 // told apart from the one that stays.
 .agent-frame--component,
-.agent-frame--focus {
+.agent-frame--zoom {
   outline: 1px dotted var(--agent-7);
   outline-offset: 4px;
   animation: none;

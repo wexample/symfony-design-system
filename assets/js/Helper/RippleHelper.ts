@@ -70,7 +70,7 @@ export async function rippleAgentPress(app: App, el: HTMLElement | null | undefi
 
   // The agent's hand goes there and presses: the wave starts under it. No
   // frame besides — the hand and the wave say the press; a frame says a
-  // piece shown (`focus`, `point`).
+  // piece shown (`show`).
   await agentTools?.cursor.moveTo(el);
   const press = agentTools?.cursor.press();
 
