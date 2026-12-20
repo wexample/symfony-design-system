@@ -581,7 +581,8 @@
   inset-inline-end: var(--space-4);
 }
 
-.table--bulk-select {
+// As wide as its words, in its bar's line: said from the bar, past the width an input takes in a form.
+.table--bar .table--bulk-select {
   width: auto;
 }
 
