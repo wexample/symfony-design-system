@@ -106,6 +106,8 @@ public function posts(App $managedApp): Response
 
 A section is a route and not a template on purpose. A zone worth having needs its own data — a repository, a service, a query the page's owner cannot guess — and a template would have to be handed a context nobody can write. So `page_sections` draws each one as an inline sub-request through the kernel, with its own controller, its own services and its own security; no fragment route has to be exposed for that to work. The route serves a fragment, so it renders no layout, and its path opens on an underscore since nobody opens it by hand.
 
+A section the reader may not open is left out, the way a menu entry is — the same src/Service/RouteAccessService.php is asked before each is drawn. Entered, its sub-request would refuse the whole page along with it: a page shared by two bundles is read by people who may open one and not the other. So a section keeps the `#[IsGranted]` of its controller, which is also what answers when its address is opened by hand.
+
 Both attributes extend src/Attribute/AbstractRouteGroup.php and are collected by that same registry, keyed by attribute class: a menu item and a page section are the same question, and two walks written apart are two walks that drift apart.
 
 An application that needs a run to hold less than what declared itself into it implements src/Interface/RouteGroupVoterInterface.php, autoconfigured by the bundle's extension. The board does: bundles share one router, so a page contributed by one app's bundle would otherwise appear on every app. The voter is asked at read time and not while collecting — what a route declared never changes, where it is being asked from changes every request.

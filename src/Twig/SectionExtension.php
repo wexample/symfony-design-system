@@ -6,6 +6,7 @@ use Symfony\Component\HttpKernel\Fragment\FragmentHandler;
 use Symfony\Component\Routing\RouterInterface;
 use Twig\TwigFunction;
 use Wexample\SymfonyDesignSystem\Attribute\PageSection;
+use Wexample\SymfonyDesignSystem\Service\RouteAccessService;
 use Wexample\SymfonyDesignSystem\Service\RouteGroupRegistry;
 use Wexample\SymfonyHelpers\Twig\AbstractExtension;
 
@@ -21,6 +22,9 @@ use Wexample\SymfonyHelpers\Twig\AbstractExtension;
  * route, and a route is entered the way routes are entered, with its own
  * controller, its own services and its own security. Inline, so no fragment
  * route has to be exposed for this to work.
+ *
+ * A section the reader may not open is left out, as a menu entry is: entered,
+ * its sub-request would refuse the whole page along with it.
  */
 class SectionExtension extends AbstractExtension
 {
@@ -28,6 +32,7 @@ class SectionExtension extends AbstractExtension
         private readonly RouteGroupRegistry $routeGroupRegistry,
         private readonly FragmentHandler $fragmentHandler,
         private readonly RouterInterface $router,
+        private readonly RouteAccessService $routeAccess,
     ) {
     }
 
@@ -45,10 +50,12 @@ class SectionExtension extends AbstractExtension
     }
 
     /**
-     * Every section of a zone, in weight order, drawn one after the other.
+     * Every section of a zone the reader may open, in weight order, drawn one
+     * after the other.
      *
-     * The empty string of a zone nobody joined is what lets a page put a
-     * heading above its sections only when there are sections.
+     * The empty string of a zone nobody joined — or nobody the reader may
+     * see — is what lets a page put a heading above its sections only when
+     * there are sections.
      */
     public function pageSections(
         string $zone,
@@ -57,6 +64,10 @@ class SectionExtension extends AbstractExtension
         $rendered = '';
 
         foreach ($this->routeGroupRegistry->getGroup(PageSection::class, $zone) as $route) {
+            if (! $this->routeAccess->canOpen($route, $routeParams)) {
+                continue;
+            }
+
             $rendered .= (string) $this->fragmentHandler->render(
                 $this->router->generate($route, $routeParams)
             );
