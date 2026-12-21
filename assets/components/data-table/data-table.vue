@@ -1327,16 +1327,11 @@ export default {
         return '';
       }
 
-      if (key.includes('.')) {
-        return key.split('.').reduce((value, part) => {
-          if (value === null || value === undefined) {
-            return '';
-          }
-          return value[part];
-        }, row) ?? '';
-      }
-
-      const value = row[key] ?? '';
+      // A dotted key reads into the row (`metadata.state`); its value then
+      // formatted as any other's.
+      const value = key.includes('.')
+        ? (key.split('.').reduce((read, part) => (read === null || read === undefined ? undefined : read[part]), row) ?? '')
+        : (row[key] ?? '');
 
       if (typeof column?.format === 'function') {
         return column.format(value, row, column);
