@@ -135,11 +135,8 @@
   }
 
   .menu--separator {
+    @include text.text-label;
     padding: var(--space-3) var(--space-4);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: var(--font-size-1);
-    color: var(--text-color-muted);
     border-top: var(--border-shell);
     border-bottom: var(--border-shell);
 

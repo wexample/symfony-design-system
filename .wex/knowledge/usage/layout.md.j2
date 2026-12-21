@@ -170,6 +170,36 @@ A list whose rows are read one at a time beside it — a mail client's mails, a 
 
 The page reading one puts at its top the way back (`list-detail-back`): on a narrow screen there is room for one region, the list while nothing is read, the one read else with that way back above it. Tabs over both — the list's kinds — are `page_tabs` in `page_navigation`, the tab's actions at their end; a vue's actions reach them through `zone-head-actions` (`data-zone-head-actions` in the tabs' `actions`). symfony-mail-ds's mailbox is one.
 
+## A block is a ground, not a padding
+
+A page's body, an overlay's body and a zone's content all give the same three
+things already: the room around what they hold (`--space-4`), the rhythm
+between what they hold (`stack--vertical`), and a ground to hold it on. A page
+drawn in a modal, a panel or a zone therefore writes its content and nothing
+around it.
+
+A `block` adds a **ground of its own**, one step lighter than what is under it,
+and the frame that goes with it. It earns that where the ground means
+something:
+
+- a card among its peers in a grid, each needing its own edge;
+- a figure set in a flow of text — a chart, a map — which must read as an
+  object and not as page showing through;
+- a summary of a record, pressed as one thing.
+
+It earns nothing wrapping the only content of a modal, a panel or a zone: the
+room is already there, and the second ground reads as a frame inside a frame.
+A page written that way is also a page that cannot forget to import the shape
+it draws — the commonest way a modal came out unstyled.
+
+{% raw %}```twig
+{# In a modal: the body is the ground, the room and the rhythm. #}
+{%- block page_body -%}
+    <p class="lead">{{ '@page::lead' | trans }}</p>
+    {{ form_load(render_pass, form_edit, '@front/forms/edit_form.html.twig') }}
+{%- endblock -%}
+```{% endraw %}
+
 ## The styles a page brings
 
 A component drawn through `component()` — or a function of the system calling it: `properties()`, `marker()`, `bar()`, `data_table()`, `chart()`… — brings its own stylesheet, on a page as in a panel or a modal: the page does not import it again. A shape (`css/shapes/*`: block, grid, empty, cluster, form…) is no component: the page drawing its classes imports it (`@use '@wexample/symfony-design-system/css/shapes/block';`), and so does a vue whose template draws them. What the layout loads for every page is not imported again by an application's own page: the zones, the stack, the toolbar, the lead, the page and its actions, the header, the menu, the footer, the tooltip, the marker, the bar, the button, the breadcrumb, the overlay. A page of a bundle, meant for any application's layout, may import them all the same. `doc` (the two columns of a documentation page) is a page's, imported where it is drawn.

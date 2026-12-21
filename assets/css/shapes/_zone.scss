@@ -1,6 +1,7 @@
 // A region of a layout given its own size, splittable, scrollable, and never handing that size to its children.
 @use './surface';
 @use '../mixins/density' as density;
+@use '../mixins/text' as text;
 @use '../mixins/icon-rail' as icon-rail;
 @use '../mixins/surface-layer' as surface-layer;
 
@@ -59,6 +60,14 @@
 .zone--head {
   flex: none;
   border-bottom: var(--border-separator);
+}
+
+// What the zone is called, in its head: an etiquette and not a title
+// (mixins/text, `text-label`). A board's zones are told apart by what they
+// hold and by the icons beside their name; a title the size of the page's,
+// repeated down a column of panels, says nothing and takes the eye each time.
+.zone--head .toolbar--title {
+  @include text.text-label;
 }
 
 // Over the bar's own room, whichever stylesheet comes last.

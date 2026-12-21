@@ -53,10 +53,12 @@
 // What holds the table. It does not scroll: a table wider than the room
 // overflows to whatever scrolls around it — the zone, the page —, which then
 // moves the table with everything else instead of a second scrollbar inside
-// the first. The frame carries the margin.
-.table--frame {
-  margin: 1rem 0;
-}
+// the first.
+//
+// It carries no margin of its own: what stands around it is the room its
+// holder gives — a page's body and an overlay's are vertical stacks, prose
+// spaces what it holds (shapes/content), a zone pads its content. A margin
+// here was added to all of those, and was a length no density moved.
 
 // As wide as its columns ask and no wider: a table of four short columns does
 // not spread them over the window. The whole of it — the bar above (search,

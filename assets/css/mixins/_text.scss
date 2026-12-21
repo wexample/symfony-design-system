@@ -1,3 +1,19 @@
+// What names a run of things rather than titles it: a menu's separator over
+// its entries, the head of a widget, the caption over a group of fields. Small,
+// in capitals, let out, and quieter than what it names — so the eye reads it as
+// an etiquette and goes past it, instead of weighing it as a title.
+//
+// Capitals and letter-spacing are Latin habits: a script with no case ignores
+// the first, and a joined one — Arabic, Persian, Urdu — is pulled apart by the
+// second. Both are said here once, so the day they are given up for those
+// scripts they are given up in one place.
+@mixin text-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--font-size-1);
+  color: var(--text-color-muted);
+}
+
 @mixin text-ellipsis {
   white-space: nowrap;
   overflow: hidden;
