@@ -142,6 +142,13 @@
     color: var(--text-color-muted);
     border-top: var(--border-shell);
     border-bottom: var(--border-shell);
+
+    // A separator parts what is above it from what is below. First in the
+    // menu it parts nothing: the bar over it already drew that line, and two
+    // lines a hair apart read as a thick one.
+    &:first-child {
+      border-top: 0;
+    }
   }
 }
 
