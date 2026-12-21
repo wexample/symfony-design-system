@@ -895,7 +895,11 @@ export default {
           token: actionToken(this.app, typeof action === 'object' ? action.token : undefined),
           label: typeof action === 'object' ? action.label : undefined,
           icon: iconName ?? '',
-          confirm: typeof action === 'object' ? (action.confirm ?? null) : null,
+          // Worded for the row when given as a function of it — the market
+          // a position closes on.
+          confirm: typeof action === 'object'
+            ? ((typeof action.confirm === 'function' ? action.confirm(row, column) : action.confirm) ?? null)
+            : null,
           // What a script does with the row instead of leading anywhere — a
           // run asked for this one file —: a button calling it, the row given.
           handler: typeof action === 'object' && typeof action.handler === 'function'
