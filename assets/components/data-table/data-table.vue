@@ -893,7 +893,9 @@ export default {
           targetOptions: targetOptions ?? {},
           method,
           token: actionToken(this.app, typeof action === 'object' ? action.token : undefined),
-          label: typeof action === 'object' ? action.label : undefined,
+          label: typeof action === 'object'
+            ? (typeof action.label === 'function' ? action.label(row, column) : action.label)
+            : undefined,
           icon: iconName ?? '',
           // Worded for the row when given as a function of it — the market
           // a position closes on.

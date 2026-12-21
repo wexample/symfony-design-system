@@ -225,7 +225,7 @@ What a row computes rather than stores — a gain, a count of what it holds — 
 Its row actions are a column's `actions`, each its `route` and `params(row)` — page routes
 `expose`d to the scripts —, posted with the page's token when `method: 'post'`
 (`usage/table-row-actions`); one given `when(row)` is offered by the rows it holds for only:
-closing what is open. Its `confirm` may be a function of the row, to name what it acts on. A cell it draws itself fills the template's `entity_table_slots`
+closing what is open. Its `label` and its `confirm` may be functions of the row, to name what it acts on. A cell it draws itself fills the template's `entity_table_slots`
 block: `<template #cell:side="{ row }">…</template>`, handed to the data-table as is.
 
 ## The other readings of a collection
