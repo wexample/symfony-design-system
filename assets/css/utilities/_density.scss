@@ -1,4 +1,15 @@
+@use 'sass:map';
 @use '../mixins/density' as density;
+
+// A region read at a density of its own, whatever the page's: a board packed
+// tight in a roomy page, a reading column given room in a dense one. What it
+// holds spends from its scales — its menus too, opened from inside it; what
+// leaves it for the page — a modal — reads at the page's.
+@each $name in map.keys(density.$scales) {
+  .is-density-#{$name} {
+    @include density.density-scale($name);
+  }
+}
 
 // Declares a compact region without being a shape of its own: what it wraps is
 // packed tighter, whatever that turns out to be.

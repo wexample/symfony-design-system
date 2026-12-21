@@ -1,4 +1,5 @@
 import Component from '@wexample/symfony-loader/js/Class/Component';
+import { densityFollow } from '../../js/Helper/DensityHelper';
 import { floatingPlace, type FloatingSide } from '../../js/Helper/FloatingHelper';
 
 // What an element says it wants, read off its attributes:
@@ -121,6 +122,9 @@ export default class extends Component {
     this.titleEl.hidden = title === '';
     this.textEl.textContent = anchor.dataset.tooltip ?? '';
     this.el.classList.toggle('tooltip--light', anchor.dataset.tooltipVariant === 'light');
+    // Read at the density of what it speaks for — a button of a board packed
+    // tight —, not at the page's, where it stands.
+    densityFollow(this.el, anchor);
 
     // Shown before it is placed: a hidden box has no size to place.
     this.el.hidden = false;

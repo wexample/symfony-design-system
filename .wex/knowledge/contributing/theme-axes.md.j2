@@ -31,6 +31,50 @@ colour comes from the palette through a role, and a skin that wants no
 separators writes `0 solid transparent` without knowing what colour the line
 would have had.
 
+## Density: the page's, and a region's
+
+Three densities, each giving the three scales their worth against the
+roomiest (`css/mixins/density`, `$scales`): spacing gives up the most from one
+to the next, sizes less, type least.
+
+| Density | Spacing | Sizes | Type | For |
+|---|---|---|---|---|
+| `fat` | 1 | 1 | 1 | a page read from afar, or by a hand rather than a pointer |
+| `default` | 0.75 | 0.875 | 0.9375 | a management screen: lists, forms, a record |
+| `slim` | 0.5 | 0.75 | 0.875 | a board of many panels, a screen of figures |
+
+The scales are custom properties, in `rem`: they reach everything under what
+carries them and nothing beside it. So a density has two carriers, written
+from the one mixin (`density-scale`):
+
+- **the page** — the loader's usage, `usage-density-<name>` on the body, one
+  file per value, chosen by the application or its theme;
+- **a region** — `is-density-<name>` on any element (`css/utilities/density`,
+  loaded with every layout): what it holds reads at that density whatever the
+  page's. A board packed tight in a roomier page is
+  `workspace_board(…, { density: 'slim' })`.
+
+A carrier also sets the size of the text no shape sizes — a menu's words, a
+paragraph — at the scale's own (`--font-size-3`): left at the browser's, it
+would be the one thing on the page no density moves.
+
+What a region opens stays in it and reads as it does — a menu, a select's
+list, drawn in the top layer but children still. What stands for it elsewhere
+follows it by a script: the page's one tooltip takes the density of what it
+speaks for (`densityFollow`, `js/Helper/DensityHelper`). A modal or a panel is
+the page's, and reads at the page's.
+
+Two limits, both by construction. A token a skin derives from a scale
+(`--tabs-inset: var(--space-1)`) is computed on the body, at the page's
+density, and a region inherits it as computed. And a length written in a
+stylesheet rather than spent from a scale moves with no density at all —
+which is the reason a shape never writes one.
+
+Apart from all this, how tightly a bar packs its controls is the region's
+`--compact` (`css/mixins/density`, `density-compact`; `toolbar--compact`,
+`is-compact`): a toolbar is compact at any density, and a density is never
+reached by stacking `--compact` on what a screen holds.
+
 ## Colour: palette, scheme, roles
 
 The split is the one Radix Themes and Material 3 make, and it is why a

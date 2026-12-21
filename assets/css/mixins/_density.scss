@@ -1,6 +1,39 @@
+@use 'sass:map';
 @use './size' as size;
+@use './spacing' as spacing;
+@use './type-scale' as type_scale;
 
-// How tightly a region is packed.
+// How much fits on a screen: the densities, each what it gives the three
+// scales a shape spends from — spacing, sizes, type — against the roomiest,
+// `fat`. Spacing gives up the most from one to the next, sizes less, type
+// least: a denser page is still a readable one. `default` is what a
+// management screen reads at; `slim`, a board of many panels.
+$scales: (
+  fat: (space: 1, size: 1, type: 1),
+  default: (space: 0.75, size: 0.875, type: 0.9375),
+  slim: (space: 0.5, size: 0.75, type: 0.875),
+);
+
+// The three scales at a density, on whatever carries them: the page — the
+// loader's usage, `usage-density-<name>` on the body — or a region of it
+// (`is-density-<name>`, utilities/density), which then reads at its own
+// density whatever the page's. Custom properties, so they reach everything
+// under their carrier, and nothing beside it. The lengths stay in `rem`: the
+// document's own size is the reader's, and no density touches it.
+@mixin density-scale($name) {
+  $scale: map.get($scales, $name);
+
+  @include spacing.spacing-vars(map.get($scale, space));
+  @include size.size-vars(map.get($scale, size));
+  @include type_scale.type-scale(map.get($scale, type));
+
+  // What no shape sizes — a menu's words, a value, a paragraph — is set at
+  // the scale's own text size: left at the browser's, it would be the one
+  // thing on the page no density moves.
+  font-size: var(--font-size-3);
+}
+
+// How tightly a region's controls are packed, at whatever density it reads.
 //
 // Compactness is a property of a region and not of a widget: a bar declared
 // compact holds compact buttons, without either of them knowing where it stands.
