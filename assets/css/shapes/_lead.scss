@@ -9,7 +9,10 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-box);
   font-style: italic;
-  line-height: var(--space-5);
+  // A ratio, never a spacing step: a step is a length, and at a tighter
+  // density it falls below the size of the text it was to leave room for —
+  // the lines of a paragraph then touch.
+  line-height: 1.6;
   border: 2px dotted var(--lead-border-color);
 }
 
