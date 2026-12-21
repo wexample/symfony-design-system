@@ -19,6 +19,7 @@ import { filterMatches, filterTextMatches } from '../../js/Helper/FilterHelper';
 import { sortAgentDirection, sortApply, sortAria, sortNext, sortValueAt } from '../../js/Helper/SortHelper';
 import { filterSelected } from '../../js/Helper/FilterHelper';
 import { rowLinkClick } from '../../js/Helper/RowLinkHelper';
+import { actionToken } from '../../js/Helper/ActionItemHelper';
 import { sortActionsByRel, relOfActionName } from '../../js/Helper/TableRowActionHelper';
 import { numberFormat } from '../../js/Helper/NumberHelper';
 import { changedLight, changedWay } from '../../js/Helper/ChangedHelper';
@@ -691,8 +692,9 @@ export default {
       form.action = action.href;
 
       const fields = keys.map((key) => [this.selectionName, key]);
-      if (action.token) {
-        fields.push(['_token', action.token]);
+      const token = actionToken(this.app, action.token);
+      if (token) {
+        fields.push(['_token', token]);
       }
 
       fields.forEach(([name, value]) => {
@@ -814,7 +816,7 @@ export default {
           target: action.target ?? '',
           targetOptions: action.targetOptions ?? action.target_options ?? {},
           method: String(action.method ?? 'get').toLowerCase(),
-          token: action.token,
+          token: actionToken(this.app, action.token),
           label: action.label,
           icon: action.icon ?? '',
           // What it asks before it goes ({ title, message, accept }).
@@ -887,7 +889,7 @@ export default {
           target: target ?? '',
           targetOptions: targetOptions ?? {},
           method,
-          token: typeof action === 'object' ? action.token : undefined,
+          token: actionToken(this.app, typeof action === 'object' ? action.token : undefined),
           label: typeof action === 'object' ? action.label : undefined,
           icon: iconName ?? '',
           confirm: typeof action === 'object' ? (action.confirm ?? null) : null,

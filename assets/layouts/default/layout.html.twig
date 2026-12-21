@@ -10,6 +10,9 @@
         restoring its state — a tree reopening its branches — reads it where it
         stands rather than every page passing it down. -#}
     {{ var_export(render_pass, 'uiState', ui_state_all()) }}
+    {#- The token an action posts with when it brings none of its own
+        (ActionTokenHelper): once for the page, not on every row. -#}
+    {{ var_export(render_pass, 'actionToken', action_token()) }}
 {%- endblock -%}
 
 {#- Every page body is the same split of zones, whatever it holds: the page's

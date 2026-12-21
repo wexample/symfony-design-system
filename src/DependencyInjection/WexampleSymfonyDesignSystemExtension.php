@@ -8,6 +8,7 @@ use Wexample\Helpers\Helper\ClassHelper;
 use Wexample\SymfonyDesignSystem\Chat\SlashCommand\Attribute\AsSlashCommand;
 use Wexample\SymfonyDesignSystem\Chat\SlashCommand\SlashCommandRegistry;
 use Wexample\SymfonyDesignSystem\Class\ElementSource;
+use Wexample\SymfonyDesignSystem\Helper\ActionTokenHelper;
 use Wexample\SymfonyDesignSystem\Interface\AvatarEngineInterface;
 use Wexample\SymfonyDesignSystem\Interface\DesignSystemElementsBundleInterface;
 use Wexample\SymfonyDesignSystem\Interface\DevMenuProviderInterface;
@@ -20,6 +21,19 @@ class WexampleSymfonyDesignSystemExtension extends AbstractWexampleSymfonyExtens
     use WithLoaderConfigurationExtensionTrait;
 
     final public const string PARAMETER_ELEMENT_SOURCES = 'wexample_symfony_design_system.element_sources';
+
+    public function prepend(ContainerBuilder $container): void
+    {
+        parent::prepend($container);
+
+        // The token the interface's actions post with (ActionTokenHelper),
+        // checked against the request's origin: one value for all of them.
+        $container->prependExtensionConfig('framework', [
+            'csrf_protection' => [
+                'stateless_token_ids' => [ActionTokenHelper::ID],
+            ],
+        ]);
+    }
 
     public function load(
         array $configs,

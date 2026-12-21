@@ -51,7 +51,7 @@
             <select class="form--input table--bulk-select" aria-label="{{ 'WexampleSymfonyDesignSystemBundle.common.system::frontend.table.actions'|trans }}">
                 <option value="">{{ 'WexampleSymfonyDesignSystemBundle.common.system::frontend.table.actions'|trans }}</option>
                 {%- for action in bulk_actions -%}
-                    <option value="{{ loop.index0 }}" data-href="{{ action.href|default('#') }}" data-token="{{ action.token|default('') }}"{% if action.all|default(false) %} data-all{% endif %}>{{ action.label|default('') }}</option>
+                    <option value="{{ loop.index0 }}" data-href="{{ action.href|default('#') }}" data-token="{{ action.token|default(action_token()) }}"{% if action.all|default(false) %} data-all{% endif %}>{{ action.label|default('') }}</option>
                 {%- endfor -%}
             </select>
             {{ button('ph:bold/check', 'WexampleSymfonyDesignSystemBundle.common.system::frontend.table.apply', {
@@ -68,7 +68,7 @@
                     class: 'table--bulk-action' ~ (action.all|default(false) ? ' table--bulk-action--all') ~ (action.class is defined ? ' ' ~ action.class),
                     formaction: action.href|default('#'),
                     name: '_token',
-                    value: action.token|default(''),
+                    value: action.token|default(action_token()),
                     disabled: not action.all|default(false),
                 }) }}
             {%- endfor -%}
@@ -207,9 +207,7 @@
                                         {#- An action that asks first carries what it asks (`confirm`). -#}
                                         <form method="post" action="{{ action.href|default('#') }}"
                                               {%- if action.confirm|default(null) %} data-confirm-title="{{ action.confirm.title|default('') }}" data-confirm-message="{{ action.confirm.message }}" data-confirm-accept="{{ action.confirm.accept|default('') }}"{% endif %}>
-                                            {%- if action.token|default(null) -%}
-                                                <input type="hidden" name="_token" value="{{ action.token }}">
-                                            {%- endif -%}
+                                            <input type="hidden" name="_token" value="{{ action.token|default(action_token()) }}">
                                             <button class="table--icon-button" type="submit"
                                                     {%- if action_label %} title="{{ action_label }}" aria-label="{{ action_label }}"{% endif %}>{{ icon(action.icon) }}</button>
                                         </form>

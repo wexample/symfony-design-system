@@ -16,6 +16,14 @@ export type ActionItem = {
   busy?: boolean;
 };
 
+// The token an action posts with when it brings none of its own — the one
+// of the page (ActionTokenHelper, the layout's `actionToken`), checked
+// against the request's origin: a list read from the api carries none per
+// row.
+export function actionToken(app: App, own?: string | null): string | undefined {
+  return own || (app as any)?.layout?.vars?.actionToken || undefined;
+}
+
 // Posted as the twig twin's form would be, through the same submit: the
 // confirm service asks first when it says so.
 export function actionItemPost(app: App, item: ActionItem): void {
@@ -24,11 +32,12 @@ export function actionItemPost(app: App, item: ActionItem): void {
   form.action = item.href ?? '#';
   form.hidden = true;
 
-  if (item.token) {
+  const value = actionToken(app, item.token);
+  if (value) {
     const token = document.createElement('input');
     token.type = 'hidden';
     token.name = '_token';
-    token.value = item.token;
+    token.value = value;
     form.append(token);
   }
 

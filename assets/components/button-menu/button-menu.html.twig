@@ -154,9 +154,7 @@
                       page is held under the overlay's spinner meanwhile. -#}
                   {%- if item.busy|default(false) %} data-busy{% endif %}
                   {%- if confirm %} data-confirm-message="{{ confirm.message }}"{% if confirm.title is defined %} data-confirm-title="{{ confirm.title }}"{% endif %}{% if confirm.accept is defined %} data-confirm-accept="{{ confirm.accept }}"{% endif %}{% endif %}>
-                {%- if item.token|default(null) -%}
-                    <input type="hidden" name="_token" value="{{ item.token }}">
-                {%- endif -%}
+                <input type="hidden" name="_token" value="{{ item.token|default(action_token()) }}">
                 <button type="submit" class="button-menu--link{{ item_class }}" role="menuitem"
                         {{ component_render_tag_attributes(item_attr) }}>
                     {{- menu.row(item, type) -}}

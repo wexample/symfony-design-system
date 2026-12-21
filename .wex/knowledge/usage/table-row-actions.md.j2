@@ -31,3 +31,15 @@ A column given `link: 'open'` makes each of its cells a link to where the row's 
 The link reads as the value it is, in the text colour, and shows itself a link under the pointer only (`table--link`): a page of titles does not turn into a page of blue. A cell given its own address — `cell: 'link'` in twig, `href` in vue — reads the same. In twig, the value is escaped and never translated.
 
 A row made a link whole is `rowLink` (`row_link`), another thing: the row pressed anywhere, a caret column of its own. `link` keeps the rest of the row as it is — text selected, a status read — and is the one to reach for when the row already has an eye.
+
+## The token: one for the page
+
+An action posted with no `token` of its own — a row's, a menu's, a tab's, a bar's, twig or vue — sends the page's: `ActionTokenHelper::ID` (`action`), a stateless id this bundle declares, which Symfony checks against the request's origin rather than a value kept in the session. Its value is the same for every action, so the page holds it once (`action_token()` in twig, the layout's `actionToken` in a script) and a list read from the api carries no token per row. The route checks it with Symfony's attribute:
+
+```php
+#[Route(path: '/{id}/pause', name: 'pause', methods: ['POST'])]
+#[IsCsrfTokenValid(ActionTokenHelper::ID)]
+public function pause(Deployment $deployment): Response
+```
+
+An action handing a `token` of its own posts it as before.

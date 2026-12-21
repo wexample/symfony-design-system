@@ -54,7 +54,7 @@
                     <form class="page-tabs--action" method="post" action="{{ action.href }}"
                           {%- if action.request|default(null) %} data-request="{{ action.request }}"{% endif %}
                           {%- if action.confirm|default(null) %} data-confirm-title="{{ action.confirm.title|default('') }}" data-confirm-message="{{ action.confirm.message }}" data-confirm-accept="{{ action.confirm.accept|default('') }}"{% endif %}>
-                        {%- if action.token|default(null) -%}<input type="hidden" name="_token" value="{{ action.token }}">{%- endif -%}
+                        <input type="hidden" name="_token" value="{{ action.token|default(action_token()) }}">
                         {{ button(action.icon, action.label, { type: 'submit' }) }}
                     </form>
                 {%- elseif action.target|default(null) -%}
