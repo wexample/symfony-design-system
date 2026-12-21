@@ -829,9 +829,12 @@ export default {
         })).filter((entry) => entry.icon));
       }
 
-      const actions = column?.actions
+      // An action saying `when` is offered by the rows it holds for only —
+      // closing what is open —, the others drawing none.
+      const actions = (column?.actions
           ? (Array.isArray(column.actions) ? column.actions : [column.actions])
-          : (column?.action ? [column.action] : []);
+          : (column?.action ? [column.action] : []))
+        .filter((action) => typeof action !== 'object' || typeof action?.when !== 'function' || action.when(row, column));
 
       if (!actions.length) {
         return [];

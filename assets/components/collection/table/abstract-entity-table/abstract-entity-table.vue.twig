@@ -39,6 +39,9 @@
                 @update:search="onSearchChange"
                 @update:filter-values="onBarFilterValuesChange"
         >
+            {#- A cell a table draws itself — `<template #cell:side="{ row }">` —,
+                handed to the data-table as its own. -#}
+            {%- block entity_table_slots -%}{%- endblock -%}
             {#- The pages above the rows sit at the end of the table's bar,
                 on the line of its search and its count. -#}
             <template v-if="hasPaginationAt('top')" #bar-end>

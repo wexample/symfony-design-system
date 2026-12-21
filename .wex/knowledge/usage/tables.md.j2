@@ -217,6 +217,17 @@ until they are looked at, as its charts do. What the api computes long answers "
 computed" and is asked again by the client itself (symfony-api, `usage/computed-data`): the
 table only shows it loading the while.
 
+What a row computes rather than stores — a gain, a count of what it holds — comes in its
+`metadata` (the normalizer's `normalizeMetadata()`), read by a column's dotted key:
+`{ key: 'metadata.gain', sortable: true }`, the api sorting it by its declared expression
+(symfony-api, `usage/list-endpoints`).
+
+Its row actions are a column's `actions`, each its `route` and `params(row)` — page routes
+`expose`d to the scripts —, posted with the page's token when `method: 'post'`
+(`usage/table-row-actions`); one given `when(row)` is offered by the rows it holds for only:
+closing what is open. A cell it draws itself fills the template's `entity_table_slots`
+block: `<template #cell:side="{ row }">…</template>`, handed to the data-table as is.
+
 ## The other readings of a collection
 
 The same mixin, the same three ways of keeping up, and two shapes beside the table for
