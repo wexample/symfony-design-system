@@ -14,7 +14,7 @@
 {%- block vue_body -%}
     <div class="entity-table" :class="{ 'entity-table--pages-at-foot': pagesAtFoot }">
         <data-table
-                :rows="entities"
+                :rows="tableRows"
                 :columns="columns"
                 :app="app"
                 :show-header="showHeader"
@@ -25,7 +25,10 @@
                 :light-changes="lightChanges"
                 :empty-label="emptyLabel"
                 :loading="isLoading"
-                :row-key="getEntityKey"
+                :row-key="getTableRowKey"
+                :selectable="selectable"
+                :bulk-actions="bulkActions"
+                :bulk-actions-mode="bulkActionsMode"
                 :searchable="searchable"
                 :search-rows="false"
                 :search-placeholder="searchPlaceholder"

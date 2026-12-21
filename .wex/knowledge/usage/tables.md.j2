@@ -228,6 +228,14 @@ Its row actions are a column's `actions`, each its `route` and `params(row)` —
 closing what is open. Its `label` and its `confirm` may be functions of the row, to name what it acts on. A cell it draws itself fills the template's `entity_table_slots`
 block: `<template #cell:side="{ row }">…</template>`, handed to the data-table as is.
 
+Rows set in runs under a heading — a family's strategies — are `groupBy(entity)`, the
+heading drawn where it changes and again at the head of a page. The api orders the runs
+first: `groupSort` names the sortable key put before the order the reader asks
+(`sort=family,-created`), so a run holds together across pages, and the count and the pages
+stay the api's. The reader still sorts by any column — within each run. Ticked rows and what
+is done to them from the bar are `selectable` and `bulkActions`, as on a twig table: the
+ticked keys posted to the action's `href`, with the page's token.
+
 ## The other readings of a collection
 
 The same mixin, the same three ways of keeping up, and two shapes beside the table for

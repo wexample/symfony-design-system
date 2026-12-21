@@ -65,8 +65,43 @@ export default {
       // `{ key, label, options: [{ value, label }], multiple }`: what they hold
       // is sent to the api with the query, under each filter's key.
       barFilters: [],
-      barFilterValues: {}
+      barFilterValues: {},
+      // Rows set in runs under a heading — a family's strategies —: the
+      // heading of each entity (`groupBy(entity)`), drawn where it changes
+      // and again at the head of a page. The api orders the runs first
+      // (`groupSort`, a sortable name the order the reader asks is put
+      // after), so a run holds together across pages and the count and the
+      // pages stay the api's.
+      groupBy: null,
+      groupSort: null,
+      // Rows ticked, and what is done to them from the bar — posted with the
+      // ticked keys, as a twig table does (`bulkActions`, data-table's).
+      selectable: false,
+      bulkActions: [],
+      bulkActionsMode: 'buttons'
     };
+  },
+
+  computed: {
+    // The entities of the page, a heading before each run of them.
+    tableRows() {
+      if (typeof this.groupBy !== 'function') {
+        return this.entities;
+      }
+
+      const rows = [];
+      let current;
+      this.entities.forEach((entity, index) => {
+        const group = this.groupBy(entity);
+        if (index === 0 || group !== current) {
+          rows.push({ group });
+          current = group;
+        }
+        rows.push(entity);
+      });
+
+      return rows;
+    }
   },
 
   created() {
@@ -107,6 +142,11 @@ export default {
 
     cellFormatterRelative(value) {
       return this.cellFormatterDate(value, 'relative');
+    },
+
+    // A row's key: its entity's, or its heading's.
+    getTableRowKey(row) {
+      return row && row.group !== undefined && !row.id ? `group:${row.group}` : this.getEntityKey(row);
     },
 
     getEntityValue(entity, propertyPath) {
@@ -210,7 +250,10 @@ export default {
       const barFilters = Object.fromEntries(Object.entries(this.barFilterValues ?? {})
         .map(([key, value]) => [key, Array.isArray(value) ? value.join(',') : value]));
       const query = { ...this.filters, ...barFilters };
-      const sort = sortToQuery(this.sort ?? this.defaultSort);
+      const asked = sortToQuery(this.sort ?? this.defaultSort);
+      const sort = this.groupBy && this.groupSort
+        ? [this.groupSort, asked].filter(Boolean).join(',')
+        : asked;
 
       if (this.search.trim()) {
         query.search = this.search.trim();
