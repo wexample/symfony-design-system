@@ -31,7 +31,8 @@
 .menu--bar {
   display: flex;
   align-items: center;
-  height: var(--size-3);
+  // As tall as the header beside it, its line continuing it.
+  height: var(--header-height, var(--size-3));
   color: var(--text-color-default);
   border-bottom: var(--border-shell);
 }

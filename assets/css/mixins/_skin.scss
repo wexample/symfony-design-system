@@ -41,6 +41,13 @@
   --tabs-inset: 0px;
   --tabs-radius: 0;
 
+  // The bar across the top of the page — the header, and the head of a side
+  // menu standing beside it — on the size scale: the skin says which step it
+  // takes, density what the step is worth. And the room between the controls
+  // the header holds — a search, a switch, a language, the account.
+  --header-height: var(--size-3);
+  --header-menu-gap: var(--space-2);
+
   // Feedback surfaces (toasts, banners): a line the colour of what they say,
   // and no relief. The offset is a length and not a shadow on purpose — the
   // colour is only known on the element, so the primitive assembles it there.

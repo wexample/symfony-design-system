@@ -7,7 +7,7 @@
 
 .header {
   @include gutters.gutters-horizontal;
-  height: var(--size-3);
+  height: var(--header-height, var(--size-3));
   background: var(--surface-shell);
   border-bottom: var(--border-shell);
 
@@ -127,8 +127,9 @@
     // Spacing comes from the container, like `.toolbar` and `.bar`: a gap never
     // doubles between neighbours and never vanishes with the item that carried
     // it — the sidebar toggle is hidden while its panel is open. The inline
-    // padding is `gap + item padding` so the ends match the in-between.
-    gap: var(--space-2);
+    // padding is `gap + item padding` so the ends match the in-between. How
+    // much room the skin gives (`--header-menu-gap`).
+    gap: var(--header-menu-gap, var(--space-2));
     padding-inline: var(--space-4);
 
     // Nothing left to show — the left toggle is hidden while its panel is open —
@@ -176,7 +177,7 @@
   img,
   svg {
     display: block;
-    height: calc(var(--size-3) - 2 * var(--space-3));
+    height: calc(var(--header-height, var(--size-3)) - 2 * var(--space-3));
     width: auto;
   }
 }
@@ -245,7 +246,7 @@
 
 .header--tabs-popover {
   margin: 0;
-  inset: var(--size-3) auto auto var(--space-4);
+  inset: var(--header-height, var(--size-3)) auto auto var(--space-4);
   min-width: 14rem;
   padding: var(--space-2);
   list-style: none;
@@ -349,7 +350,7 @@
     align-items: stretch;
     gap: var(--space-1);
     margin: 0;
-    inset: var(--size-3) var(--space-4) auto auto;
+    inset: var(--header-height, var(--size-3)) var(--space-4) auto auto;
     min-width: 14rem;
     padding: var(--space-2);
     border: var(--border-discreet);

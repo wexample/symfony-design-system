@@ -139,6 +139,12 @@ what a step is worth, which would make the scale mean two things at once:
 What separates two regions of a page — a zone, a column, the menu — is none of
 these and rounds nothing.
 
+Sizes work the same way. The header reads `--header-height`, a step of the
+size scale — `--size-3` unless the skin says otherwise, the head of a side
+menu taking the same so the two lines meet —, and spaces its controls by
+`--header-menu-gap`, a step of the spacing scale: a skin wanting a taller,
+airier header names the steps, density still decides what they are worth.
+
 The scale itself is geometric, each step twice the one below
 (`0.125 / 0.25 / 0.5 / 1rem`), so that two steps apart is the same distance
 wherever you stand on it.
