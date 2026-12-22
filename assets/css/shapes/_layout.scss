@@ -268,8 +268,9 @@
     padding-inline: var(--layout-bars-inset);
   }
 
-  // The tabs keep the room they carry at each end, the measure's added.
-  > :where(.page-tabs) {
+  // The tabs keep the room they carry at each end, the measure's added —
+  // over the tabs' own room (components/page-tabs), loaded after the layout.
+  > .page-tabs {
     padding-inline: max(var(--tabs-inset, 0px), var(--layout-bars-inset)) max(var(--space-4), var(--layout-bars-inset));
   }
 
