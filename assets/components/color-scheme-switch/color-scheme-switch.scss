@@ -1,3 +1,7 @@
+// Drawn as a switch (switch.html.twig): its pill, its knob and its two faces
+// come with it, wherever it stands — a header, a menu's foot.
+@use '../switch/switch';
+
 .menu--footer .color-scheme-switch {
   width: 100%;
   padding: var(--space-3) var(--space-4);
