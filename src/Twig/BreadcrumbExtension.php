@@ -99,6 +99,25 @@ class BreadcrumbExtension extends AbstractTemplateExtension
     {
         $items = $this->labelItems($twig, $items, $options);
 
+        // Only the way back asked, and no page above to go back to — the home
+        // page —: nothing drawn, and so no component, which would be left
+        // with no element of its own on the page. The engines are told the
+        // trail all the same.
+        $parent = count($items) > 1 ? $items[count($items) - 2] : null;
+        if (($options['back'] ?? false) && ! ($parent['route'] ?? null)) {
+            return ($options['structured_data'] ?? false)
+                ? $this->breadcrumbStructuredData(array_values(array_filter(
+                    array_map(fn (array $item): array => [
+                        'name' => (string) ($item['label'] ?? ''),
+                        'url' => ($item['route'] ?? null)
+                            ? $this->router->generate($item['route'], $item['params'] ?? [], RouterInterface::ABSOLUTE_URL)
+                            : null,
+                    ], $items),
+                    static fn (array $item): bool => null !== $item['url'] || '' !== trim($item['name']),
+                )))
+                : '';
+        }
+
         return $this->renderComponent(
             $twig,
             $context,
