@@ -1,6 +1,12 @@
 // Base extension.
 @use '@wexample/symfony-loader/layouts/default/layout';
 
+// The icon font: every icon the system draws is a Phosphor one (`icon()`,
+// `ph:bold/<name>`), and its file is asked for with the head of every page
+// (PhosphorFontPreloadProvider) — so it comes with the layout, not with each
+// application's, which was the place it got forgotten.
+@use '@wexample/symfony-template/css/partials/font-phosphor';
+
 // Base shapes.
 @use '../../css/shapes/layout-reset-modern';
 @use '../../css/shapes/page';
