@@ -1,6 +1,6 @@
 # symfony_design_system
 
-Version: 63.0.0
+Version: 63.0.1
 
 Design system assets for Symfony
 
