@@ -47,6 +47,9 @@
   // the header holds — a search, a switch, a language, the account.
   --header-height: var(--size-3);
   --header-menu-gap: var(--space-2);
+  // The application's mark in it: the line's height less its room, unless
+  // the skin gives it a step of its own.
+  --header-logo-height: calc(var(--header-height) - 2 * var(--space-3));
 
   // Feedback surfaces (toasts, banners): a line the colour of what they say,
   // and no relief. The offset is a length and not a shadow on purpose — the
