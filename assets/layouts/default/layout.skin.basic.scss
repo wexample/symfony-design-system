@@ -1,9 +1,4 @@
-@use '../../css/mixins/skin' as skin;
+@use '../../css/skins/basic';
 
-// Basic: drawn to be read rather than admired — flat, square, a line where a
-// line is needed. Zero surcharge: this file is the mixin and nothing else, so
-// that what `basic` looks like is one place, and every other skin is read as
-// its difference from here.
-.usage-skin-basic {
-  @include skin.skin-basic;
-}
+// The skin itself is css/skins/basic: this file draws it under its own name.
+@include basic.skin;

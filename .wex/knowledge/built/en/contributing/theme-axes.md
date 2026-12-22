@@ -162,9 +162,29 @@ otherwise inherit. Nothing inherits a radius; if a shape has none it has none.
 
 ## Where a rule goes
 
-- **Tokens first.** A skin is one file per layout setting the same names as
-  the default skin. `layouts/default/_layout.skin.default.scss` is the
-  reference: every skin sets what it sets, and the rest reads through.
+- **Tokens first.** A skin sets the same names as `basic` does
+  (`css/mixins/skin`, `skin-basic`): every skin starts from it, sets what it
+  sets, and the rest reads through.
+- **Every skin is extensible.** A skin is a module of `css/skins/` giving two
+  mixins: `tokens`, what it sets, its parent's included; and `skin($name)`,
+  the skin whole — its tokens, then the rules no token carries — drawn under
+  `usage-skin-<name>`. Its layout file is that mixin called on its own name
+  and nothing else. A skin built on another — an application's own — calls
+  its parent's mixin on its own name, and adds what it adds: tokens in the
+  mixin's block, rules after it.
+
+  ```scss
+  // front/layouts/public/layout.skin.media.scss
+  @use '@wexample/symfony-design-system/css/skins/soft';
+
+  @include soft.skin('media') {
+      --radius-box: var(--radius-2);
+  }
+  ```
+
+  Its name is quoted: `aqua` unquoted is a colour to Sass. A skin never
+  writes `.usage-skin-<name>` itself in a rule another skin may want: it
+  writes `.usage-skin-#{$name}`, inside its mixin.
 - **A file per component only when structure changes.** The loader resolves
   `<component>.skin.<value>.scss` for any render node and loads it only when
   that component is on the page. Reach for it when a skin needs rules no token

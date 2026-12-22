@@ -1,0 +1,21 @@
+@use '../mixins/skin' as skin;
+
+// Basic: drawn to be read rather than admired — flat, square, a line where a
+// line is needed. Zero surcharge: its tokens are the mixin every skin starts
+// from and nothing else, so that what `basic` looks like is one place, and
+// every other skin is read as its difference from here.
+//
+// Extensible, as every skin is: `tokens` is what it sets; `skin($name)` draws
+// it whole under `usage-skin-<name>` — its own file calls it on its own name,
+// a skin built on it calls it on its own and adds what it adds (`@content`,
+// then rules of its own).
+@mixin tokens {
+  @include skin.skin-basic;
+}
+
+@mixin skin($name: 'basic') {
+  .usage-skin-#{$name} {
+    @include tokens;
+    @content;
+  }
+}

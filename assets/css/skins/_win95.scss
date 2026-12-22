@@ -1,0 +1,164 @@
+@use '../mixins/skin' as skin;
+
+// Win95: square, flat-coloured, and in relief — every window, button and bar
+// raised by a light edge on its top and left and a dark one on its bottom
+// and right, every field sunk by the same edges the other way round. The
+// edges are the palette's (`--bevel-*`): this file says where the light comes
+// from, never which colour it is. Without a win95 palette, they fall back on
+// the scheme's own lines.
+//
+// Extensible, as every skin is: `tokens` is what it sets, its parent's
+// included; `skin($name)` draws it whole under `usage-skin-<name>` — its own
+// file calls it on its own name, a skin built on it calls it on its own and
+// adds what it adds (`@content`, then rules of its own).
+@mixin tokens {
+  @include skin.skin-basic;
+
+  --radius-control: 0;
+  --radius-box: 0;
+  --radius-media: 0;
+  --tabs-radius: 0;
+  // No pills in 1995: capsules, counters and code are square too.
+  --radius-pill: 0;
+
+  // Nothing floats softly: what is above the page casts a hard shadow.
+  --shadow-float: 2px 2px 0 var(--bevel-dark, var(--border-color-strong));
+
+  // The relief, raised and sunk, as a border and an inner line.
+  --win95-raised-border: var(--bevel-light, var(--border-color-discreet)) var(--bevel-dark, var(--border-color-strong)) var(--bevel-dark, var(--border-color-strong)) var(--bevel-light, var(--border-color-discreet));
+  --win95-raised-inner: inset -1px -1px 0 var(--bevel-shade, var(--border-color-default));
+  --win95-sunk-border: var(--bevel-shade, var(--border-color-default)) var(--bevel-light, var(--border-color-discreet)) var(--bevel-light, var(--border-color-discreet)) var(--bevel-shade, var(--border-color-default));
+  --win95-sunk-inner: inset 1px 1px 0 var(--bevel-dark, var(--border-color-strong));
+
+  --border-shell: 0 solid transparent;
+  --tabs-border: 0 solid transparent;
+  --feedback-border-width: 2px;
+  --feedback-shadow-offset: 0;
+}
+
+@mixin skin($name: 'win95') {
+  .usage-skin-#{$name} {
+    @include tokens;
+    @content;
+  }
+
+  // Raised: buttons, windows — a region, a card, a menu, a dialog. A button
+  // keeps its own ground — a success's green, a danger's red —, only its edges
+  // change; a window takes the face of the desk's objects.
+  .usage-skin-#{$name} :is(.button:not(.button--bare), .zone--panel, .block--card, .button-menu--panel, .modal--content, .panel--content, .toast) {
+    border: 2px solid;
+    border-color: var(--win95-raised-border);
+    box-shadow: var(--win95-raised-inner);
+  }
+
+  .usage-skin-#{$name} :is(.zone--panel, .block--card, .button-menu--panel, .modal--content, .panel--content) {
+    background-color: var(--bevel-face, var(--surface-2));
+  }
+
+  // Pressed: the same edges turned in, as a button held down or a menu open.
+  .usage-skin-#{$name} :is(.button:not(.button--bare):active, .button-menu.is-open > .button:not(.button--bare), .tabs--item--active) {
+    border-color: var(--win95-sunk-border);
+    box-shadow: var(--win95-sunk-inner);
+  }
+
+  // Sunk: what is written in or read through — fields, a table's frame, a code.
+  // A field with a word beside it is sunk as a whole: the group is its frame.
+  .usage-skin-#{$name} :is(.form--input:not(.form--input-group > *), .form--input-group, .form--textarea, .otp-input--cell, .table--frame) {
+    border: 2px solid;
+    border-color: var(--win95-sunk-border);
+    box-shadow: var(--win95-sunk-inner);
+  }
+
+  // A window's title bar: the head of a card, in the selection's colours.
+  .usage-skin-#{$name} .block--card > .block--title {
+    background: var(--surface-invert);
+    color: var(--text-color-invert);
+    font-weight: var(--font-weight-strong);
+  }
+
+  // A flat button keeps its relief only under the pointer, as a toolbar's did.
+  .usage-skin-#{$name} .button.button--flat:not(:hover, :focus-visible, :active) {
+    border-color: transparent;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  // What only runs a region's ground to the row's end (`zone--filler`) is the
+  // desk itself here: no empty window beside the page.
+  .usage-skin-#{$name} .zone--panel.zone--filler {
+    border: 0;
+    box-shadow: none;
+    background: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  // A switch as the time would have drawn one: a sunk slot, and riding in it a
+  // square key in relief, white rather than the desk's colour.
+  .usage-skin-#{$name} .switch--pill {
+    border: 2px solid;
+    border-color: var(--win95-sunk-border);
+    box-shadow: var(--win95-sunk-inner);
+  }
+
+  .usage-skin-#{$name} .switch--knob {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 0;
+    background: var(--surface-1);
+    border: 1px solid;
+    border-color: var(--win95-raised-border);
+    box-shadow: none;
+  }
+
+  .usage-skin-#{$name} .switch--on-inner {
+    color: #fff;
+  }
+
+  // The link of the web of the time: blue and underlined, wherever it stands in
+  // a text — an article, a paragraph, a lead, a message, a link to elsewhere.
+  // Not the menus, tabs and buttons, which were controls and not links.
+  .usage-skin-#{$name} :is(.content a, .text-link, p a, .lead a, .message a):not(.button) {
+    color: var(--color-link);
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+
+    &:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  // Scrollbars of the time: square, a pale grey rail, a thumb in relief. The
+  // thin native bar the other skins ask for (`scrollbar-width`) is rounded by
+  // the browser and wins over any drawing of ours: given back to auto first.
+  .usage-skin-#{$name},
+  .usage-skin-#{$name} * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .usage-skin-#{$name} ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  .usage-skin-#{$name} ::-webkit-scrollbar-track {
+    background: color-mix(in srgb, var(--bevel-face, var(--surface-2)) 60%, var(--bevel-light, #fff));
+    border-radius: 0;
+  }
+
+  .usage-skin-#{$name} ::-webkit-scrollbar-thumb {
+    background: var(--bevel-face, var(--surface-2));
+    border: 2px solid;
+    border-color: var(--win95-raised-border);
+    border-radius: 0;
+    box-shadow: var(--win95-raised-inner);
+  }
+
+  .usage-skin-#{$name} ::-webkit-scrollbar-corner {
+    background: var(--bevel-face, var(--surface-2));
+  }
+}

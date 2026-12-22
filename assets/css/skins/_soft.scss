@@ -1,0 +1,50 @@
+@use '../mixins/skin' as skin;
+@use '../mixins/shadow' as shadow;
+
+// Soft: the same page, drawn friendly. Read as its difference from basic — it
+// starts there, then: corners on everything, depth under what floats, and the
+// lines that only separated things step back.
+//
+// Extensible, as every skin is: `tokens` is what it sets, its parent's
+// included; `skin($name)` draws it whole under `usage-skin-<name>` — its own
+// file calls it on its own name, a skin built on it calls it on its own and
+// adds what it adds (`@content`, then rules of its own).
+@mixin tokens {
+  @include skin.skin-basic;
+
+  --radius-control: var(--radius-3);
+  --radius-box: var(--radius-3);
+  --radius-media: var(--radius-4);
+  // The regions of a page are objects on a desk: rounded as the boxes they hold.
+  --zone-radius: var(--radius-box);
+
+  // Depth comes back.
+  @include shadow.shadow-vars;
+
+  // The shell is told apart from the page by the room around it, not by a
+  // line. What a page holds keeps its separators — the rows of a table, the
+  // runs of a list — and the borders that draw a thing rather than separate
+  // two, a field's, are not touched: a field with no edge is a field nobody
+  // finds.
+  --border-shell: 0 solid transparent;
+  // The bar of tabs under the header too: its tabs float in it, no line under.
+  --tabs-border: 0 solid transparent;
+
+  // A navigation item keeps a margin of its own and the link floats in it:
+  // the space is density's, only moved from the link to the item around it.
+  --menu-item-inset: var(--space-2);
+  --tabs-inset: var(--space-2);
+  --tabs-radius: var(--radius-control);
+
+  // Feedback wears a thick line and stands off the page.
+  --feedback-border-width: 0.1875rem;
+  --feedback-bar-width: 3px;
+  --feedback-shadow-offset: 0.4375rem;
+}
+
+@mixin skin($name: 'soft') {
+  .usage-skin-#{$name} {
+    @include tokens;
+    @content;
+  }
+}
