@@ -72,7 +72,14 @@
         {#- Large (`page_body_mode: 'large'`): held to a measure as a reading
             page is, the measure a full HD screen's room — a table's columns
             all there, a wider screen not stretching them past it. -#}
-        {%- set pageZoneWidth = page_body_mode|default('default') == 'wide' ? '' : (pageMeasure ? ' zone--measure' ~ (page_body_mode|default('default') == 'large' ? ' zone--measure--large') ~ (pageMeasure is same as('keep') ? ' zone--rigid') : ' zone--hug') -%}
+        {#- Its measure the application's (`layout_measure`, a content size —
+            `l` for 80rem): what its bars line up with, when they do
+            (`layout_bars: 'measure'`). -#}
+        {%- set pageZoneWidth = page_body_mode|default('default') == 'wide' ? '' : (pageMeasure ? ' zone--measure' ~ (page_body_mode|default('default') == 'large' ? ' zone--measure--large' : (layout_measure|default(null) ? ' zone--measure--layout')) ~ (pageMeasure is same as('keep') ? ' zone--rigid') : ' zone--hug') -%}
+        {#- Centred in its row (`page_align: 'center'`) rather than against its
+            start: what is left shared on both sides, as the zone after it takes
+            it alone otherwise. Not a wide page, which takes the row whole. -#}
+        {%- set pageCentered = page_align|default('start') == 'center' and page_body_mode|default('default') != 'wide' -%}
         {#- A page whose body is a region holding regions of its own — an
             explorer, where what is read brings its own row of zones — gives up
             its ground and its room (`page_zone_plain`): the panels are the ones
@@ -82,6 +89,9 @@
         {#- A page whose body is held edge to edge in its zone — an editor —
             gives up the room inside it (`page_zone_flush`). -#}
         {%- set pageZoneFlush = page_zone_flush|default(false) -%}
+        {%- if pageCentered -%}
+            <div class="zone zone--panel zone--filler zone--filler--start" aria-hidden="true"></div>
+        {%- endif -%}
         <div class="zone{{ pageZonePlain ? ' zone--plain' : ' zone--panel' }}{{ pageZoneWidth }}"{% if pageZoneResizable %} {{ zone_state(pageZoneResizable) }}{% endif %}{% if page_zone_folded|default(null) %} data-zone-folded-size="{{ page_zone_folded }}"{% endif %}>
             {%- if pageZoneResizable -%}
                 {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/zone-resizer') }}

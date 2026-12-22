@@ -253,3 +253,27 @@
     background: none;
   }
 }
+
+// The bars' content held to the application's measure (`layout_bars:
+// 'measure'`), centred: the header's, the page's navigation's, the
+// toolbar's, the footer's — their grounds still the window's width. The room
+// each side is what the measure leaves, never less than the bar had. The
+// body keeps the room of its scrollbar on both sides, so a page that scrolls
+// stays centred under bars that do not.
+.layout--bars-measure {
+  --layout-bars-inset: max(0px, calc((100% - var(--layout-measure, var(--content-size-m))) / 2));
+
+  > :where(.header, .toolbar--top, .footer),
+  > .layout--body--scrollable > .layout--body > :where(.footer) {
+    padding-inline: var(--layout-bars-inset);
+  }
+
+  // The tabs keep the room they carry at each end, the measure's added.
+  > :where(.page-tabs) {
+    padding-inline: max(var(--tabs-inset, 0px), var(--layout-bars-inset)) max(var(--space-4), var(--layout-bars-inset));
+  }
+
+  > .layout--body--scrollable {
+    scrollbar-gutter: stable both-edges;
+  }
+}

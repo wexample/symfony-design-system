@@ -322,6 +322,13 @@
   --zone-size: var(--content-size-xxl);
 }
 
+// A page's measure set by its application's layout (`layout_measure`, one of
+// the content sizes): what the page holds and the bars beside it read alike
+// (`--layout-measure`), the reading measure when none is set.
+.zone--measure--layout {
+  --zone-size: var(--layout-measure, var(--content-size-m));
+}
+
 // What is left, shared. A zone on its own is 100% of its parent, but in a
 // split the parent is what sizes it: the main axis by flex, the cross axis by
 // stretch — and stretch only reaches a child that asks for no size of its own.
@@ -420,6 +427,19 @@
     inset-inline-start: var(--zone-gap, var(--space-2));
     background: var(--surface-zone);
     border-radius: inherit;
+  }
+}
+
+// What is left before a region held to a width (`zone--filler--start`), with
+// the one after it — the page centred between them (`page_align: 'center'`):
+// the same ground, the gap it carries on its other side.
+.zone--split > :where(.zone--filler--start) {
+  margin-inline-start: 0;
+  margin-inline-end: calc(-1 * var(--zone-gap, var(--space-2)));
+
+  &::before {
+    inset-inline-start: 0;
+    inset-inline-end: var(--zone-gap, var(--space-2));
   }
 }
 

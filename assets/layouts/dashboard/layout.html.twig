@@ -212,7 +212,13 @@
                 {#- What stands still — the header, the page's navigation, the
                     footer — around the one thing that scrolls, the body, on
                     both axes: a page wider than the window slides under them. -#}
-                <div class="layout--vertical" id="main-content" tabindex="-1">
+                {#- The application's measure (`layout_measure`, a content size:
+                    `xxs` to `xxl`), which its pages are held to; its bars' content
+                    held to it too, centred (`layout_bars: 'measure'`), lined up
+                    with a page centred under them (`page_align: 'center'`) — the
+                    bars' grounds still running the window's width. -#}
+                {%- set layoutMeasure = layout_measure|default(null) in ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'] ? layout_measure : null -%}
+                <div class="layout--vertical{{ layout_bars|default('full') == 'measure' ? ' layout--bars-measure' }}" id="main-content" tabindex="-1"{% if layoutMeasure %} style="--layout-measure: var(--content-size-{{ layoutMeasure }})"{% endif %}>
                         {% block page_header %}
                             <header class="header" data-agent-zone="header">
                                 {#- Tabs in the header (`header_tabs`: [{ label, href, icon,

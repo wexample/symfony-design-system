@@ -11,7 +11,22 @@ A page sets these variables at the top of its template, outside any block; an ap
 | `page_focus` | bool | One thing to do and nothing around it — signing in, a code, terms: no menu, a narrow column under the application's mark. |
 | `layout_navigation` | `side`, `top` | Where the application's sections stand (dashboard layout). |
 | `layout_footer` | `fixed`, `page` | Where the footer stands (dashboard layout): under the body, always in view; or at the end of the page, never above the foot of the window. |
+| `page_align` | `start`, `center` | Where the page held to a width stands in its row: against its start, what is left after it; or centred, what is left shared on both sides. Not a `wide` page, which takes the row whole. |
+| `layout_measure` | `xxs` to `xxl` | The application's measure, one of the content sizes (`l`: 80rem): its pages held to it rather than to the reading measure — a `large` page keeps its own —, and its bars' content too when they say so. Set once by the application's layout (`--layout-measure`). |
+| `layout_bars` | `full`, `measure` | What the bars hold — the header, the page's navigation, the toolbar, the footer — across the window, or held to the application's measure and centred, lined up with a page centred under them; their grounds still the window's width (dashboard layout). |
 | `page_measure` | bool, `'keep'` | `false` drops the reading measure without filling the window: a table page that scrolls with the page. `'keep'` holds the page to the measure for good: it never gives way, the row scrolls past the window instead. |
+
+## A centred column
+
+A site read rather than worked in — a media, a documentation — stands in one column down the middle of the window, its bars lined up with it. No option does that alone: three, each its own say, set by the application's layout.
+
+```twig
+{%- set layout_measure = 'l' -%}             {#- the column: 80rem, a content size -#}
+{%- set layout_bars = 'measure' -%}          {#- the bars' content held to it -#}
+{%- set page_align = page_align ?? 'center' -%} {#- the pages centred, a page may say otherwise -#}
+```
+
+Each stands without the others: a page centred under bars running the window's width, a page against the start of a column its bars keep. The body keeps the room of its scrollbar on both sides, so a page that scrolls stays under bars that do not.
 
 ## A page's actions
 
