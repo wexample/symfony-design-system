@@ -32,7 +32,7 @@
 // beside the page's own is wide without being told: two zones side by side
 // scroll each on its own, which only a body of bounded height allows.
 .layout--vertical:has(> .layout--body--wide),
-.layout--vertical:has(> .layout--body > .zone--split > .zone ~ .zone:not(.zone--filler)) {
+.layout--vertical:has(> .layout--body > .zone--split > .zone:not(.zone--filler) ~ .zone:not(.zone--filler)) {
   height: 100%;
 }
 
@@ -86,7 +86,7 @@
 
 // Unless it is bounded on purpose — wide, holding zones side by side, or a
 // page that fills: then it is the room, and what it holds scrolls on its own.
-.layout--body--scrollable > :is(.layout--body--wide, .layout--body:has(> .zone--split > .zone ~ .zone:not(.zone--filler)), .layout--body:has(.page--fill)) {
+.layout--body--scrollable > :is(.layout--body--wide, .layout--body:has(> .zone--split > .zone:not(.zone--filler) ~ .zone:not(.zone--filler)), .layout--body:has(.page--fill)) {
   flex: 1 1 0;
   min-height: 0;
 }
@@ -122,7 +122,7 @@
 }
 
 .layout--body--wide,
-.layout--body:has(> .zone--split > .zone ~ .zone:not(.zone--filler)) {
+.layout--body:has(> .zone--split > .zone:not(.zone--filler) ~ .zone:not(.zone--filler)) {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -276,4 +276,23 @@
   > .layout--body--scrollable {
     scrollbar-gutter: stable both-edges;
   }
+}
+
+// The window scrolls rather than the body (`layout_scroll: 'window'`): the
+// column grows with the page, the header and the footer going with it, and the
+// scrollbar is the window's, the whole height of it — a site read through,
+// with no tools to keep at hand. Every frame around the column grows with it
+// instead of holding the window's height.
+.layout--vertical.layout--scroll-window {
+  height: auto;
+
+  > .layout--body--scrollable {
+    flex: 1 0 auto;
+    overflow: visible;
+  }
+}
+
+body:has(.layout--scroll-window) .layout--horizontal {
+  height: auto;
+  min-height: 100%;
 }

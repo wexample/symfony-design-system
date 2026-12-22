@@ -496,11 +496,11 @@
 // sideways rather than squeezing each to nothing. The narrow ones and the
 // content-wide ones already keep theirs; the filler is no region and keeps
 // none — it goes to nothing first, before any region gives way.
-.zone--split:where(.zone--split--floor, .layout--body > *):where(:has(> .zone ~ .zone:not(.zone--filler))) {
+.zone--split:where(.zone--split--floor, .layout--body > *):where(:has(> .zone:not(.zone--filler) ~ .zone:not(.zone--filler))) {
   overflow-x: auto;
 }
 
-.zone--split:where(.zone--split--floor, .layout--body > *):where(:has(> .zone ~ .zone:not(.zone--filler))) > :where(.zone:not(.zone--narrow, .zone--fit-content, .zone--filler)) {
+.zone--split:where(.zone--split--floor, .layout--body > *):where(:has(> .zone:not(.zone--filler) ~ .zone:not(.zone--filler))) > :where(.zone:not(.zone--narrow, .zone--fit-content, .zone--filler)) {
   min-width: var(--zone-floor, var(--zone-body-min, 20rem));
 }
 

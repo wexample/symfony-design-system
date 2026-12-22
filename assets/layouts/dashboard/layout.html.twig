@@ -218,7 +218,11 @@
                     with a page centred under them (`page_align: 'center'`) — the
                     bars' grounds still running the window's width. -#}
                 {%- set layoutMeasure = layout_measure|default(null) in ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'] ? layout_measure : null -%}
-                <div class="layout--vertical{{ layout_bars|default('full') == 'measure' ? ' layout--bars-measure' }}" id="main-content" tabindex="-1"{% if layoutMeasure %} style="--layout-measure: var(--content-size-{{ layoutMeasure }})"{% endif %}>
+                {#- What scrolls (`layout_scroll`): the body alone, between a
+                    header and a footer that stand still — an application, its
+                    tools always at hand —; or the window, the header and the
+                    footer going with the page — a site read through. -#}
+                <div class="layout--vertical{{ layout_bars|default('full') == 'measure' ? ' layout--bars-measure' }}{{ layout_scroll|default('body') == 'window' ? ' layout--scroll-window' }}" id="main-content" tabindex="-1"{% if layoutMeasure %} style="--layout-measure: var(--content-size-{{ layoutMeasure }})"{% endif %}>
                         {% block page_header %}
                             <header class="header" data-agent-zone="header">
                                 {#- Tabs in the header (`header_tabs`: [{ label, href, icon,
