@@ -55,6 +55,14 @@
   flex-direction: column;
 }
 
+// The body's width, for what stands wider than the page in it — a cover
+// bleeding out (`100cqi`) —: measured on the body rather than the window, so
+// the scrollbar is never under it. Not a body as wide as what it holds
+// (`layout--body--hug`), whose width is its content's.
+.layout--body:not(.layout--body--hug) {
+  container-type: inline-size;
+}
+
 // The one thing of a dashboard that scrolls, on both axes, between a header
 // and a footer that stand still: the body slides under them, a page wider than
 // the window too. It takes the height the column leaves, so the column is the

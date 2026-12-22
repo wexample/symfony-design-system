@@ -31,6 +31,27 @@
   margin-block-start: calc(-1 * var(--cover-bleed));
 }
 
+// Wider than the page it opens (`bleed`), the one thing of it that is: the
+// room the page's body gives (`full`), or that room held to a full HD screen's
+// (`large`, --content-size-xxl), centred on the page whatever its measure.
+// Measured on the body (`container-type`, shapes/layout), so the window's
+// scrollbar is never under it; above the regions beside the page, whose
+// ground it covers.
+.cover--bleed-full,
+.cover--bleed-large {
+  z-index: 1;
+  width: var(--cover-width);
+  margin-inline: calc((100% - var(--cover-width)) / 2);
+}
+
+.cover--bleed-full {
+  --cover-width: 100cqi;
+}
+
+.cover--bleed-large {
+  --cover-width: min(100cqi, var(--content-size-xxl));
+}
+
 .cover--inset {
   margin: 0;
   border-radius: var(--radius-box);

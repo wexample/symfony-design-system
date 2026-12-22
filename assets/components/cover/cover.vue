@@ -19,6 +19,12 @@ export default {
   },
 
   props: {
+    // Wider than the page it opens: `full`, the body's whole width; `large`,
+    // held to a full HD screen's.
+    bleed: {
+      type: String,
+      default: null
+    },
     src: {
       type: String,
       default: null

@@ -13,6 +13,9 @@
     when the page shows no title (`page_show_title`) —, and a second `h1`
     would compete with it.
     height: the band's (--cover-height).
+    bleed: wider than the page it opens — `full`, the whole width the body
+    gives, `large`, that width held to a full HD screen's —, the one thing of
+    the page that is; unset, the page's width.
     portrait: a picture of whom — or what — the page is about, round, astride
     the band's foot (`cover--portrait`), its words moved beside it;
     portrait_alt: what it shows. portrait_shape: `square` for a mark rather
@@ -31,7 +34,7 @@
         {% embed '@WexampleSymfonyDesignSystemBundle/components/cover/cover.html.twig' %}
             {% block cover_media %}<canvas class="cover--fill"></canvas>{% endblock %}
         {% endembed %} -#}
-<div class="cover{{ class|default(null) ? ' ' ~ class }}"
+<div class="cover{{ bleed|default(null) in ['full', 'large'] ? ' cover--bleed-' ~ bleed }}{{ class|default(null) ? ' ' ~ class }}"
     {%- if height|default(null) %} style="--cover-height: {{ height }}"{% endif %}>
     <div class="cover--media">
         {%- block cover_media -%}

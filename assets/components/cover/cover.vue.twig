@@ -9,7 +9,7 @@
 {%- endblock -%}
 
 {%- block vue_body -%}
-    <div class="cover" :style="height ? { '--cover-height': height } : null">
+    <div class="cover" :class="['full', 'large'].includes(bleed) ? `cover--bleed-${bleed}` : null" :style="height ? { '--cover-height': height } : null">
         <div class="cover--media">
             <slot>
                 <video v-if="video" class="cover--fill" :src="video" :poster="src || null" autoplay muted loop playsinline aria-hidden="true"></video>
