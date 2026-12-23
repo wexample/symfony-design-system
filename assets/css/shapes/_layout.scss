@@ -271,7 +271,7 @@
 .layout--bars-measure {
   --layout-bars-inset: max(0px, calc((100% - var(--layout-measure, var(--content-size-m))) / 2));
 
-  > :where(.header, .toolbar--top, .footer),
+  > :where(.header, .layout--sections, .toolbar--top, .footer),
   > .layout--body--scrollable > .layout--body > :where(.footer) {
     padding-inline: var(--layout-bars-inset);
   }

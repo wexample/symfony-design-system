@@ -10,6 +10,7 @@ A page sets these variables at the top of its template, outside any block; an ap
 | `page_trail` | `back`, `breadcrumb` | Above the title: the way back to the page above, or the whole trail — which the footer then no longer repeats. Read from the controller's place under `Controller\Pages`; a page writes its own with `breadcrumb_append_route()`. |
 | `page_focus` | bool | One thing to do and nothing around it — signing in, a code, terms: no menu, a narrow column under the application's mark. |
 | `layout_navigation` | `side`, `top` | Where the application's sections stand (dashboard layout). |
+| `layout_navigation_row` | `inline`, `below` | On top, where the sections' tabs stand: in the header, after the mark; or on a row of their own under it (`layout--sections`, `--layout-sections-height`) — a header holding much, sections many. |
 | `layout_footer` | `fixed`, `page` | Where the footer stands (dashboard layout): under the body, always in view; or at the end of the page, never above the foot of the window. |
 | `page_align` | `start`, `center` | Where the page held to a width stands in its row: against its start, what is left after it; or centred, what is left shared on both sides. Not a `wide` page, which takes the row whole. |
 | `layout_measure` | `xxs` to `xxl` | The application's measure, one of the content sizes (`l`: 80rem): its pages held to it rather than to the reading measure — a `large` page keeps its own —, and its bars' content too when they say so. Set once by the application's layout (`--layout-measure`). |
@@ -86,6 +87,7 @@ A video plays muted, looping, its `src` as its poster. In vue the default slot h
 
 - The page's title moves into the page (`page_show_title`). The way back (`page_trail: 'back'` unless the page says otherwise) stands in a bar under the header, with what `page_toolbar_left` and `page_toolbar_right` held at its far end — the same bar as a record's tabs (`page_tabs`), which a page drawing its own `page_navigation` replaces. A page with no way back keeps its actions beside its title. The footer no longer carries the trail.
 - A single section draws no tab: the mark leads home.
+- `layout_navigation_row: 'below'` moves the tabs out of the header onto a row of their own under it, on the shell's ground, held to the measure with the bars (`layout_bars: 'measure'`): the header keeps its room for the mark, a slogan beside it (`header_tagline`) and its controls.
 - Too narrow for the row, the tabs fold into one button opening them as a list — a native `popover`, no script.
 - A menu entry is lit on its own page and on the pages under its address: `/dashboard` stays lit on `/dashboard/patients/12`. `/` is lit on itself only; `active` on the entry overrides.
 

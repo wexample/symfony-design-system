@@ -302,6 +302,26 @@
   }
 }
 
+// The sections on a row of their own under the header's
+// (`layout_navigation_row: 'below'`): the shell's ground and edge, as tall as
+// the skin says (--layout-sections-height), the tabs its whole height so their
+// mark is its bottom edge; folded, their list opens under the row.
+.layout--sections {
+  @include gutters.gutters-horizontal;
+  display: flex;
+  height: var(--layout-sections-height, var(--size-3));
+  background: var(--surface-shell);
+  border-bottom: var(--border-shell);
+
+  > .header--tabs {
+    align-self: stretch;
+  }
+
+  .header--tabs-popover {
+    inset-block-start: calc(var(--header-height, var(--size-3)) + var(--layout-sections-height, var(--size-3)));
+  }
+}
+
 @include window.below(window.$window-m) {
   .header--tabs-list {
     display: none;

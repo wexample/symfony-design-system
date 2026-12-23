@@ -247,6 +247,12 @@
                                     folded away on a phone. -#}
                                 {%- set headerTagline -%}{% block header_tagline %}{% endblock %}{%- endset -%}
                                 {%- set headerTagline = headerTagline|trim is not empty ? '<span class="header--tagline">' ~ headerTagline|trim ~ '</span>' : '' -%}
+                                {#- On top, the sections on a row of their own under the
+                                    header's (`layout_navigation_row: 'below'`) rather than
+                                    beside the mark: a site whose header holds much — a
+                                    slogan, a search, a call to subscribe —, and sections
+                                    many. -#}
+                                {%- set navigationRowBelow = navigationTop and layout_navigation_row|default('inline') == 'below' -%}
                                 {%- if navigationTop -%}
                                     <div class="header--brand">{{- block('page_menu_logo') -}}{{- headerTagline|raw -}}</div>
                                     {#- One section has no tab: the mark leads home. -#}
@@ -254,7 +260,7 @@
                                         {%- set headerTabs %}{{ sectionNavigationMenu ? menu_navigation(sectionNavigation) : block('page_menu_links') }}{% endset -%}
                                         {%- set headerTabs = headerTabs|split('<li')|length > 2 ? headerTabs : '' -%}
                                     {%- endif -%}
-                                    {%- if headerTabs|trim is not empty -%}
+                                    {%- if headerTabs|trim is not empty and not navigationRowBelow -%}
                                         {{- block('header_tabs_nav') -}}
                                     {%- endif -%}
                                     <div class="header--body"></div>
@@ -332,6 +338,9 @@
                                     {% endif %}
                                 {% endblock %}
                             </header>
+                            {%- if navigationRowBelow and headerTabs|trim is not empty -%}
+                                <div class="layout--sections">{{- block('header_tabs_nav') -}}</div>
+                            {%- endif -%}
                         {% endblock %}
                         {{- pageNavigation -}}
                         {%- if not navigationTop or not page_show_title -%}
