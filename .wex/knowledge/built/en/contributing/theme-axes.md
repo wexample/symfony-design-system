@@ -144,7 +144,9 @@ size scale — `--size-3` unless the skin says otherwise, the head of a side
 menu taking the same so the two lines meet —, and spaces its controls by
 `--header-menu-gap`, a step of the spacing scale; the logo in it is
 `--header-logo-height`, the line's height less its room unless the skin
-names a step of its own. A skin wanting a taller, airier header names the
+names a step of its own; a slogan beside the logo stands past a rule
+inset from the line's edges by `--header-tagline-inset`, with
+`--header-tagline-gap` on either side of it. A skin wanting a taller, airier header names the
 steps, density still decides what they are worth.
 
 The scale itself is geometric, each step twice the one below
