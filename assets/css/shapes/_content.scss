@@ -2,6 +2,8 @@
 @use '../mixins/figure' as figure;
 
 .content {
+  // Read at length: in the face a set gives prose, the text's unless it parts them.
+  font-family: var(--font-family-prose, var(--font-family-base));
   font-size: var(--font-size-4);
   line-height: 1.6;
 

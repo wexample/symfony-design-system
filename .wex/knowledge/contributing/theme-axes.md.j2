@@ -12,7 +12,7 @@ remembered in session.
 | `color_scheme` | How much light is there? | Which face of the palette the page reads, and the roles that read it |
 | `density` | How much fits on a screen? | `--space-*`, `--size-*`, `--font-size-*` |
 | `skin` | How are things drawn? | Radii, shadow geometry, border width and style, separators, focus ring width |
-| `fonts` | What is it set in? | The three families and the four weights |
+| `fonts` | What is it set in? | The families and the four weights |
 | `animations` | Does the page move of its own accord? | Motion tokens — declared, with no file yet: nothing in the system moves unasked |
 
 ## Moving from one value to another
@@ -153,7 +153,10 @@ wherever you stand on it.
 
 The fonts axis works the same way: a shape names neither a family nor a
 number. `--font-family-base`, `--font-family-heading` and `--font-family-mono`
-are what a page tells apart; `--font-weight-normal`, `-medium`, `-strong` and
+are what a page tells apart; `--font-family-prose` — what is read at length,
+the `content` shape's — and `--font-family-hand` — what reads as written by
+hand, an author's aside — are the text's unless a set parts them;
+`--font-weight-normal`, `-medium`, `-strong` and
 `-bold` are named by how much they insist, so a set whose face has no 500 maps
 it onto what it does have.
 
