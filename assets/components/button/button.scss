@@ -118,6 +118,18 @@
   box-shadow: none;
 }
 
+// The one action a page or a bar puts forward above the others — a sign-up,
+// a subscription —: filled with the application's own colour.
+.button--accent {
+  background: var(--accent-9);
+  color: var(--accent-contrast);
+  box-shadow: none;
+
+  &:hover {
+    background: var(--accent-10);
+  }
+}
+
 .button--success {
   background: var(--success-9);
   color: #fff;

@@ -242,8 +242,13 @@
                                     {%- endfor -%}
                                 {%- endset -%}
                                 {%- set headerTabsLabel = header_tabs_label|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.navigation'|trans) -%}
+                                {#- What the application says of itself beside its mark — its
+                                    slogan (`header_tagline`) —, set apart by a thin rule,
+                                    folded away on a phone. -#}
+                                {%- set headerTagline -%}{% block header_tagline %}{% endblock %}{%- endset -%}
+                                {%- set headerTagline = headerTagline|trim is not empty ? '<span class="header--tagline">' ~ headerTagline|trim ~ '</span>' : '' -%}
                                 {%- if navigationTop -%}
-                                    <div class="header--brand">{{- block('page_menu_logo') -}}</div>
+                                    <div class="header--brand">{{- block('page_menu_logo') -}}{{- headerTagline|raw -}}</div>
                                     {#- One section has no tab: the mark leads home. -#}
                                     {%- if headerTabs|trim is empty -%}
                                         {%- set headerTabs %}{{ sectionNavigationMenu ? menu_navigation(sectionNavigation) : block('page_menu_links') }}{% endset -%}
@@ -261,7 +266,7 @@
                                     {#- The mark alone (`page_menu_logo_icon`), the header's
                                         room kept for the page; the whole logo else. -#}
                                     {%- set headerLogoIcon = block('page_menu_logo_icon') is defined ? block('page_menu_logo_icon')|trim : '' -%}
-                                    <div class="header--brand">{{- headerLogoIcon is not empty ? headerLogoIcon|raw : block('page_menu_logo') -}}</div>
+                                    <div class="header--brand">{{- headerLogoIcon is not empty ? headerLogoIcon|raw : block('page_menu_logo') ~ headerTagline -}}</div>
                                     {%- elseif not (menuLeftIcons ?? false) -%}
                                     <nav class="header--menu">
                                         <a class="header--menu-item header--menu-item--icon" href="#" data-menu-target="left" role="button" aria-controls="layout-menu-left" aria-label="{{ 'WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.open_left'|trans }}" title="{{ 'WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.open_left'|trans }}">
