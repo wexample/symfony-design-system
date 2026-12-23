@@ -56,22 +56,30 @@
 // as an ellipse — the curve setting off far from the corner, a fifth of the
 // band's width, and falling its height (--cover-curve-width,
 // --cover-curve-height) —, the ground under it rising over its foot in the
-// same curve, so what it shows is still seen in its bottom corners. Its words
-// stand above that rise. The height eases down with the window.
+// same curve, so what it shows is still seen in its bottom corners. The curves
+// end past the band's sides (--cover-curve-overshoot), cut off by them: at the
+// edge, the line still falling, never a corner. Its words stand above the
+// rise. The height eases down with the window.
 .cover--curved {
   --cover-curve-width: 20%;
   --cover-curve-height: clamp(var(--space-5), 6vw, var(--size-3));
-  border-start-start-radius: var(--cover-curve-width) var(--cover-curve-height);
-  border-start-end-radius: var(--cover-curve-width) var(--cover-curve-height);
+  --cover-curve-overshoot: var(--space-6);
+  // Across, what overshoots is cut; down, a portrait or a credit still hangs.
+  overflow-x: clip;
+
+  > .cover--media,
+  &::after {
+    inset-inline: calc(-1 * var(--cover-curve-overshoot));
+    border-start-start-radius: var(--cover-curve-width) var(--cover-curve-height);
+    border-start-end-radius: var(--cover-curve-width) var(--cover-curve-height);
+  }
 
   &::after {
     content: '';
     position: absolute;
-    inset: auto 0 0;
+    inset-block: auto 0;
     z-index: 0;
     height: var(--cover-curve-height);
-    border-start-start-radius: var(--cover-curve-width) var(--cover-curve-height);
-    border-start-end-radius: var(--cover-curve-width) var(--cover-curve-height);
     background: var(--cover-ground, var(--surface-zone, var(--surface-page)));
     pointer-events: none;
   }
