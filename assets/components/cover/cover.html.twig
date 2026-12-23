@@ -16,9 +16,6 @@
     bleed: wider than the page it opens — `full`, the whole width the body
     gives, `large`, that width held to a full HD screen's —, the one thing of
     the page that is; unset, the page's width.
-    curved: cut in long curves rather than square — its top corners
-    rounded as an ellipse, the page's ground rising over its foot in the same
-    curve, what it shows still seen in its bottom corners (`cover--curved`).
     portrait: a picture of whom — or what — the page is about, round, astride
     the band's foot (`cover--portrait`), its words moved beside it;
     portrait_alt: what it shows. portrait_shape: `square` for a mark rather
@@ -37,7 +34,7 @@
         {% embed '@WexampleSymfonyDesignSystemBundle/components/cover/cover.html.twig' %}
             {% block cover_media %}<canvas class="cover--fill"></canvas>{% endblock %}
         {% endembed %} -#}
-<div class="cover{{ bleed|default(null) in ['full', 'large'] ? ' cover--bleed-' ~ bleed }}{{ curved|default(false) ? ' cover--curved' }}{{ class|default(null) ? ' ' ~ class }}"
+<div class="cover{{ bleed|default(null) in ['full', 'large'] ? ' cover--bleed-' ~ bleed }}{{ class|default(null) ? ' ' ~ class }}"
     {%- if height|default(null) %} style="--cover-height: {{ height }}"{% endif %}>
     <div class="cover--media">
         {%- block cover_media -%}

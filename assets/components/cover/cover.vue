@@ -25,12 +25,6 @@ export default {
       type: String,
       default: null
     },
-    // Cut in long curves rather than square: its top corners rounded as an
-    // ellipse, the page's ground rising over its foot in the same curve.
-    curved: {
-      type: Boolean,
-      default: false
-    },
     src: {
       type: String,
       default: null
