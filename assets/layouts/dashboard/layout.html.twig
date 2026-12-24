@@ -224,7 +224,11 @@
                     footer going with the page — a site read through. -#}
                 <div class="layout--vertical{{ layout_bars|default('full') == 'measure' ? ' layout--bars-measure' }}{{ layout_scroll|default('body') == 'window' ? ' layout--scroll-window' }}" id="main-content" tabindex="-1"{% if layoutMeasure %} style="--layout-measure: var(--content-size-{{ layoutMeasure }})"{% endif %}>
                         {% block page_header %}
-                            <header class="header" data-agent-zone="header">
+                            {#- The fold's controls folded whatever the width
+                                (`header_menu_overflow_fold: 'always'`), not only on
+                                a phone or a tablet; its button's icon
+                                (`header_menu_overflow_icon`). -#}
+                            <header class="header{{ header_menu_overflow_fold|default(null) == 'always' ? ' header--fold-always' }}" data-agent-zone="header">
                                 {#- Tabs in the header (`header_tabs`: [{ label, href, icon,
                                     active }]), drawn as the page or its layout chooses — where
                                     one is, the context the page stands in: a project, then its
@@ -322,7 +326,7 @@
                                             {%- if headerMenuOverflow|trim -%}
                                                 {%- set overflowLabel = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.more'|trans -%}
                                                 <button type="button" class="header--menu-item header--menu-item--icon header--overflow-toggle" popovertarget="header-menu-overflow" aria-label="{{ overflowLabel }}" title="{{ overflowLabel }}">
-                                                    {{ icon('ph:bold/dots-three') }}
+                                                    {{ icon(header_menu_overflow_icon|default('ph:bold/dots-three')) }}
                                                 </button>
                                                 <div class="header--overflow" id="header-menu-overflow" popover>
                                                     {{- headerMenuOverflow -}}

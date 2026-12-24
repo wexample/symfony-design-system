@@ -10,6 +10,7 @@ A page sets these variables at the top of its template, outside any block; an ap
 | `page_trail` | `back`, `breadcrumb` | Above the title: the way back to the page above, or the whole trail — which the footer then no longer repeats. Read from the controller's place under `Controller\Pages`; a page writes its own with `breadcrumb_append_route()`. |
 | `page_focus` | bool | One thing to do and nothing around it — signing in, a code, terms: no menu, a narrow column under the application's mark. |
 | `layout_navigation` | `side`, `top` | Where the application's sections stand (dashboard layout). |
+| `header_menu_overflow_fold` | `small`, `always` | When the header's fold (`header_menu_overflow`) is folded behind its button: on a phone or a tablet only; or whatever the width — a header keeping in its bar only what it puts forward. Its button's icon: `header_menu_overflow_icon` (`ph:bold/dots-three`). |
 | `layout_navigation_row` | `inline`, `below` | On top, where the sections' tabs stand: in the header, after the mark; or on a row of their own under it (`layout--sections`, `--layout-sections-height`) — a header holding much, sections many. |
 | `layout_footer` | `fixed`, `page` | Where the footer stands (dashboard layout): under the body, always in view; or at the end of the page, never above the foot of the window. |
 | `page_align` | `start`, `center` | Where the page held to a width stands in its row: against its start, what is left after it; or centred, what is left shared on both sides. Not a `wide` page, which takes the row whole. |
