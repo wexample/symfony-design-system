@@ -128,9 +128,11 @@ class PaginationExtension extends AbstractTemplateExtension
         $request = $this->requestStack->getCurrentRequest();
         $pageParam = $options['page_param'] ?? 'page';
         $route = $options['route'] ?? $request?->attributes->get('_route');
+        // The route's own parameters last: they say whose list this is, and a
+        // query written with the name of one of them must not lead elsewhere.
         $params = $options['params'] ?? array_merge(
-            (array) $request?->attributes->get('_route_params', []),
-            $request?->query->all() ?? []
+            $request?->query->all() ?? [],
+            (array) $request?->attributes->get('_route_params', [])
         );
 
         return function (int $page) use ($route, $params, $pageParam): string {
