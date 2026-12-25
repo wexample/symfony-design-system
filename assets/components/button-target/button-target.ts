@@ -23,14 +23,17 @@ export default class extends Component {
       return;
     }
 
-    const [hashKey, hashOptsKey, hashPageKey] = hashKeys;
+    const [hashKey, , hashPageKey] = hashKeys;
     const savedUrl = locationHashParamGet(hashKey);
     const savedPage = locationHashParamGet(hashPageKey);
     const href = this.linkEl?.getAttribute('href');
 
     if (savedUrl && href && savedUrl === href && savedPage === window.location.pathname) {
-      const savedOptsRaw = locationHashParamGet(hashOptsKey);
-      const options = savedOptsRaw ? JSON.parse(savedOptsRaw) : {};
+      // The address says the overlay was open, nothing more: how it opens is
+      // the button's own to say, as at a click. Read from the address, the
+      // options — a method, headers, a body among them — would be whatever
+      // the link that brought the reader here wrote in it.
+      const options = this.request()?.[1] ?? {};
 
       if (options.persistent && savedUrl !== window.location.pathname) {
         this.load(href, options);
