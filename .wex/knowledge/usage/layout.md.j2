@@ -219,6 +219,14 @@ it draws — the commonest way a modal came out unstyled.
 {%- endblock -%}
 ```{% endraw %}
 
+A `lead` is two things by where it stands. In an interface, the note at the
+head of a page — what it is for —, in italics inside a dotted frame. In a text
+read through (`.content`), its standfirst: no frame, larger, in the face of its
+prose (`--font-family-prose`), held to a reading measure — an article's summary
+opening its text. A theme sets that one's size, style, weight and measure
+(`--lead-content-font-size`, `--lead-content-font-style`,
+`--lead-content-font-weight`, `--lead-content-measure`).
+
 ## The styles a page brings
 
 A component drawn through `component()` — or a function of the system calling it: `properties()`, `marker()`, `bar()`, `data_table()`, `chart()`… — brings its own stylesheet, on a page as in a panel or a modal: the page does not import it again. A shape (`css/shapes/*`: block, grid, empty, cluster, form…) is no component: the page drawing its classes imports it (`@use '@wexample/symfony-design-system/css/shapes/block';`), and so does a vue whose template draws them. What the layout loads for every page is not imported again by an application's own page: the zones, the stack, the toolbar, the lead, the page and its actions, the header, the menu, the footer, the tooltip, the marker, the bar, the button, the breadcrumb, the overlay. A page of a bundle, meant for any application's layout, may import them all the same. `doc` (the two columns of a documentation page) is a page's, imported where it is drawn.
