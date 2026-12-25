@@ -36,7 +36,7 @@
         <div v-if="$slots.credit" class="cover--credit">
             <slot name="credit"></slot>
         </div>
-        <div v-if="title || subtitle || $slots.words" class="cover--words">
+        <div v-if="title || subtitle || $slots.words" class="cover--words" :class="{ 'cover--words--display': titleSize === 'display' }">
             <slot name="words">
                 <p v-if="title" class="cover--title">[[ title ]]</p>
                 <p v-if="subtitle" class="cover--subtitle">[[ subtitle ]]</p>
