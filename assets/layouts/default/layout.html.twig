@@ -124,9 +124,13 @@
                             {#- What the page's state is, beside its name (`page_title_aside`):
                                 a marker — active, offline. -#}
                             {%- set pageSubtitle = page_subtitle|default(null) -%}
+                            {#- Set large (`page_title_size: 'display'`), the line under it
+                                rather than beside it: a page read through — an article —
+                                whose title is its first sight. -#}
+                            {%- set pageTitleBlock = 'page--title-block' ~ (page_title_size|default(null) == 'display' ? ' page--title-block--display') -%}
                             {%- if pageTitleActions is not empty -%}
                                 <div class="toolbar toolbar--wrap page--title-bar">
-                                    <div class="page--title-block">
+                                    <div class="{{ pageTitleBlock }}">
                                         <h1 class="toolbar--title">{{ page_title|default(null) ?: '@page::page_title'|trans }}</h1>
                                         {%- if page_title_aside|default('')|trim is not empty -%}<span class="page--title-aside">{{- page_title_aside -}}</span>{%- endif -%}
                                         {%- if pageSubtitle -%}<p class="page--subtitle">{{ pageSubtitle }}</p>{%- endif -%}
@@ -134,7 +138,7 @@
                                     <div class="toolbar--group">{{- pageTitleActions|raw -}}</div>
                                 </div>
                             {%- else -%}
-                                <div class="page--title-block">
+                                <div class="{{ pageTitleBlock }}">
                                     <h1 class="page--title">{{ page_title|default(null) ?: '@page::page_title'|trans }}</h1>
                                     {%- if page_title_aside|default('')|trim is not empty -%}<span class="page--title-aside">{{- page_title_aside -}}</span>{%- endif -%}
                                     {%- if pageSubtitle -%}<p class="page--subtitle">{{ pageSubtitle }}</p>{%- endif -%}

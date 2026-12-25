@@ -31,6 +31,11 @@
   margin-block-start: calc(-1 * var(--cover-bleed));
 }
 
+// Under the page's head — a title set over its picture —: a step away from it.
+.page--head + .cover {
+  margin-block-start: var(--space-5);
+}
+
 // Wider than the page it opens (`bleed`), the one thing of it that is: the
 // room the page's body gives (`full`), or that room held to a full HD screen's
 // (`large`, --content-size-xxl), centred on the page whatever its measure.
