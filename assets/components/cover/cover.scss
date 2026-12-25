@@ -57,6 +57,16 @@
   --cover-width: min(100cqi, var(--content-size-xxl));
 }
 
+// Its words lined up with the page under it rather than with the window's
+// edge: the room the application's measure leaves at each side
+// (`layout_measure`), the zone's own padding added.
+.cover--bleed-full,
+.cover--bleed-large {
+  > .cover--words {
+    padding-inline: max(var(--space-6), calc((100% - var(--layout-measure, var(--content-size-m))) / 2 + var(--zone-padding, var(--space-4))));
+  }
+}
+
 .cover--inset {
   margin: 0;
   border-radius: var(--radius-box);
@@ -139,6 +149,37 @@
   margin: 0;
   font-size: var(--font-size-3);
   opacity: 0.85;
+}
+
+// What the title says of itself (`cover_meta`): a small line under it.
+.cover--meta {
+  font-size: var(--font-size-2);
+
+  a {
+    color: inherit;
+    font-weight: var(--font-weight-strong);
+  }
+}
+
+// The title set large (`title_size: 'display'`): an article's first sight,
+// between the two largest steps of the scale as the window allows, tight,
+// held to a short measure so it breaks in a few strong lines; the words a
+// step further apart, the summary held to a reading measure.
+.cover--words--display {
+  gap: var(--space-3);
+  // More words over the picture: a deeper shade under them.
+  background: linear-gradient(to top, rgb(0 0 0 / 65%), rgb(0 0 0 / 35%) 60%, transparent);
+
+  > .cover--title {
+    max-width: 14em;
+    font-size: clamp(var(--font-size-7), 5vw, var(--font-size-8));
+    text-wrap: balance;
+  }
+
+  > .cover--subtitle {
+    max-width: 40em;
+    font-size: var(--font-size-4);
+  }
 }
 
 // Whom the page is about, round, astride the band's foot at its start: half
