@@ -1,0 +1,16 @@
+# Declares `share-button` to the design system registry.
+# formats, per format — whose move it is next:
+#   true            it is there, nothing is owed
+#   todo — a note   it is wanted and missing, someone should build it
+#   a sentence      it does without on purpose, and this is why
+#   left out        nobody has ruled yet, and the check will name it
+description: "A button sharing a page: the system's own sheet where the browser has one, else its address copied — a check for a moment, a cross when refused."
+formats:
+  style: true
+  template: true
+  script: true
+  vue: todo — a twin for a page drawn by vue
+  schema: todo — its contract in the json-schema norm (web/share_button)
+  ai: todo — what an agent is told, once its schema is in the norm
+  react: todo
+  flutter: todo

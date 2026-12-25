@@ -218,6 +218,10 @@ en:
       copy: Copy
       copied: Copied
       failed: Could not copy, select the text instead
+    share:
+      share: Share
+      copied: 'Link copied'
+      failed: 'Could not copy the link'
 
 ar:
   frontend:
@@ -1765,6 +1769,10 @@ fr:
       copy: Copier
       copied: Copié
       failed: Copie impossible, sélectionnez le texte
+    share:
+      share: Partager
+      copied: 'Lien copié'
+      failed: 'Copie du lien impossible'
 
 he:
   frontend:

@@ -1,0 +1,58 @@
+// A button sharing a page, quiet until it is used: the share glyph, a check
+// for a moment once its address was copied, a cross when it could not be.
+.share-button {
+  // What its status hangs from: placed against nothing nearer, it would land
+  // at the foot of the page and lengthen it.
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-color-muted);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text-color-default);
+    background: var(--state-hover);
+  }
+}
+
+.share-button--icon {
+  display: inline-flex;
+}
+
+.share-button--icon-done,
+.share-button--icon-failed,
+.share-button.is-copied .share-button--icon-share,
+.share-button.is-failed .share-button--icon-share {
+  display: none;
+}
+
+.share-button.is-copied .share-button--icon-done,
+.share-button.is-failed .share-button--icon-failed {
+  display: inline-flex;
+}
+
+.share-button.is-copied {
+  color: var(--success-11);
+}
+
+.share-button.is-failed {
+  color: var(--error-11);
+}
+
+// Said aloud, never shown.
+.share-button--status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
