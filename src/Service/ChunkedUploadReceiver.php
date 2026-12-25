@@ -30,7 +30,7 @@ final class ChunkedUploadReceiver
      * Takes one piece. Answers the path the file was stored at once it is
      * whole, null while pieces are still to come.
      *
-     * @throws \InvalidArgumentException a piece out of place, a name that is no file name
+     * @throws \InvalidArgumentException a piece out of place or past the size declared, a name that is no file name
      */
     public function receive(
         string $directory,
@@ -49,9 +49,22 @@ final class ChunkedUploadReceiver
         $partial = $this->temporaryDirectory($directory).'/'.$uploadId.'.part';
         $received = 0 === $offset ? 0 : (is_file($partial) ? (int) filesize($partial) : 0);
 
-        // A piece sent again after a lost answer is welcome; one from a gap is not.
+        // A piece sent again after a lost answer is welcome: it is here
+        // already, so it is not appended twice, and the file still waits for
+        // the rest as it did the first time.
+        if ($offset < $received && $offset + (int) $chunk->getSize() <= $received) {
+            return null;
+        }
+
+        // One from a gap is not.
         if ($offset !== $received) {
             throw new \InvalidArgumentException(sprintf('Expected the piece at %d, got %d.', $received, $offset));
+        }
+
+        // The size the file declared is the one its address was asked about:
+        // what arrives is held to it, or the limit would be the browser's word.
+        if ($offset + (int) $chunk->getSize() > $total) {
+            throw new \InvalidArgumentException(sprintf('The piece at %d goes past the %d bytes declared.', $offset, $total));
         }
 
         file_put_contents($partial, (string) file_get_contents($chunk->getPathname()), 0 === $offset ? 0 : FILE_APPEND);
