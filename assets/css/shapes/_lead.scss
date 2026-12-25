@@ -30,18 +30,17 @@
 }
 
 // In a text read through (`.content .lead`) — an article's standfirst —: no
-// frame, the text's own ink, larger, in the face of its prose, held to a
-// reading measure. A theme says how (--lead-content-font-size, -font-style,
-// -font-weight, -measure).
+// frame, the text's own ink, a step larger, in the face of its prose, held to
+// the reading size of the content scale. A theme sets its size
+// (--lead-content-font-size), on the type scale.
 .content .lead {
-  max-width: var(--lead-content-measure, 40em);
+  max-width: var(--content-size-s);
   padding: 0;
   border: 0;
   border-radius: 0;
   color: var(--text-color-default);
   font-family: var(--font-family-prose, var(--font-family-base));
   font-size: var(--lead-content-font-size, var(--font-size-5));
-  font-style: var(--lead-content-font-style, normal);
-  font-weight: var(--lead-content-font-weight, var(--font-weight-normal));
+  font-style: normal;
   line-height: 1.5;
 }

@@ -221,11 +221,10 @@ it draws — the commonest way a modal came out unstyled.
 
 A `lead` is two things by where it stands. In an interface, the note at the
 head of a page — what it is for —, in italics inside a dotted frame. In a text
-read through (`.content`), its standfirst: no frame, larger, in the face of its
-prose (`--font-family-prose`), held to a reading measure — an article's summary
-opening its text. A theme sets that one's size, style, weight and measure
-(`--lead-content-font-size`, `--lead-content-font-style`,
-`--lead-content-font-weight`, `--lead-content-measure`).
+read through (`.content`), its standfirst: no frame, a step larger, in the face
+of its prose (`--font-family-prose`), held to the reading size of the content
+scale (`--content-size-s`) — an article's summary opening its text. A theme
+sets its size (`--lead-content-font-size`), on the type scale.
 
 ## The styles a page brings
 
