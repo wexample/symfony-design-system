@@ -12,6 +12,9 @@
     the page's heading is the layout's — shown, or kept for screen readers
     when the page shows no title (`page_show_title`) —, and a second `h1`
     would compete with it.
+    Block cover_words: the words themselves, for a page saying them its own
+    way — an article whose cover title is its heading
+    (`<h1 class="cover--title">`) —; the title and the subtitle unsaid.
     title_size: `display` sets the title large — an article's, its first
     sight —, between the two largest steps of the scale as the window allows.
     height: the band's (--cover-height).
@@ -68,10 +71,13 @@
     <div class="cover--credit">
         {%- block cover_credit -%}{%- endblock -%}
     </div>
-    {%- if title|default(null) or subtitle|default(null) -%}
-        <div class="cover--words{{ title_size|default(null) == 'display' ? ' cover--words--display' }}">
+    {%- set coverWords -%}
+        {%- block cover_words -%}
             {%- if title|default(null) %}<p class="cover--title">{{ title }}</p>{% endif -%}
             {%- if subtitle|default(null) %}<p class="cover--subtitle">{{ subtitle }}</p>{% endif -%}
-        </div>
+        {%- endblock -%}
+    {%- endset -%}
+    {%- if coverWords|trim is not empty -%}
+        <div class="cover--words{{ title_size|default(null) == 'display' ? ' cover--words--display' }}">{{ coverWords }}</div>
     {%- endif -%}
 </div>
