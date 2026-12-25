@@ -1,6 +1,7 @@
 /* Component: cover */
 @use '../../css/shapes/avatar';
 @use '../../css/shapes/placeholder';
+@use '../../css/mixins/window' as window;
 // The band across the head of a page, made to hold a picture, a video or an
 // animation: tall enough to be the page's first sight — a third of the
 // window, between 14 and 26rem, a page sets its own (--cover-height) —, what
@@ -52,13 +53,55 @@
   --cover-width: min(100cqi, var(--content-size-xxl));
 }
 
-// Its words lined up with the page under it rather than with the window's
-// edge: the room the application's measure leaves at each side
-// (`layout_measure`), the zone's own padding added.
+// The room at each side of its words (--cover-inset): lined up with the page
+// under it rather than with the window's edge when it bleeds — the room the
+// application's measure leaves at each side (`layout_measure`), the zone's
+// own padding added.
+.cover {
+  --cover-inset: var(--space-6);
+}
+
 .cover--bleed-full,
 .cover--bleed-large {
+  --cover-inset: max(var(--space-6), calc((100% - var(--layout-measure, var(--content-size-m))) / 2 + var(--zone-padding, var(--space-4))));
+
   > .cover--words {
-    padding-inline: max(var(--space-6), calc((100% - var(--layout-measure, var(--content-size-m))) / 2 + var(--zone-padding, var(--space-4))));
+    padding-inline: var(--cover-inset);
+  }
+}
+
+// Beside its words, at the band's end (`cover_aside`): a third of the room
+// between its insets, the band's whole height — a picture of its own, an
+// animation —, the words keeping to the rest. A phone has no room for it.
+.cover {
+  --cover-aside-width: calc((100% - 2 * var(--cover-inset)) / 3);
+}
+
+.cover--aside {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--cover-inset);
+  z-index: 1;
+  display: flex;
+  width: var(--cover-aside-width);
+
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.cover:has(> .cover--aside) > .cover--words {
+  padding-inline-end: calc(var(--cover-inset) + var(--cover-aside-width) + var(--space-6));
+}
+
+@include window.below(window.$window-m) {
+  .cover--aside {
+    display: none;
+  }
+
+  .cover:has(> .cover--aside) > .cover--words {
+    padding-inline-end: var(--cover-inset);
   }
 }
 

@@ -42,5 +42,8 @@
                 <p v-if="subtitle" class="cover--subtitle">[[ subtitle ]]</p>
             </slot>
         </div>
+        <div v-if="$slots.aside" class="cover--aside">
+            <slot name="aside"></slot>
+        </div>
     </div>
 {%- endblock -%}

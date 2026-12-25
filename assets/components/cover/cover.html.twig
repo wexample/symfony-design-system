@@ -12,6 +12,9 @@
     the page's heading is the layout's — shown, or kept for screen readers
     when the page shows no title (`page_show_title`) —, and a second `h1`
     would compete with it.
+    Block cover_aside: what stands beside the words, at the band's end — a
+    third of it, its whole height: a picture of its own, an animation —; gone
+    on a phone.
     Block cover_words: the words themselves, for a page saying them its own
     way — an article whose cover title is its heading
     (`<h1 class="cover--title">`) —; the title and the subtitle unsaid.
@@ -79,5 +82,9 @@
     {%- endset -%}
     {%- if coverWords|trim is not empty -%}
         <div class="cover--words{{ title_size|default(null) == 'display' ? ' cover--words--display' }}">{{ coverWords }}</div>
+    {%- endif -%}
+    {%- set coverAside -%}{%- block cover_aside -%}{%- endblock -%}{%- endset -%}
+    {%- if coverAside|trim is not empty -%}
+        <div class="cover--aside">{{ coverAside }}</div>
     {%- endif -%}
 </div>
