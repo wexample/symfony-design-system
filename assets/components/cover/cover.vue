@@ -45,11 +45,6 @@ export default {
       type: String,
       default: null
     },
-    // `display`: the title set large — an article's, its first sight.
-    titleSize: {
-      type: String,
-      default: null
-    },
     // A picture of whom the page is about, round, astride the band's foot.
     portrait: {
       type: String,

@@ -139,28 +139,6 @@
   color: var(--text-color-muted);
 }
 
-// Set large (`page_title_size: 'display'`): the title a page read through
-// opens on — an article —, between the two largest steps of the scale as the
-// window allows, tight, held to a short measure so it breaks in a few strong
-// lines; what it says of itself under it, in the text's colour.
-.page--title-block--display {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
-
-  > :is(.page--title, .toolbar--title) {
-    max-width: 14em;
-    font-size: clamp(var(--font-size-7), 5vw, var(--font-size-8));
-    font-weight: var(--font-weight-bold);
-    line-height: 1.1;
-    text-wrap: balance;
-  }
-
-  > .page--subtitle {
-    color: var(--text-color-default);
-  }
-}
-
 // The page's actions, beside its title, kept in view against the window's edge
 // when the page is wider than the window and scrolled sideways. Short of room —
 // a phone —, they go under the title, and to a line of their own each run of

@@ -267,14 +267,7 @@
                                     {%- if headerTabs|trim is not empty and not navigationRowBelow -%}
                                         {{- block('header_tabs_nav') -}}
                                     {%- endif -%}
-                                    {#- A page showing no title (`page_show_title: false`)
-                                        still has its heading, kept for screen readers —
-                                        its cover's words are no heading. -#}
-                                    <div class="header--body">
-                                        {%- if not page_show_title -%}
-                                            <h1 class="visually-hidden">{{ page_title|default(null) ?: '@page::page_title'|trans }}</h1>
-                                        {%- endif -%}
-                                    </div>
+                                    <div class="header--body"></div>
                                 {%- else -%}
                                 {#- No menu: the mark in the place of its toggle. A menu of icons is
                                     always there: nothing to open. -#}
