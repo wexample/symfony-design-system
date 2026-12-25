@@ -6,8 +6,34 @@
     action of a bar of icons (`toolbar--action`) — of a line or a card with
     `shape: 'action'` (`action-icon`) —, its label its tooltip and its
     accessible name; `pressed`, a toggle, on or off — as the vue twin's
-    `iconOnly`, `shape` and `pressed`. -#}
+    `iconOnly`, `shape` and `pressed`. `action`: what it does by itself
+    when pressed, saying how it went — a check for a moment, a cross when it
+    could not —: `copy`, a text into the clipboard (`action_value`, or what
+    the element `action_target` holds); `share`, a page (`action_value`, the
+    page itself unsaid) through the system's own sheet where the browser has
+    one, else its address copied; `action_toast` says it in a toast too. -#}
 {%- set confirm = options.confirm|default(null) -%}
+{%- set action = options.action|default(null) in ['copy', 'share'] ? options.action : null -%}
+{%- set actionDomain = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.' ~ action ~ '.' -%}
+{#- What its action needs, read by its script, and how it went said back. -#}
+{%- set actionAttributes -%}
+    {%- if action %} data-button-action="{{ action }}"
+        {%- if action == 'share' %} data-button-action-value="{{ options.action_value ?? app.request.uri }}"
+        {%- elseif (options.action_value ?? null) is not null %} data-button-action-value="{{ options.action_value }}"{% endif %}
+        {%- if options.action_target|default(null) %} data-button-action-target="{{ options.action_target }}"{% endif %}
+        {%- if options.action_toast|default(false) %} data-button-action-toast{% endif %}
+        data-button-action-done="{{ (actionDomain ~ 'copied')|trans }}" data-button-action-failed="{{ (actionDomain ~ 'failed')|trans }}"
+    {%- endif -%}
+{%- endset -%}
+{%- set actionOptions = { action: null, action_value: null, action_target: null, action_toast: null } -%}
+{#- Its glyph, and the two it turns into once its action is done. -#}
+{%- set actionFeedback -%}
+    {%- if action -%}
+        <span class="button--icon button--action-done" aria-hidden="true">{{ icon('ph:bold/check') }}</span>
+        <span class="button--icon button--action-failed" aria-hidden="true">{{ icon('ph:bold/x') }}</span>
+        <span class="button--action-status" role="status"></span>
+    {%- endif -%}
+{%- endset -%}
 {%- set icon_only = options.icon_only|default(false) -%}
 {%- set pressed = options.pressed ?? null -%}
 {%- if icon_only -%}
@@ -17,18 +43,24 @@
         data-tooltip="{{ label | trans }}"
         {%- if pressed is not null %} aria-pressed="{{ pressed ? 'true' : 'false' }}"{% endif %}
         {%- if confirm %} data-confirm-title="{{ confirm.title|default('')|trans }}" data-confirm-message="{{ confirm.message|default('')|trans }}" data-confirm-accept="{{ (confirm.accept|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.confirm.accept'))|trans }}" data-confirm-cancel="{{ 'WexampleSymfonyDesignSystemBundle.common.system::frontend.confirm.cancel'|trans }}"{% endif %}
-        {{ component_render_tag_attributes(options|merge({ type: null, class: null, confirm: null, icon_only: null, pressed: null, shape: null })) }}>
-    {%- if icon is defined and icon %}{{ icon(icon) }}{% endif -%}
+        {{- actionAttributes }}
+        {{ component_render_tag_attributes(options|merge({ type: null, class: null, confirm: null, icon_only: null, pressed: null, shape: null })|merge(actionOptions)) }}>
+    {%- if icon is defined and icon -%}
+        {%- if action %}<span class="button--icon button--action-idle" aria-hidden="true">{{ icon(icon) }}</span>{% else %}{{ icon(icon) }}{% endif -%}
+    {%- endif -%}
+    {{- actionFeedback -}}
 </button>
 {%- else -%}
 <button class="button{% if options.class is defined %} {{ options.class }}{% endif %}"
         type="{{ options.type|default('button') }}"
         {%- if confirm %} data-confirm-title="{{ confirm.title|default('')|trans }}" data-confirm-message="{{ confirm.message|default('')|trans }}" data-confirm-accept="{{ (confirm.accept|default('WexampleSymfonyDesignSystemBundle.common.system::frontend.confirm.accept'))|trans }}" data-confirm-cancel="{{ 'WexampleSymfonyDesignSystemBundle.common.system::frontend.confirm.cancel'|trans }}"{% endif %}
         {%- if pressed is not null %} aria-pressed="{{ pressed ? 'true' : 'false' }}"{% endif %}
-        {{ component_render_tag_attributes(options|merge({ type: null, class: null, confirm: null, icon_only: null, pressed: null })) }}>
+        {{- actionAttributes }}
+        {{ component_render_tag_attributes(options|merge({ type: null, class: null, confirm: null, icon_only: null, pressed: null, shape: null })|merge(actionOptions)) }}>
     {%- if icon is defined and icon %}
-    <span class="button--icon">{{ icon(icon) }}</span>
+    <span class="button--icon{{ action ? ' button--action-idle' }}">{{ icon(icon) }}</span>
     {%- endif %}
+    {{- actionFeedback -}}
     <span class="button--spinner" aria-hidden="true">
         {% include '@WexampleSymfonyDesignSystemBundle/components/spinner/spinner.html.twig' with { align: 'inline' } only %}
     </span>

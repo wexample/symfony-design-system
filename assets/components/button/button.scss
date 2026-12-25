@@ -622,3 +622,40 @@
     @include assisted.assisted-outline;
   }
 }
+
+// What it does by itself (`action`): its glyph, then a check — or a cross —
+// for a moment once done, in the colour saying how it went; said aloud,
+// never shown.
+.button--action-done,
+.button--action-failed,
+:is(.is-done, .is-failed) > .button--action-idle {
+  display: none;
+}
+
+.is-done > .button--action-done,
+.is-failed > .button--action-failed {
+  display: inline-flex;
+}
+
+:is(.button, .toolbar--action, .action-icon).is-done {
+  color: var(--success-11);
+}
+
+:is(.button, .toolbar--action, .action-icon).is-failed {
+  color: var(--error-11);
+}
+
+// What its status hangs from: placed against nothing nearer, it would land
+// at the foot of the page and lengthen it.
+[data-button-action] {
+  position: relative;
+}
+
+.button--action-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

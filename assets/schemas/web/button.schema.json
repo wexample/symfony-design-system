@@ -58,6 +58,27 @@
       "additionalProperties": false,
       "default": null
     },
+    "action": {
+      "type": ["string", "null"],
+      "enum": ["copy", "share", null],
+      "description": "What it does by itself when pressed, saying how it went — a check for a moment, a cross when it could not —: `copy`, a text into the clipboard (`action_value`, or what the element `action_target` holds); `share`, a page (`action_value`, the page itself unsaid) through the system's own sheet where the browser has one, else its address copied.",
+      "default": null
+    },
+    "action_value": {
+      "type": ["string", "number", "null"],
+      "description": "What its action takes: the text it copies, the address it shares.",
+      "default": null
+    },
+    "action_target": {
+      "type": ["string", "null"],
+      "description": "The element whose text it copies, by its id — a block of code —, read as it is when pressed.",
+      "default": null
+    },
+    "action_toast": {
+      "type": "boolean",
+      "description": "Says how its action went in a toast too: a small button beside what it copies, whose check is easily missed.",
+      "default": false
+    },
     "disabled": {
       "type": "boolean",
       "description": "Out of reach for now: drawn, not pressed.",

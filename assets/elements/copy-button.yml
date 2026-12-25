@@ -8,8 +8,8 @@
 description: "A button putting a text in the clipboard, quiet until it is used: the copy glyph, a check for a moment once copied, a cross when it could not be."
 formats:
   style: true
-  template: true
-  script: true
+  template: the design system's button with its `copy` action, drawn by copy_button()
+  script: the design system's button with its `copy` action
   vue: true
   schema: true
   ai: true

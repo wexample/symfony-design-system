@@ -3,6 +3,7 @@ import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 import Component from '@wexample/symfony-loader/js/Class/Component';
 import type { AgentActionsImplementation } from '@wexample/symfony-loader/js/Interfaces/AgentComponentInterface';
 import { buttonSetLoading } from '../../js/Helper/ButtonHelper';
+import { clipboardCopy } from '../../js/Helper/ClipboardHelper';
 import { confirmAskFor } from '../../js/Helper/ConfirmHelper';
 import { rippleAgentPress, rippleOnPress } from '../../js/Helper/RippleHelper';
 
@@ -11,8 +12,13 @@ import { rippleAgentPress, rippleOnPress } from '../../js/Helper/RippleHelper';
 // One sending a form leaves the asking to the form's own (ConfirmService),
 // which reads the same attributes: asked here as well, the reader would
 // answer twice.
+// How long the check — or the cross — stays once its action is done.
+const BUTTON_ACTION_FEEDBACK = 2000;
+
 export default class extends Component {
   private stopRipple: () => void = () => {};
+
+  private actionTimer?: number;
 
   // Set for the length of a press already confirmed, which the click
   // listener lets through.
@@ -23,6 +29,12 @@ export default class extends Component {
     this.stopRipple = rippleOnPress(this.el);
     this.el.addEventListener('click', this.onClick, true);
 
+    // What it does by itself (`action`): on the click that went through — a
+    // confirmation asked first holds it back until accepted.
+    if (this.el.dataset.buttonAction) {
+      this.el.addEventListener('click', this.onAction);
+    }
+
     const button = this.el as HTMLButtonElement;
     if (button.type === 'submit' && button.form) {
       button.form.addEventListener('submit', this.onSubmit);
@@ -32,6 +44,8 @@ export default class extends Component {
   async deactivateListeners(): Promise<void> {
     (this.el as HTMLButtonElement).form?.removeEventListener('submit', this.onSubmit);
     this.el.removeEventListener('click', this.onClick, true);
+    this.el.removeEventListener('click', this.onAction);
+    window.clearTimeout(this.actionTimer);
     this.stopRipple();
 
     await super.deactivateListeners();
@@ -104,6 +118,65 @@ export default class extends Component {
     });
   };
 
+  // The text it copies, the address it shares: given, or what its target
+  // holds as it reads when pressed.
+  private get actionValue(): string {
+    const { buttonActionValue, buttonActionTarget } = this.el.dataset;
+
+    if (buttonActionValue !== undefined) {
+      return buttonActionValue;
+    }
+
+    return (buttonActionTarget && document.getElementById(buttonActionTarget)?.textContent?.trim()) || window.location.href;
+  }
+
+  private onAction = async (): Promise<void> => {
+    const value = this.actionValue;
+
+    if (this.el.dataset.buttonAction === 'share') {
+      const data: ShareData = { url: value, title: document.title };
+
+      // The system's own sheet where the browser has one: it says itself
+      // how it went. Closed without sharing, nothing to say either.
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        await navigator.share(data).catch(() => {});
+
+        return;
+      }
+    }
+
+    this.actionDone(await clipboardCopy(value));
+  };
+
+  // How its action went: its glyph a check — or a cross — for a moment, said
+  // under the pointer, aloud, and in a toast when asked.
+  private actionDone(done: boolean): void {
+    const button = this.el as HTMLButtonElement;
+    const said = (done ? button.dataset.buttonActionDone : button.dataset.buttonActionFailed) ?? '';
+    const status = button.querySelector('.button--action-status');
+    const title = button.getAttribute('title');
+
+    button.classList.toggle('is-done', done);
+    button.classList.toggle('is-failed', !done);
+    button.setAttribute('title', said);
+    if (status) {
+      status.textContent = said;
+    }
+
+    if (button.dataset.buttonActionToast !== undefined) {
+      this.app.services.toast?.show({ type: done ? 'success' : 'error', message: said });
+    }
+
+    window.clearTimeout(this.actionTimer);
+    this.actionTimer = window.setTimeout(() => {
+      button.classList.remove('is-done', 'is-failed');
+      title === null ? button.removeAttribute('title') : button.setAttribute('title', title);
+      if (status) {
+        status.textContent = '';
+      }
+    }, BUTTON_ACTION_FEEDBACK);
+  }
+
   setLoading(loading: boolean): void {
     buttonSetLoading(this.el as HTMLButtonElement, loading);
   }
@@ -118,6 +191,9 @@ export default class extends Component {
       disabled: button.disabled,
       submits: this.submits(),
       confirms: Boolean(this.el.dataset.confirmMessage),
+      // What it does by itself, and with what: the text it copies, the
+      // address it shares.
+      ...(this.el.dataset.buttonAction ? { action: this.el.dataset.buttonAction, value: this.actionValue } : {}),
       // A toggle of a bar of icons, on or off (`pressed`); a button folding
       // what it controls, unfolded or not (`expanded`).
       ...(pressed === null ? {} : { pressed: pressed === 'true' }),
