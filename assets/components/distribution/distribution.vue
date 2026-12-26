@@ -15,7 +15,8 @@ export default {
   },
 
   props: {
-    // Each one: { value, label, type, href, title }. Only the value is owed.
+    // Each one: { value, label, type, href, title, written }. Only the value
+    // is owed; `written`, how it is said — `262 $` —, the value by default.
     segments: {
       type: Array,
       default: () => []
@@ -77,6 +78,7 @@ export default {
           type: segment.type ?? 'skipped',
           href: segment.href ?? null
         };
+        part.written = segment.written ?? part.value;
 
         part.percent = this.currentTotal > 0
           ? Math.round((part.value / this.currentTotal) * 1000) / 10
@@ -114,7 +116,7 @@ export default {
     // What a part says under the pointer, and to a reader who cannot see the
     // bar: what it is, how many, and what share of the whole.
     buildTitle(part) {
-      const count = `${part.value} (${part.percent}%)`;
+      const count = `${part.written} (${part.percent}%)`;
 
       return part.label === null ? count : `${part.label} — ${count}`;
     }

@@ -62,9 +62,10 @@ class DistributionExtension extends AbstractTemplateExtension
     }
 
     /**
-     * A segment is what it is worth, what it is called, which state it is, and
-     * where it leads. Everything but the value is optional: a part with no
-     * state is the neutral one, and one with no target is read and not clicked.
+     * A segment is what it is worth, what it is called, which state it is,
+     * where it leads, and how its worth is written (`262 $`, the value by
+     * default). Everything but the value is optional: a part with no state is
+     * the neutral one, and one with no target is read and not clicked.
      */
     private static function normalizeSegments(array $segments): array
     {
@@ -75,8 +76,10 @@ class DistributionExtension extends AbstractTemplateExtension
                 continue;
             }
 
+            $value = max(0, (float) ($segment['value'] ?? 0));
             $parts[] = [
-                'value' => max(0, (float) ($segment['value'] ?? 0)),
+                'value' => $value,
+                'written' => $segment['written'] ?? $value,
                 'label' => $segment['label'] ?? null,
                 'type' => $segment['type'] ?? 'skipped',
                 'href' => $segment['href'] ?? null,
@@ -93,7 +96,7 @@ class DistributionExtension extends AbstractTemplateExtension
      */
     private static function buildTitle(array $part): string
     {
-        $count = $part['value'].' ('.$part['percent'].'%)';
+        $count = $part['written'].' ('.$part['percent'].'%)';
 
         return $part['label'] === null
             ? $count

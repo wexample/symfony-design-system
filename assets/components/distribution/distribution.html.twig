@@ -48,7 +48,7 @@
         <div class="distribution--legend">
             {%- for part in parts -%}
                 {%- set capsule = marker(part.type, part.label, {
-                    count: part.value,
+                    count: part.written,
                     title: part.title,
                     compact: true,
                 }) -%}

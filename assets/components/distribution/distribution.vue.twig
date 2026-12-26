@@ -47,7 +47,7 @@
                     <capsule
                             :tone="part.type"
                             :label="part.label"
-                            :count="part.value"
+                            :count="part.written"
                             :title="part.title"
                             :compact="true"
                     ></capsule>
@@ -56,7 +56,7 @@
                         v-else
                         :tone="part.type"
                         :label="part.label"
-                        :count="part.value"
+                        :count="part.written"
                         :title="part.title"
                         :compact="true"
                         @click="$emit('select', part)"
