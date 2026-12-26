@@ -2,6 +2,10 @@
 @use '../mixins/figure' as figure;
 
 .content {
+  // Its lines held to a length read without losing the line (--content-measure,
+  // one of the content sizes), where a theme says so; the room it is given
+  // unsaid.
+  max-width: var(--content-measure, none);
   // Read at length: in the face a set gives prose, the text's unless it parts them.
   font-family: var(--font-family-prose, var(--font-family-base));
   font-size: var(--font-size-4);
