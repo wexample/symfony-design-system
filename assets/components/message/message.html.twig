@@ -11,8 +11,13 @@
     {% endif %}
     {% if body is not empty %}
         {#- `html`: a body the caller translated and marked up itself — a path
-            set in bold —, written as it is. -#}
-        <p>{{ options.html|default(false) ? body|raw : body | trans }}</p>
+            set in bold —, written as it is; several paragraphs, a list — an
+            aside of a text —, kept as the blocks they are. -#}
+        {%- if options.html|default(false) and body matches '/<(p|ul|ol|blockquote|h[1-6]|table|figure|div)[\\s>]/' -%}
+            <div class="message--body">{{ body|raw }}</div>
+        {%- else -%}
+            <p>{{ options.html|default(false) ? body|raw : body | trans }}</p>
+        {%- endif -%}
     {% endif %}
     {#- What to do about it, when there is one thing to do: { icon, label, href }. -#}
     {% if options.action is defined and options.action %}

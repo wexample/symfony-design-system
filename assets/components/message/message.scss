@@ -56,3 +56,17 @@
   padding: var(--space-3) var(--space-4);
   box-shadow: none;
 }
+
+// Several paragraphs, a list — an aside of a text —, kept apart as they would
+// be in it.
+.message--body > * {
+  margin: 0;
+}
+
+.message--body > * + * {
+  margin-top: var(--space-2);
+}
+
+.message--body :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}

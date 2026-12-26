@@ -3,8 +3,10 @@
 namespace Wexample\SymfonyDesignSystem\Service;
 
 use League\CommonMark\Environment\Environment;
+use League\CommonMark\Extension\CommonMark\Node\Block\BlockQuote;
 use League\CommonMark\Extension\Table\Table;
 use Twig\Environment as TwigEnvironment;
+use Wexample\SymfonyDesignSystem\Class\Markdown\AlertBlockQuoteRenderer;
 use Wexample\SymfonyDesignSystem\Class\Markdown\DataTableRenderer;
 use Wexample\SymfonyLoader\Rendering\RenderPass;
 use Wexample\SymfonyTemplate\Enum\MarkdownFlavor;
@@ -12,7 +14,8 @@ use Wexample\SymfonyTemplate\Service\MarkdownService;
 
 /**
  * Markdown rendered into the design system: the same conversion as
- * `MarkdownService`, with its tables drawn by `data_table()`.
+ * `MarkdownService`, with its tables drawn by `data_table()` and its alerts
+ * (`> [!NOTE] …`, GitHub's) by the message.
  *
  * A separate service and not a replacement: what goes into a page of an app can
  * carry the design system, what goes into a mail cannot, and the caller is the
@@ -36,9 +39,12 @@ class DesignSystemMarkdownService extends MarkdownService
 
     private readonly DataTableRenderer $tableRenderer;
 
+    private readonly AlertBlockQuoteRenderer $alertRenderer;
+
     public function __construct(TwigEnvironment $twig)
     {
         $this->tableRenderer = new DataTableRenderer($twig, self::TABLE_OPTIONS);
+        $this->alertRenderer = new AlertBlockQuoteRenderer($twig);
     }
 
     public function toHtml(
@@ -49,11 +55,13 @@ class DesignSystemMarkdownService extends MarkdownService
         // One renderer for every conversion, told which page it draws into for
         // the time of this one.
         $this->tableRenderer->setRenderPass($renderPass);
+        $this->alertRenderer->setRenderPass($renderPass);
 
         try {
             return parent::toHtml($markdown, $flavor);
         } finally {
             $this->tableRenderer->setRenderPass(null);
+            $this->alertRenderer->setRenderPass(null);
         }
     }
 
@@ -66,6 +74,13 @@ class DesignSystemMarkdownService extends MarkdownService
         $environment->addRenderer(
             Table::class,
             $this->tableRenderer,
+            10
+        );
+        // Above the quote's own renderer, which draws every quote that is no
+        // alert.
+        $environment->addRenderer(
+            BlockQuote::class,
+            $this->alertRenderer,
             10
         );
     }

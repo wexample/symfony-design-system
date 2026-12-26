@@ -29,6 +29,11 @@
       "description": "Drawn small, its title as plain words: a message among others, a rule beside a field.",
       "default": false
     },
+    "html": {
+      "type": "boolean",
+      "description": "Its body marked up and translated by whoever gives it, written as it is — a path set in bold, several paragraphs or a list when it is an aside of a text.",
+      "default": false
+    },
     "action": {
       "type": ["object", "null"],
       "description": "The one thing to do about it: where it leads, and where it opens there — a panel, a modal — without leaving the page.",

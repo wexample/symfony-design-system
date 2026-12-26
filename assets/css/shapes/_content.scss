@@ -1,4 +1,12 @@
 // Prose written elsewhere — an article, a description, rendered markdown — given spacing, headings and figures.
+//
+// What a theme reading at length sets — a media —, each the system's own
+// unsaid: the text's size and leading (--content-font-size,
+// --content-line-height), the size of its sections' and sub-sections' titles
+// (--content-h2-size, --content-h3-size) and the room before a section
+// (--content-section-space), its links' colour and weight (--content-link-color,
+// --content-link-weight), its bullets' colour (--content-marker-color), a
+// quote's size (--content-quote-font-size).
 @use '../mixins/figure' as figure;
 
 .content {
@@ -8,12 +16,14 @@
   max-width: var(--content-measure, none);
   // Read at length: in the face a set gives prose, the text's unless it parts them.
   font-family: var(--font-family-prose, var(--font-family-base));
-  font-size: var(--font-size-4);
-  line-height: 1.6;
+  font-size: var(--content-font-size, var(--font-size-4));
+  line-height: var(--content-line-height, 1.6);
 
   > * + * { margin-top: var(--space-4); }
   > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
-  > * + :is(h2, h3, h4, h5, h6) { margin-top: var(--space-6); }
+  > * + :is(h3, h4, h5, h6) { margin-top: var(--space-6); }
+  // A section opens with room before it: what sets the text's rhythm.
+  > * + h2 { margin-top: var(--content-section-space, var(--space-6)); }
 
   h1,
   h2,
@@ -28,16 +38,23 @@
   }
 
   h1 { font-size: var(--font-size-7); }
-  h2 { font-size: var(--font-size-6); }
-  h3 { font-size: var(--font-size-5); }
+  h2 { font-size: var(--content-h2-size, var(--font-size-6)); }
+  h3 { font-size: var(--content-h3-size, var(--font-size-5)); }
   h4 { font-size: var(--font-size-4); }
   h5 { font-size: var(--font-size-3); }
   h6 { font-size: var(--font-size-3); }
 
+  // The smallest titles read as part of the text — a bold line opening what
+  // follows —, in its face rather than the titles'.
+  :is(h4, h5, h6) { font-family: var(--font-family-prose, var(--font-family-base)); }
+
   a {
-    color: inherit;
-    font-weight: var(--font-weight-strong);
+    color: var(--content-link-color, inherit);
+    font-weight: var(--content-link-weight, var(--font-weight-strong));
+    // Underlined still, finely: in a text, the one place a link must be told
+    // from the words around it otherwise than by its colour.
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-decoration-color: var(--neutral-7);
     text-underline-offset: 0.2em;
     text-underline-position: under;
@@ -74,16 +91,22 @@
   ul { list-style: disc; }
   ol { list-style: decimal; }
 
+  li::marker { color: var(--content-marker-color, currentColor); }
+
   li > ul,
   li > ol {
     margin-top: var(--space-2);
     list-style: circle;
   }
 
+  // A quote — an alert is a message, drawn by markdown_ds —: set apart by the
+  // accent's bar and its italics, in the text's own ink, its words read as
+  // they are rather than greyed out.
   blockquote {
+    margin-inline: 0;
     border-inline-start: 3px solid var(--accent-9);
     padding-inline-start: var(--space-4);
-    color: var(--text-color-muted);
+    font-size: var(--content-quote-font-size, inherit);
     font-style: italic;
   }
 
@@ -130,10 +153,21 @@
 
   @include figure.figure-styles;
 
+  // A pause rather than a cut: a short stroke of the accent in the middle of
+  // the line, room above and below.
   hr {
+    width: var(--space-7);
+    height: 3px;
+    margin: var(--space-6) auto;
     border: none;
-    border-top: 1px solid var(--neutral-7);
+    border-radius: var(--radius-pill);
+    background: var(--accent-9);
   }
+
+  // An aside of the text (an alert, markdown_ds's message), a step away from
+  // what is around it.
+  > .message { margin-block: var(--space-5); }
+
 
   &--media {
     display: grid;
