@@ -19,11 +19,6 @@
   font-size: var(--content-font-size, var(--font-size-4));
   line-height: var(--content-line-height, 1.6);
 
-  > * + * { margin-top: var(--space-4); }
-  > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
-  > * + :is(h3, h4, h5, h6) { margin-top: var(--space-6); }
-  // A section opens with room before it: what sets the text's rhythm.
-  > * + h2 { margin-top: var(--content-section-space, var(--space-6)); }
 
   h1,
   h2,
@@ -47,6 +42,14 @@
   // The smallest titles read as part of the text — a bold line opening what
   // follows —, in its face rather than the titles'.
   :is(h4, h5, h6) { font-family: var(--font-family-prose, var(--font-family-base)); }
+
+  // The room between its blocks, after the titles' own rules — their margin
+  // taken off —, so it is what holds: equal in weight, the later wins.
+  > * + * { margin-top: var(--space-4); }
+  > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
+  > * + :is(h3, h4, h5, h6) { margin-top: var(--space-6); }
+  // A section opens with room before it: what sets the text's rhythm.
+  > * + h2 { margin-top: var(--content-section-space, var(--space-6)); }
 
   a {
     color: var(--content-link-color, inherit);
