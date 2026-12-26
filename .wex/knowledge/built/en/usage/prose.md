@@ -1,8 +1,7 @@
 A text read at length — an article, a page of documentation — is written in
 markdown and drawn by `markdown_ds` inside `.content`: the conversion every
-markdown gets, with what the design system adds to it. What follows is the
-vocabulary a text is written in, the one an import writes into and an author
-uses; nothing of it needs html.
+markdown gets, with what the design system adds to it — standard markdown and
+GitHub's alerts, nothing of an application's own.
 
 ## The text
 
@@ -16,13 +15,7 @@ A quotation is a plain quote, set apart by the accent's bar:
 > A quotation set apart, which stops the eye in the middle of the reading.
 ```
 
-A pause within a part is a rule: three dots in the middle of the line. A rule
-right before a title or a part's band, or at either end of the text, says
-nothing the structure does not, and is not drawn — an import may leave it out.
-
-```markdown
----
-```
+A rule (`---`) is a thin line across the text.
 
 ## Asides
 
@@ -42,31 +35,13 @@ line its title, what follows its body:
 > What follows the first line is its body: paragraphs, a list.
 ```
 
-## What to read next
+## An application's own words
 
-`> [!SEE]` and its links: each link a card of the design system's
-(`block--link`), « Read also » over what it says. Several links, several cards.
-
-```markdown
-> [!SEE]
-> [Another article to read next](/fr/articles/another-article)
-> [And a second one](/fr/articles/a-second-one)
-```
-
-## A part's band
-
-`> [!CHAPTER]` opens a part of a long text: a band on the accent's ground, its
-title large in the titles' face, what follows under it. It sets the rhythm of
-the text part after part, where a section's title sets it within a part.
-
-```markdown
-> [!CHAPTER] New tools, new logics… but always the same aims?
-> A sentence saying what the part is about.
-```
-
-What belongs to the site rather than to a text — a call to subscribe to a
-newsletter, a dossier put forward — is no markdown: the page drawing the text
-puts it there.
+What is particular to one application — a kind of aside it alone writes, a
+band of its own — is no word of the system's. The application extends the
+service (`DesignSystemMarkdownService`), registers its renderer above the
+system's in `configureEnvironment()` — returning nothing for what it leaves,
+which the system then draws —, and gives its templates a filter of its own.
 
 ## The theme
 
