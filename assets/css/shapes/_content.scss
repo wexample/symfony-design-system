@@ -8,6 +8,8 @@
 // --content-link-weight), its bullets' colour (--content-marker-color), a
 // quote's size (--content-quote-font-size).
 @use '../mixins/figure' as figure;
+// What to read next is drawn as the block's link cards (markdown_ds's `[!SEE]`).
+@use 'block';
 
 .content {
   // Its lines held to a length read without losing the line (--content-measure,
@@ -23,7 +25,7 @@
   > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
   > * + :is(h3, h4, h5, h6) { margin-top: var(--space-6); }
   // A section opens with room before it: what sets the text's rhythm.
-  > * + h2 { margin-top: var(--content-section-space, var(--space-6)); }
+  > * + :is(h2, .content--chapter) { margin-top: var(--content-section-space, var(--space-6)); }
 
   h1,
   h2,
@@ -153,15 +155,68 @@
 
   @include figure.figure-styles;
 
-  // A pause rather than a cut: a short stroke of the accent in the middle of
-  // the line, room above and below.
+  // A pause within a part rather than a cut: three dots in the middle of the
+  // line, in the accent, room above and below — the press's and the book's
+  // own sign. Before a title or a part's band, or at either end of the text,
+  // it says nothing the structure does not: not drawn.
   hr {
-    width: var(--space-7);
-    height: 3px;
-    margin: var(--space-6) auto;
+    height: auto;
+    margin: var(--space-6) 0;
+    overflow: visible;
     border: none;
-    border-radius: var(--radius-pill);
+    color: var(--accent-9);
+    text-align: center;
+
+    &::before {
+      content: '· · ·';
+      font-size: var(--font-size-5);
+      letter-spacing: 0.5em;
+    }
+  }
+
+  > hr:is(:first-child, :last-child, :has(+ :is(h1, h2, h3, .content--chapter))) {
+    display: none;
+  }
+
+  // What to read next (markdown_ds's `[!SEE]`): the block's link cards, one
+  // per link, « Read also » over what they lead to.
+  > .content--see-list {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: var(--space-5);
+  }
+
+  // A card, not a link of the text: none of its colour nor its underline.
+  .content--see {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+
+  .content--see .block--link-title {
+    font-family: var(--font-family-heading);
+    text-decoration: none;
+  }
+
+  // A part's band (markdown_ds's `[!CHAPTER]`): the accent's ground, its title
+  // in large in the titles' face, what follows under it — the rhythm of a long
+  // text, part after part.
+  > .content--chapter {
+    padding: var(--space-6);
+    border-radius: var(--radius-box);
     background: var(--accent-9);
+    color: var(--accent-contrast);
+
+    > * { margin: 0; }
+    > * + * { margin-top: var(--space-3); }
+  }
+
+  .content--chapter-title {
+    font-family: var(--font-family-heading);
+    font-size: var(--content-h2-size, var(--font-size-6));
+    font-weight: var(--font-weight-bold);
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
   // An aside of the text (an alert, markdown_ds's message), a step away from

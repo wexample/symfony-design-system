@@ -222,6 +222,8 @@ en:
       share: Share
       copied: 'Link copied'
       failed: 'Could not copy the link'
+    see:
+      label: 'Read also'
 
 ar:
   frontend:
@@ -1773,6 +1775,8 @@ fr:
       share: Partager
       copied: 'Lien copié'
       failed: 'Copie du lien impossible'
+    see:
+      label: 'Lire aussi'
 
 he:
   frontend:
