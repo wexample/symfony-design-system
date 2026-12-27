@@ -2,23 +2,16 @@
 import DataTable from "../../../data-table/data-table.vue";
 import Pagination from "../../../pagination/pagination.vue";
 import AbstractEntityCollectionVueMixin from "../../../../js/Vue/AbstractEntityCollectionVueMixin";
+import AbstractEntityCollectionQueryVueMixin from "../../../../js/Vue/AbstractEntityCollectionQueryVueMixin";
 import DateService from "@wexample/symfony-loader/js/Services/DateService";
-import { sortToQuery } from "../../../../js/Helper/SortHelper";
-import { uiStateGet, uiStateSet } from "../../../../js/Helper/UiStateHelper";
 
 export default {
   template: "#vue-template-wexample-symfony-design-system-bundle-vue-collection-table-abstract-entity-table",
 
-  mixins: [AbstractEntityCollectionVueMixin],
+  // The collection read, and what the reader asks of it — its search, its
+  // filters, its order, kept (AbstractEntityCollectionQueryVueMixin).
+  mixins: [AbstractEntityCollectionVueMixin, AbstractEntityCollectionQueryVueMixin],
 
-  props: {
-    // What the page narrows the collection to, sent along with the query: an
-    // establishment, a patient — keys the api declares.
-    filters: {
-      type: Object,
-      default: () => ({})
-    }
-  },
   components: {
     DataTable,
     Pagination
@@ -47,25 +40,6 @@ export default {
       pagesAtFoot: false,
       // Set to null to fetch the whole collection in a single request.
       pageLength: 10,
-      // A search box above the rows, its words sent to the api as `search`.
-      searchable: false,
-      searchPlaceholder: '',
-      // How many the api holds in all, above the rows.
-      showCount: false,
-      // The order the list opens on: { key, direction }, the key a `sortable`
-      // column's `sortKey` (or `key`). Sent to the api as `sort`, `-key` when
-      // it runs down — the api must allow that key.
-      defaultSort: null,
-      sort: null,
-      search: '',
-      // Words typed in a row make one request, once the typing pauses.
-      searchDelayMs: 300,
-      searchTimer: null,
-      // Menus in the table's bar the reader narrows the list with,
-      // `{ key, label, options: [{ value, label }], multiple }`: what they hold
-      // is sent to the api with the query, under each filter's key.
-      barFilters: [],
-      barFilterValues: {},
       // Rows set in runs under a heading — a family's strategies —: the
       // heading of each entity (`groupBy(entity)`), drawn where it changes
       // and again at the head of a page. The api orders the runs first
@@ -106,11 +80,6 @@ export default {
 
   created() {
     this.columns = this.processColumns(this.getColumnsConfiguration());
-    this.restoreTableState();
-  },
-
-  beforeUnmount() {
-    clearTimeout(this.searchTimer);
   },
 
   methods: {
@@ -216,77 +185,22 @@ export default {
       return [];
     },
 
-    // Where the table's state is kept — its order, its filters, its page —, so
-    // the reader finds the list as they left it: a key of the interface's
-    // state (`ui_state`, kept in the session), or null to keep nothing.
-    getStateKey() {
-      return null;
+    getStateNamespace() {
+      return 'table';
     },
 
-    restoreTableState() {
-      const key = this.getStateKey();
-      if (!key) {
-        return;
-      }
+    // Its runs first when it groups its rows (`groupSort`), then the order
+    // the reader asks.
+    getCollectionSort() {
+      const asked = AbstractEntityCollectionQueryVueMixin.methods.getCollectionSort.call(this);
 
-      const state = uiStateGet(this.app, `ui.table.${key}`, null);
-      if (state) {
-        this.sort = state.sort ?? this.sort;
-        // A filter the kept state does not name — one added since — keeps
-        // the table's default.
-        this.barFilterValues = { ...this.barFilterValues, ...(state.filters ?? {}) };
-        this.page = state.page ?? this.page;
-      }
-
-      this.$watch(
-        () => ({ sort: this.sort, filters: this.barFilterValues, page: this.page }),
-        (value) => uiStateSet(this.app, `ui.table.${key}`, value),
-        { deep: true }
-      );
+      return this.groupBy && this.groupSort
+        ? [this.groupSort, asked].filter(Boolean).join(',')
+        : asked;
     },
 
     getCollectionQuery() {
-      // A filter of several values goes as one, its values joined by commas.
-      const barFilters = Object.fromEntries(Object.entries(this.barFilterValues ?? {})
-        .map(([key, value]) => [key, Array.isArray(value) ? value.join(',') : value]));
-      const query = { ...this.filters, ...barFilters };
-      const asked = sortToQuery(this.sort ?? this.defaultSort);
-      const sort = this.groupBy && this.groupSort
-        ? [this.groupSort, asked].filter(Boolean).join(',')
-        : asked;
-
-      if (this.search.trim()) {
-        query.search = this.search.trim();
-      }
-
-      if (sort) {
-        query.sort = sort;
-      }
-
-      return query;
-    },
-
-    // A new order or a new search reads the list again from its first page:
-    // the page the reader was on is not the same page anymore.
-    onSortChange(sort) {
-      this.sort = sort;
-      this.page = 0;
-      this.refreshEntitiesCollection();
-    },
-
-    onBarFilterValuesChange(values) {
-      this.barFilterValues = values;
-      this.page = 0;
-      this.refreshEntitiesCollection();
-    },
-
-    onSearchChange(search) {
-      clearTimeout(this.searchTimer);
-      this.searchTimer = setTimeout(() => {
-        this.search = search;
-        this.page = 0;
-        this.refreshEntitiesCollection();
-      }, search ? this.searchDelayMs : 0);
+      return this.getCollectionQueryFromBar();
     }
   }
 };

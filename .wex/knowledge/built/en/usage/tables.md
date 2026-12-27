@@ -238,8 +238,8 @@ ticked keys posted to the action's `href`, with the page's token.
 
 ## The other readings of a collection
 
-The same mixin, the same three ways of keeping up, and two shapes beside the table for
-what a table fits badly. `abstract-entity-bar-list` reads one line per row — a title, what
+The same mixin, the same three ways of keeping up, and shapes beside the table for what a
+table fits badly. `abstract-entity-bar-list` reads one line per row — a title, what
 qualifies it, an icon, where it leads — for what has a name rather than figures.
 `abstract-entity-console` reads one line per event, as they arrive: what a run writes of
 itself, what a job answered. Monospace, one notch down, a tone on the kind and that is all;
@@ -252,6 +252,17 @@ the api sorted oldest first, the console standing at its foot. Where more is pas
 « Loading… » as a terminal would, and the next part is read as that edge is scrolled to — or
 at once while the lines do not fill the room —; once there is none, « - End - » says the last
 line is the last.
+
+`abstract-entity-timeline` reads one item of the timeline per entity — a journal, a log of
+decisions, the events of a record: what is read at length rather than compared. It asks the
+api as a table does — words searched, filters of its bar, order, page, kept under
+`getStateKey()` —, through the same mixin (`AbstractEntityCollectionQueryVueMixin`), the
+table and the timeline differing only in what they draw. A subclass says what an item reads
+in `getTimelineItem(entity)` — `{ title, meta, icon, tone, state, text, markdown, links,
+actions, class }`: `markdown` drawn as prose with nothing in it let through to run, `links`
+markers leading elsewhere, `actions` the items of a menu (`usage/table-row-actions`) — opened
+in a modal, posted with the page's token —, `state: 'muted'` for what no longer holds. What
+it draws besides under an item fills its template's `entity_timeline_item` block.
 
 ## Two versions of a text
 

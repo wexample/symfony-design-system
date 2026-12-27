@@ -1,0 +1,91 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
+
+{%- block vue_config -%}
+    {{ parent() }}
+    {{ trans_js(render_pass, 'WexampleSymfonyDesignSystemBundle.common.system::frontend.*') }}
+{%- endblock -%}
+
+{%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/filter-bar') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/marker') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/pagination') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/search-input') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/spinner') -}}
+{%- endblock -%}
+
+{%- block vue_body -%}
+    <div class="entity-timeline stack--vertical">
+        {#- What the reader asks of it: its words, its filters, how many in all,
+            the pages above once the list is long — the bar of a table. -#}
+        <div v-if="hasBar || hasPaginationAt('top')" class="entity-timeline--bar cluster">
+            <search-input
+                    v-if="searchable"
+                    :model-value="search"
+                    :placeholder="searchPlaceholder || transCollection('search')"
+                    :label="transCollection('search')"
+                    @update:model-value="onSearchChange"
+            ></search-input>
+            <filter-bar
+                    v-if="barFilters.length"
+                    :filters="barFilters"
+                    :model-value="barFilterValues"
+                    @update:model-value="onBarFilterValuesChange"
+            ></filter-bar>
+            <div class="entity-timeline--bar-end cluster">
+                <span v-if="showCount" class="entity-timeline--total">[[ transCollection('total', { '%count%': total }) ]]</span>
+                <pagination
+                        v-if="hasPaginationAt('top')"
+                        v-bind="paginationProps"
+                        @change="goToPage"
+                ></pagination>
+            </div>
+        </div>
+
+        <div v-if="isLoading && !items.length" class="empty">
+            <spinner size="sm" :label="resolvedLoadingLabel"></spinner>
+        </div>
+        <div v-else-if="!items.length" class="empty">[[ resolvedEmptyLabel ]]</div>
+
+        <ol v-else class="timeline" :aria-busy="isLoading ? 'true' : 'false'">
+            <li v-for="item in items" :key="item.key" :class="itemClasses(item)">
+                <span v-if="item.icon" class="timeline--marker" aria-hidden="true" v-html="iconHtml(item.icon)"></span>
+                <span v-else class="timeline--marker" aria-hidden="true"></span>
+                <div class="timeline--content">
+                    <div class="entity-timeline--head">
+                        <div class="timeline--title">[[ item.title ]]</div>
+                        <div v-if="item.actions.length" class="entity-timeline--actions">
+                            <ds-button
+                                    v-for="(action, index) in item.actions"
+                                    :key="index"
+                                    icon-only
+                                    shape="action"
+                                    :icon="action.icon"
+                                    :label="action.label"
+                                    @click="runAction(action)"
+                            ></ds-button>
+                        </div>
+                    </div>
+                    <div v-if="item.meta" class="timeline--meta">[[ item.meta ]]</div>
+                    <div v-if="item.links.length" class="cluster">
+                        <a v-for="(link, index) in item.links" :key="index" :href="link.href || null" class="entity-timeline--link">
+                            <marker :tone="link.tone || 'neutral'" :glyph="link.icon" :label="link.label" compact></marker>
+                        </a>
+                    </div>
+                    <p v-if="item.text">[[ item.text ]]</p>
+                    <div v-if="item.html" class="content" v-html="item.html"></div>
+                    {#- What a timeline draws of its own under an item: its
+                        template fills this block, the item and its entity at
+                        hand. -#}
+                    {%- block entity_timeline_item -%}{%- endblock -%}
+                </div>
+            </li>
+        </ol>
+
+        <pagination
+                v-if="hasPaginationAt('bottom')"
+                v-bind="paginationProps"
+                @change="goToPage"
+        ></pagination>
+    </div>
+{%- endblock -%}

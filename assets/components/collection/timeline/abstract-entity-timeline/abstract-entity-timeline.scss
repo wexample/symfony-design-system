@@ -1,0 +1,52 @@
+@use '../../../../css/shapes/timeline';
+@use '../../../../css/shapes/stack';
+@use '../../../../css/shapes/cluster';
+@use '../../../../css/shapes/content';
+@use '../../../../css/shapes/empty';
+@use '../../../../css/shapes/action-icon';
+@use '../../../marker/marker';
+@use '../../../pagination/pagination';
+@use '../../../filter-bar/filter-bar';
+@use '../../../../css/shapes/form/base';
+@use '../../../../css/shapes/form/addon';
+@use '../../../../css/shapes/form/filter';
+@use '../../../button/button';
+
+// The bar asking the collection, its count and pages pushed to its end, as a
+// table's.
+.entity-timeline--bar-end {
+  margin-inline-start: auto;
+}
+
+.entity-timeline--total {
+  color: var(--text-color-muted);
+  font-size: var(--font-size-2);
+  white-space: nowrap;
+}
+
+// The title and what is done to the item, on one line.
+.entity-timeline--head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+
+  > .timeline--title {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.entity-timeline--actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--space-1);
+}
+
+.entity-timeline--link {
+  text-decoration: none;
+}
+
+// What no longer holds — replaced, withdrawn — reads behind the rest.
+.timeline--item.is-muted > .timeline--content {
+  opacity: 0.6;
+}
