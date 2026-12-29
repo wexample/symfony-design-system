@@ -83,6 +83,12 @@ export default {
     zoneSizing: {
       type: Function,
       default: null
+    },
+    // `(zone) => boolean`, or a promise of it: asked before a zone is closed
+    // from its bar, which stays when it answers false.
+    beforeClose: {
+      type: Function,
+      default: null
     }
   },
 
@@ -250,12 +256,16 @@ export default {
       return this.zoneMenu ? this.zoneMenu(zone, items, this) : items;
     },
 
-    onMenuSelect(zone, item) {
+    async onMenuSelect(zone, item) {
       if (item.value === ZONE_TILING_ACTION_SPLIT_H) {
         this.split(zone.id, ZONE_TILING_SPLIT_H);
       } else if (item.value === ZONE_TILING_ACTION_SPLIT_V) {
         this.split(zone.id, ZONE_TILING_SPLIT_V);
       } else if (item.value === ZONE_TILING_ACTION_CLOSE) {
+        if (this.beforeClose && !(await this.beforeClose(zone))) {
+          return;
+        }
+
         this.close(zone.id);
       } else {
         item.run?.(zone, this);
