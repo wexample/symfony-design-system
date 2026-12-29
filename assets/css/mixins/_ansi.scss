@@ -1,0 +1,18 @@
+// The eight colours a program asks a terminal for, read off the palette: the
+// step that reads as text on the page (11), so an output is legible in light as
+// in dark. Black and white are the inks of the page, the quiet one and the
+// plain one — taken at their word, one of the two would vanish into the ground.
+//
+// For whatever shows what a shell printed, read back or live.
+$ansi-names: ('black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white');
+
+@mixin ansi-colors {
+  --ansi-black: var(--text-color-subtle);
+  --ansi-red: var(--cat-ruby-11);
+  --ansi-green: var(--cat-grass-11);
+  --ansi-yellow: var(--cat-sunflower-11);
+  --ansi-blue: var(--cat-blue-jeans-11);
+  --ansi-magenta: var(--cat-lavender-11);
+  --ansi-cyan: var(--cat-aqua-11);
+  --ansi-white: var(--text-color-default);
+}
