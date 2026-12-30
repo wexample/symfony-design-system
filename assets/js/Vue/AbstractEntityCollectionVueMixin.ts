@@ -35,6 +35,9 @@ const AbstractEntityCollectionVueMixin = {
       // Read backwards, which page is the topmost one displayed. Null until the
       // first read, since that is what says how many pages there are.
       oldestLoadedPage: null,
+      // And which one was the last when it was last read: the collection grown
+      // since, others may have come after it.
+      newestLoadedPage: null,
       // Read as it grows, how many pages are held from the first one on.
       appendedPagesCount: 1,
       pagination: null,
@@ -196,6 +199,7 @@ const AbstractEntityCollectionVueMixin = {
     async reloadEntitiesCollection() {
       this.entities = [];
       this.oldestLoadedPage = null;
+      this.newestLoadedPage = null;
       this.appendedPagesCount = 1;
       this.pagination = null;
 
@@ -213,7 +217,7 @@ const AbstractEntityCollectionVueMixin = {
         // is the only way to ask for the freshest slice without first asking how
         // many there are.
         const result = reversed
-          ? await this.fetchEntitiesPage(-1)
+          ? await this.fetchLastPages()
           : await this.fetchHeldEntities();
 
         this.pagination = result.pagination;
@@ -236,6 +240,23 @@ const AbstractEntityCollectionVueMixin = {
       if (!reversed) {
         await this.clampPageToAvailableResults();
       }
+    },
+
+    // The last page, and before it what the one last read was given since and
+    // the pages begun between: only the last one asked for, the rows that
+    // filled the others would be missing for good.
+    async fetchLastPages() {
+      const result = await this.fetchEntitiesPage(-1);
+      const last = result.pagination.page;
+      const missed = [];
+
+      for (let page = this.newestLoadedPage ?? last; page < last; page++) {
+        missed.push(...(await this.fetchEntitiesPage(page)).items);
+      }
+
+      this.newestLoadedPage = last;
+
+      return { ...result, items: [...missed, ...result.items] };
     },
 
     // Refreshing a collection read backwards must not throw away the pages the
