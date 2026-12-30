@@ -1,0 +1,34 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
+
+{%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-menu') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/progress-bar') -}}
+{%- endblock -%}
+
+{%- block vue_body -%}
+    <div class="chat-status">
+        <template v-for="item in shownItems" :key="item.key">
+            <progress-bar
+                    v-if="isGauge(item)"
+                    size="compact"
+                    :type="gaugeType(item)"
+                    :label="item.label"
+                    :current="item.value"
+                    :total="item.max"
+                    :title="gaugeTitle(item)"
+                    show-value
+            ></progress-bar>
+            {#- Opened upwards: it stands at the foot of what holds it. -#}
+            <button-menu
+                    v-else-if="isChoosable(item)"
+                    :label="choiceLabel(item)"
+                    :items="choiceMenu(item)"
+                    :attr="{ title: item.label, 'aria-label': `${item.label}: ${choiceLabel(item)}` }"
+                    button-class="button--flat button--compact chat-status--choice"
+                    menu-vertical="top"
+                    @select="choose(item, $event)"
+            ></button-menu>
+            <span v-else class="chat-status--text" :title="item.label">[[ choiceLabel(item) ]]</span>
+        </template>
+    </div>
+{%- endblock -%}

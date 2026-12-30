@@ -1,0 +1,17 @@
+# Declares `chat-status` to the design system registry.
+# Seeded from a scan of the assets; kept by hand from here on.
+# formats, per format — whose move it is next:
+#   true            it is there, nothing is owed
+#   todo — a note   it is wanted and missing, someone should build it
+#   a sentence      it does without on purpose, and this is why
+#   left out        nobody has ruled yet, and the check will name it
+description: "The line at the foot of a conversation saying where it stands and how its next messages are answered: gauges — a memory filling up — and choices — a model, an effort —, named by whoever holds it."
+formats:
+  style: true
+  vue: true
+  template: "client-side by nature: it only makes sense inside a vue tree"
+  script: "its behaviour is the vue component's"
+  schema: todo
+  ai: todo
+  react: todo
+  flutter: todo

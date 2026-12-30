@@ -2,6 +2,7 @@
 import AbstractEntityThread from "../../thread/abstract-entity-thread/abstract-entity-thread.vue";
 import AbstractEntityCollectionVueMixin from "../../../../js/Vue/AbstractEntityCollectionVueMixin";
 import DsButton from "../../../button/button.vue";
+import ChatStatus from "../../../chat-status/chat-status.vue";
 import Composer from "../../../composer/composer.vue";
 
 // The chats open in the page, whatever draws them: one conversation may be
@@ -35,6 +36,7 @@ export default {
   template: "#vue-template-wexample-symfony-design-system-bundle-vue-collection-chat-abstract-entity-chat",
 
   components: {
+    ChatStatus,
     Composer,
     DsButton
   },
@@ -83,6 +85,9 @@ export default {
       }));
     },
 
+    statusItems() {
+      return this.getStatusItems();
+    }
   },
 
   mounted() {
@@ -104,6 +109,17 @@ export default {
     getComposerActions() {
       return [];
     },
+
+    // Where the conversation stands and how its next messages are answered —
+    // a memory filling up, a model, an effort —, at its foot: the gauges and
+    // the choices chat-status reads (`items`). None by default.
+    getStatusItems() {
+      return [];
+    },
+
+    // One of these choices made: whoever answers is told, the value shown
+    // staying the one getStatusItems() gives.
+    onStatusChange() {},
 
     // Whether files can go with a message — a paperclip by the send button,
     // files dropped on the composer —, handed to postMessage(content, files).

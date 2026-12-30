@@ -4,6 +4,7 @@
 // parts stand alone each; this is only how they are held together.
 @use './thread';
 @use './composer';
+@use '../../components/chat-status/chat-status';
 // The bar above the thread is the toolbar shape.
 @use './toolbar';
 
@@ -28,5 +29,8 @@
     padding: var(--space-3) var(--space-4);
     border-top: 1px solid var(--surface-shell);
   }
+  // Under the composer, in its room.
+  > .chat-status {
+    padding: 0 var(--space-4) var(--space-2);
+  }
 }
-

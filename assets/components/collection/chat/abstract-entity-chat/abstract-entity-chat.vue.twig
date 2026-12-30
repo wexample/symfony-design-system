@@ -9,6 +9,7 @@
     {{ parent() }}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/composer') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/chat-status') -}}
 {%- endblock -%}
 
 {%- block vue_body -%}
@@ -40,5 +41,7 @@
             <template #panel>{%- block chat_composer_panel -%}{%- endblock -%}</template>
         </composer>
         {%- endblock -%}
+
+        <chat-status v-if="statusItems.length" :items="statusItems" @change="onStatusChange"></chat-status>
     </div>
 {%- endblock -%}
