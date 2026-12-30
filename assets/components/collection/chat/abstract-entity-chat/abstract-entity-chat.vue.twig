@@ -17,6 +17,7 @@
     <div class="chat" data-agent="false">
         {{ block('thread') }}
 
+        {%- block chat_composer -%}
         {#- What writes to the conversation: the composer, handed what the
             chat lets be done besides, and sending through it. -#}
         {#- Not an agent's to write in: a chat speaks for the person. -#}
@@ -38,5 +39,6 @@
                 by default. -#}
             <template #panel>{%- block chat_composer_panel -%}{%- endblock -%}</template>
         </composer>
+        {%- endblock -%}
     </div>
 {%- endblock -%}
