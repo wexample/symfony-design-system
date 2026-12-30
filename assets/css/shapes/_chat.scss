@@ -33,4 +33,9 @@
   > .chat-status {
     padding: 0 var(--space-4) var(--space-2);
   }
+
+  // Under what is said in the composer's place, which leaves no room.
+  > :not(.composer) + .chat-status {
+    padding-block-start: var(--space-2);
+  }
 }
