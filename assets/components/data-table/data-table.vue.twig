@@ -191,7 +191,10 @@
                 >
             </td>
             <template v-if="isGroupRow(row)">
-                <th class="table--cell table--cell--group" :colspan="getEmptyColspan()" scope="colgroup">[[ row.group ]]</th>
+                <th class="table--cell table--cell--group" :colspan="getEmptyColspan()" scope="colgroup">
+                    <a v-if="row.href" class="table--group-link" :href="row.href">[[ row.group ]]</a>
+                    <template v-else>[[ row.group ]]</template>
+                </th>
             </template>
             <template v-else-if="$slots.row">
                 <slot name="row" v-bind="{ row, columns }"></slot>

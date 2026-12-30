@@ -335,9 +335,11 @@ export default {
     // filters when it narrows them itself, in its own order when it sorts them
     // — the whole list, so that the pages cut it after.
     shownRows() {
-      let rows = this.filterRows
-        ? (this.rows || []).filter((row) => this.isGroupRow(row) || filterMatches(row, this.resolvedFilterValues))
-        : (this.rows || []);
+      let rows = this.rows || [];
+
+      if (this.filterRows && this.hasFilterValues()) {
+        rows = this.dropEmptyGroups(rows.filter((row) => this.isGroupRow(row) || filterMatches(row, this.resolvedFilterValues)));
+      }
 
       if (this.searchable && this.searchRows && this.search.trim()) {
         rows = this.dropEmptyGroups(rows.filter((row) => this.isGroupRow(row) || this.rowMatchesSearch(row)));
@@ -500,7 +502,8 @@ export default {
 
   methods: {
     // A row carrying only a group is the line between two runs of rows, given
-    // a word: it spans the table and names what follows.
+    // a word: it spans the table and names what follows, and leads there when
+    // the group has a page of its own (`href`).
     isGroupRow(row) {
       return Boolean(row) && row.group !== undefined;
     },
@@ -718,8 +721,12 @@ export default {
     isFilteredEmpty() {
       return !this.hasRows() && (
         (this.searchable && this.search.trim() !== '')
-        || this.filters.some((filter) => filterSelected(this.resolvedFilterValues, filter.key).length > 0)
+        || this.hasFilterValues()
       );
+    },
+
+    hasFilterValues() {
+      return this.filters.some((filter) => filterSelected(this.resolvedFilterValues, filter.key).length > 0);
     },
 
     clearFilters() {

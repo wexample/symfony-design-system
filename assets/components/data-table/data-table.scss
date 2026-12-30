@@ -429,6 +429,16 @@
   background: var(--surface-1);
 }
 
+.table--group-link {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text-color-default);
+    text-decoration: underline;
+  }
+}
 
 .table tbody tr:last-child .table--cell {
   border-bottom: 0;

@@ -261,6 +261,22 @@ test('a group heading with none of its rows found goes too', () => {
   assert.deepEqual(vm.shownRows.map((row: any) => row.group ?? row.id), ['South', 4]);
 });
 
+test('a group heading a filter empties goes too, and stays while none is set', () => {
+  const { vm } = mount({
+    rows: [{ group: 'Empty' }, { group: 'North' }, ...people().slice(0, 2), { group: 'South' }, ...people().slice(2)],
+    columns: [NAME, CITY],
+    filters: [{ key: 'city', label: 'City', options: [] }],
+    filterRows: true,
+    app: {},
+  });
+
+  assert.equal(vm.shownRows.length, 7);
+
+  vm.setFilterValues({ city: 'Angers' });
+
+  assert.deepEqual(vm.shownRows.map((row: any) => row.group ?? row.id), ['South', 4]);
+});
+
 test('without the option, a table holds no search', () => {
   const { vm } = mount({ rows: people(), columns: [NAME, CITY], app: {} });
 

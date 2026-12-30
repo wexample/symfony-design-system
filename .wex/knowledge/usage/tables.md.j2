@@ -14,7 +14,9 @@ the row's line — the compact `progress-bar`),
 `file-path` component, `file_path()` in twig), `code` (an identifier — a reference, an
 order number — in the mono face, never broken), `number` (a figure, see below), or nothing
 for the value as text. A row
-carrying only `{ group: 'Label' }` is the line between two runs of rows.
+carrying only `{ group: 'Label' }` is the line between two runs of rows; with an `href`, its
+label leads to the page of the group. Narrowed by a search or a filter, a vue table drops the
+groups left with no row.
 
 A table stands on the page, never inside a block: no `block--card` around it, no table in a card's body. Its title is a heading of the page above it (`h2`), its bar and its pagination its own; a table with too many columns for the room beside another block gets a section of its own rather than a card to squeeze into.
 

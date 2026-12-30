@@ -145,10 +145,13 @@
     {% else %}
         {% for row in rows %}
             {#- A row carrying only a group is the line between two runs of rows,
-                given a word: it spans the table and names what follows. -#}
+                given a word: it spans the table and names what follows, and
+                leads there when the group has a page of its own (`href`). -#}
             {% if row.group is defined %}
             <tr class="table--row table--row--group">
-                <th class="table--cell table--cell--group" colspan="{{ columns_count }}" scope="colgroup">{{ row.group }}</th>
+                <th class="table--cell table--cell--group" colspan="{{ columns_count }}" scope="colgroup">
+                    {%- if row.href|default(null) -%}<a class="table--group-link" href="{{ row.href }}">{{ row.group }}</a>{%- else -%}{{ row.group }}{%- endif -%}
+                </th>
             </tr>
             {% else %}
             {#- A row is pressed as a link only when the table says where rows
