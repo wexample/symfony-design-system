@@ -191,6 +191,8 @@
 {% set menu_align = options.menu_align|default('left') %}
 {% set menu_vertical = options.menu_vertical|default('bottom') %}
 {% set items_align = options.items_align|default('left') %}
+{#- `compact`: a word of the line it stands in, its panel as tight. -#}
+{% set size = options.size|default(null) %}
 {% set wrapper_class = options.wrapper_class|default('') %}
 {% set wrapper_attr = options.wrapper_attr|default({}) %}
 {% set button_attr = options.attr|default({}) %}
@@ -209,7 +211,7 @@
     button is split: its body does the action, a caret stuck to its end opens
     the menu, and only the caret does. -#}
 {% set action = options.action|default(null) %}
-<div class="button-menu{% if action %} button-menu--split{% endif %}{% if wrapper_class %} {{ wrapper_class }}{% endif %}"
+<div class="button-menu{% if size %} button-menu--{{ size }}{% endif %}{% if action %} button-menu--split{% endif %}{% if wrapper_class %} {{ wrapper_class }}{% endif %}"
      {{ component_render_tag_attributes(wrapper_attr) }}>
     {%- if action -%}
         {%- set action_class = 'button button-menu--action' ~ (options.class is defined ? ' ' ~ options.class : '') -%}

@@ -114,6 +114,11 @@
       "additionalProperties": false,
       "default": null
     },
+    "size": {
+      "enum": ["compact", null],
+      "description": "`compact`: a word of the line it stands in — a status line, the foot of a panel —, its panel packed as tight.",
+      "default": null
+    },
     "menu_align": {
       "enum": ["left", "right"],
       "description": "Which edge of the button the panel hangs from.",

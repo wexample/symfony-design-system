@@ -1,3 +1,7 @@
+## A menu in a line of text
+
+`size: 'compact'` makes a `button-menu` a word of the line it stands in — a status line, the foot of a panel —: the line's own letters and ink, a ground under the pointer alone, a panel packed as tight. The same option in twig (`button_menu(icon, label, items, { size: 'compact' })`) and in vue (`size="compact"`). At the foot of a page it opens upwards with `menu_vertical: 'top'`.
+
 ## A menu on a right click
 
 `context-menu` opens a menu where the pointer is, on a right click on what it wraps — or the keyboard's menu key, or Shift+F10, under what has the focus. It is a `button-menu` opened otherwise: the same items (`[{ label, icon, href, method, token, confirm, target, checked, items, separator, disabled }]`), the same panel, the same events (`select`, `toggle`), the same agent actions. What it wraps is drawn as it is (default slot); the menu takes no room.

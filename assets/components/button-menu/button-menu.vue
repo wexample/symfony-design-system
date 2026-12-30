@@ -65,6 +65,11 @@ export default {
       type: String,
       default: null
     },
+    // 'compact': a word of the line it stands in, its panel as tight.
+    size: {
+      type: String,
+      default: null
+    },
     buttonClass: {
       type: String,
       default: null
@@ -111,7 +116,7 @@ export default {
 
   computed: {
     wrapperClasses() {
-      return ['button-menu', this.action ? 'button-menu--split' : null, this.wrapperClass, this.isOpen ? 'is-open' : null];
+      return ['button-menu', this.size ? `button-menu--${this.size}` : null, this.action ? 'button-menu--split' : null, this.wrapperClass, this.isOpen ? 'is-open' : null];
     },
 
     buttonClasses() {

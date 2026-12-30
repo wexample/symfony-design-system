@@ -65,7 +65,6 @@ export default {
     // The one in force ticked at its end, as a select's is.
     choiceMenu(item) {
       return item.options.map(({ value, label }) => ({
-        type: 'button',
         trailingIcon: value === item.value ? 'ph:bold/check' : null,
         value,
         label

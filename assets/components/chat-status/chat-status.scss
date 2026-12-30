@@ -14,13 +14,6 @@
   font-size: var(--font-size-1);
 }
 
-// A word of the line until the pointer is on it.
-.chat-status .button.chat-status--choice {
-  padding: 0 var(--space-1);
-  font-size: inherit;
-  font-weight: normal;
-}
-
 // As thin as it is here, the neutral fill is lost on its track: the ink of the
 // line instead.
 .chat-status .progress--default {

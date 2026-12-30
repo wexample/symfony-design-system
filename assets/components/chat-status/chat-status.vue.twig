@@ -24,7 +24,7 @@
                     :label="choiceLabel(item)"
                     :items="choiceMenu(item)"
                     :attr="{ title: item.label, 'aria-label': `${item.label}: ${choiceLabel(item)}` }"
-                    button-class="button--flat button--compact chat-status--choice"
+                    size="compact"
                     menu-vertical="top"
                     @select="choose(item, $event)"
             ></button-menu>

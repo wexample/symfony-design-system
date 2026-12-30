@@ -175,6 +175,14 @@
   border-end-end-radius: 0;
 }
 
+// The panel over it: the other way up, its head square and its foot round.
+.button-menu.is-open:has(> .button-menu--panel--top) .button--menu {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: min(var(--radius-control), var(--radius-box));
+  border-end-end-radius: min(var(--radius-control), var(--radius-box));
+}
+
 // A split button: the body does the action, the caret stuck to its end opens
 // the menu. One object to the eye — the two halves share their inner edge,
 // and a line of the button's own colour tells where one ends.
@@ -211,6 +219,85 @@
 
 .button-menu--split.is-open .button-menu--split-toggle {
   border-start-start-radius: 0;
+}
+
+.button-menu--split.is-open:has(> .button-menu--panel--top) .button-menu--action {
+  border-start-start-radius: 0;
+  border-end-start-radius: min(var(--radius-control), var(--radius-box));
+}
+
+.button-menu--split.is-open:has(> .button-menu--panel--top) .button-menu--split-toggle {
+  border-end-start-radius: 0;
+}
+
+// Compact: a word of the line it stands in, which opens — a status line, the
+// foot of a panel. It takes the line's own letters and ink, shows its ground
+// under the pointer alone, and opens a panel packed as tight, one notch up in
+// size so that it still reads.
+.button-menu--compact :is(.button--menu, .button-menu--action) {
+  --control-size: 0px;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--state-hover);
+    color: var(--text-color-default);
+  }
+}
+
+.button-menu--compact .button-menu--caret {
+  padding-inline-start: var(--space-1);
+
+  &::before {
+    width: 0.4em;
+    height: 0.4em;
+    border-width: 0 1.5px 1.5px 0; // physical: the chevron's two edges
+  }
+}
+
+// Open, the word is the foot of its panel: the same ground.
+.button-menu--compact.is-open .button--menu {
+  background: var(--surface-3);
+  color: var(--text-color-default);
+}
+
+.button-menu--compact .button-menu--list {
+  gap: 0;
+  padding: var(--space-1) 0;
+}
+
+.button-menu--compact .button-menu--link {
+  padding: var(--space-1) var(--space-3);
+}
+
+// Always wider than its word, so round but where it meets it.
+.button-menu--compact .button-menu--panel {
+  border-radius: var(--radius-box);
+  font-size: var(--font-size-2);
+}
+
+.button-menu--compact .button-menu--panel--left {
+  border-top-left-radius: 0; // physical: the side the script resolved
+}
+
+.button-menu--compact .button-menu--panel--right {
+  border-top-right-radius: 0; // physical: the side the script resolved
+}
+
+.button-menu--compact .button-menu--panel--top.button-menu--panel--left {
+  border-top-left-radius: var(--radius-box); // physical: the side the script resolved
+  border-bottom-left-radius: 0; // physical: the side the script resolved
+}
+
+.button-menu--compact .button-menu--panel--top.button-menu--panel--right {
+  border-top-right-radius: var(--radius-box); // physical: the side the script resolved
+  border-bottom-right-radius: 0; // physical: the side the script resolved
 }
 
 .button-menu--invert :is(.button--menu, .button-menu--action) {
