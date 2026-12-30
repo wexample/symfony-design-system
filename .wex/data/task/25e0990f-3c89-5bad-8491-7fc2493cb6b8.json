@@ -1,0 +1,9 @@
+{
+    "title": "Un champ de tracé à la main (`draw-input`)",
+    "status": "open",
+    "content": "## Pourquoi\n\nDécidé avec le propriétaire en construisant symfony-signature : la signature d'une personne est d'abord une image téléversée, recadrée (`image-crop`) et rangée dans sa médiathèque. La tracer à la main vient ensuite.\n\n## Forme retenue\n\nUn composant de formulaire du DS, pas un package : un canevas où l'on trace, qui produit une image (PNG, fond transparent), envoyée comme n'importe quel fichier puis rangée par media-ds comme un média. symfony-signature-ds l'offrira à côté du dépôt d'image.\n\nUn `symfony-draw` ne se justifierait que si le besoin dépasse la signature : annotations sur un document, tableau blanc. À réévaluer à ce moment-là.\n\n## À voir\n\n- Pointeur, souris et doigt (Pointer Events), épaisseur qui suit la vitesse, effacer, recommencer.\n- Rogner l'image au tracé avant l'envoi, sans repasser par `image-crop`.\n- Son JSON schema (`component-schemas.md`).",
+    "author": "agent:main",
+    "date_created": "2026-10-08",
+    "date_updated": "2026-10-08",
+    "journal_id": "draw-input"
+}

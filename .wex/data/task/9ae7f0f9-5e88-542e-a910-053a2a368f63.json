@@ -1,0 +1,9 @@
+{
+    "title": "Panneau conversations : remise à niveau (DS, loader, conversation, ai-conversation, apps)",
+    "status": "done",
+    "content": "Plan validé le 2026-11-11 ; tout livré le même jour.\n\n## Fait\n- DS 43.0.5 : avatar-tabs (anneau, count_badge, colonne sur --surface-shell, « + » pointillé), son pour tout chat, hook onIncomingMessage.\n- loader 27.3.0 : redirection XHR garde __layout/__format ; PageService domaine de traduction pour namespace à 2 segments.\n- conversation 4.0.0 : ConversationChatMixin, ConversationChatPropsService (user nullable), API create/read sans compte.\n- conversation-ds 3.0.0 : écran zone--split (saisie en bas), écran « Démarrer une conversation », option `people`.\n- ai-conversation 4.0.1 : message-chat = AbstractAgentChat + mixin, AgentIdentityProviderInterface + AgentPersonPresenter, session_form title.\n- syrtis-symfony-client 5.0.0 : SyrtisAgentIdentityProvider, SyrtisAgentPinProvider, config `agent`, revert ?back=.\n- Syrtis api : pin local supprimé, deps, tests (53 OK), test chat pleine page.\n- Portfolio 4a474fa : panneau sans colonne (people: false), test ConversationPanelTest.\n- app-board b02a8ab, cd5da37, 86d36ef : migration sur l'API actuelle, migration Doctrine Version20261111120000, BoardAgentIdentityProvider.\n\n## Restes signalés (hors périmètre)\n- Portfolio : 2 scénarios en échec sans lien (démo DS `interactions` : `Variable \"body\"` dans un slot de disclosure ; adhésions d'équipe) ; migration non suivie Version20261028162437 ; dérive de schéma workspace_layout.\n- app-board : pas de tour d'agent réel testé ; routes /api/app/... sans doute mortes ; 13 sessions sur /var/www/html.\n- Non vu en vrai avec une session navigateur (sondes en env de test + HTTP).\n- « conversation courante avec l'agent » non mutualisée (Syrtis et board ont chacun la leur).",
+    "author": "agent:main",
+    "date_created": "2026-11-11",
+    "date_updated": "2026-11-11",
+    "journal_id": "2aba9591d6ec"
+}

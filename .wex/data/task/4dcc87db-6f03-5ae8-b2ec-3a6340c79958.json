@@ -1,0 +1,9 @@
+{
+    "title": "Rendu markdown : résoudre les images, et dessiner celles qui manquent",
+    "status": "open",
+    "content": "## Contexte\n\n`markdown_ds` (`DesignSystemMarkdownService`) rend les images avec leur `src` tel\nqu'écrit. Un document lu dans une page (doc-explorer du board) a des images relatives à\nson dossier : le navigateur les lit contre l'adresse de la page, et chacune fait un 404 —\nqu'elle existe ou non.\n\n## Provisoire en place\n\ndoc-explorer (bundle HH) post-traite le html rendu avec un filtre Twig\n`document_images` (`src/Twig/DocumentImagesExtension.php`) : une image trouvée dans l'app\npointe vers la route du board `app_file_raw`, une image manquante devient\n`<span class=\"text-empty\">Image not found: …</span>`, sans requête. Regex sur le html,\nfaute de point d'accroche dans le rendu.\n\n## Demandé\n\n1. Un point d'accroche au rendu des images : une option de `toHtml` / `markdown_ds`, une\n   fonction `resolveImage(string $src): ?string` — l'URL à utiliser, ou null quand\n   l'image est introuvable.\n2. Un dessin DS pour une image introuvable (son `alt`, le chemin cherché, un ton\n   discret), à la place de l'`<img>`, sans aucune requête.\n\nUne fois en place, doc-explorer passe son résolveur et le filtre disparaît.",
+    "author": "agent:addon:ai/editor",
+    "date_created": "2026-10-06",
+    "date_updated": "2026-10-06",
+    "journal_id": "markdown-image-resolver"
+}

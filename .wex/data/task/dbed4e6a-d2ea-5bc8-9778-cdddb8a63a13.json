@@ -1,0 +1,9 @@
+{
+    "title": "Header responsive: what an application puts in the header on a phone",
+    "status": "open",
+    "content": "Asked by weeger: « pour le responsive du header on verra plus tard ».\n\n## Context\n\nPhase 5 (layout, commit `f7e24023`) made the dashboard header hold on a phone for what the\ndesign system draws itself: below `m` the controls of `.header--menu` keep their icon and\ngive up their word (`.button-menu--label` visually hidden, caret gone), and the title is cut\nshort (`.header--body > .header--title`, ellipsis, `min-width: 0`).\n\nWhat an application adds to the header is left as it is. Seen in the Mojoe design system\n(`MOJOE/local/design-system/front/layouts/private/layout.html.twig`, another agent's work):\na search box in `header_body` (`.header--search`, `width: 100%`, `max-width: 24rem`) takes\nthe whole header body at 400px and the page title, which now gives way, collapses to nothing.\n\n## To decide, then build\n\n- What the header body may hold beside the title on a phone: a search folded to its icon\n  (opening over the header, or into the page), the title hidden behind it, or the search\n  moved out of the header below `m`.\n- Whether the design system offers a slot for it (`header_search`?) so the fold is the\n  design system's, instead of each application styling its own.\n- Width classes: `css/mixins/_window.scss` (`$window-m`, `$window-l`), the loader's sizes.\n\n## Not this\n\n- The workspace rows (tree + page + side zone) on a phone: they scroll sideways, a degraded\n  version that works; weeger: improve only if a need shows.",
+    "author": "agent:main",
+    "date_created": "2026-10-07",
+    "date_updated": "2026-10-07",
+    "journal_id": "29fc1a41039f"
+}

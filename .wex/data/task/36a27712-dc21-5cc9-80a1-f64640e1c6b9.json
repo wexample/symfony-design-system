@@ -1,0 +1,9 @@
+{
+    "title": "Le remplissage d'une rangée de zones prend le plancher des zones",
+    "status": "open",
+    "content": "## Constat\n\nPage Convert de doc-manager : la page (`zone--measure`), une colonne `zone--narrow`\n(24rem), puis le remplissage `zone--filler`. En rétrécissant la fenêtre, le remplissage\ngarde 320 px pendant que la page est écrasée à son plancher et que la rangée déborde.\nMesuré dans le navigateur (rangée `zone zone--split` dans `.layout--body`, `w` 1016,\n`scrollWidth` 1032) :\n\n| zone | largeur | flex | min-width |\n|---|---|---|---|\n| `zone--panel zone--measure` | 320 | `0 1 960px` | 320px |\n| `zone--panel zone--narrow convert--aside` | 384 | `0 0 auto` | 0 |\n| `zone--panel zone--filler` | 320 | `1 1 0px` | **320px** |\n\n## Cause\n\n`assets/css/shapes/_zone.scss`, la règle des rangées à plancher :\n\n```scss\n.zone--split:where(.zone--split--floor, .layout--body > *):where(:has(> .zone ~ .zone:not(.zone--filler)))\n  > :where(.zone:not(.zone--narrow, .zone--fit-content)) {\n  min-width: var(--zone-floor, var(--zone-body-min, 20rem));\n}\n```\n\nLe `:has()` écarte bien le remplissage pour décider si la rangée a deux zones, mais le\nsélecteur des enfants ne l'écarte pas : `zone--filler` reçoit le plancher (20rem), alors\nque sa propre règle (`flex: 1 1 0; min-width: 0`) le veut capable de partir à zéro.\n\n## À faire\n\n- Ajouter `.zone--filler` au `:not(...)` des enfants de cette règle.\n- Attendu : en rétrécissant, le remplissage part à zéro d'abord, puis les zones\n  rétrécissent jusqu'à leur plancher, puis la rangée défile.\n\n## Hors de ce ticket (à discuter avec l'opérateur)\n\nUne page voudrait que sa zone garde la mesure sans jamais rétrécir (remplissage à zéro,\npuis défilement direct), et la question du responsive d'une colonne `zone--narrow`.",
+    "author": "agent:addon:ai/editor",
+    "date_created": "2026-10-06",
+    "date_updated": "2026-10-06",
+    "journal_id": "zone-filler-floor"
+}

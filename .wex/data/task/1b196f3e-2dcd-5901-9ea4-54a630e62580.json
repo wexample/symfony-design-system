@@ -1,0 +1,9 @@
+{
+    "title": "Registre exhaustif des éléments du DS et de leurs formats de sortie",
+    "status": "done",
+    "content": "# Registre exhaustif des éléments du DS et de leurs formats de sortie\n\n**Clos.** Le registre existe, il est compilé, vérifié, publié avec les assets, et la page\nd'inventaire du demo le lit.\n\nTrois familles, rangées par l'arborescence et par rien d'autre :\n\n- `components/<nom>/` — un dossier par component, portant tous ses renderers. Dans la matrice.\n- `css/shapes/_<nom>.scss` — un style que rien ne rend. Listées à part, décrites en tête de leur feuille.\n- `components/_abstract/<nom>/` — les bases, seulement étendues. Listées à part.\n\nUne shape est exactement un `.scss` sans renderer ; lui écrire un template, c'est la\ndéménager dans `components/`, et c'est ce qui la fait entrer dans la matrice.\n\n`design-system:generate-element-registry` compile YAML + scan ; `--check` vérifie sans écrire.\n\n## Suites, quand ce sera le sujet\n- Boucher les trous que la matrice montre en ⚠.\n- Les moteurs derrière `schema`, `ai`, `react`, `flutter` — colonnes vides exprès.",
+    "author": "agent:main",
+    "date_created": "2026-09-19",
+    "date_updated": "2026-09-21",
+    "journal_id": "fcfe5db45868"
+}

@@ -1,0 +1,9 @@
+{
+    "title": "Chat agent : le markdown renvoyé par l'agent s'affiche brut",
+    "status": "done",
+    "content": "## Constat\n\nDans le chat Syrtis de portfolio (`message-chat.vue`, symfony-ai), l'agent répond en markdown, qui s'affiche brut.\n\n## Options\n\n- L'interdire dans ce chat (consigne au scénario).\n- Ou le mettre en forme côté chat (rendu markdown sûr des messages assistant).\n\nÀ trancher.",
+    "author": "agent:main",
+    "date_created": "2026-10-29",
+    "date_updated": "2026-10-29",
+    "journal_id": "350de7643e59"
+}

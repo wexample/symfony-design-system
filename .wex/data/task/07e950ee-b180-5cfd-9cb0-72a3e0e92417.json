@@ -1,0 +1,9 @@
+{
+    "title": "Découpler loader → design system (JS)",
+    "status": "done",
+    "content": "# Découpler loader → design system (JS)\n\n`grep DesignSystem symfony-loader/` ne rend plus que deux noms de classes du\nloader lui-même (`AbstractDesignSystemController`, le namespace\n`Controller\\Pages\\DesignSystem`). Côté PHP c'était déjà le cas.\n\n## Fait\n\n- `ConfirmService` → `symfony-design-system/assets/js/Services/`. Le loader ne\n  s'en servait pas.\n- `BannerService`, `OverlayService` (loader) : `static componentPath: string|null`\n  + `InvariantViolationError` (`ERR_BANNER_COMPONENT_UNSET`,\n  `ERR_OVERLAY_COMPONENT_UNSET`) si un appel en a besoin sans qu'il soit fixé.\n- Le DS livre `js/Services/BannerService.ts` et `OverlayService.ts` : deux\n  sous-classes qui fixent le chemin.\n- `App.loadServices()` : une sous-classe du service déjà enregistré sous le même\n  nom le remplace. Nécessaire parce que `super.getServices()` enregistre le base\n  en premier, et parce que `ConnectionStatusNoticeService` tire le base en\n  dépendance. Les deux ordres sont couverts.\n- Imports repointés (14 fichiers : DS, démo, SYRTIS manager, app-board, MOJOE,\n  TRADING). L'`OverlayService` DS est enregistré dans les 4 App qui en ont\n  l'usage — TRADING inclus, il appelle `showStandalone()` dans\n  `pages/currencies/{show,index}.ts`.\n- Audit : chaque appelant de `showStandalone()` et chaque utilisateur de\n  `BannerService` est dans une app qui enregistre la sous-classe DS. WEEGER et\n  SYRTIS/api : aucun usage.\n- Knowledge DS `contributing/architecture` : paragraphe sur les trois services.\n- `tsc --noEmit` : aucune erreur dans un fichier touché (le reste est le bruit\n  préexistant de résolution `@wexample/js-*` hors webpack).\n\n## Non vérifié ici\n\nLe watcher — à lire côté utilisateur après relance.",
+    "author": "agent:main",
+    "date_created": "2026-09-22",
+    "date_updated": "2026-09-22",
+    "journal_id": "a46a98ec4d8f"
+}
