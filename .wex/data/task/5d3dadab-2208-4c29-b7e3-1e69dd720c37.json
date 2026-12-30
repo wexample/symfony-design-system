@@ -1,0 +1,8 @@
+{
+    "title": "Conversation IA : ce qu'on montre de l'usage des outils, selon l'agent",
+    "status": "open",
+    "content": "Direction donnée par l'opérateur (2026-12-30) : le résultat d'un outil est une zone changeante selon l'agent, pas encore finie côté design system. Ce qu'on montre dépend de l'agent :\n\n1. rien : l'usage des outils est masqué ;\n2. le nombre d'outils appelés ;\n3. leur nom ;\n4. le détail.\n\nPas pressé : les agents du widget du board (app-board, `agent-chat`) gardent le nom, leur affichage actuel.\n\n## Ce qui existe\nDans le fil (`collection/thread/abstract-entity-thread`), chaque niveau se règle en surchargeant une méthode :\n- rien : `isMessageShown` ;\n- le nombre : `getMessageGroupKey`, `getMessageGroupLabel`, et `isMessageGroupFoldable` à faux ;\n- le nom : `getMessageGroupLineText`.\n\n`abstract-agent-chat` a déjà une prop `toolCallDetails` (oui / non), et masque toujours les réponses des outils.\n\n## Reste\n- Le détail : une ligne d'un groupe qui se déplie sur ce que l'outil a répondu. Pistes : `disclosure` et `code-block`.\n- Un seul réglage à quatre niveaux, donné par l'agent, au lieu de méthodes à surcharger dans chaque chat ; voir ce que devient `toolCallDetails`.\n- Pour les agents de la machine, le serveur d'agent (wex-addon-ai, `SessionThread`) écarte aujourd'hui les réponses des outils : à transmettre le jour où un agent montre le détail. Certaines sont longues (30 000 caractères) ou sont des images.",
+    "author": "agent:addon:ai/editor",
+    "date_created": "2026-12-30T20:30:26+00:00",
+    "date_updated": "2026-12-30T20:30:26+00:00"
+}
