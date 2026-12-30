@@ -1,3 +1,5 @@
+@use '../../css/mixins/feedback';
+
 // A drawing written into the page: its `currentColor` is the text's, its height
 // the variable's, its width what the drawing's proportions make of it.
 .inline-svg {
@@ -13,3 +15,10 @@
   height: var(--inline-svg-height, var(--space-5));
 }
 
+// A drawing given one of the categorical colours, whole: the same on both
+// schemes, to be known at a glance.
+@each $name in feedback.$category-names {
+  .inline-svg--cat-#{$name} {
+    color: var(--cat-#{$name}-9);
+  }
+}
