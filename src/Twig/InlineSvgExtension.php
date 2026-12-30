@@ -55,6 +55,9 @@ class InlineSvgExtension extends AbstractTemplateExtension
                             'href' => $options['href'] ?? null,
                             'label' => $options['label'] ?? null,
                             'class' => $options['class'] ?? null,
+                            // Any CSS colour, for a brand's own; one of the
+                            // categories goes by its class instead.
+                            'color' => $options['color'] ?? null,
                         ]
                     );
                 },
