@@ -269,6 +269,8 @@ and its `.vue.twig` only extends the generic one's. Its server face is a `FormTy
 }) }}
 ```{% endraw %}
 
-`id` goes where the form's address holds the placeholder: one form serves every entity a page shows. Without `form`, the frame and what it shows, no pencil — a reader who may not change the value.
+`id` goes where the form's address holds the placeholder: one form serves every entity a page shows. Without `form` nor `saver`, the frame and what it shows, no pencil — a reader who may not change the value.
+
+`saver` stands for the form where no form of the application saves the value — a record another server keeps —: a function given what was typed, settled once it is saved, thrown with the reason to say when it is refused. `required` and `max-length` then say what a form says of its own field.
 
 `bare` reads the value as the text it is — a title in a header —: no frame, the pencil after it under the pointer, the frame of a field only while it is edited. A layout making the form for every page it draws hands it with symfony-forms' `form_definition_for(form_class, data)`.

@@ -8,9 +8,9 @@
     <div class="inline-edit" :class="{ 'is-editing': editing, 'inline-edit--bare': bare }">
         {#- Bare, shown: the text, its pencil after it under the pointer. -#}
         <span v-if="bare && !editing" class="inline-edit--text">
-            <slot>[[ startValue ]]</slot>
+            <span class="inline-edit--words"><slot>[[ startValue ]]</slot></span>
             <button
-                    v-if="pencil && form"
+                    v-if="pencil && canEdit"
                     type="button"
                     ref="pencil"
                     class="action-icon inline-edit--pencil"
@@ -27,7 +27,7 @@
                 <span class="form--input inline-edit--value">[[ startValue ]]</span>
             </slot>
             <button
-                    v-if="pencil && form"
+                    v-if="pencil && canEdit"
                     type="button"
                     class="form--input-action"
                     :title="editLabel"
@@ -45,8 +45,8 @@
                     class="form--input inline-edit--input"
                     type="text"
                     :name="fieldName"
-                    :maxlength="fieldProps && fieldProps.max_length ? fieldProps.max_length : null"
-                    :required="fieldProps && fieldProps.required ? true : null"
+                    :maxlength="maxLength || (fieldProps && fieldProps.max_length) || null"
+                    :required="isRequired ? true : null"
                     :aria-label="label || null"
                     :aria-invalid="errors.length ? 'true' : null"
                     :disabled="isSaving"

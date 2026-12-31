@@ -11,17 +11,34 @@ const DOMAIN = 'WexampleSymfonyDesignSystemBundle.common.system::frontend.inline
 // ✓, let go by Escape or ✕. Sent as the drawn form would be — the fields of
 // `form` (`form_definition()`), the one edited holding what was typed — to the
 // form's processor, which validates, saves and says so; what it refuses is
-// said under the frame, the field kept open.
+// said under the frame, the field kept open. What no form of the application
+// saves — a record another server keeps — is saved by the page's own `saver`.
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-form-inline-edit-inline-edit',
 
   emits: ['saved', 'update:editing'],
 
   props: {
-    // What `form_definition(form)` hands over. None: the frame and what it shows,
-    // no pencil — a reader who may not change the value.
+    // What `form_definition(form)` hands over. Neither it nor `saver`: the frame
+    // and what it shows, no pencil — a reader who may not change the value.
     form: {
       type: Object,
+      default: null
+    },
+    // Saves the value it is given instead of a form: settled once it is in,
+    // thrown with the reason to say when it is refused.
+    saver: {
+      type: Function,
+      default: null
+    },
+    // Not saved empty, as a form says it of its own field.
+    required: {
+      type: Boolean,
+      default: false
+    },
+    // The most letters it takes, on the same terms.
+    maxLength: {
+      type: Number,
       default: null
     },
     // The field edited, by its name in the form.
@@ -72,6 +89,14 @@ export default {
   },
 
   computed: {
+    canEdit() {
+      return Boolean(this.form || this.saver);
+    },
+
+    isRequired() {
+      return this.required || Boolean(this.fieldProps?.required);
+    },
+
     fieldProps() {
       return this.form ? formDefinitionField(this.form, this.field) : null;
     },
@@ -98,7 +123,7 @@ export default {
     },
 
     canSave() {
-      return !this.isSaving && (!this.fieldProps?.required || this.draft.trim() !== '');
+      return !this.isSaving && (!this.isRequired || this.draft.trim() !== '');
     },
 
     iconHtml() {
@@ -137,11 +162,7 @@ export default {
       this.errors = [];
 
       try {
-        const answer = await submitFormDefinition(this.app, this.form, {
-          id: this.id,
-          values: { [this.field]: this.draft.trim() },
-          failedMessage: this.trans(`${DOMAIN}failed`)
-        });
+        const answer = await this.send(this.draft.trim());
 
         if (!answer.ok) {
           this.errors = [...(answer.errors.fields[this.field] ?? []), ...answer.errors.form];
@@ -156,6 +177,24 @@ export default {
         this.$emit('saved', { value, id: this.id, payload: answer.payload });
       } finally {
         this.isSaving = false;
+      }
+    },
+
+    async send(value) {
+      const failedMessage = this.trans(`${DOMAIN}failed`);
+
+      if (!this.saver) {
+        return submitFormDefinition(this.app, this.form, {
+          id: this.id,
+          values: { [this.field]: value },
+          failedMessage
+        });
+      }
+
+      try {
+        return { ok: true, payload: await this.saver(value) };
+      } catch (error) {
+        return { ok: false, errors: { fields: {}, form: [error.message || failedMessage] } };
       }
     },
 
@@ -180,7 +219,7 @@ export default {
       return {
         field: this.field,
         value: String(this.startValue ?? ''),
-        editable: Boolean(this.form),
+        editable: this.canEdit,
         ...(this.editing ? { editing: true } : {}),
         ...(this.isSaving ? { saving: true } : {}),
         ...(this.errors.length ? { errors: this.errors } : {})
@@ -196,7 +235,7 @@ export default {
       return {
         get: () => ({ value: String(this.startValue ?? '') }),
         set: async ({ value }) => {
-          if (!this.form) {
+          if (!this.canEdit) {
             throw new AgentToolError('not_editable');
           }
 
