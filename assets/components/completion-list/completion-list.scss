@@ -1,0 +1,71 @@
+@use '../avatar/avatar';
+
+// The words a field offers while one types, against it: the field's own
+// element is what it is placed by.
+:has(> .completion-list) {
+  position: relative;
+}
+
+// Not there at all otherwise (shapes/form/addon).
+.form--input-frame:not(.form--input-group):has(> .completion-list) {
+  display: block;
+}
+
+.completion-list {
+  position: absolute;
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  min-width: 14rem;
+  max-width: 100%;
+  // A few lines, the rest under the scroll.
+  max-height: 16rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border-radius: var(--radius-box);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-float);
+}
+
+.completion-list--below {
+  top: calc(100% + var(--space-1));
+}
+
+.completion-list--above {
+  bottom: calc(100% + var(--space-1));
+}
+
+.completion-list--item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+
+  &.is-active {
+    background: var(--color-selected);
+    color: var(--color-selected-contrast);
+  }
+}
+
+.completion-list--label {
+  flex: none;
+}
+
+.completion-list--description {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-2);
+  opacity: 0.7;
+}
+
+.completion-list--hint {
+  margin-inline-start: auto;
+  font-size: var(--font-size-1);
+  opacity: 0.7;
+}

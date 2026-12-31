@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "completion_source.schema.json",
+  "title": "Completion source",
+  "description": "Words a field offers while one types, once the sign calling them is typed at the start of a word: `@` someone, `#` a channel, `/` a command. What is put in is the sign and the word, as text: the field's value stays what it is.",
+  "type": "object",
+  "properties": {
+    "trigger": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The sign calling them."
+    },
+    "label": {
+      "type": ["string", "null"],
+      "description": "What names the list, for whoever reads it aloud.",
+      "default": null
+    },
+    "max": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "How many it offers at once, at most.",
+      "default": null
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What is put in after the sign."
+          },
+          "label": {
+            "type": ["string", "null"],
+            "description": "What is read, when it is not the word itself.",
+            "default": null
+          },
+          "hint": {
+            "type": ["string", "null"],
+            "description": "A word at the end of its line.",
+            "default": null
+          },
+          "description": {
+            "type": ["string", "null"],
+            "description": "A line saying more of it.",
+            "default": null
+          },
+          "avatar": {
+            "type": ["object", "null"],
+            "description": "The face of someone, before the name.",
+            "properties": {
+              "label": { "type": ["string", "null"], "default": null },
+              "src": { "type": ["string", "null"], "default": null },
+              "emoji": { "type": ["string", "null"], "default": null }
+            },
+            "additionalProperties": false,
+            "default": null
+          }
+        },
+        "required": ["value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["trigger", "items"],
+  "additionalProperties": false
+}

@@ -2,11 +2,11 @@
 // then the ones given, data, computed as getters, methods bound. `bases` are
 // the components it extends, first the farthest, since the hooks leave an
 // `extends` empty. No template, no reactivity: what a test reads is computed
-// again on each read.
+// again on each read. Each comes with its own mixins.
 export function vueInstance(component: any, props: Record<string, unknown> = {}, bases: any[] = []) {
   const emitted: Array<[string, ...unknown[]]> = [];
   const vm: any = {};
-  const chain = [...bases, component];
+  const chain = [...bases, component].flatMap((options) => [...(options.mixins ?? []), options]);
 
   chain.forEach((options) => {
     Object.entries(options.props ?? {}).forEach(([name, definition]: [string, any]) => {

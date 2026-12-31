@@ -34,22 +34,9 @@ export default {
     }
   },
 
-  // The value held here too: a step shows even where no parent binds it.
-  data() {
-    return {
-      current: this.modelValue
-    };
-  },
-
-  watch: {
-    modelValue(value) {
-      this.current = value;
-    }
-  },
-
   computed: {
     inputAttrs() {
-      return { value: this.current, min: this.min, max: this.max, step: this.step };
+      return { min: this.min, max: this.max, step: this.step };
     },
 
     numberValue() {
@@ -91,11 +78,6 @@ export default {
 
       // No float dust: 0.1 + 0.2 is written 0.3.
       this.current = String(Number(value.toFixed(10)));
-      this.$emit('update:modelValue', this.current);
-    },
-
-    onInput(event) {
-      this.current = event?.target?.value ?? '';
       this.$emit('update:modelValue', this.current);
     }
   }

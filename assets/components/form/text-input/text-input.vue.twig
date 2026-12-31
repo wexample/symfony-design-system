@@ -1,14 +1,20 @@
 {%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/form-field/form-field.vue.twig' -%}
 
+{%- block vue_require -%}
+    {{ parent() }}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/completion-list') -}}
+{%- endblock -%}
+
 {%- block field_control -%}
     <div class="form--input-frame" :class="{ 'form--input-group': hasAddon }">
     <span v-if="prefix" class="form--input-addon" :id="resolvedId + '-prefix'">[[ prefix ]]</span>
     <input
+            ref="input"
             class="form--input"
             :type="type"
             :name="name || null"
             :id="resolvedId"
-            :value="modelValue"
+            :value="current"
             :placeholder="placeholder || null"
             :required="isRequired ? true : null"
             :readonly="readonly ? true : null"
@@ -18,7 +24,20 @@
             :aria-describedby="addonDescribedBy"
             v-bind="inputAttrs"
             @input="onInput"
+            @click="readCompletion"
+            @keyup.left="readCompletion"
+            @keyup.right="readCompletion"
+            @blur="closeCompletion"
+            @keydown="onCompletionKeydown"
     >
     <span v-if="suffix" class="form--input-addon" :id="resolvedId + '-suffix'">[[ suffix ]]</span>
+    <completion-list
+            v-if="completionOffered.length"
+            :items="completionOffered"
+            :index="completionIndex"
+            :label="completion.source.label"
+            @choose="chooseCompletion"
+            @highlight="completionIndex = $event"
+    ></completion-list>
     </div>
 {%- endblock -%}

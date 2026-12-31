@@ -85,6 +85,10 @@ export default {
       }));
     },
 
+    completions() {
+      return this.getCompletions();
+    },
+
     statusItems() {
       return this.getStatusItems();
     }
@@ -108,6 +112,25 @@ export default {
     // it is emptied — and awaited. None by default.
     getComposerActions() {
       return [];
+    },
+
+    // What is offered as a message is typed, by the sign calling it
+    // (CompletionHelper), besides the people after `@` (`people`): the
+    // commands of the chat after `/`. A chat with channels adds its own to
+    // these — { trigger: '#', items }.
+    getCompletions() {
+      const commands = this.getSlashCommands();
+
+      return commands.length ? [{
+        trigger: '/',
+        items: commands.map(({ name, description }) => ({ value: name, label: `/${name}`, description }))
+      }] : [];
+    },
+
+    // The commands of the chat: those declared on the server by default
+    // (`slashCommands`); a chat talking to another says its own.
+    getSlashCommands() {
+      return this.slashCommands;
     },
 
     // Where the conversation stands and how its next messages are answered —
@@ -289,7 +312,7 @@ export default {
         return null;
       }
 
-      const command = this.slashCommands.find(
+      const command = this.getSlashCommands().find(
         (candidate) => candidate.name === parsed.name && candidate.frontOnly
       );
 

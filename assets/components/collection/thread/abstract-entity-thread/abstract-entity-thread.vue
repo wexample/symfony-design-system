@@ -335,6 +335,13 @@ export default {
       return this.trans(`${DOMAIN}group`, { '%count%': group.lines.length });
     },
 
+    // What its lines are, as each says it of itself (getMessageVariant).
+    getMessageGroupClass(group) {
+      const variant = this.getMessageVariant(group.lines[0].entity);
+
+      return variant ? `thread--group--${variant}` : null;
+    },
+
     isMessageGroupOpen() {
       return false;
     },

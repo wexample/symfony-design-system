@@ -40,8 +40,8 @@
                     <span class="thread--divider-label">[[ item.label ]]</span>
                 </div>
                 {#- A group that does not unfold is its folded line alone. -#}
-                <div v-else-if="item.group && !isMessageGroupFoldable(item)" class="thread--group thread--group-summary">[[ getMessageGroupLabel(item) ]]</div>
-                <div v-else-if="item.group" class="thread--group">
+                <div v-else-if="item.group && !isMessageGroupFoldable(item)" class="thread--group thread--group-summary" :class="getMessageGroupClass(item)">[[ getMessageGroupLabel(item) ]]</div>
+                <div v-else-if="item.group" class="thread--group" :class="getMessageGroupClass(item)">
                     <disclosure
                             :label="getMessageGroupLabel(item)"
                             :open="isMessageGroupOpen(item)"

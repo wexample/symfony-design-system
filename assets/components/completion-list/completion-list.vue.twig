@@ -1,0 +1,26 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
+
+{%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/avatar') -}}
+{%- endblock -%}
+
+{%- block vue_body -%}
+    <ul class="completion-list" :class="`completion-list--${placement}`" role="listbox" :aria-label="label || null">
+        {#- Pressed rather than clicked: the field keeps the caret. -#}
+        <li
+                v-for="(item, position) in items"
+                :key="item.value"
+                class="completion-list--item"
+                :class="{ 'is-active': position === index }"
+                role="option"
+                :aria-selected="position === index ? 'true' : 'false'"
+                @mousedown.prevent="$emit('choose', item)"
+                @mousemove="position === index || $emit('highlight', position)"
+        >
+            <avatar v-if="item.avatar" v-bind="item.avatar" size="1.5rem"></avatar>
+            <span class="completion-list--label">[[ item.label || item.value ]]</span>
+            <span v-if="item.description" class="completion-list--description" :title="item.description">[[ item.description ]]</span>
+            <span v-if="item.hint" class="completion-list--hint">[[ item.hint ]]</span>
+        </li>
+    </ul>
+{%- endblock -%}

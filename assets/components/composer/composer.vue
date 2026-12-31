@@ -1,8 +1,8 @@
 <script>
 import buildTranslatedBindings from '../../js/Helper/TranslationHelper';
 import { fileIcon } from '../../js/Helper/FileIconHelper';
-import { mentionFound, mentionHandle, mentionInsert, mentionMatches, mentionQuery } from '../../js/Helper/MentionHelper';
-import Avatar from '../avatar/avatar.vue';
+import { mentionCompletion, mentionFound } from '../../js/Helper/MentionHelper';
+import WithCompletionVueMixin from '../../js/Vue/WithCompletionVueMixin';
 import VoiceNoteRecorder from '../../js/Class/VoiceNoteRecorder';
 import AgentToolError from '@wexample/symfony-loader/js/Class/AgentToolError';
 import { agentNamed } from '../../js/Helper/AgentNamedHelper';
@@ -29,9 +29,8 @@ const translated = buildTranslatedBindings({
 export default {
   template: '#vue-template-wexample-symfony-design-system-bundle-components-composer-composer',
 
-  components: {
-    Avatar
-  },
+  // Words offered as one types (`completions`): commands, channels.
+  mixins: [WithCompletionVueMixin],
 
   props: {
     ...translated.props,
@@ -104,8 +103,7 @@ export default {
       default: () => []
     },
     // Who can be named in a message — [{ id, label, handle, src, emoji }]:
-    // `@` and what follows offer those it matches, chosen with the arrows,
-    // put in with Enter or Tab, left with Escape.
+    // offered after `@`, as `completions` are after their own sign.
     mentions: {
       type: Array,
       default: () => []
@@ -125,11 +123,7 @@ export default {
       recording: false,
       recordedMs: 0,
       // The action under way, by its key: the others wait for it.
-      runningAction: null,
-      // The mention being typed — where its `@` is, what follows it — and
-      // the person the arrows stand on among those it matches.
-      mention: null,
-      mentionIndex: 0
+      runningAction: null
     };
   },
 
@@ -175,11 +169,6 @@ export default {
 
     attachRemoveLabel() {
       return this.trans(`${DOMAIN}attach_remove`);
-    },
-
-    // The people the mention being typed matches.
-    mentionOffered() {
-      return this.mention ? mentionMatches(this.mentions, this.mention.query) : [];
     },
 
     attachmentsFull() {
@@ -303,74 +292,28 @@ export default {
       this.clearAttachments();
     },
 
-    // The caret moved or the words changed: the mention under it, if any.
-    readMention() {
-      const input = this.$refs.input;
-
-      if (!this.mentions.length || !input) {
-        this.mention = null;
-
-        return;
-      }
-
-      const found = mentionQuery(this.draft, input.selectionStart ?? this.draft.length);
-
-      if (found?.start !== this.mention?.start || found?.query !== this.mention?.query) {
-        this.mentionIndex = 0;
-      }
-
-      this.mention = found;
+    getCompletionSources() {
+      return [
+        ...(this.mentions.length ? [mentionCompletion(this.mentions, this.trans(`${DOMAIN}mentions`))] : []),
+        ...this.completions
+      ];
     },
 
-    // The arrows, Enter, Tab and Escape choose among the people offered while
-    // a mention is typed; Enter sends otherwise, Shift+Enter breaks the line.
+    applyCompletion(text) {
+      this.draft = text;
+    },
+
+    // The words offered first; Enter sends otherwise, Shift+Enter breaks the
+    // line.
     onKeydown(event) {
-      if (this.mentionOffered.length) {
-        const count = this.mentionOffered.length;
-
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          this.mentionIndex = (this.mentionIndex + (event.key === 'ArrowDown' ? 1 : count - 1)) % count;
-
-          return;
-        }
-
-        if (event.key === 'Enter' || event.key === 'Tab') {
-          event.preventDefault();
-          this.chooseMention(this.mentionOffered[this.mentionIndex]);
-
-          return;
-        }
-
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          this.mention = null;
-
-          return;
-        }
+      if (this.onCompletionKeydown(event)) {
+        return;
       }
 
       if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
         event.preventDefault();
         this.submitMessage();
       }
-    },
-
-    chooseMention(person) {
-      const input = this.$refs.input;
-      const caret = input?.selectionStart ?? this.draft.length;
-      const { text, caret: after } = mentionInsert(this.draft, this.mention.start, caret, person);
-
-      this.draft = text;
-      this.mention = null;
-      this.$nextTick(() => {
-        input?.focus();
-        input?.setSelectionRange(after, after);
-      });
-    },
-
-    mentionHandleOf(person) {
-      return mentionHandle(person);
     },
 
     // The microphone: recording, or stopped — the voice joined to the
@@ -413,7 +356,7 @@ export default {
       }
 
       this.isSubmitting = true;
-      this.mention = null;
+      this.closeCompletion();
 
       // Emptied as it is sent, not once it is answered: what was written is
       // gone from the field the moment it leaves, as anywhere one chats.

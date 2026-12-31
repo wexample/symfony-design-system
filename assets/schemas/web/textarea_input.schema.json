@@ -24,6 +24,12 @@
     "cols": {
       "type": "integer",
       "minimum": 1
+    },
+    "completions": {
+      "type": "array",
+      "description": "The words offered while one types, by the sign calling them.",
+      "items": { "$ref": "completion_source.schema.json" },
+      "default": []
     }
   },
   "required": ["type", "name", "label"],

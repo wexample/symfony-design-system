@@ -1,5 +1,7 @@
 /* Component: form/textarea */
 @use '../../../css/shapes/form/field' as form-field;
+@use '../../../css/shapes/form/addon';
+@use '../../completion-list/completion-list';
 
 textarea.form--input {
   resize: none;
