@@ -1,0 +1,10 @@
+{#- What a package's administration page is drawn on (MenuItem::GROUP_ADMIN):
+    the application's own layout for its back office, `front/layouts/admin`,
+    or its private one where it ships none — an application whose private pages
+    are already a tool has nothing to part. -#}
+{%- extends [
+    '@front/layouts/admin/layout.html.twig',
+    '@front/layouts/private/layout.html.twig',
+] -%}
+{#- Not named `layouts/admin`: an application overlays this bundle's templates
+    with its `front`, and its own layout would answer to this name too. -#}

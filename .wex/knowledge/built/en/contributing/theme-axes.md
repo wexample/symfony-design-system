@@ -31,6 +31,26 @@ colour comes from the palette through a role, and a skin that wants no
 separators writes `0 solid transparent` without knowing what colour the line
 would have had.
 
+## A theme for one layout
+
+The application's theme is the default of each axis (`loader.usages.<axis>`).
+A layout states another for the pages drawn on it — a back office beside a
+public site:
+
+```twig
+{%- set layout_usages = { skin: 'basic', fonts: 'system' } -%}
+```
+
+It replaces the application's default and nothing else: an axis it does not
+name keeps it, and what the visitor chose — dark — stays. Each value must be
+in the axis' `list` in the application's parameters, else it is left aside;
+`allow_switch: false` keeps visitors from switching to it.
+
+The files follow the layout's own stack (*Where the files live*): a layout
+built on the dashboard rather than on the site's finds the design system's
+palette and schemes, not the site's. What is opened in a page already drawn —
+a page in a modal — wears that page's theme, whatever its own layout says.
+
 ## Density: the page's, and a region's
 
 Three densities, each giving the three scales their worth against the
