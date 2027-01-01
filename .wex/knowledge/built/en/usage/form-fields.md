@@ -257,6 +257,21 @@ export default {
 
 and its `.vue.twig` only extends the generic one's. Its server face is a `FormType` whose parent is the generic type (symfony-forms, « A field standardised »). The demo's `demo-stamps-input` and `DemoStampsInputType` are one.
 
+## Words offered while one types
+
+`text-input`, `textarea-input` and the composer take `completions`: words offered once the sign calling them is typed at the start of a word — `@` someone, `#` a channel, `/` a command —, in a list against the field. The arrows choose, Enter or Tab puts the word in, Escape leaves the list; Enter on a word typed whole does what it does in the field, so a command is sent as it is finished.
+
+```twig
+{{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/textarea-input', {
+    name: 'note',
+    completions: [
+        { trigger: '#', label: 'Channels', items: [{ value: 'design', description: 'What the pages look like' }] },
+    ],
+}) }}
+```
+
+An item is a `value` — what is put in, after the sign —, and how it is shown: `label`, `description`, `hint` at the end of the line, `avatar`. A source may cap how many it offers (`max`). Another field takes it with `WithCompletionVueMixin`: it says how the text completed is taken (`applyCompletion`), draws `completion-list` and hands over the caret's events.
+
 ## A field edited in place
 
 `form/inline-edit` edits one field of a form of the application where its value is shown — a title in a bar, a name in a row —: the frame of a field holding what the page gives it (its default slot: a select, a value; the value alone else), a pencil after it and the page's own actions last (`actions` slot). Pressed, the frame holds the field instead, its ✓ and ✕ in it; Enter saves, Escape lets go. The form is a Symfony form handed over by symfony-forms' `form_definition()` rather than drawn: the vue sends its fields as the drawn form would be, to its processor, which validates, saves and notifies; what it refuses is said under the frame, the field kept open, and `saved` gives the new value once it is in.
@@ -269,6 +284,8 @@ and its `.vue.twig` only extends the generic one's. Its server face is a `FormTy
 }) }}
 ```
 
-`id` goes where the form's address holds the placeholder: one form serves every entity a page shows. Without `form`, the frame and what it shows, no pencil — a reader who may not change the value.
+`id` goes where the form's address holds the placeholder: one form serves every entity a page shows. Without `form` nor `saver`, the frame and what it shows, no pencil — a reader who may not change the value.
+
+`saver` stands for the form where no form of the application saves the value — a record another server keeps —: a function given what was typed, settled once it is saved, thrown with the reason to say when it is refused. `required` and `max-length` then say what a form says of its own field.
 
 `bare` reads the value as the text it is — a title in a header —: no frame, the pencil after it under the pointer, the frame of a field only while it is edited. A layout making the form for every page it draws hands it with symfony-forms' `form_definition_for(form_class, data)`.
