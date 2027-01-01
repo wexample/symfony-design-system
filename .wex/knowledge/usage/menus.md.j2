@@ -23,3 +23,20 @@ onTarget({ target }) {
 ```
 
 Opened with the pointer, the menu leaves the focus where it was; from the keyboard, its first item takes it, and Escape gives it back. Scrolling the page under it, resizing or leaving the window closes it.
+
+## The pages an application is run from
+
+A page that runs the application — its accounts, its mails, its remotes — says so on its action, and depends on nothing that gathers them:
+
+```php
+#[Route(path: '', name: 'index')]
+#[MenuItem(MenuItem::GROUP_ADMIN, 20)]
+```
+
+A page may join several groups. It shows only to who may open it: `access_control`, and the `#[IsGranted]` of its controller naming no subject. Where the right is decided otherwise — a role a configuration may leave unset —, a `RouteGroupVoterInterface` leaves it out.
+
+With symfony-platform-ds these pages make the administration. Without it they stay pages of their own, and `menu_items('admin')` lists them.
+
+## The section a page does not know it stands in
+
+What gathers pages of several packages in one section gives them its navigation through `SectionNavigationProviderInterface`: the dashboard layout draws it as it draws `page_section_navigation`, which wins when the page says it. An item naming only its `route` takes the title and the icon of the page it leads to.

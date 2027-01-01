@@ -90,8 +90,9 @@
         chooses (`layout_section_navigation`): tabs under the header, or the
         side menu standing for the section — its way back out first —, the
         bar then keeping the section's actions alone. A page drawing its own
-        navigation keeps it. -#}
-    {%- set sectionNavigation = page_section_navigation|default(null) -%}
+        navigation keeps it; one saying nothing may still stand in a section it
+        knows nothing of (`section_navigation()`) — the administration. -#}
+    {%- set sectionNavigation = page_section_navigation|default(null) ?: section_navigation() -%}
     {%- set sectionNavigationMenu = sectionNavigation and layout_section_navigation|default('tabs') == 'menu' -%}
     {%- if sectionNavigation and pageNavigation|trim is empty -%}
         {%- if sectionNavigationMenu -%}

@@ -2,6 +2,7 @@
 
 namespace Wexample\SymfonyDesignSystem\Twig;
 
+use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Route;
 use Symfony\Component\Routing\RouterInterface;
@@ -9,6 +10,7 @@ use Twig\Environment;
 use Twig\TwigFunction;
 use Wexample\Helpers\Helper\ClassHelper;
 use Wexample\SymfonyDesignSystem\Attribute\MenuItem;
+use Wexample\SymfonyDesignSystem\Interface\SectionNavigationProviderInterface;
 use Wexample\SymfonyDesignSystem\Service\NavigationService;
 use Wexample\SymfonyDesignSystem\Service\RouteAccessService;
 use Wexample\SymfonyDesignSystem\Service\RouteGroupRegistry;
@@ -24,6 +26,9 @@ class MenuExtension extends AbstractTemplateExtension
         private readonly RouteGroupRegistry $routeGroupRegistry,
         private readonly RouteAccessService $routeAccess,
         private readonly NavigationService $navigation,
+        /** @var iterable<SectionNavigationProviderInterface> */
+        #[AutowireIterator(SectionNavigationProviderInterface::TAG)]
+        private readonly iterable $sectionNavigationProviders = [],
     ) {
         parent::__construct($componentsExtension);
     }
@@ -229,6 +234,37 @@ class MenuExtension extends AbstractTemplateExtension
                 },
                 self::TEMPLATE_FUNCTION_OPTIONS
             ),
+            // The navigation of the section the page stands in, when something
+            // knows of one the page does not say itself
+            // (SectionNavigationProviderInterface); null elsewhere.
+            new TwigFunction(
+                'section_navigation',
+                function (Environment $twig): ?array {
+                    foreach ($this->sectionNavigationProviders as $provider) {
+                        if ($navigation = $provider->getSectionNavigation()) {
+                            $navigation['items'] = $this->describeItems($twig, $navigation['items'] ?? []);
+
+                            return $navigation;
+                        }
+                    }
+
+                    return null;
+                },
+                ['needs_environment' => true]
+            ),
+            // The pages of a group the reader may open, each with its icon and
+            // its title, for whoever lists them otherwise than as a menu.
+            new TwigFunction(
+                'menu_group_pages',
+                fn (Environment $twig, string $group): array => $this->describeItems($twig, array_map(
+                    static fn (string $route): array => ['route' => $route],
+                    array_values(array_filter(
+                        $this->routeGroupRegistry->getGroup(MenuItem::class, $group),
+                        fn (string $route): bool => $this->routeAccess->canOpen($route)
+                    ))
+                )),
+                ['needs_environment' => true]
+            ),
             new TwigFunction(
                 'menu_get_routes_from_controller_namespace',
                 [$this, 'menuGetRoutesFromControllerNamespace']
@@ -292,6 +328,26 @@ class MenuExtension extends AbstractTemplateExtension
                 ],
             ]
         );
+    }
+
+    /**
+     * Items naming a route and nothing else, told as the page they lead to
+     * tells itself. What an item already says is kept.
+     *
+     * @param list<array<string, mixed>> $items
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function describeItems(Environment $twig, array $items): array
+    {
+        return array_map(function (array $item) use ($twig): array {
+            $domain = $this->routeDomain($twig, $item['route']);
+
+            return $item + [
+                'icon' => $twig->getFilter('trans')->getCallable()($domain.'::page_icon'),
+                'label' => $domain.'::page_title',
+            ];
+        }, $items);
     }
 
     /**

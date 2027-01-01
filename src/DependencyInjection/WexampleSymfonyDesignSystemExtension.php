@@ -13,6 +13,7 @@ use Wexample\SymfonyDesignSystem\Interface\AvatarEngineInterface;
 use Wexample\SymfonyDesignSystem\Interface\DesignSystemElementsBundleInterface;
 use Wexample\SymfonyDesignSystem\Interface\DevMenuProviderInterface;
 use Wexample\SymfonyDesignSystem\Interface\RouteGroupVoterInterface;
+use Wexample\SymfonyDesignSystem\Interface\SectionNavigationProviderInterface;
 use Wexample\SymfonyHelpers\DependencyInjection\AbstractWexampleSymfonyExtension;
 use Wexample\SymfonyLoader\DependencyInjection\Traits\WithLoaderConfigurationExtensionTrait;
 
@@ -58,6 +59,11 @@ class WexampleSymfonyDesignSystemExtension extends AbstractWexampleSymfonyExtens
         $container
             ->registerForAutoconfiguration(RouteGroupVoterInterface::class)
             ->addTag(RouteGroupVoterInterface::TAG);
+
+        // And for what gives the section of a page its navigation.
+        $container
+            ->registerForAutoconfiguration(SectionNavigationProviderInterface::class)
+            ->addTag(SectionNavigationProviderInterface::TAG);
 
         // And for the engines that draw avatars.
         $container
